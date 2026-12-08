@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Argument-Training: Wie ist ein gutes Argument aufgebaut?</title>
+<style>
+  :root{
+    --ink:#1f2933; --muted:#52606d; --line:#cbd2d9; --box:#f0f2f4; --box2:#e4e7eb;
+    --ok:#1e7a46; --okbg:#e3f4ea; --bad:#b42318; --badbg:#fdecea; --accent:#2f4b7c;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:#fafafa;color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.4}
+  body{-webkit-user-select:none;user-select:none}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 18px 60px}
+
+  /* Kopf im Stil der Tippkarte */
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .head h1{margin:0;font-size:30px;line-height:1.15}
+  .head h1 small{display:block;font-size:22px;font-weight:400;margin-top:4px}
+  .bulb{width:54px;height:54px;flex:none}
+  h2{font-size:20px;margin:0 0 6px}
+  .why{background:var(--box);border-radius:10px;padding:14px 18px;margin-top:14px}
+  .why p{margin:4px 0}
+  .time{display:inline-block;margin-top:8px;font-size:15px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 12px;background:#fff}
+
+  .task-title{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .task-title h2{margin:0}
+  .done-badge{margin-left:auto;font-size:15px;font-weight:700;color:var(--ok);display:none}
+  .solved .done-badge{display:inline}
+  .instr{margin:4px 0 14px}
+  .hint{font-size:15px;color:var(--muted);margin:-8px 0 12px}
+
+  /* Ablage-Reihe */
+  .row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:6px}
+  .arrow{display:flex;align-items:center;font-size:24px;color:var(--muted)}
+  .slot{min-height:96px;border:2px dashed #9aa5b1;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:6px;transition:background .15s,border-color .15s}
+  .slot .lbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;text-align:center;margin-bottom:4px}
+  .slot.empty-num{align-items:center;color:#9aa5b1;font-size:28px;font-weight:700}
+  .slot.hover{background:#eef2f7;border-color:var(--accent)}
+  .slot.filled{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+  .slot.shake{animation:shake .4s;border-color:var(--bad);background:var(--badbg)}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+  .ex-head{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:6px;margin-bottom:6px}
+  .ex-head div{background:var(--box2);border-radius:8px;text-align:center;font-weight:700;font-size:15px;padding:6px 4px}
+  .ex-head div span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  .ex-head .sp{background:none;width:24px;padding:0}
+
+  /* Karten-Vorrat */
+  .pool{display:flex;flex-wrap:wrap;gap:10px;min-height:70px;margin-top:16px;padding:12px;border-radius:10px;background:var(--box)}
+  .pool:empty{display:none}
+  .chip{touch-action:none;cursor:grab;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;box-shadow:0 2px 0 rgba(0,0,0,.15);flex:1 1 200px;max-width:300px}
+  .chip.cat{flex:0 1 190px;text-align:center}
+  .chip.cat b{display:block;font-size:18px}
+  .chip.cat span{font-size:14px;color:var(--muted)}
+  .chip.sent{font-size:16px}
+  .chip.sel{outline:4px solid var(--accent);outline-offset:2px}
+  .chip.ghost{opacity:.3}
+  .chip.locked{cursor:default;box-shadow:none;border-color:var(--ok);max-width:none;flex:auto;padding:6px 8px}
+  .drag{position:fixed;z-index:999;pointer-events:none;transform:rotate(-2deg) scale(1.03);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+
+  /* Rückmeldung */
+  .fb{margin-top:12px;border-radius:10px;padding:10px 14px;display:none;font-size:17px}
+  .fb.show{display:block}
+  .fb.bad{background:var(--badbg);border-left:6px solid var(--bad)}
+  .fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}
+  .fb b.sym{margin-right:6px}
+
+  /* Aufgabe 4 */
+  .posters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .poster{border:3px solid var(--ink);border-radius:8px;padding:12px 14px;background:#fff;cursor:pointer;font-size:16px}
+  .poster h3{margin:0 0 8px;font-size:17px}
+  .poster .act{font-size:14px;color:var(--muted);margin-bottom:6px}
+  .poster ul{margin:0;padding-left:20px}
+  .poster.picked-ok{border-color:var(--ok);background:var(--okbg)}
+  .poster.picked-bad{border-color:var(--bad);background:var(--badbg)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--ink);border-radius:4px;padding:0 5px;margin-right:4px;vertical-align:1px}
+
+  /* Merke */
+  .merke{display:none;border:3px solid var(--ink)}
+  .merke.show{display:block}
+  .check{list-style:none;padding:0;margin:8px 0}
+  .check li{padding:6px 0 6px 36px;position:relative;border-bottom:1px solid var(--box2)}
+  .check li:before{content:"☐";position:absolute;left:4px;top:2px;font-size:24px}
+  .forms{background:var(--box);border-radius:10px;padding:10px 16px;margin-top:10px}
+  .forms ul{margin:4px 0;padding-left:20px}
+  .progress{position:sticky;top:0;z-index:50;background:#fafafa;padding:8px 0 10px;margin-bottom:6px}
+  .bar{height:10px;background:var(--box2);border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+  .bar-txt{font-size:14px;color:var(--muted);margin-top:3px}
+  .reset{float:right;font-size:14px;background:none;border:1px solid var(--line);border-radius:8px;padding:2px 10px;color:var(--muted)}
+  @media (max-width:760px){
+    .row,.ex-head{grid-template-columns:1fr}
+    .arrow{justify-content:center;transform:rotate(90deg);height:20px}
+    .ex-head{display:none}
+    .posters{grid-template-columns:1fr}
+  }
+
+  /* Tipps */
+  details.tip{background:var(--box);border-radius:10px;padding:8px 14px;margin:0 0 14px;font-size:16px}
+  details.tip summary{cursor:pointer;font-weight:700}
+  details.tip table{border-collapse:collapse;margin-top:6px;width:100%}
+  details.tip th{text-align:left;padding:4px 10px 4px 0;vertical-align:top;white-space:nowrap}
+  details.tip td{padding:4px 0}
+  details.tip p{margin:6px 0 2px}
+  /* Aufgabe 5 */
+  .strong{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .strong div{border-radius:10px;padding:10px 14px;font-size:16px}
+  .strong .s{border:3px solid var(--ink);background:#fff}
+  .strong .w{border:2px dashed var(--muted);background:var(--box)}
+  .strong ul{margin:4px 0 0;padding-left:20px}
+  .roles{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .roles button{flex:1 1 220px;font-size:17px;padding:12px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700}
+  .roles button.on{background:var(--ink);color:#fff}
+  .info{border:2px solid var(--ink);border-radius:10px;padding:10px 16px;margin-bottom:12px;display:none}
+  .info.on{display:block}
+  .info h3{margin:0 0 4px;font-size:17px}
+  .info ul{margin:4px 0;padding-left:20px;font-size:16px}
+  .info .src{font-size:13px;color:var(--muted)}
+  .starters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+  .starters button{font-size:15px;padding:8px 12px;border-radius:20px;border:1px solid var(--muted);background:#fff;color:var(--ink)}
+  textarea{width:100%;min-height:170px;font-size:17px;font-family:inherit;line-height:1.45;padding:12px;border:2px solid var(--muted);border-radius:10px;-webkit-user-select:text;user-select:text}
+  textarea:focus{outline:3px solid var(--accent);border-color:var(--accent)}
+  .go{margin-top:10px;font-size:18px;font-weight:700;padding:12px 22px;border-radius:10px;border:0;background:var(--ink);color:#fff}
+  .res{margin-top:12px;display:none}
+  .res.show{display:block}
+  .res .line{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:8px;margin-bottom:6px;font-size:16px}
+  .res .line.y{background:var(--okbg)}
+  .res .line.n{background:var(--badbg)}
+  .res .line.i{background:#fff6e0}
+  .res .sym{font-weight:700;font-size:18px;flex:none;width:22px}
+  .res .note{font-size:14px;color:var(--muted);margin-top:6px}
+  @media (max-width:760px){.strong{grid-template-columns:1fr}}
+  .built{border:3px solid var(--ink);border-radius:10px;padding:10px 14px;margin:6px 0 14px;background:#fff;font-size:17px}
+  .built .bt{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .built .empty{color:var(--muted);font-style:italic}
+  .built .pc{display:inline;padding:1px 3px;border-radius:4px;background:var(--okbg)}
+  .built .pc small{font-size:11px;font-weight:700;border:1px solid var(--ink);border-radius:3px;padding:0 3px;margin-right:3px;vertical-align:2px;background:#fff}
+  .stephead{font-weight:700;margin-bottom:8px}
+  .stephead span{font-weight:400;color:var(--muted)}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts button{text-align:left;font-size:17px;padding:12px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-family:inherit}
+  .opts button.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through;opacity:.7}
+  .again{margin-top:10px;font-size:16px;padding:10px 16px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700}
+  .slot.labeled .ph{text-align:center;color:#7b8794}
+  .slot.labeled .ph b{display:block;font-size:16px;color:#52606d}
+  .slot.labeled .ph span{font-size:13px}
+  .lockmsg{display:none}
+  .tlock{position:relative}
+  .tlock>*:not(.lockmsg){filter:blur(3px);opacity:.35;pointer-events:none}
+  .tlock .lockmsg{display:flex;position:absolute;inset:0;z-index:5;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:19px;padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <div class="head">
+      <h1>Argument-Training<small>Wie ist ein gutes Argument aufgebaut?</small></h1>
+      <svg class="bulb" viewBox="0 0 64 64" fill="none" stroke="#1f2933" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <path d="M24 40c0-6-8-9-8-18a16 16 0 0 1 32 0c0 9-8 12-8 18z"/><path d="M25 46h14M27 52h10"/>
+        <path d="M32 2v5M10 10l4 4M54 10l-4 4M4 26h5M60 26h-5"/>
+      </svg>
+    </div>
+    <div class="why">
+      <p><b>Wofür machst du das?</b></p>
+      <p>Gleich gestaltet ihr in Gruppen ein Plakat zu einem Akteur in der Diskussion um die 4-Tage-Woche (Gewerkschaften, Arbeitgeber, CDU oder Die Linke). Die Diskussion findet in der ersten Stunde nach den Weihnachtsferien statt. Die Frage, die wir diskutieren werden, ist: <b>Sollte die 4-Tage-Woche zum Standard werden?</b> Damit wir diskutieren können, braucht jede Seite gute Argumente.</p>
+      <p>Dafür reicht es nicht, nur Behauptungen aufzuschreiben wie „Die 4-Tage-Woche ist gut!“. Überzeugend ist nur ein <b>vollständiges Argument</b>. Hier trainierst du, wie gute Argumente aufgebaut sind.</p>
+      <span class="time">⏱ ca. 10–12 Minuten · Einzelarbeit</span>
+    </div>
+  </div>
+
+  <div class="progress">
+    <button class="reset" onclick="location.reload()">↺ Neu starten</button>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="bar-txt" id="barTxt">0 von 5 Aufgaben geschafft</div>
+  </div>
+
+  <!-- Aufgabe 1 (Plakat-Check) -->
+  <div class="card" id="t4">
+    <div class="task-title"><div class="num">1</div><h2>Plakat-Check</h2><span class="done-badge">✓ geschafft</span></div>
+    <p class="instr">Zum Einstieg schauen wir uns die Plakate von zwei Gruppen an. Beide Gruppen stellen die Position der Gewerkschaften dar. <b>Beurteile</b>, welches Plakat dich mehr von seiner Position überzeugt. Tippe auf das Plakat.</p>
+    <p class="hint">Ein Plakat überzeugt dich, wenn du danach verstehst, <b>warum</b> der Akteur diese Meinung hat, und wenn du sehen kannst, dass es <b>stimmt</b>. Das gilt sogar dann, wenn du selbst anderer Meinung bist.</p>
+    <div class="posters">
+      <div class="poster" id="pA" onclick="pick('A')">
+        <h3>Plakat A</h3>
+        <div class="act">Gewerkschaften</div>
+        <ul>
+          <li>Die 4-Tage-Woche ist super!</li>
+          <li>Mehr Freizeit für alle!</li>
+          <li>Wir wollen die 4-Tage-Woche!</li>
+        </ul>
+      </div>
+      <div class="poster" id="pB" onclick="pick('B')">
+        <h3>Plakat B</h3>
+        <div class="act">Gewerkschaften</div>
+        <ul>
+          <li><span class="tag">B</span>Die Gewerkschaften fordern die 4-Tage-Woche,</li>
+          <li><span class="tag">Bg</span>weil Beschäftigte sich an einem freien Tag mehr erholen.</li>
+          <li><span class="tag">Bl</span>Im Pilotprojekt 2024 waren viele Beschäftigte weniger gestresst.</li>
+          <li><span class="tag">S</span>Deshalb profitieren auch die Betriebe.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb" id="t4fb"></div>
+  </div>
+
+  <!-- Aufgabe 1 -->
+  <div class="card" id="t1">
+    <div class="task-title"><div class="num">2</div><h2>How to: Wie baue ich ein gutes Argument?</h2><span class="done-badge">✓ geschafft</span></div>
+    <p class="instr"><b>Ordne</b> die vier Bausteine eines Arguments in die richtige Reihenfolge <b>ein</b>.</p>
+    <p class="hint">Ziehe eine Karte in ein Feld. Oder: Karte antippen, dann Feld antippen.</p>
+    <div class="row" id="t1row"></div>
+    <div class="pool" id="t1pool"></div>
+    <div class="fb" id="t1fb"></div>
+  </div>
+
+  <!-- Aufgabe 2 -->
+  <div class="card tlock" id="t2">
+    <div class="lockmsg">🔒 Wird freigeschaltet, sobald du Aufgabe 2 geschafft hast.</div>
+    <div class="task-title"><div class="num">3</div><h2>Ein Argument <u>für</u> die 4-Tage-Woche</h2><span class="done-badge">✓ geschafft</span></div>
+    <p class="instr"><b>Ordne</b> die Satzteile den vier Bausteinen <b>zu</b>, sodass ein vollständiges Argument entsteht.</p>
+    <p class="hint">Achte auf Signalwörter wie „sollte“, „weil“, „zum Beispiel“ oder „deshalb“.</p>
+    <details class="tip"><summary>💡 Tipp: Typische Satzanfänge für jeden Baustein</summary>
+      <table>
+        <tr><th>Behauptung</th><td>Ich bin für / gegen … · Es sollte … · Ich behaupte, dass …</td></tr>
+        <tr><th>Begründung</th><td>…, weil … · …, denn … · …, da …</td></tr>
+        <tr><th>Beleg / Beispiel</th><td>Das zeigt das Beispiel … · Laut einer Umfrage … · Die Zahlen belegen …</td></tr>
+        <tr><th>Schlussfolgerung</th><td>Deshalb … · Daraus folgt … · Man sollte also …</td></tr>
+      </table>
+    </details>
+    <div class="ex-head" id="t2head"></div>
+    <div class="row" id="t2row"></div>
+    <div class="pool" id="t2pool"></div>
+    <div class="fb" id="t2fb"></div>
+  </div>
+
+  <!-- Aufgabe 3 -->
+  <div class="card tlock" id="t3">
+    <div class="lockmsg">🔒 Wird freigeschaltet, sobald du Aufgabe 2 geschafft hast.</div>
+    <div class="task-title"><div class="num">4</div><h2>Ein Argument <u>gegen</u> die 4-Tage-Woche</h2><span class="done-badge">✓ geschafft</span></div>
+    <p class="instr"><b>Ordne</b> die Satzteile den vier Bausteinen <b>zu</b>, sodass ein vollständiges Argument entsteht.</p>
+    <p class="hint">Diesmal gibt es eine Zahl als Beleg.</p>
+    <details class="tip"><summary>💡 Tipp: Was ist der Unterschied zwischen Begründung und Beleg?</summary>
+      <p>Die <b>Begründung</b> sagt, <b>warum</b> man etwas meint. Der <b>Beleg</b> zeigt, dass die Begründung <b>stimmt</b>, zum Beispiel mit einer Zahl, einer Umfrage oder einem Beispiel. Ein Beispiel ist also kein eigenes Argument, es stützt die Begründung.</p>
+    </details>
+    <div class="ex-head" id="t3head"></div>
+    <div class="row" id="t3row"></div>
+    <div class="pool" id="t3pool"></div>
+    <div class="fb" id="t3fb"></div>
+  </div>
+
+  <!-- Aufgabe 5 -->
+  <div class="card" id="t5">
+    <div class="task-title"><div class="num">5</div><h2>Jetzt du: Bau ein vollständiges Argument</h2><span class="done-badge">✓ geschafft</span></div>
+    <div class="strong">
+      <div class="s"><b>✓ So wird dein Argument stark:</b>
+        <ul><li>Der Grund passt wirklich zur Behauptung.</li><li>Der Beleg ist überprüfbar: eine Zahl, eine Umfrage, ein Beispiel.</li><li>Am Ende steht, was daraus folgt.</li></ul></div>
+      <div class="w"><b>✗ So bleibt es schwach:</b>
+        <ul><li>„Das ist halt so.“</li><li>„Alle finden das gut.“</li><li>Nur eine Meinung, kein Grund und kein Beleg.</li></ul></div>
+    </div>
+    <p class="instr">Wähle einen Akteur und lies die Infokarte. <b>Beurteile</b> dann bei jedem Baustein, welcher Satz am besten passt. So baust du Schritt für Schritt ein vollständiges Argument.</p>
+    <div class="roles">
+      <button id="rG" onclick="pickRole('G')">Gewerkschaften (dafür)</button>
+      <button id="rA" onclick="pickRole('A')">Arbeitgeber (dagegen)</button>
+    </div>
+    <div class="info" id="iG">
+      <h3>Infokarte Gewerkschaften</h3>
+      <ul>
+        <li>In einer Umfrage wünschen sich <b>80 von 100</b> Vollzeit-Beschäftigten eine 4-Tage-Woche.</li>
+        <li>Der häufigste Grund: <b>mehr Zeit für sich selbst</b> (97 Prozent). Fast genauso oft: <b>mehr Zeit für die Familie</b> (89 Prozent).</li>
+        <li>In einem deutschen Projekt (2024), in dem die 4-Tage-Woche bei vollem Lohnausgleich getestet wurde, kam heraus: Die Beschäftigten fühlten sich <b>weniger gestresst</b>.</li>
+      </ul>
+      <div class="src">Quellen: WSI-Umfrage 2023 (Hans-Böckler-Stiftung); Pilotprojekt 4-Tage-Woche Deutschland 2024</div>
+    </div>
+    <div class="info" id="iA">
+      <h3>Infokarte Arbeitgeber</h3>
+      <ul>
+        <li>Es gibt Berufe, in denen Menschen <b>an 7 Tagen in der Woche</b> arbeiten müssen, zum Beispiel bei der <b>Feuerwehr</b>, im <b>Krankenhaus</b> oder im <b>öffentlichen Nahverkehr</b>.</li>
+        <li>Schon heute <b>fehlt dort Personal</b>.</li>
+        <li>Würde man dort die 4-Tage-Woche einführen, müssten <b>noch mehr Mitarbeiter</b> gefunden werden, die es heute schon nicht gibt.</li>
+      </ul>
+      <div class="src">Quelle: Faktenblatt der Arbeitgeberverbände 2022</div>
+    </div>
+    <div id="buildArea" style="display:none">
+      <div class="built" id="built"><div class="bt">Dein Argument:</div><div id="builtTxt" class="empty">Noch leer. Wähle unten den ersten Satz.</div></div>
+      <div id="step"></div>
+      <div class="fb" id="t5fb"></div>
+    </div>
+  </div>
+
+  <!-- Merke -->
+  <div class="card merke" id="merke">
+    <div class="task-title"><div class="num">✓</div><h2>Merke für euer Plakat</h2></div>
+    <p>Jedes Argument auf eurem Plakat braucht:</p>
+    <ul class="check">
+      <li><b>Behauptung</b>: Was fordert oder meint der Akteur?</li>
+      <li><b>Begründung</b>: Warum? (weil …, denn …)</li>
+      <li><b>Beleg / Beispiel</b>: eine Zahl, ein Beispiel oder ein Zitat aus eurem Material</li>
+      <li><b>Schlussfolgerung</b>: Was folgt daraus? (Deshalb …, Daraus folgt …)</li>
+    </ul>
+    <div class="forms">
+      <b>Formulierungshilfen für das Plakat:</b>
+      <ul>
+        <li>Die Gewerkschaften / Arbeitgeber / Die CDU / Die Linke fordern, dass …</li>
+        <li>Sie begründen dies damit, dass …</li>
+        <li>Als Beleg nennen sie … (z. B. eine Zahl, ein Beispiel, eine Studie).</li>
+        <li>Daraus folgt für sie, dass …</li>
+      </ul>
+    </div>
+    <p><b>Für die Diskussion:</b> Überlegt auch schon, was die Gegenseite sagen könnte. Dann seid ihr vorbereitet.</p>
+    <p style="margin-bottom:0"><b>Fertig!</b> Lege das iPad zur Seite und warte auf deine Gruppe.</p>
+  </div>
+
+</div>
+
+<script>
+const CATS = {
+  beh:{t:"Behauptung", q:"Was wird behauptet?"},
+  beg:{t:"Begründung", q:"Warum ist das so?"},
+  bel:{t:"Beleg / Beispiel", q:"Womit wird das belegt?"},
+  sch:{t:"Schlussfolgerung", q:"Was folgt daraus?"}
+};
+const ORDER = ["beh","beg","bel","sch"];
+
+/* Rückmeldung, wenn ein Baustein in Aufgabe 1 an der falschen Stelle landet */
+const FB1 = {
+  beh:"Die <b>Behauptung</b> ist der Startpunkt. Erst wenn klar ist, was jemand meint, kann man es begründen. Sie kommt ganz an den Anfang.",
+  beg:"Die <b>Begründung</b> erklärt direkt die Behauptung („weil …“). Sie kommt deshalb gleich nach der Behauptung.",
+  bel:"Ein <b>Beleg</b> stützt die Begründung mit einer Zahl, einem Beispiel oder einer Studie. Vorher muss also schon eine Begründung da sein.",
+  sch:"Die <b>Schlussfolgerung</b> zieht man erst am Ende, wenn alles gesagt und belegt ist."
+};
+
+/* Beispielreihen. Rückmeldung bei falscher Zuordnung bezieht sich auf die gezogene Karte. */
+const T2 = [
+  {c:"beh", s:"Die 4-Tage-Woche bei vollem Lohn sollte für alle eingeführt werden,",
+   f:"Dieser Satz sagt, was jemand <b>fordert</b>. Das Signalwort „sollte“ zeigt: Das ist die <b>Behauptung</b>."},
+  {c:"beg", s:"weil sich Beschäftigte an einem zusätzlichen freien Tag besser erholen können.",
+   f:"Dieser Satz beginnt mit <b>„weil“</b>. Er erklärt, <b>warum</b> man die 4-Tage-Woche will. Das ist die <b>Begründung</b>."},
+  {c:"bel", s:"Im deutschen Pilotprojekt 2024 gaben zum Beispiel viele Beschäftigte an, dass sie weniger gestresst waren.",
+   f:"Hier steht <b>„zum Beispiel“</b> und ein echtes Projekt. Damit wird die Begründung <b>belegt</b>. Das ist der <b>Beleg</b>."},
+  {c:"sch", s:"Deshalb werden Beschäftigte seltener krank – und davon profitiert auch der Betrieb.",
+   f:"<b>„Deshalb“</b> zeigt: Hier wird aus allem ein Ergebnis gezogen. Das ist die <b>Schlussfolgerung</b>."}
+];
+const T3 = [
+  {c:"beh", s:"Die 4-Tage-Woche bei vollem Lohn sollte nicht für alle eingeführt werden,",
+   f:"„sollte nicht“ zeigt, was jemand <b>ablehnt</b>. Das ist die <b>Behauptung</b>."},
+  {c:"beg", s:"denn jede Arbeitsstunde wird für den Betrieb um 25 Prozent teurer.",
+   f:"<b>„denn“</b> funktioniert wie „weil“. Der Satz erklärt, <b>warum</b> man dagegen ist. Das ist die <b>Begründung</b>."},
+  {c:"bel", s:"Bei einem Monatslohn von 3.200 € kostet eine Arbeitsstunde zum Beispiel nicht mehr 20\u00a0€, sondern 25\u00a0€.",
+   f:"Hier wird mit <b>Zahlen</b> vorgerechnet. Das macht die Begründung nachprüfbar. Das ist der <b>Beleg</b>."},
+  {c:"sch", s:"Daraus folgt, dass Betriebe ihre Preise erhöhen oder weniger Personal einstellen müssen.",
+   f:"<b>„Daraus folgt“</b> zeigt das Ergebnis am Ende. Das ist die <b>Schlussfolgerung</b>."}
+];
+
+const OKMSG = {
+  t1:"<b class='sym'>✓</b> Richtig! So ist ein Argument aufgebaut: <b>Behauptung → Begründung → Beleg → Schlussfolgerung</b>. Weiter mit Aufgabe 3.",
+  t2:"<b class='sym'>✓</b> Stark! Lies das ganze Argument noch einmal von links nach rechts. Merkst du, wie viel überzeugender es ist als nur „Die 4-Tage-Woche ist gut“?",
+  t3:"<b class='sym'>✓</b> Super! Auch die Gegenseite braucht alle vier Bausteine. Bei der Diskussion müsst ihr Gegenargumente genauso ernst nehmen."
+};
+
+const solved = {t1:false,t2:false,t3:false,t4:false,t5:false};
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  // nie in richtiger Reihenfolge starten
+  if(a.every((x,i)=>x===ORDER[i]||x.c===ORDER[i])) return shuffle(a); return a;}
+
+function feedback(id,ok,html){const el=document.getElementById(id+"fb");el.className="fb show "+(ok?"ok":"bad");el.innerHTML=(ok?"":"<b class='sym'>✗</b> Noch nicht. ")+html;}
+
+function updateProgress(){const n=Object.values(solved).filter(Boolean).length;
+  document.getElementById("bar").style.width=(n*20)+"%";
+  document.getElementById("barTxt").textContent=n+" von 5 Aufgaben geschafft";
+  if(n===5){const m=document.getElementById("merke");m.classList.add("show");setTimeout(()=>m.scrollIntoView({behavior:"smooth"}),400);}}
+
+/* ---------- Aufbau ---------- */
+function buildRow(task, withLabels){
+  const row=document.getElementById(task+"row");
+  ORDER.forEach((c,i)=>{
+    const s=document.createElement("div");
+    s.className="slot"+(withLabels?" labeled":" empty-num");
+    s.dataset.task=task; s.dataset.want=c;
+    if(!withLabels) s.textContent=(i+1);
+    else s.innerHTML='<div class="ph"><b>'+CATS[c].t+'</b><span>'+CATS[c].q+'</span></div>';
+    row.appendChild(s);
+    if(i<3){const a=document.createElement("div");a.className="arrow";a.textContent="→";row.appendChild(a);}
+  });
+  if(false){
+    const h=document.getElementById(task+"head");
+    ORDER.forEach((c,i)=>{const d=document.createElement("div");d.innerHTML=CATS[c].t+"<span>"+CATS[c].q+"</span>";h.appendChild(d);
+      if(i<3){const sp=document.createElement("div");sp.className="sp";h.appendChild(sp);}});
+  }
+}
+function buildT1(){
+  buildRow("t1",false);
+  const pool=document.getElementById("t1pool");
+  shuffle(ORDER).forEach(c=>{
+    const k=document.createElement("div");k.className="chip cat";k.dataset.task="t1";k.dataset.c=c;
+    k.dataset.fb=FB1[c];k.innerHTML="<b>"+CATS[c].t+"</b><span>"+CATS[c].q+"</span>";
+    pool.appendChild(k);makeDraggable(k);
+  });
+}
+function buildEx(task,data){
+  buildRow(task,true);
+  const pool=document.getElementById(task+"pool");
+  shuffle(data).forEach(d=>{
+    const k=document.createElement("div");k.className="chip sent";k.dataset.task=task;k.dataset.c=d.c;k.dataset.fb=d.f;
+    k.textContent=d.s;pool.appendChild(k);makeDraggable(k);
+  });
+}
+
+/* ---------- Ablegen + Prüfen ---------- */
+function tryDrop(chip,slot){
+  if(!slot||slot.dataset.task!==chip.dataset.task||slot.classList.contains("filled")) return;
+  const task=chip.dataset.task;
+  if(slot.dataset.want===chip.dataset.c){
+    slot.classList.remove("empty-num");slot.textContent="";
+    if(task!=="t1"){const l=document.createElement("div");l.className="lbl";l.textContent="✓ "+CATS[chip.dataset.c].t;slot.appendChild(l);}
+    chip.classList.remove("sel","ghost");chip.classList.add("locked");
+    if(task==="t1") chip.querySelector("b").textContent="✓ "+CATS[chip.dataset.c].t;
+    slot.appendChild(chip);slot.classList.add("filled");
+    const left=document.getElementById(task+"pool").children.length;
+    if(left===0){if(task==="t1"){["t2","t3"].forEach(id=>document.getElementById(id).classList.remove("tlock"));}
+      solved[task]=true;document.getElementById(task).classList.add("solved");feedback(task,true,OKMSG[task]);updateProgress();}
+    else{const el=document.getElementById(task+"fb");el.className="fb show ok";el.innerHTML="<b class='sym'>✓</b> Passt! Noch "+left+" Karte"+(left>1?"n":"")+".";}
+  }else{
+    slot.classList.remove("shake");void slot.offsetWidth;slot.classList.add("shake");
+    setTimeout(()=>slot.classList.remove("shake"),450);
+    feedback(task,false,chip.dataset.fb);
+  }
+}
+
+/* ---------- Ziehen (Finger/Maus) und Tippen ---------- */
+let selected=null;
+function makeDraggable(chip){
+  let sx,sy,clone=null,moved=false,over=null;
+  chip.addEventListener("pointerdown",e=>{
+    if(chip.classList.contains("locked"))return;
+    e.preventDefault();chip.setPointerCapture(e.pointerId);
+    sx=e.clientX;sy=e.clientY;moved=false;
+  });
+  chip.addEventListener("pointermove",e=>{
+    if(sx===undefined||chip.classList.contains("locked"))return;
+    if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;
+    if(!moved){moved=true;const r=chip.getBoundingClientRect();clone=chip.cloneNode(true);clone.classList.add("drag");
+      clone.style.width=r.width+"px";clone.dataset.ox=sx-r.left;clone.dataset.oy=sy-r.top;document.body.appendChild(clone);chip.classList.add("ghost");}
+    clone.style.left=(e.clientX-clone.dataset.ox)+"px";clone.style.top=(e.clientY-clone.dataset.oy)+"px";
+    const t=document.elementFromPoint(e.clientX,e.clientY);const s=t&&t.closest(".slot");
+    if(over&&over!==s)over.classList.remove("hover");
+    if(s&&s.dataset.task===chip.dataset.task&&!s.classList.contains("filled")){s.classList.add("hover");over=s;}else over=null;
+  });
+  const end=e=>{
+    if(sx===undefined)return;
+    if(moved){clone.remove();clone=null;chip.classList.remove("ghost");
+      if(over){over.classList.remove("hover");tryDrop(chip,over);}over=null;
+    }else{ // Tippen = auswählen
+      if(selected===chip){chip.classList.remove("sel");selected=null;}
+      else{if(selected)selected.classList.remove("sel");selected=chip;chip.classList.add("sel");}
+    }
+    sx=undefined;
+  };
+  chip.addEventListener("pointerup",end);
+  chip.addEventListener("pointercancel",()=>{if(clone){clone.remove();clone=null;}chip.classList.remove("ghost");sx=undefined;});
+}
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".slot");
+  if(s&&selected){const c=selected;tryDrop(c,s);if(c.classList.contains("locked")){selected=null;}}
+});
+
+/* ---------- Aufgabe 4 ---------- */
+function pick(p){
+  if(solved.t4)return;
+  const A=document.getElementById("pA"),B=document.getElementById("pB");
+  if(p==="B"){B.className="poster picked-ok";A.className="poster";solved.t4=true;document.getElementById("t4").classList.add("solved");
+    feedback("t4",true,"<b class='sym'>✓</b> Genau! Plakat B enthält ein <b>vollständiges Argument</b> mit allen vier Bausteinen (B = Behauptung, Bg = Begründung, Bl = Beleg, S = Schlussfolgerung). Plakat A stellt nur Behauptungen auf. Niemand erfährt, <b>warum</b> die 4-Tage-Woche gut sein soll, und es gibt keinen Beleg. In den nächsten Aufgaben lernst du, wie ein vollständiges Argument aufgebaut ist.");
+    updateProgress();
+  }else{A.className="poster picked-bad";
+    feedback("t4",false,"Plakat A klingt laut, aber es stellt nur <b>Behauptungen</b> auf. Es fehlen Begründung, Beleg und Schlussfolgerung. Wer anderer Meinung ist, lässt sich davon nicht überzeugen. Schau dir Plakat B noch einmal an.");
+    setTimeout(()=>{A.className="poster";},1200);
+  }
+}
+
+/* ---------- Aufgabe 5: Argument bauen ---------- */
+const KEYS=["beh","beg","bel","sch"];
+const BUILD={
+ G:{
+  beh:[["Die Gewerkschaften fordern, dass die 4-Tage-Woche bei vollem Lohn eingeführt wird,",1,""],
+       ["Die 4-Tage-Woche ist einfach cool!",0,"Das ist nur eine Meinung. Es wird nicht klar, was die <b>Gewerkschaften fordern</b>. Auf dem Plakat muss die Position des Akteurs deutlich werden."],
+       ["Deshalb hätten die Beschäftigten mehr Zeit für sich und ihre Familie.",0,"„Deshalb“ zeigt: Das ist eine <b>Schlussfolgerung</b>. Sie kommt ans Ende, nicht an den Anfang."]],
+  beg:[["weil die Beschäftigten mehr Zeit für sich und ihre Familie brauchen.",1,""],
+       ["weil das alle gut finden.",0,"„Alle finden das gut“ ist <b>kein echter Grund</b>. Es erklärt nicht, <b>warum</b> die 4-Tage-Woche sinnvoll ist."],
+       ["In einer Umfrage wünschen sich 80 von 100 Beschäftigten die 4-Tage-Woche.",0,"Hier steht eine <b>Zahl aus einer Umfrage</b>. Das ist ein <b>Beleg</b>. Zuerst brauchst du aber den Grund (weil …)."]],
+  bel:[["Laut einer Umfrage ist „mehr Zeit für die Familie“ für 89 von 100 Beschäftigten ein Grund für die 4-Tage-Woche.",1,""],
+       ["Das weiß doch jeder.",0,"Das ist <b>kein Beleg</b>. Man kann es nicht überprüfen. Ein Beleg ist eine Zahl, eine Umfrage oder ein Beispiel."],
+       ["Die Gewerkschaften sind für die 4-Tage-Woche.",0,"Dieser Satz <b>wiederholt nur die Behauptung</b>. Er beweist nichts."]],
+  sch:[["Deshalb wären die Beschäftigten zufriedener und gesünder.",1,""],
+       ["denn die Arbeit ist anstrengend.",0,"„denn“ zeigt eine <b>Begründung</b>. Am Ende brauchst du ein Ergebnis: Was folgt aus allem?"],
+       ["Daraus folgt, dass die Betriebe mehr Personal suchen müssen.",0,"Das ist zwar eine Schlussfolgerung, aber sie <b>passt nicht zu deinem Argument</b>. Sie spricht eher für die Gegenseite."]]
+ },
+ A:{
+  beh:[["Die Arbeitgeber sind gegen die 4-Tage-Woche für alle,",1,""],
+       ["Ich habe keine Lust auf die 4-Tage-Woche.",0,"Das ist ein persönliches Gefühl. Es wird nicht klar, was die <b>Arbeitgeber</b> wollen. Auf dem Plakat muss die Position des Akteurs deutlich werden."],
+       ["Deshalb kann die 4-Tage-Woche nicht überall gelten.",0,"„Deshalb“ zeigt: Das ist eine <b>Schlussfolgerung</b>. Sie kommt ans Ende, nicht an den Anfang."]],
+  beg:[["denn in manchen Berufen muss an 7 Tagen in der Woche jemand arbeiten, und dort fehlt schon heute Personal.",1,""],
+       ["denn das war schon immer so.",0,"„Das war schon immer so“ ist <b>kein echter Grund</b>. Es erklärt nicht, <b>warum</b> die 4-Tage-Woche ein Problem wäre."],
+       ["Bei der Feuerwehr muss zum Beispiel rund um die Uhr jemand bereit sein.",0,"Hier steht <b>„zum Beispiel“</b>. Das ist ein <b>Beleg</b>. Zuerst brauchst du aber den Grund (denn …)."]],
+  bel:[["Bei der Feuerwehr, im Krankenhaus oder bei Bussen und Bahnen muss zum Beispiel immer jemand da sein.",1,""],
+       ["Das sagen alle Chefs.",0,"Das ist <b>kein Beleg</b>. Man kann es nicht überprüfen. Ein Beleg ist eine Zahl, eine Umfrage oder ein Beispiel."],
+       ["Die Arbeitgeber lehnen die 4-Tage-Woche ab.",0,"Dieser Satz <b>wiederholt nur die Behauptung</b>. Er beweist nichts."]],
+  sch:[["Daraus folgt, dass noch mehr Mitarbeiter gefunden werden müssten, die es heute schon nicht gibt.",1,""],
+       ["weil die Arbeit sonst liegen bleibt.",0,"„weil“ zeigt eine <b>Begründung</b>. Am Ende brauchst du ein Ergebnis: Was folgt aus allem?"],
+       ["Deshalb sollten alle Beschäftigten mehr Freizeit bekommen.",0,"Das ist zwar eine Schlussfolgerung, aber sie <b>passt nicht zu deinem Argument</b>. Sie spricht eher für die Gegenseite."]]
+ }
+};
+const SHORT={beh:"B",beg:"Bg",bel:"Bl",sch:"S"};
+let curRole=null,stepI=0,done={G:false,A:false};
+function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pickRole(r){
+  curRole=r;stepI=0;
+  document.getElementById("rG").classList.toggle("on",r==="G");
+  document.getElementById("rA").classList.toggle("on",r==="A");
+  document.getElementById("iG").classList.toggle("on",r==="G");
+  document.getElementById("iA").classList.toggle("on",r==="A");
+  document.getElementById("buildArea").style.display="block";
+  document.getElementById("builtTxt").className="empty";
+  document.getElementById("builtTxt").textContent="Noch leer. Wähle unten den ersten Satz.";
+  document.getElementById("t5fb").className="fb";
+  renderStep();
+}
+function renderStep(){
+  const st=document.getElementById("step");
+  if(stepI>=4){st.innerHTML="";return;}
+  const k=KEYS[stepI];
+  st.innerHTML='<div class="stephead">Schritt '+(stepI+1)+' von 4: '+CATS[k].t+' <span>('+CATS[k].q+')</span></div><div class="opts"></div>';
+  const box=st.querySelector(".opts");
+  mix(BUILD[curRole][k]).forEach(([txt,ok,why])=>{
+    const b=document.createElement("button");b.textContent=txt;
+    b.onclick=()=>{
+      if(ok){
+        const bt=document.getElementById("builtTxt");
+        if(bt.className==="empty"){bt.className="";bt.innerHTML="";}
+        const sp=document.createElement("span");sp.className="pc";
+        sp.innerHTML="<small>"+SHORT[k]+"</small>";sp.appendChild(document.createTextNode(txt));
+        bt.appendChild(sp);bt.appendChild(document.createTextNode(" "));
+        stepI++;
+        if(stepI<4){feedback("t5",true,"<b class='sym'>✓</b> Richtig, das ist die "+CATS[k].t+". Weiter mit dem nächsten Baustein.");renderStep();}
+        else finishBuild();
+      }else{b.classList.add("wrong");b.disabled=true;feedback("t5",false,why);}
+    };
+    box.appendChild(b);
+  });
+}
+function finishBuild(){
+  renderStep();done[curRole]=true;
+  const other=curRole==="G"?"A":"G";
+  let html="<b class='sym'>★</b> <b>Dein Argument ist vollständig!</b> Lies es noch einmal von vorne. Genau so sollen die Argumente auf eurem Plakat aussehen: Behauptung, Begründung, Beleg und Schlussfolgerung.";
+  if(!done[other]) html+='<br><button class="again" onclick="pickRole(\''+other+'\')">Probiere auch die andere Seite ('+(other==="G"?"Gewerkschaften":"Arbeitgeber")+')</button>';
+  feedback("t5",true,html);
+  if(!solved.t5){solved.t5=true;document.getElementById("t5").classList.add("solved");updateProgress();}
+}
+
+buildT1();buildEx("t2",T2);buildEx("t3",T3);
+</script>
+</body>
+</html>
