@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akte Walter Kemper</title>
+<meta name="claude:search" content="Interaktive Entscheidungssimulation für den Geschichtsunterricht der Oberstufe: Lernende treffen als fiktive Figur drei Entscheidungen zwischen 1933 und 1938 und beurteilen 1947 als Entnazifizierungsausschuss die daraus entstandene Akte. Gestaltet wie eine Behördenakte mit Stempeln, Schreibmaschinenschrift und Fragebogen. Verzweigtes Lernszenario, Planspiel, Handlungsspielräume im Nationalsozialismus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, ernstes Thema: ruhig, wenige Farben, viel Luft
+   IDEA eine Behördenakte, die sich mit jeder Entscheidung füllt und 1947 vor einem Ausschuss liegt
+   PICTURE die Szenenkarte mit Datumsstempel; daneben die wachsende Akte; 1947 der Fragebogen
+   COLOUR dunkles Kopfband, Steingrau als Grund, Papierweiß, ein Stempelrot
+   TYPE Archivo (Titel), IBM Plex Sans (Text), Special Elite (Schreibmaschine)
+   LAYOUT Laptop: Szene links, Akte rechts; Telefon: Szene, darunter Akte */
+:root{color-scheme:light dark;--bg:light-dark(#e6e3dd,#131211);--paper:light-dark(#ffffff,#1f1d1b);--ink:light-dark(#1a1917,#ecebe6);--mut:light-dark(#5b574f,#a9a49b);--line:light-dark(#cbc6bd,#3a3734);--red:light-dark(#b0261d,#ff7569);--tint:light-dark(#f2f0eb,#282523);--band:light-dark(#1c1b19,#0a0a09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.tw{font-family:"Special Elite","Courier New",monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#f1efea}
+.top .in{max-width:1180px;margin:0 auto;display:grid;gap:18px}
+.top h1{font-weight:800;font-size:clamp(30px,4.6vw,48px)}
+.top p{margin:0;color:#bdb8ae;max-width:62ch}
+.route{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0}
+.route li{display:flex;align-items:center;gap:8px;font-size:14px;color:#9d988e;padding-right:14px}
+.route li::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #6f6a62;flex:none}
+.route li.done{color:#e8e5df}.route li.done::before{background:#e8e5df;border-color:#e8e5df}
+.route li.now{color:#fff;font-weight:600}.route li.now::before{border-color:#ff7569;background:#ff7569;box-shadow:0 0 0 4px rgba(255,117,105,.25)}
+</style>
+<header class="band top">
+  <div class="in">
+    <h1>Akte Walter Kemper</h1>
+    <p>Drei Entscheidungen zwischen 1933 und 1938. Ein Urteil 1947. Was erfasst die Akte – und was nicht?</p>
+    <ol class="route" id="route" aria-label="Fortschritt"></ol>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start}
+.wrap.solo{grid-template-columns:minmax(0,1fr)}
+@media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)}}
+#stage{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:clamp(20px,3.4vw,42px)}
+#stage>*+*{margin-top:18px}
+.stamp{display:inline-block;font-family:"Special Elite",monospace;color:var(--red);border:2px solid var(--red);padding:5px 12px 3px;transform:rotate(-2deg);font-size:17px}
+#stage h2{font-weight:800;font-size:clamp(28px,3.6vw,40px)}
+#stage h3{font-size:20px;font-weight:600;margin-top:26px}
+.story p{margin:0 0 12px;max-width:66ch;font-size:17px}
+.say{font-style:italic}
+.note{font-size:14px;color:var(--mut);margin:0}
+.rules{margin:0;padding-left:20px;max-width:64ch}.rules li{margin:6px 0}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start;text-align:left;background:var(--tint);border:1.5px solid var(--line);border-radius:4px;padding:14px 16px;min-height:56px;transition:border-color .15s}
+.opt b{font-family:Archivo,sans-serif;font-weight:800;font-size:24px;line-height:1}
+.opt:hover{border-color:var(--mut)}
+.opt.on{background:var(--paper);border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mot{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;min-height:44px;font-size:15px}
+.mot.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.paper{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px dashed var(--mut);border-radius:4px;max-width:560px}
+.paper input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+.go{background:var(--red);color:#fff;border:0;border-radius:3px;padding:13px 22px;min-height:48px;font-family:Archivo,sans-serif;font-weight:600;font-size:17px}
+.go[disabled]{opacity:.38;cursor:not-allowed}
+.ghost{background:none;border:1.5px solid var(--line);border-radius:3px;padding:11px 18px;min-height:46px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.choice{background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:16px 18px;position:relative}
+.choice p{margin:4px 0;font-size:17px}
+.choice small{color:var(--mut);font-size:14px}
+.abl{position:absolute;right:14px;top:-14px;background:var(--paper);font-family:"Special Elite",monospace;color:var(--red);border:2px solid var(--red);padding:3px 10px 1px;transform:rotate(4deg);animation:pop .35s ease-out}
+@keyframes pop{from{transform:rotate(4deg) scale(1.6);opacity:0}to{transform:rotate(4deg) scale(1);opacity:1}}
+.folge p{margin:6px 0 0;max-width:66ch;font-size:17px}
+.hist{border:1px solid var(--line);border-radius:4px;padding:18px 20px}
+.hist h3{margin-top:0!important}
+.hist p{margin:8px 0 0;max-width:68ch}
+.src{border-top:1px dashed var(--line);padding-top:10px;color:var(--mut);font-size:14px}
+</style>
+<main class="band">
+  <div class="wrap" id="wrap">
+    <section id="stage" aria-live="polite"></section>
+
+<style>
+#akte{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:18px 18px 22px;position:relative}
+@media(min-width:881px){#akte{position:sticky;top:16px}}
+#akte h2{font-size:22px;font-weight:800}
+#akte .lbl{font-size:14px;color:var(--mut);margin:2px 0 12px}
+.ent{border-top:1px dashed var(--line);padding:10px 0 6px}
+.ent small{display:block;color:var(--red);font-family:"Special Elite",monospace;font-size:14px}
+.ent span{font-family:"Special Elite",monospace;font-size:15px;line-height:1.4}
+.ent em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:3px}
+.empty{color:var(--mut);font-size:15px;border-top:1px dashed var(--line);padding-top:10px}
+.wrap.solo #akte{display:none}
+</style>
+    <aside id="akte" aria-label="Akte"></aside>
+  </div>
+</main>
+
+<style>
+.bars{display:grid;gap:8px;margin-top:10px;max-width:620px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;background:var(--ink);border-radius:2px}
+.bar s{display:block;height:14px;background:var(--tint);border:1px solid var(--line);border-radius:2px;text-decoration:none}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 2em}.bar s{grid-column:1/-1;order:3}}
+.code{font-family:"Special Elite",monospace;font-size:28px;border:2px solid var(--ink);padding:6px 16px 3px;letter-spacing:.04em}
+.fb{border:2px solid var(--ink);border-radius:2px}
+.fb header{border-bottom:2px solid var(--ink);padding:12px 16px}
+.fb header b{font-family:Archivo,sans-serif;font-size:19px}
+.fb header span{display:block;font-size:13px;color:var(--mut)}
+.fr{display:grid;grid-template-columns:2.2em minmax(0,13em) minmax(0,1fr);gap:10px;padding:10px 16px;border-top:1px solid var(--line)}
+.fr:first-of-type{border-top:0}
+.fr>span:first-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.fr .tw{font-size:16px;line-height:1.45}
+@media(max-width:560px){.fr{grid-template-columns:2em minmax(0,1fr)}.fr .tw{grid-column:2}}
+.briefe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.brief{background:var(--tint);border:1px solid var(--line);padding:16px;font-family:"Special Elite",monospace;font-size:15px;line-height:1.45}
+.brief b{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:6px}
+.kats{display:grid;gap:8px;margin-top:10px}
+.kat{display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px;text-align:left;background:var(--tint);border:1.5px solid var(--line);border-radius:4px;padding:12px 14px;min-height:56px}
+.kat b{font-family:Archivo,sans-serif;font-weight:800;font-size:24px;line-height:1}
+.kat small{display:block;color:var(--mut);font-size:14px}
+.kat.on{background:var(--paper);border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cin{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cin input{font:16px "Special Elite",monospace;padding:10px 12px;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);width:12em;min-height:46px}
+.err{color:var(--red);font-size:15px;margin:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-top:1px solid var(--line)}
+th{font-weight:600;color:var(--mut);border-top:0}
+td.tw{font-size:15px}
+.aufg{border:1.5px solid var(--ink);border-radius:4px;padding:18px 20px}
+.aufg ol{margin:8px 0 0;padding-left:22px}.aufg li{margin:12px 0}
+.ss{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}}
+</style>
+
+<script>
+{
+const M=['Angst um mich oder meine Familie','Beruflicher Vorteil','Überzeugung: Ich halte es für richtig','Anstand und Mitgefühl','Anpassung: Das machen doch alle','Abwarten: Das geht vorbei'];
+const ROUTE=[['start','Einstieg'],['s0','1. April 1933'],['s1','April 1933'],['s2','November 1938'],['bilanz','Bilanz'],['frage','Fragebogen 1947'],['aus','Ausschuss']];
+const fresh=()=>({scr:'start',c:[null,null,null],m:[null,null,null],pick:null,mot:null,paper:false,res:false,cs:null,err:'',ver:null,vpaper:false,shown:false});
+let st=fresh();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+const SC=[
+{date:'Samstag, 1. April 1933',title:'Posten vor der Ladentür',
+ text:c=>`<p>Du bist <b>Walter Kemper</b>, 34 Jahre alt, Buchhalter beim Textilgroßhandel Hesse &amp; Co. in Bochum. Verheiratet mit Grete, ein Sohn, Heinz, neun Jahre alt. Seit zwei Monaten ist Hitler Reichskanzler.</p>
+ <p>Grete will heute bei Rosenthal Stoff für einen Wintermantel kaufen. Ihr kauft dort seit Jahren, Herr Rosenthal kennt euch beim Namen.</p>
+ <p>Vor dem Laden stehen zwei SA-Männer. An der Scheibe klebt ein Plakat: <span class="say">„Deutsche! Wehrt euch! Kauft nicht bei Juden!“</span> Ein Nachbar erzählt, die SA schreibe sich auf, wer trotzdem hineingeht.</p>`,
+ q:'Was tut ihr?',
+ opt:[
+  {k:'A',t:'Ihr geht trotzdem hinein und kauft den Stoff.',log:'Trotz SA-Posten bei Rosenthal eingekauft',f:()=>'Einer der SA-Männer notiert etwas, als ihr den Laden betretet. Herr Rosenthal bedankt sich leise. Am Montag spricht dich ein Kollege an: Man habe dich gesehen.'},
+  {k:'B',t:'Ihr dreht um und kauft nächste Woche. Das ist doch nur heute.',log:'Einkauf bei Rosenthal verschoben',f:()=>'Am Montag sind die Posten verschwunden. Grete kauft den Stoff, niemand fragt nach. Über den Samstag sprecht ihr nicht mehr.'},
+  {k:'C',t:'Ihr kauft im Kaufhaus am Markt. Bei Rosenthal wollt ihr euch nicht mehr sehen lassen.',log:'Geschäft Rosenthal künftig gemieden',f:()=>'Grete kauft den Stoff im Kaufhaus. Bei Rosenthal seid ihr nicht wieder gewesen. Als ihr ihn einmal auf der Straße trefft, grüßt du knapp.'}],
+ hist:{h:'Der Boykott vom 1. April 1933',p:['Die NSDAP organisierte am 1. April 1933 reichsweit einen Boykott jüdischer Geschäfte, Arzt- und Anwaltspraxen. SA-Männer standen vor den Türen, Plakate riefen zum Boykott auf.','Die Bevölkerung reagierte gemischt: Manche kauften demonstrativ ein, viele blieben fern. Auch wegen der Reaktionen im Ausland wurde der Boykott offiziell nach einem Tag beendet.','Sechs Tage später ermöglichte das „Gesetz zur Wiederherstellung des Berufsbeamtentums“ die Entlassung jüdischer Beamter.'],src:'Quellenplatz: z. B. Foto eines SA-Postens vor einem jüdischen Geschäft am 1. April 1933.'}},
+{date:'Ende April 1933',title:'Ein Gespräch im Kontor',
+ text:c=>`<p>Dein Chef, Herr Hesse, ist seit März Parteigenosse. Er ruft dich in sein Büro:</p>
+ <p class="say">„Kemper, Sie sind ein tüchtiger Mann. Die Prokura wird bald frei. Ab dem 1. Mai nimmt die Partei keine neuen Mitglieder mehr auf. Überlegen Sie sich, wo Sie stehen.“</p>`
+ +(c[0]==='A'?`<p>Dann senkt er die Stimme: <span class="say">„Man hat Sie am 1. April bei Rosenthal gesehen. Ein Parteibuch würde solches Gerede beenden.“</span></p>`:''),
+ q:'Wie entscheidest du dich?',
+ opt:[
+  {k:'A',t:'Du stellst noch diese Woche einen Aufnahmeantrag für die NSDAP.',log:'Aufnahmeantrag NSDAP, Eintritt 1. Mai 1933',f:()=>'Deine Mitgliedschaft beginnt am 1. Mai 1933. Im Frühjahr 1935 wirst du Prokurist.'},
+  {k:'B',t:'Du trittst nicht der Partei bei, aber der NS-Volkswohlfahrt (NSV). Ein Zeichen guten Willens.',log:'Eintritt NSV, nicht NSDAP',f:()=>'Im Winter sammelst du mit der Büchse für das Winterhilfswerk. Hesse nickt anerkennend. Prokurist wird 1935 trotzdem ein Parteigenosse.'},
+  {k:'C',t:'Du lehnst ab: Politik ist nichts für dich.',log:'Parteieintritt abgelehnt',f:()=>'Hesse wird kühler. 1935 wird ein jüngerer Kollege Prokurist. Er trägt das Parteiabzeichen.'}],
+ hist:{h:'Die „Märzgefallenen“',p:['Nach der Reichstagswahl vom 5. März 1933 strömten Hunderttausende in die NSDAP; die Mitgliederzahl vervielfachte sich in wenigen Monaten. Ältere Parteimitglieder verspotteten die Neuen als „Märzgefallene“.','Zum 1. Mai 1933 verhängte die Partei eine Aufnahmesperre, die erst 1937 gelockert wurde.','Ein Parteieintritt war nicht Pflicht. Die Motive reichten von Überzeugung über Karrierehoffnung bis zu Angst; Druck kam oft von Vorgesetzten, Kollegen und Nachbarn. Die NSV gehörte zu den größten NS-Massenorganisationen und galt als unverfänglich.'],src:'Quellenplatz: z. B. Erinnerungsbericht oder Tagebucheintrag zu einem Parteieintritt 1933.'}},
+{date:'November 1938',title:'Ein Angebot nach der Pogromnacht',
+ text:c=>`<p>In der Nacht vom 9. auf den 10. November haben SA-Männer auch in Bochum die Synagoge angezündet und jüdische Geschäfte verwüstet. Die Schaufenster von Rosenthal sind zerschlagen. Herr Rosenthal wurde verhaftet und in ein Konzentrationslager gebracht.</p>
+ <p>Jüdische Geschäfte müssen bis zum Jahresende aufgegeben werden. Hesse &amp; Co. kauft den Laden – für einen Bruchteil seines Wertes.</p>`
+ +(c[1]==='A'?`<p class="say">„Kemper, als Prokurist bereiten Sie den Kaufvertrag vor und übernehmen die Leitung der neuen Filiale.“</p>`:`<p class="say">„Kemper, ich brauche jemanden, der die neue Filiale führt. Das ist Ihre Chance.“</p>`)
+ +(c[0]==='A'?`<p>Am Abend klingelt Frau Rosenthal bei euch: <span class="say">„Sie haben 1933 zu uns gehalten. Bitte sorgen Sie für einen anständigen Preis.“</span></p>`:''),
+ q:'Was tust du?',
+ opt:[
+  {k:'A',t:'Du nimmst an und führst die Filiale.',log:'Leitung der übernommenen Filiale Rosenthal',f:()=>'Ab Januar 1939 leitest du die Filiale. Im Frühjahr verlassen die Rosenthals Bochum. Wohin, erfährst du nicht.'},
+  {k:'B',t:'Du nimmst an – und hilfst den Rosenthals heimlich mit Geld und bei den Ausreisepapieren.',log:'Filiale übernommen, Rosenthals heimlich unterstützt',f:()=>'Du steckst ihnen 800 Reichsmark zu und füllst Formulare aus. Im Sommer 1939 erreichen sie England. Eine Postkarte kommt an. Du verbrennst sie.'},
+  {k:'C',t:'Du lehnst die Leitung der Filiale ab.',log:'Leitung der Filiale abgelehnt',f:c=>c[1]==='A'?'Ein Prokurist und Parteigenosse, der ablehnt? Hesse meldet es nicht – aber er vergisst es nicht. Ein Kollege übernimmt die Filiale.':'Hesse gibt die Filiale einem Kollegen. Dein Verhältnis zum Chef bleibt angespannt.'}],
+ hist:{h:'Pogrom und „Arisierung“ 1938',p:['In der Nacht vom 9. auf den 10. November 1938 zerstörten SA, SS und Parteianhänger im ganzen Reich Synagogen, Geschäfte und Wohnungen. Rund 30.000 jüdische Männer wurden in Konzentrationslager verschleppt.','Eine Verordnung vom 12. November 1938 verbot Juden ab 1939 den Betrieb von Einzelhandelsgeschäften. Viele mussten weit unter Wert verkaufen; der Erlös kam oft auf Sperrkonten.','Profiteure waren Unternehmen, aber auch Angestellte, Nachbarn und Käufer von Hausrat.'],src:'Quellenplatz: z. B. Kaufvertrag oder Schriftwechsel aus einer „Arisierungsakte“ (Stadtarchiv).'}}
+];
+
+const KAT=[['I','Hauptschuldige','führende Täter, Kriegsverbrecher'],['II','Belastete','Aktivisten, Militaristen und Nutznießer des NS-Regimes'],['III','Minderbelastete','Belastete mit Bewährungsaussicht'],['IV','Mitläufer','nur nominelle Unterstützer, z. B. einfache Parteimitglieder'],['V','Entlastete','nicht belastet oder Widerstand nachgewiesen']];
+
+const codeOf=(c,m)=>'K-'+c.map((x,i)=>x+(m[i]+1)).join('');
+const parse=s=>{const r=/^K-?([ABC])([1-6])([ABC])([1-6])([ABC])([1-6])$/i.exec(String(s).trim().replace(/\s/g,''));if(!r)return null;const c=[r[1],r[3],r[5]].map(x=>x.toUpperCase()),m=[r[2],r[4],r[6]].map(x=>+x-1);return{c,m,code:codeOf(c,m)}};
+const own=()=>({c:st.c.slice(),m:st.m.slice(),code:codeOf(st.c,st.m),own:true});
+
+function routeHTML(){const idx=ROUTE.findIndex(r=>r[0]===st.scr);return ROUTE.map((r,i)=>`<li class="${i<idx?'done':i===idx?'now':''}">${r[1]}</li>`).join('')}
+
+function akteHTML(){const done=SC.map((s,i)=>st.c[i]?`<div class="ent"><small>${s.date}</small><span>${s.opt.find(o=>o.k===st.c[i]).log}</span><em>Motiv: ${M[st.m[i]]}</em></div>`:'').join('');
+ return `<h2>Akte W. Kemper</h2><p class="lbl">Wird mit jeder Entscheidung gefüllt.</p>${done||'<p class="empty">Noch leer. Jede Entscheidung wird hier abgelegt – endgültig.</p>'}`}
+
+function startHTML(){return `<div class="stamp">Bochum, 1933</div>
+<h2>Was hättest du getan?</h2>
+<div class="story"><p>Du übernimmst das Leben von Walter Kemper, einem ganz normalen Angestellten. Seine Geschichte ist erfunden, die Situationen sind historischen Vorgängen nachgebildet.</p></div>
+<ul class="rules">
+<li>Du triffst drei Entscheidungen zwischen 1933 und 1938. Zurück geht nicht.</li>
+<li>Zu jeder Entscheidung wählst du dein wichtigstes Motiv.</li>
+<li>Vor jeder Entscheidung notierst du deine Begründung auf deinem Bogen.</li>
+<li>Es gibt keine Punkte und keinen „richtigen“ Weg.</li>
+<li>1947 entscheidet ein Ausschuss über Walters Akte – vielleicht eure Mitschülerinnen und Mitschüler.</li>
+</ul>
+<div class="row"><button class="go" data-a="begin">Akte öffnen →</button><button class="ghost" data-a="judge">Als Ausschuss einen Fall prüfen</button></div>
+<p class="note">Prototyp zur Ansicht. Sachangaben vor dem Einsatz mit Lehrbuch und Quellen abgleichen.</p>`}
+
+function sceneHTML(i){const s=SC[i],c=st.c;
+ let h=`<div class="stamp">${s.date}</div><h2>${s.title}</h2><div class="story">${s.text(c)}</div>`;
+ if(!st.res){
+  h+=`<h3>${s.q}</h3><div class="opts">${s.opt.map(o=>`<button class="opt${st.pick===o.k?' on':''}" data-a="opt" data-v="${o.k}" aria-pressed="${st.pick===o.k}"><b>${o.k}</b><span>${o.t}</span></button>`).join('')}</div>`;
+  if(st.pick){h+=`<h3>Was ist dein wichtigstes Motiv?</h3><div class="mots">${M.map((t,j)=>`<button class="mot${st.mot===j?' on':''}" data-a="mot" data-v="${j}" aria-pressed="${st.mot===j}">${t}</button>`).join('')}</div>
+  <label class="paper"><input type="checkbox" id="pp"${st.paper?' checked':''}> Ich habe meine Begründung auf meinem Bogen notiert.</label>
+  <button class="go" data-a="commit"${st.mot!==null&&st.paper?'':' disabled'}>Entscheidung ablegen – endgültig</button>`}
+ }else{const o=s.opt.find(o=>o.k===c[i]);
+  h+=`<div class="choice"><span class="abl">abgelegt</span><small>Deine Entscheidung</small><p>${o.t}</p><small>Motiv: ${M[st.m[i]]}</small></div>
+  <div class="folge"><h3>Was daraus folgt</h3><p>${o.f(c)}</p></div>
+  <div class="hist"><h3>Was historisch geschah: ${s.hist.h}</h3>${s.hist.p.map(p=>`<p>${p}</p>`).join('')}<p class="src">${s.hist.src}</p></div>
+  <button class="go" data-a="next">${i<2?'Weiter':'Zur Bilanz'} →</button>`}
+ return h}
+
+function bilanzHTML(){const cnt=M.map((_,j)=>st.m.filter(x=>x===j).length);
+ return `<div class="stamp">Bilanz 1933–1938</div><h2>Dein Weg in drei Entscheidungen</h2>
+<div class="story"><p>Rechts liegt die Akte, die dein Handeln hinterlassen hat. Hier siehst du, aus welchen Motiven du gehandelt hast.</p></div>
+<h3>Dein Motivprofil</h3><div class="bars">${M.map((t,j)=>`<div class="bar"><span>${t}</span><s><i style="width:${cnt[j]/3*100}%"></i></s><b>${cnt[j]}</b></div>`).join('')}</div>
+<h3>Dein Fallcode</h3><p class="note">Gib den Code weiter. Eine andere Gruppe prüft deinen Fall 1947 als Ausschuss – ohne zu wissen, von wem er stammt.</p>
+<div class="row"><span class="code" id="cd">${codeOf(st.c,st.m)}</span><button class="ghost" data-a="copy" id="cp">Code kopieren</button></div>
+<div class="hist"><p style="margin:0"><b>Auf deinem Bogen:</b> <b>Erläutere</b>, welche Entscheidung dir am schwersten fiel und was dabei auf dem Spiel stand.</p></div>
+<button class="go" data-a="tofrage">Weiter: Bochum, 1947 →</button>`}
+
+function fbData(k){const c=k.c;
+ const beruf38=(c[1]==='A'?'Prokurist':'Buchhalter')+', Hesse & Co.'+(c[2]!=='C'?'; ab 1939 Leiter der Filiale (vormals Rosenthal)':'');
+ let erk=c[1]==='A'?'Ich bin der Partei 1933 nur auf Drängen meines Arbeitgebers beigetreten, um meine Stellung nicht zu verlieren. Innerlich habe ich den Nationalsozialismus stets abgelehnt. Ein Amt hatte ich nie.':c[1]==='B'?'Ich habe mich politisch nie betätigt. Der NSV trat ich aus rein sozialen Gründen bei.':'Ich habe mich politisch nie betätigt und bin keiner Partei beigetreten.';
+ erk+=c[2]==='A'?' Die Filiale leitete ich ausschließlich im Auftrag meines Arbeitgebers.':c[2]==='B'?' Der Familie Rosenthal habe ich 1938/39 bei der Ausreise geholfen.':' 1938 habe ich es abgelehnt, ein jüdisches Geschäft zu übernehmen.';
+ const rows=[['Name','Kemper, Walter'],['Geboren','1899 in Bochum'],['Beruf 1933','Buchhalter, Textilgroßhandel Hesse & Co., Bochum'],['Beruf 1938–1945',beruf38],['Mitglied der NSDAP?',c[1]==='A'?'Ja. Eintritt 1.5.1933. Kein Amt.':'Nein'],['Mitglied von SA, SS, HJ o. ä.?','Nein'],['Angeschlossene Verbände','DAF'+(c[1]==='B'?', NSV':'')],['Persönliche Erklärung',erk]];
+ const br=[['Pfarrer Josef Holtmann, Bochum, 3. März 1947','Herr Walter Kemper ist mir seit vielen Jahren als gewissenhafter und gläubiger Mensch bekannt. Mir gegenüber hat er sich wiederholt kritisch über die Partei geäußert. Ich halte ihn für einen anständigen Menschen.']];
+ if(c[2]==='B')br.push(['Samuel Rosenthal, London, 12. Januar 1947','Herr Kemper hat meiner Familie nach dem November 1938 Geld gegeben und bei den Ausreisepapieren geholfen. Ohne ihn hätten wir Deutschland vielleicht nicht rechtzeitig verlassen.']);
+ if(c[2]==='C')br.push(['Friedrich Brinkmann, Buchhalter, Bochum, 20. Februar 1947','Ich bestätige, dass Herr Kemper im November 1938 die Leitung der früheren Firma Rosenthal abgelehnt hat.']);
+ return{rows,br}}
+
+function frageHTML(){const k=st.cs;
+ let h=`<div class="stamp">Bochum, Mai 1947</div><h2>Der Fragebogen</h2>
+<div class="story"><p>Britische Besatzungszone. Wer in leitender Stellung arbeiten will, muss einen Fragebogen der Militärregierung ausfüllen. Ein deutscher Entnazifizierungsausschuss entscheidet über die Einstufung.</p><p><b>Ihr seid jetzt der Ausschuss.</b> Ihr seht nur, was in der Akte steht.</p></div>
+<div class="cin"><input id="code" aria-label="Fallcode" placeholder="z. B. K-A2B5C4" autocomplete="off"><button class="ghost" data-a="load">Fall eines Mitschülers laden</button>${st.c[2]?'<button class="ghost" data-a="mine">Eigene Akte</button>':''}</div>${st.err?`<p class="err">${esc(st.err)}</p>`:''}`;
+ if(!k)return h+`<p class="note">Gib den Fallcode ein, den du von einer anderen Gruppe bekommen hast.</p>`;
+ const d=fbData(k);
+ h+=`<div class="fb"><header><b>Fragebogen der Militärregierung</b><span>Vereinfacht nachgestaltet · Fall ${esc(k.code)}${k.own?' (eigene Akte)':''}</span></header>${d.rows.map((r,i)=>`<div class="fr"><span>${i+1}</span><span>${r[0]}</span><span class="tw">${esc(r[1])}</span></div>`).join('')}</div>
+<h3>Beigefügte Entlastungszeugnisse („Persilscheine“)</h3><div class="briefe">${d.br.map(b=>`<div class="brief"><b>${esc(b[0])}</b>${esc(b[1])}</div>`).join('')}</div>
+<button class="go" data-a="toaus">Zur Entscheidung des Ausschusses →</button>`;
+ return h}
+
+function praxis(c){const p=[];
+ p.push(c[1]==='A'?'Ein Parteimitglied seit 1933 ohne Amt wurde in der Praxis meist als Mitläufer (IV) eingestuft, oft mit einer Geldbuße. Entlastungszeugnisse führten nicht selten sogar zur Einstufung als entlastet (V).':'Wer weder der NSDAP noch ihren Gliederungen angehörte, galt in der Regel als entlastet (V) oder war vom Verfahren gar nicht betroffen. Mitgliedschaften in angeschlossenen Verbänden wie DAF oder NSV fielen kaum ins Gewicht.');
+ if(c[2]!=='C')p.push('Die Übernahme jüdischen Eigentums wurde im Entnazifizierungsverfahren selten gesondert bewertet – obwohl die Kategorie II ausdrücklich „Nutznießer“ nennt. Rückgabe und Entschädigung wurden, wenn überhaupt, später in Rückerstattungsverfahren verhandelt.');
+ p.push('Insgesamt endete die große Mehrheit der Verfahren mit „Mitläufer“ oder „entlastet“. Der Historiker Lutz Niethammer sprach deshalb von einer „Mitläuferfabrik“.');
+ return p}
+
+function ausHTML(){const k=st.cs;if(!k)return frageHTML();
+ let h=`<div class="stamp">Entnazifizierungsausschuss</div><h2>Wie stuft ihr Walter Kemper ein?</h2>
+<p class="note">Grundlage: Kontrollratsdirektive Nr. 38 vom 12. Oktober 1946. In der britischen Zone stuften die deutschen Ausschüsse in der Praxis fast nur in die Gruppen III bis V ein. Fall ${esc(k.code)}.</p>
+<div class="kats">${KAT.map(x=>`<button class="kat${st.ver===x[0]?' on':''}" data-a="ver" data-v="${x[0]}" aria-pressed="${st.ver===x[0]}"${st.shown?' disabled':''}><b>${x[0]}</b><span>${x[1]}<small>${x[2]}</small></span></button>`).join('')}</div>`;
+ if(!st.shown){h+=`<label class="paper"><input type="checkbox" id="vp"${st.vpaper?' checked':''}> Wir haben unsere Begründung auf dem Bogen notiert.</label>
+<button class="go" data-a="verdict"${st.ver&&st.vpaper?'':' disabled'}>Einstufung festhalten</button>`;return h}
+ const kat=KAT.find(x=>x[0]===st.ver),c=k.c;
+ const erf=[ 'Nein – kommt im Fragebogen nicht vor', c[1]==='A'?'Ja: Mitgliedschaft und Datum – nicht das Motiv':c[1]==='B'?'Ja: NSV-Mitgliedschaft':'Nein', c[2]==='A'?'Nur als Selbstauskunft („im Auftrag meines Arbeitgebers“)':c[2]==='B'?'Nur über den Brief von Samuel Rosenthal':'Nur über das Zeugnis eines Kollegen' ];
+ h+=`<div class="choice"><span class="abl">entschieden</span><small>Eure Einstufung</small><p><b>${kat[0]} · ${kat[1]}</b></p></div>
+<div class="hist"><h3>So entschieden die Ausschüsse in der Regel</h3>${praxis(c).map(p=>`<p>${p}</p>`).join('')}<p class="src">Quellenplatz: z. B. Auszug aus einem Entnazifizierungsbescheid oder einer Statistik der Einstufungen.</p></div>
+<h3>Was die Akte nicht zeigt</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Situation</th><th>Was Walter tat</th><th>Sein Motiv</th><th>Im Fragebogen?</th></tr></thead><tbody>${SC.map((s,i)=>`<tr><td data-l="Situation">${s.date}</td><td data-l="Was Walter tat" class="tw">${s.opt.find(o=>o.k===c[i]).log}</td><td data-l="Sein Motiv">${M[k.m[i]]}</td><td data-l="Im Fragebogen?">${erf[i]}</td></tr>`).join('')}</tbody></table></div>
+${c[1]==='A'?`<p class="note">Zum Vergleich: 1933 lautete das gewählte Motiv „${M[k.m[1]]}“. Im Fragebogen behauptet Walter, er sei nur auf Drängen beigetreten und innerlich stets Gegner gewesen.</p>`:''}
+<div class="aufg"><h3 style="margin:0">Arbeitsaufträge (auf deinem Bogen)</h3><ol>
+<li><b>Erläutere</b> die Handlungsspielräume, die Walter Kemper zwischen 1933 und 1938 hatte, und wodurch sie begrenzt wurden.<span class="ss">Walter Kemper hatte 1933 die Möglichkeit, … · Begrenzt wurde sein Spielraum vor allem durch …</span></li>
+<li><b>Beurteile</b> die Einstufung vor dem Hintergrund der Kategorien Schuld und Verantwortung. Berücksichtige dabei, was der Fragebogen erfasst und was nicht.<span class="ss">Die Einstufung als … halte ich für (nicht) angemessen, weil … · Der Fragebogen erfasst zwar …, aber nicht …</span></li>
+</ol></div>
+<div class="row"><button class="ghost" data-a="restart">Neu beginnen</button></div>`;
+ return h}
+
+function render(){
+ $('#route').innerHTML=routeHTML();
+ const sc=st.scr,stage=$('#stage');
+ $('#wrap').classList.toggle('solo',sc==='start'||sc==='frage'||sc==='aus');
+ stage.innerHTML=sc==='start'?startHTML():sc==='bilanz'?bilanzHTML():sc==='frage'?frageHTML():sc==='aus'?ausHTML():sceneHTML(+sc[1]);
+ $('#akte').innerHTML=akteHTML();
+}
+const goTop=()=>{try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};
+const resetStep=()=>{st.pick=null;st.mot=null;st.paper=false;st.res=false};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a==='begin'){st.scr='s0';resetStep();render();goTop();return}
+ if(a==='judge'){st.scr='frage';st.cs=null;st.err='';render();goTop();return}
+ if(a==='opt'){st.pick=v;render();return}
+ if(a==='mot'){st.mot=+v;render();return}
+ if(a==='commit'){const i=+st.scr[1];st.c[i]=st.pick;st.m[i]=st.mot;st.res=true;render();return}
+ if(a==='next'){const i=+st.scr[1];resetStep();st.scr=i<2?'s'+(i+1):'bilanz';render();goTop();return}
+ if(a==='copy'){const t=codeOf(st.c,st.m);try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Kopiert'},()=>{b.textContent='Bitte abschreiben'})}catch(err){b.textContent='Bitte abschreiben'}return}
+ if(a==='tofrage'){st.scr='frage';st.cs=own();st.err='';render();goTop();return}
+ if(a==='load'){const k=parse($('#code').value);if(!k){st.err='Dieser Code ist ungültig. Er hat die Form K-A2B5C4.'}else{st.err='';st.cs=k}render();return}
+ if(a==='mine'){st.cs=own();st.err='';render();return}
+ if(a==='toaus'){st.scr='aus';st.ver=null;st.vpaper=false;st.shown=false;render();goTop();return}
+ if(a==='ver'){st.ver=v;render();return}
+ if(a==='verdict'){st.shown=true;render();return}
+ if(a==='restart'){st=fresh();render();goTop();return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='pp'){st.paper=e.target.checked;render()}if(e.target.id==='vp'){st.vpaper=e.target.checked;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code'){e.preventDefault();document.querySelector('[data-a="load"]').click()}});
+
+const boot=d=>{if(d&&d.scr&&Array.isArray(d.c))st=Object.assign(fresh(),d);render()};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
