@@ -11,6 +11,7 @@ https://yfpysn5r78-svg.github.io/Unterricht/
 
 ## Nach jedem Upload, Verschieben oder Löschen einer HTML-Seite (immer, ohne Nachfrage)
 1. `pip install --break-system-packages qrcode pillow` (falls nötig)
-2. `python3 werkzeuge/build_index.py` – erneuert `index.html` und die QR-Codes in `qr/`
-3. Alles committen und pushen.
-4. Dem Nutzer die direkten Links zu den neuen Seiten nennen.
+2. Hat die Seite einen Lehrkraft-Code/Passwort, ihn in `werkzeuge/passwoerter.json` eintragen (Schlüssel = Pfad der Datei). Ohne Eintrag zeigt die Übersicht „–“.
+3. `python3 werkzeuge/build_index.py` – erneuert `index.html` und die QR-Codes in `qr/`
+4. Alles committen und pushen.
+5. Dem Nutzer die direkten Links zu den neuen Seiten nennen.
