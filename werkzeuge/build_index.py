@@ -15,7 +15,7 @@ PW = json.loads(PW_DATEI.read_text(encoding="utf-8")) if PW_DATEI.exists() else 
 
 
 def pw_html(f: Path) -> str:
-    pw = PW.get(f.relative_to(ROOT).as_posix(), "–")
+    pw = PW.get(f.relative_to(ROOT).as_posix(), "–") or "\u00a0"
     return f'<span class="pw"><small>Passwort</small>{html.escape(pw)}</span>'
 
 
