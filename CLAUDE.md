@@ -9,6 +9,17 @@ https://yfpysn5r78-svg.github.io/Unterricht/
 - Darunter Themenordner, klein und mit Bindestrich (`weimarer-republik`, `arbeit`).
 - Dateinamen klein, ohne Leerzeichen.
 
+## Lernschutz (Pflicht für jede Lernseite)
+Jede Lernseite nutzt `werkzeuge/lernschutz.js` (setzt `build_index.py` automatisch vor `</head>` ein):
+- Eine Aufgabe kann erst 20 Sekunden, nachdem sie sichtbar wurde, beantwortet werden; sonst Sperre + Pop-up „Nimm dir Zeit!“.
+- 3 Fehlversuche innerhalb von 30 Sekunden → Pop-up „Gib dir Mühe!“ mit Hinweis, dass Fehlversuche gespeichert werden und die Lehrkraft informiert wird (Zähler nur im Browser; keine echte Übermittlung).
+
+Beim Bau jeder neuen Seite:
+1. Am Ende ein Skript mit `Lernschutz.einrichten({aufgaben:[{id, bereich, antwort, schluessel?}], aktiv?})` ergänzen – für jede Aufgabe mit Antwort (Auswahl, Zuordnen, Sortieren, Eingabe). `bereich` = Element mit Text und Aufgabe, `antwort` = Bedienelemente, die als Antwort zählen. Bei Schritt-Ansichten im selben Container `schluessel` setzen. `aktiv` liefert `false`, solange Start-/Code-Bildschirm oder Modal offen ist.
+2. In jedem Falsch-Zweig `Lernschutz.falsch("<id>")` aufrufen.
+3. Den Baustein nur in `werkzeuge/lernschutz.js` ändern, nie in den Seiten.
+`build_index.py` warnt bei Seiten ohne Konfiguration.
+
 ## Nach jedem Upload, Verschieben oder Löschen einer HTML-Seite (immer, ohne Nachfrage)
 1. `pip install --break-system-packages qrcode pillow` (falls nötig)
 2. Hat die Seite einen Lehrkraft-Code/Passwort, ihn in `werkzeuge/passwoerter.json` eintragen (Schlüssel = Pfad der Datei). Ohne Eintrag zeigt die Übersicht „–“.

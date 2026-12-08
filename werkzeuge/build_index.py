@@ -6,6 +6,11 @@ import qrcode
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+
+# Lernschutz (20-s-Sperre, Rate-Erkennung) in alle Lernseiten einsetzen bzw. aktualisieren
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lernschutz_einbauen
+lernschutz_einbauen.alle(ROOT)
 BASE = "https://yfpysn5r78-svg.github.io/Unterricht/"
 FAECHER = [("geschichte", "Geschichte"), ("sozialwissenschaft", "Sozialwissenschaft"), ("wirtschaft", "Wirtschaft"), ("testumgebung", "Testumgebung")]
 
