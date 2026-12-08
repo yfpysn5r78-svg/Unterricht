@@ -771,5 +771,43 @@ Lernschutz.einrichten({
   ]
 });
 </script>
+
+<!-- Zugangscode -->
+<style>
+  body.zg-locked{overflow:hidden}
+  .zg-gate{position:fixed;inset:0;z-index:99999;background:rgba(10,12,16,.9);display:flex;align-items:center;justify-content:center;padding:16px}
+  .zg-gate[hidden]{display:none}
+  .zg-box{background:#fff;color:#1a1c20;border:3px solid #1a1c20;border-radius:16px;max-width:520px;width:100%;padding:26px 28px;text-align:center;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .zg-box .zg-ico{font-size:42px;line-height:1}
+  .zg-box h2{font-size:24px;margin:10px 0 6px;line-height:1.2}
+  .zg-box p{font-size:18px;margin:0 0 16px}
+  .zg-box input{font-size:26px;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:100%;padding:12px;border:2px solid #1a1c20;border-radius:10px;box-sizing:border-box;font-family:inherit}
+  .zg-box button{margin-top:14px;width:100%;font-size:19px;font-weight:700;padding:14px;border:0;border-radius:10px;background:#1a1c20;color:#fff;cursor:pointer;font-family:inherit}
+  .zg-err{min-height:24px;margin-top:10px;font-weight:700;color:#b42318}
+  .zg-shake{animation:zgShake .4s}
+  @keyframes zgShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+</style>
+<div class="zg-gate" id="zgGate" role="dialog" aria-labelledby="zgT">
+  <div class="zg-box">
+    <div class="zg-ico">🔒</div>
+    <h2 id="zgT">Argument-Training</h2>
+    <p>Gib den <b>Code</b> ein, den deine Lehrkraft dir nennt.</p>
+    <input type="text" id="zgIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code" maxlength="12" aria-label="Code">
+    <button type="button" id="zgBtn">Weiter</button>
+    <div class="zg-err" id="zgErr"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var CODE="C203", g=document.getElementById("zgGate"), inp=document.getElementById("zgIn"), err=document.getElementById("zgErr");
+  document.body.classList.add("zg-locked");
+  function check(){
+    if(inp.value.trim().toUpperCase()===CODE){g.hidden=true;document.body.classList.remove("zg-locked");inp.blur();}
+    else{err.textContent="✗ Der Code stimmt nicht. Versuch es noch einmal.";inp.classList.remove("zg-shake");void inp.offsetWidth;inp.classList.add("zg-shake");inp.select();}
+  }
+  document.getElementById("zgBtn").addEventListener("click",check);
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+})();
+</script>
 </body>
 </html>
