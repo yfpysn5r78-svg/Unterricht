@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quellenräume: Soll die Vermögensteuer wieder eingeführt werden?</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fff;--fg:#1c1d20;--mut:#5d6168;--line:#d9d6cd;--acc:#1f3a5f;--ok:#1d7a46;--bad:#b3261e;--A:#b3261e;--B:#1f5fa8;--C:#6b4fa0;--D:#1d7a46;--shadow:0 2px 10px rgba(0,0,0,.08)}
+body.dark{--bg:#101114;--card:#1a1c21;--fg:#ececee;--mut:#a3a7ae;--line:#33363d;--acc:#9ec1ff;--ok:#5fd08c;--bad:#ff8a80;--A:#ff8a80;--B:#7db3ff;--C:#c3a6ff;--D:#5fd08c;--shadow:none}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 16px;min-height:44px}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+body.dark button.primary{color:#101114}
+button:disabled{opacity:.45;cursor:default}
+header.top{position:relative;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:1.05rem;margin:0;flex:1 1 260px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;max-width:1100px;margin:0 auto}
+.tabs button{padding:8px 14px;border-radius:999px;min-height:40px}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+body.dark .tabs button.on{color:#101114}
+main{max-width:1100px;margin:0 auto;padding:6px 16px 90px}
+h2{font-size:1.4rem;margin:.4rem 0}
+h3{font-size:1.1rem;margin:1.2rem 0 .3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.door{border-left:8px solid var(--c);text-align:left;padding:16px;border-radius:16px;background:var(--card);min-height:130px}
+.door b{display:block;font-size:1.1rem;color:var(--c)}
+.door small{color:var(--mut)}
+.mut{color:var(--mut)} small{font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-right:6px;color:var(--mut)}
+details.m{border:1px solid var(--line);border-radius:14px;margin:12px 0;background:var(--card)}
+details.m>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:flex-start;min-height:48px}
+details.m>summary::-webkit-details-marker{display:none}
+details.m>summary:before{content:"▸";color:var(--c)}
+details.m[open]>summary:before{content:"▾"}
+details.m .body{padding:0 16px 16px}
+.src{font-size:.88rem;color:var(--mut);margin:.2rem 0 .6rem}
+.facts{background:rgba(127,127,127,.1);border-radius:10px;padding:8px 12px;margin:.6rem 0}
+.facts li{margin:.15rem 0}
+.task{border-left:4px solid var(--c);padding:6px 12px;margin:.6rem 0;background:rgba(127,127,127,.07);border-radius:0 8px 8px 0}
+.reveal{display:none;margin-top:6px;padding:8px 12px;border-radius:8px;background:rgba(127,127,127,.12);font-size:.95rem}
+.reveal.on{display:block}
+table.notes{width:100%;border-collapse:collapse;font-size:.95rem}
+table.notes td,table.notes th{border:1px solid var(--line);padding:6px;vertical-align:top}
+table.notes textarea{width:100%;min-height:64px;border:0;background:transparent;resize:vertical}
+table.notes select{width:100%;border:0;background:transparent}
+.q{margin:14px 0;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.q label.right{border-color:var(--ok);background:rgba(29,122,70,.12)}
+.q label.wrong{border-color:var(--bad);background:rgba(179,38,30,.1)}
+.fb{font-size:.92rem;margin-top:4px}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.stm{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.stm button{min-width:44px;padding:6px 12px}
+.tick label{display:block;margin:4px 0}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+dialog{border:none;border-radius:18px;max-width:560px;width:92%;padding:22px;background:var(--card);color:var(--fg);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+a{color:var(--acc)}
+.gl{border-bottom:2px dotted var(--acc);cursor:help;background:rgba(31,58,95,.07);border-radius:2px}
+body.dark .gl{background:rgba(158,193,255,.12)}
+.gl:focus{outline:2px solid var(--acc);outline-offset:1px}
+#tip{display:none;position:fixed;z-index:100;max-width:min(340px,calc(100vw - 16px));background:var(--card);color:var(--fg);border:1px solid var(--acc);border-radius:12px;padding:10px 13px;font-size:.92rem;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.25);pointer-events:none}
+#tip b{display:block;color:var(--acc);margin-bottom:2px}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:24px 0 10px}
+.nav .primary{margin-left:auto}
+.tabs button.seen:after{content:" \2713"}
+.prog{font-size:.85rem;color:var(--mut);margin:2px 0 0}
+ol.route{padding-left:1.3rem}
+ol.route li{margin:.5rem 0}
+.hint{background:rgba(127,127,127,.1);border-radius:10px;padding:8px 12px;margin:.6rem 0;font-size:.95rem}
+html{-webkit-tap-highlight-color:transparent}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+button,summary,.q label,.tick label{touch-action:manipulation}
+select,textarea,input{font-size:16px}
+.gl{padding:2px 1px;-webkit-touch-callout:none}
+.tick label{padding:10px 6px;border-radius:10px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.tick input,.q input{width:24px;height:24px;flex:none;margin:0}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:12px}
+.q select{min-height:44px;max-width:100%}
+.tabs{position:sticky;top:0;z-index:9;background:var(--bg)}
+dialog{max-height:90vh;overflow:auto}
+@media (max-width:1100px){
+body{font-size:18px}
+main{padding:6px 14px 100px}
+.tabs button{min-height:48px;padding:10px 16px}
+.door{min-height:120px}
+details.m>summary{min-height:56px}
+#tip{font-size:1rem}
+}
+body.locked header.top,body.locked #tabs,body.locked main{display:none}
+#gate{display:none;max-width:420px;margin:12vh auto 0;padding:0 16px}
+body.locked #gate{display:block}
+#gate input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px;background:var(--card);margin:10px 0}
+#gate .err{color:var(--bad);min-height:1.4em}
+</style>
+</head>
+<body class="locked">
+<div id="gate"><div class="card"><h2>Kennwort</h2><p class="mut">Bitte gib das Kennwort ein, das du von deiner Lehrkraft bekommen hast.</p><input id="gpw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Kennwort"><div class="err" id="gerr"></div><button class="primary" id="gbtn">Öffnen</button></div></div>
+<header class="top">
+<h1>Quellenräume · Soll die Vermögensteuer wieder eingeführt werden?</h1>
+<button id="bDark">Black-Modus</button>
+<button id="bReset">Alles neu starten</button>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="view"></main>
+
+<dialog id="intro">
+<h2>Worum geht es?</h2>
+<p>Seit 1997 wird in Deutschland keine Vermögensteuer mehr erhoben. Aktuell fordern Parteien ihre Rückkehr, andere lehnen sie ab. Du erarbeitest aus <b>aktuellen Quellen von 2026</b> die Argumente dafür und dagegen und prüfst dein Wissen.</p>
+<h3>So läuft es</h3>
+<ol>
+<li>Du kannst jeden <b>Raum A bis D</b> in beliebiger Reihenfolge öffnen. Jeder Raum zeigt eine Position, alle Materialien sind sofort geöffnet.</li>
+<li>Notiere <b>Argumente und Belege</b> auf deinem Papier-Arbeitsblatt (mit Quelle!) und hake am Ende die Kernpunkte ab.</li>
+<li>Danach prüfst du dich im <b>Verständnis-Check</b> und bei den <b>Fachwörtern</b>.</li>
+<li><span class="gl" style="cursor:default">Gepunktet unterstrichene Wörter</span> sind Fachwörter: Maus darüber ziehen (am Handy antippen) zeigt die Erklärung.</li>
+</ol>
+<p class="mut"><small>Alle Texte sind Zusammenfassungen der verlinkten Quellen, kurze Auszüge sind gekennzeichnet. Deine Eingaben bleiben nur auf diesem Gerät.</small></p>
+<button class="primary" id="introGo">Los geht’s</button>
+</dialog>
+
+<script>
+const ROOMS={
+A:{c:"var(--A)",name:"Raum A: Befürworter",who:"Die Linke und Unterstützende",intro:"Du vertrittst die Seite, die eine Wiedereinführung fordert. Im Mittelpunkt steht das Konzept der Linken, für das das Deutsche Institut für Wirtschaftsforschung (DIW) im Auftrag der Partei Einnahmen berechnet hat. Arbeite heraus, mit welchen Zielen, Zahlen und Gegenargumenten die Befürworter arbeiten."},
+B:{c:"var(--B)",name:"Raum B: Kritiker",who:"Union, AfD, Arbeitgeber, IW",intro:"Du vertrittst die Seite, die eine Wiedereinführung ablehnt. Arbeite heraus, welche wirtschaftlichen, rechtlichen und praktischen Einwände genannt werden und von wem sie kommen."},
+C:{c:"var(--C)",name:"Raum C: Wissenschaft",who:"DIW, IW, Fachzeitschrift",intro:"Du betrachtest die Forschung. Sie liefert Zahlen, rechnet aber mit Annahmen. Finde heraus, wo Studien übereinstimmen, wo sie sich widersprechen und welche Vorbehalte selbst die Autor*innen nennen."},
+D:{c:"var(--D)",name:"Raum D: Dazwischen",who:"SPD, Grüne, Alternativen",intro:"Du untersuchst Positionen, die das Problem ungleicher Vermögen teilen, aber den Linken-Vorschlag ablehnen oder anders ausgestalten wollen. Arbeite heraus, was sie ändern würden und warum."}
+};
+const MAT={
+A:[
+{id:"A1",title:"Die Studie zur Linken-Steuer und ein Multimillionär",src:"tagesschau.de, Bianca Schwarz (ARD-Hauptstadtstudio), 06.02.2026",type:"Nachricht",url:"https://www.tagesschau.de/inland/innenpolitik/vermoegensteuer-linke-diw-100.html",
+text:"Die Linke ließ vom DIW berechnen, was ihr Konzept einbrächte: 147,4 Mrd. € pro Jahr. Das Konzept sieht 1 Mio. € Freibetrag auf persönliches Vermögen und 5 Mio. € auf Unternehmensvermögen vor, dann 1 %, ab 50 Mio. € 5 %, ab 1 Mrd. € 12 %. Belastet würde vor allem das reichste Prozent (ab 2,3 Mio. €): knapp 700.000 Menschen mit etwa einem Drittel des privaten Gesamtvermögens. Das Geld ginge an die Länder (Bayern etwa 19 Mrd., Thüringen 2,3 Mrd. €). Der Düsseldorfer Immobilienentwickler Josef Rick (Vermögen über 40 Mio. €) unterstützt die Steuer, weil sich sonst in seinen Augen Arbeit gegenüber Vermögen nicht mehr lohne. Linken-Chefin Ines Schwerdtner will beweisen, dass hohe Milliardenbeträge möglich sind.",
+facts:["147,4 Mrd. € pro Jahr (laut Artikel „zunächst“, also vor Reaktionen der Betroffenen)","Freibeträge: 1 Mio. € persönlich, 5 Mio. € Unternehmen","Tarif: 1 % / 5 % ab 50 Mio. € / 12 % ab 1 Mrd. €","Betroffen: oberes Prozent, ab 2,3 Mio. €"],
+tasks:["Notiere zwei Pro-Argumente und je einen Beleg mit Zahl.","Warum ist die Aussage von Josef Rick besonders? Wie weit trägt sie als Beleg?","Unter welcher Bedingung gilt die Zahl 147,4 Mrd. €? Suche die Stelle im Text."],
+interest:"Die Studie wurde von der Linken bezahlt und bestellt. Das DIW wird im Artikel als arbeitnehmernah eingeordnet. Ein einzelner Unternehmer ist kein Beleg für die Wirkung, zeigt aber, dass nicht nur Nicht-Betroffene die Steuer unterstützen."},
+{id:"A2",title:"Die Antwort der Linken auf den Vorwurf „Kapitalflucht“",src:"Stuttgarter Zeitung (dpa), 07.02.2026",type:"Nachrichtenagentur",url:"https://www.stuttgarter-zeitung.de/politik/warnung-vor-kapitalflucht-arbeitgeber-kritisieren-vermoegensteuer-vorschlag-der-linken-79140664.html",
+text:"Linken-Fraktionschefin Heidi Reichinnek weist die Warnung vor Kapitalflucht zurück. Sie nennt sie ein „vielfach widerlegtes Pseudoargument“. Für Unternehmensvermögen gelte ein höherer Freibetrag. Außerdem seien Betriebe auf Infrastruktur und gut ausgebildetes Personal angewiesen, und dafür brauche es Investitionen. Sie fragt, warum gerade die, die davon profitieren, sich nicht stärker an der Finanzierung beteiligen sollen. Der Artikel erwähnt auch, dass die DIW-Forschenden selbst eine internationale Abstimmung empfehlen.",
+facts:["Argument: höherer Freibetrag für Betriebe","Argument: Unternehmen profitieren von staatlicher Infrastruktur","Die Gegenseite (BDA) kommt im selben Artikel zu Wort"],
+tasks:["Nenne das Gegenargument, das Reichinnek entkräften will, und ihre zwei Antworten.","Prüfe: Ist „vielfach widerlegt“ ein Beleg oder eine Behauptung? Was würdest du als Nachweis erwarten?","Vergleiche mit Raum C (DIW): Wie gehen die Forschenden mit dem Thema Ausweichen um?"],
+interest:"Reichinnek ist Fraktionschefin der Linken und vertritt die Partei. „Widerlegt“ ist ihre Wertung. Die Zeitung gibt auch dem Arbeitgeberverband Raum."},
+{id:"A3",title:"Was die Linke im Finanzausschuss sagt",src:"Deutscher Bundestag, Drucksache 21/8481 (Beschlussempfehlung und Bericht des Finanzausschusses), 07.10.2026",type:"Amtliches Dokument",url:"https://dserver.bundestag.de/btd/21/084/2108481.pdf",
+text:"Der Ausschuss empfahl, den Antrag der Linken abzulehnen. Die Linke nennt die Vermögensteuer den Kern ihrer Finanzpolitik. Sie sieht in sehr großen Vermögen eine Quelle von Machtkonzentration (etwa wenn Milliardäre Politik oder Infrastruktur kaufen). Sie hält eine Steuer wegen der Sanierungsrückstände in den Kommunen für notwendig; die Erbschaftsteuer bringe allein nicht genug. Den Satz von 12 % ab einer Milliarde räumt sie als über der typischen Rendite liegend ein, hält ihn aber angesichts der Verteilung für legitim. Höheren Verwaltungsaufwand nimmt sie in Kauf. Der Antrag will zusätzlich prüfen lassen, ob die Steuer in Vermögensanteilen gezahlt werden kann und ob die Einkommensteuer angerechnet wird.",
+facts:["Ziele: Einnahmen, Umverteilung, Begrenzung von Macht","Sätze bis 12 % (laut Linke über der Renditeerwartung)","Prüfauftrag: Zahlung in Vermögensanteilen, Anrechnung der Einkommensteuer"],
+tasks:["Ordne die genannten Ziele: Welche sind finanzpolitisch, welche gesellschaftspolitisch?","Welcher Einwand der Gegner wird hier ausdrücklich eingeräumt? Welche Folge ziehen die Linken daraus?","Welche Behauptung in diesem Text lässt sich mit Daten prüfen, welche nicht (Wert oder Tatsache)?"],
+interest:"Amtliche Berichte geben die Positionen der Fraktionen wieder, nicht deren Richtigkeit. Die Berichterstatterin gehört zur Linken. Das Dokument zeigt aber, wie die anderen Fraktionen abgestimmt haben (siehe Raum B und D)."},
+{id:"A4",title:"Einnahmen für Städte und Gemeinden",src:"t-online, Amy Walker, 08.11.2026 (nach Studie des Forums Ökologische Marktwirtschaft, FÖS)",type:"Nachricht",url:"https://www.t-online.de/finanzen/ratgeber/steuern-recht/id_101512728/debatte-in-deutschland-so-viel-koennte-die-vermoegensteuer-aendern.html",
+text:"Eine FÖS-Studie sieht in einer Vermögensteuer einen Beitrag, die Finanznot der Kommunen zu lindern. Je nach Ausgestaltung könnten 11 bis 28 Mrd. € pro Jahr zusammenkommen, im Extremfall 100 Mrd. €. Das kommunale Finanzdefizit lag 2025 laut Statistischem Bundesamt bei 31,9 Mrd. €. Zehn Prozent der Haushalte besaßen 2023 mehr als 60 % des Nettovermögens, die untere Hälfte weniger als 3 %. Als Beispiel: München könnte rund 240 Mio. € erhalten. Der Artikel weist darauf hin, dass die Wiedereinführung derzeit nicht zur Debatte steht und die Union sie ablehnt; eine Reform der Erbschaftsteuer könnte aber kommen.",
+facts:["11–28 Mrd. € je nach Ausgestaltung (FÖS), Extremfall 100 Mrd. €","Kommunales Defizit 2025: 31,9 Mrd. €","Oberste 10 %: über 60 %, untere 50 %: unter 3 % (2023)"],
+tasks:["Welche zwei Probleme soll die Steuer laut FÖS gleichzeitig lösen?","Warum fallen die Einnahmen hier (11–28 Mrd. €) so viel kleiner aus als in A1 (147 Mrd. €)? Nenne mögliche Gründe.","Welches Gegenargument des Artikels spricht gegen schnelle Umsetzung?"],
+interest:"Das FÖS ist ein Forschungsinstitut, das eine ökologisch-soziale Steuerpolitik vertritt. Der Artikel gibt die Studie weitgehend wieder und prüft sie nicht selbst."}
+],
+B:[
+{id:"B1",title:"Die Position der Union im Finanzausschuss",src:"Deutscher Bundestag, Drucksache 21/8481, 07.10.2026",type:"Amtliches Dokument",url:"https://dserver.bundestag.de/btd/21/084/2108481.pdf",
+text:"Die CDU/CSU verweist auf die wirtschaftliche Lage: Nach mehreren Jahren Rezession gebe es erste Anzeichen einer anziehenden Konjunktur, eine Vermögensteuer sei da das falsche Signal. Eine Steuer von bis zu 12 % würde die Eigenkapitalbasis der Unternehmen schwächen und die Bemühungen um Investitionen zunichtemachen. Ein weiteres Problem sei die Bewertung der Vermögenswerte; sie sei auch der Grund, warum die Steuer seit 1997 nicht mehr erhoben werden konnte. Unklar sei, wie Unternehmen die Steuer zahlen sollen; die Zahlung in Unternehmensanteilen nennt die Union eine Teilenteignung. Mit ökonomischen Mindestanforderungen müsste die Steuer so viele Ausnahmen haben, dass sie nicht mehr erhoben werden könnte. Als Ländersteuer beeinflusse sie zudem den Länderfinanzausgleich: reiche Länder müssten Mehreinnahmen teilweise abgeben.",
+facts:["Argument: Eigenkapital und Investitionen","Argument: Bewertung (Grund der Aussetzung 1997)","Argument: Teilenteignung durch Zahlung in Anteilen","Argument: Länderfinanzausgleich"],
+tasks:["Ordne jedes Argument einem Bereich zu: Wirtschaft, Recht, Praxis, Föderalismus.","Welches Argument gilt für jede Vermögensteuer, welches nur für das Linken-Konzept?","Welche Gegenfrage würden die Linken stellen (siehe Raum A)?"],
+interest:"Die Union regiert im Bund und lehnt Vermögensteuern seit Langem ab. Der Bericht fasst ihre Aussagen zusammen. Konjunkturbeobachtungen („erste Anzeichen“) sind Einschätzungen, keine Messwerte."},
+{id:"B2",title:"Die Position der AfD im Finanzausschuss",src:"Deutscher Bundestag, Drucksache 21/8481, 07.10.2026",type:"Amtliches Dokument",url:"https://dserver.bundestag.de/btd/21/084/2108481.pdf",
+text:"Die AfD schließt sich der Union an. Sie hält es für den falschen Weg, Finanzprobleme der Länder durch mehr Belastung von Vermögen und besonders von Betriebsvermögen zu lösen. Sie argumentiert am Steuertarif: Die Linke gehe von Vermögensrenditen von etwa 6 % aus und wolle zunächst Eingriffe in die Substanz vermeiden, setze aber ab einer Milliarde 12 % an. Damit gehe es auch darum, Vermögenssubstanz zu verringern. Ein Unternehmenswert liege nicht als Geld auf dem Konto; eine jährliche Steuer entziehe Liquidität für Investitionen und Beschäftigung. Außerdem seien die im Antrag genannten 100 Mrd. € keine garantierten Einnahmen, sondern das Ergebnis einer Modellrechnung, die von Verhaltensreaktionen und tatsächlichem Steuervollzug abhänge.",
+facts:["Argument: 12 % liegt über der Rendite von ca. 6 % (Substanzeingriff)","Argument: Liquidität im Unternehmen","100 Mrd. € = Modellrechnung, keine Garantie"],
+tasks:["Rechne nach: Ein Vermögen von 1 Mrd. € erzielt 6 % Rendite. Wie viel Euro Steuer bei 12 %? Was bedeutet das für die Substanz?","Welchen Teil der Kritik bestätigt auch das DIW (Raum C)?","Prüfe die Aussage „keine garantierten Einnahmen“: Warum ist sie richtig, und was sagt sie nicht?"],
+interest:"Die AfD lehnt die Vermögensteuer grundsätzlich ab und hat die Abschaffung beantragt. Die Rechenaufgabe zeigt: Ein Argument ist stark, wenn man es nachrechnen kann."},
+{id:"B3",title:"Die Warnung des Arbeitgeberverbands BDA",src:"Stuttgarter Zeitung (dpa), 07.02.2026",type:"Nachrichtenagentur",url:"https://www.stuttgarter-zeitung.de/politik/warnung-vor-kapitalflucht-arbeitgeber-kritisieren-vermoegensteuer-vorschlag-der-linken-79140664.html",
+text:"BDA-Hauptgeschäftsführer Steffen Kampeter sagte dem Redaktionsnetzwerk Deutschland, Substanzsteuern wie Vermögen- oder Erbschaftsteuern griffen tief in das Betriebsvermögen und damit in die Leistungsfähigkeit der Unternehmen ein. Er warnte, die Steuer führe nicht zu mehr Einnahmen, sondern zu Kapitalflucht ins Ausland. Die Zeitung ergänzt, dass auch die DIW-Forschenden vor solchen Folgen gewarnt und eine internationale Abstimmung empfohlen hatten. Außerdem erläutert sie den Grund der Aussetzung 1997 (Urteil des Bundesverfassungsgerichts, Verstoß gegen den Gleichheitsgrundsatz wegen ungleicher Bewertung).",
+facts:["Argument: Eingriff in Betriebsvermögen","Argument: Kapitalflucht, deshalb weniger Einnahmen","Warnung ähnlich auch im DIW-Gutachten"],
+tasks:["Welche Folge behauptet Kampeter, und welcher Beleg fehlt im Text?","Stelle die Antwort der Linken (A2) neben die Warnung. Wer legt welche Belege vor?","Warum ist es wichtig, wer hier spricht (Funktion, Interesse)?"],
+interest:"Die BDA vertritt Arbeitgeber. Das ist keine Unehrlichkeit, aber eine Interessenlage: Eine Vermögensteuer träfe Unternehmerinnen und Unternehmer."},
+{id:"B4",title:"Das arbeitgebernahe Institut IW und die CDU",src:"tagesschau.de, Bianca Schwarz, 06.02.2026",type:"Nachricht",url:"https://www.tagesschau.de/inland/innenpolitik/vermoegensteuer-linke-diw-100.html",
+text:"Tobias Hentze vom IW erkennt die ungleiche Verteilung an, sieht aber den Ansatz bei Einkommen und Kapitalerträgen als besser an (etwa durch höhere Einkommensteuer und Besteuerung von Kapitalerträgen). Eine Vermögensteuer sei bürokratisch, weil jährlich neu bewertet werden müsse, was Gemälde, Jacht, Immobilie oder Unternehmen wert sind. Zwei Drittel der Top-Vermögen seien Betriebsvermögen; Unternehmen hätten dann weniger Geld für Investitionen und Löhne. Gitta Connemann (Mittelstands- und Wirtschaftsunion der CDU) lehnt die Steuer ab, weil Unternehmen schon hohe Steuern zahlten. Unionsfraktionschef Jens Spahn (CDU) sagte im September 2025, die Verteilung sei „so nicht in Ordnung“, nannte aber eher Erbschaftsteuer und Sozialsystem als Ansatz.",
+facts:["Alternative: Einkommen und Kapitalerträge besteuern","Argument: jährliche Bewertung = Bürokratie","Behauptung: zwei Drittel der Top-Vermögen sind Betriebsvermögen","Spahn: Verteilungsproblem, aber andere Instrumente"],
+tasks:["Welche Alternative nennt das IW, und was ist daran grundsätzlich anders als bei der Vermögensteuer?","Prüfe die Zahl „zwei Drittel“: Vergleiche mit C4 (Beck/Prinz, Tabelle: wie viele Haushalte des obersten Zehntels haben Betriebsvermögen?).","Was zeigt die Position von Spahn über die Streitfrage („Ob“ oder „Wie“)?"],
+interest:"Der Artikel selbst nennt das IW arbeitgebernah und das DIW arbeitnehmernah. Beide Institute rechnen seriös, wählen aber Annahmen und Fragestellungen unterschiedlich."}
+],
+C:[
+{id:"C1",title:"Die DIW-Studie genauer: Szenarien und Risiken",src:"Heidelberg24/Ippen Media (Markus Hofstetter, mit Quellen DIW, Linke, AFP), 08.02.2026",type:"Nachricht",url:"https://www.heidelberg24.de/politik-und-wirtschaft/vermoegensteuer-konzept-der-linken-studie-zeigt-risiken-auf-zr-94160287.html",
+text:"Das DIW rechnet das Linken-Konzept mit 147 Mrd. € pro Jahr (3,2 % des BIP) durch. Grundlage: 16,5 Billionen € privates Gesamtvermögen. Die Freibeträge senken die Bemessungsgrundlage auf 4,2 Billionen € und die Zahl der Steuerpflichtigen auf 1,3 Mio.; die reichsten 0,1 % (ab 13,8 Mio. €) trügen etwa 92 % des Aufkommens. Bei höheren Freibeträgen sinkt das Aufkommen: 125 Mrd. € bei 10 Mio. €, 76 Mrd. € bei 100 Mio. €, 33 Mrd. € bei 1 Mrd. €. Weil Ausweichreaktionen zu erwarten sind (weniger Investitionen, Steuergestaltung, Verlagerung ins Ausland), hält das DIW etwa 100 Mrd. € für wahrscheinlicher. Es warnt vor Belastungen für Standort, Investitionen und Innovationskraft und empfiehlt schrittweises, möglichst international koordiniertes Vorgehen. Zugleich sehe es eine jährliche Bewertung nicht mehr als zu teuer und Kapitalflucht nicht mehr als so einfach wie früher (so der Bericht).",
+facts:["147 Mrd. € = ohne Anpassungsreaktionen; wahrscheinlicher ca. 100 Mrd. €","1,3 Mio. Steuerpflichtige, Bemessungsgrundlage 4,2 Billionen €","Freibetrag 10 Mio. €: 125 Mrd.; 100 Mio. €: 76 Mrd.; 1 Mrd. €: 33 Mrd.","Empfehlung: schrittweise, international koordiniert"],
+tasks:["Stelle in einer kleinen Tabelle Freibetrag und Aufkommen gegenüber. Was fällt auf?","Welche zwei Hauptargumente der Gegner schwächt das DIW laut Bericht, welche Risiken bleiben?","Erkläre den Unterschied zwischen 147 und 100 Mrd. € in einem Satz."],
+interest:"Studie im Auftrag der Linken, aber mit eigenen Warnungen. Ein Zeitungsbericht fasst sie zusammen; die Originalstudie ist beim DIW einsehbar. Die Prozentangabe 91 oder 92 % weicht je nach Bericht leicht ab (siehe C2)."},
+{id:"C2",title:"Worst Case, Verfassung und Standort",src:"der Freitag, Stephan Hebel, 16.02.2026 (Kommentar)",type:"Kommentar/Meinung",url:"https://www.freitag.de/autoren/stephan-hebel/merz-vs-linke-zukunftskampf-um-deutschlands-wirtschaftspolitik",
+text:"Hebel stellt zwei Studien vor: ein Rechtsgutachten (Bornecke, Rosa-Luxemburg-Stiftung) und die DIW-Studie. Das Gutachten komme zum Ergebnis, dass eine Steuer auf sehr hohe Vermögen verfassungsrechtlich möglich sei, und halte eine Privilegierung von Betriebsvermögen mit Blick auf die Standortattraktivität für sinnvoll. Nach dem DIW träfe das Linken-Konzept etwa 1,3 Mio. Menschen; 91 % der Last trüge das reichste Tausendstel (ab 13,8 Mio. €). Im schlimmsten Fall sänke das Aufkommen durch Anpassungsreaktionen um 80 %, läge aber noch bei gut 29 Mrd. €. Vermeidungsstrategien ließen sich laut DIW gesetzlich einschränken.",
+facts:["Worst Case: −80 %, dann noch ca. 29 Mrd. €","Rechtsgutachten: Steuer auf sehr hohe Vermögen grundsätzlich möglich","Hinweis: Kommentar, der die Linke-Position stützt"],
+tasks:["Welche Textstellen sind Zahlen aus Studien, welche sind Wertungen des Autors? Markiere beides in zwei Farben.","Warum sagt „noch 29 Mrd. €“ etwas anderes als „−80 %“?","Wie verändert das den Vorwurf „keine Mehreinnahmen“ aus B3?"],
+interest:"Ein Meinungsbeitrag aus einem linksliberalen Magazin; er bewertet ausdrücklich. Das Rechtsgutachten stammt von einer der Linken nahestehenden Stiftung. Gutachten und Kommentar sind Quellen mit Haltung, die Zahlen kommen vom DIW."},
+{id:"C3",title:"Der DIW-Präsident: Es gibt bessere Wege",src:"DIW Berlin, Blog von Marcel Fratzscher, 16.03.2026 (Kolumne in der ZEIT vom 13.03.2026)",type:"Kolumne/Blog",url:"https://www.diw.de/de/diw_01.c.1002952.de/nachrichten/es_gibt_bessere_wege__vermoegen_zu_besteuern.html",
+text:"Fratzscher beginnt mit dem Argument der Befürworter: Vermögen sind stark konzentriert und gewachsen, warum also nicht dort ansetzen, wo viel ist? Er hält die Vermögensteuer dennoch für nicht effizient. Sie sei ausgesetzt worden, weil Bewertung komplex, Erhebung ineffizient und Wirkung umstritten waren; Globalisierung habe das verschärft. Vermögen könne schnell den Ort wechseln. Eine Vermögensteuer funktioniere nur, wenn Staaten sie international koordinieren (Vorbild: globale Mindeststeuer für Unternehmen). Eine Reform der Grundsteuer und der Immobilienbesteuerung wäre administrativ einfacher, ökonomisch effizienter und sozial gerechter. Zugleich betont er, Deutschland solle vermögensbezogene Steuern nicht meiden; kaum ein Land besteuere Arbeit so stark und Vermögen so gering. Die Vermögensteuer sei vor allem eine symbolische Versuchung.",
+facts:["Alternative: Grundsteuer- und Immobilienbesteuerung reformieren","Bedingung: internationale Koordination","Aber: Vermögen sollte stärker besteuert werden"],
+tasks:["Fratzscher leitet das DIW, das die Studie für die Linke erstellte. Was zeigt das über die Einordnung „arbeitnehmernah“?","Welche zwei Ziele (Gerechtigkeit, Effizienz) stehen in seinem Text im Konflikt?","Warum eignet sich eine Immobilienbesteuerung nach seiner Ansicht besser?"],
+interest:"Ein Institutspräsident schreibt als Kolumnist, nicht als Studienautor. Er wirbt für eine Alternative zum Linken-Konzept und zugleich für mehr Vermögensbesteuerung. Gutes Beispiel dafür, dass Fachleute nicht in zwei Lager passen."},
+{id:"C4",title:"Für und Wider in einer Fachzeitschrift",src:"Beck, H./Prinz, A.: Wirtschaftsdienst 106 (1), 2026, S. 47–52 (Open Access)",type:"Fachzeitschrift",url:"https://www.wirtschaftsdienst.eu/inhalt/jahr/2026/heft/1/beitrag/fuer-und-wider-der-wiederbelebung-der-vermoegensteuer.html",
+text:"Die Autoren werten viele Konzepte aus: Typisch seien 1 % ab 1 Mio. €, das geschätzte Aufkommen liege meist bei 4 bis 20 Mrd. € pro Jahr, die Linke rechne mit 108 Mrd. €. Erhebungskosten werden meist mit 7 bis 12 % des Aufkommens angesetzt; durch Ausweichreaktionen und Ausfälle bei anderen Steuern könne das Aufkommen um bis zu 30 % sinken. Verfassungsrechtlich setzen Eigentumsschutz (Art. 14) und Gleichheitssatz (Art. 3) Grenzen; die Steuer dürfe nicht „erdrosselnd“ wirken. Wird Betriebsvermögen verschont, treffe eine Steuer mittlere Vermögen stärker. Rentenanwartschaften fehlen in den Standarddaten; mit ihnen sinke der Gini-Wert (für 2017) von 0,78 auf 0,60. Als Alternativen nennen sie eine Erbschaftsteuerreform, eine Reform der Kapitalertragsteuer und eine neue Vermögensbildungspolitik. Fazit: Die Steuer überzeuge kaum.",
+facts:["Aufkommen meist 4–20 Mrd. €; Linke 108 Mrd. € (in diesem Beitrag)","Erhebungskosten 7–12 %, Minderaufkommen bis 30 %","Gini 0,78 → 0,60 mit Rentenanwartschaften","Im obersten Zehntel hat etwa ein Drittel der Haushalte Betriebsvermögen","Alternativen: Erbschaftsteuer, Kapitalerträge, Vermögensbildung"],
+tasks:["Welche Spannweite der Schätzungen nennen die Autoren, und was folgt daraus für Aussagen wie „bringt X Mrd. €“?","Erkläre den Einwand mit den Rentenanwartschaften. Wen betrifft er (untere oder obere Hälfte)?","Fasse das Fazit in einem Satz zusammen und nenne einen Punkt, den die Befürworter anders sehen."],
+interest:"Fachpublikation, kein Journalismus. Die Autoren (Hochschule Pforzheim; Universität Münster, emeritiert) kommen zu einem ablehnenden Fazit. Ihre Zahlen zur Linken (108 Mrd. €) stammen aus einem früheren Konzeptstand und weichen von den 147 Mrd. € des DIW ab."}
+],
+D:[
+{id:"D1",title:"Die SPD: Problem ja, Antrag unzureichend",src:"Deutscher Bundestag, Drucksache 21/8481, 07.10.2026",type:"Amtliches Dokument",url:"https://dserver.bundestag.de/btd/21/084/2108481.pdf",
+text:"Die SPD weist auf unterschiedliche Positionen in der Koalition hin. Sie teilt die Analyse, dass die starke Konzentration großer Vermögen ein reales Problem sei, und will sehr große Vermögen stärker zur Finanzierung öffentlicher Aufgaben heranziehen. Der Weg zu einer wirksamen Steuer sei aber komplexer: Vermögensarten müssten fair bewertet, praktikable Freibeträge festgelegt und eine administrativ tragfähige Lösung gefunden werden. Sie verweist auf das Konzept des Ökonomen Gabriel Zucman; bei großen internationalen Immobilienvermögen sei internationale Koordination zwingend. Den Antrag hält sie in der Ausgestaltung für unzureichend und stimmt gegen ihn.",
+facts:["SPD teilt die Problemanalyse","Kritik an der Ausgestaltung (Bewertung, Freibeträge, Praktikabilität)","Verweis auf Zucman und internationale Koordination"],
+tasks:["Warum stimmt die SPD gegen einen Antrag, dessen Ziel sie teilweise teilt?","Was bedeutet „Koalition mit unterschiedlichen Positionen“ für die Chancen einer Wiedereinführung?","Nenne zwei Anforderungen, die die SPD an ein gutes Konzept stellt."],
+interest:"Die SPD regiert gemeinsam mit der Union und stimmte mit ihr. Das Verhalten im Ausschuss zeigt Koalitionsdisziplin ebenso wie inhaltliche Vorbehalte; beides lässt sich aus dem Text nicht trennen."},
+{id:"D2",title:"Die Grünen: Ablehnung des Linken-Modells, eigenes Konzept",src:"Deutscher Bundestag, Drucksache 21/8481, 07.10.2026",type:"Amtliches Dokument",url:"https://dserver.bundestag.de/btd/21/084/2108481.pdf",
+text:"Die Grünen teilen die Sorge über die ungleiche Verteilung, die Machtkonzentration und Risiken für Anleihemärkte und Finanzkrisen. Einnahmen seien wichtig; allein durch Sparen lasse sich der Haushalt kaum bewältigen. Sie lehnen den Antrag trotzdem ab: Bei 12 % für Milliardäre sei der Anreiz zu Verschleierung und Wegzug trotz Wegzugsteuer hoch, der Verwaltungsaufwand wegen der vielen Steuerpflichtigen groß, und die Rechtssicherheit sei fraglich, weil 12 % über der typischen Rendite liegen und die Steuer erdrosselnd wirken könnte. Ihr eigenes Konzept: Freibetrag 500 Mio. €, maximal 4 % ab 10 Mrd. €, nur wenige Hundert Betroffene, niedrige Verwaltungskosten, Einnahmen von mindestens 20 Mrd. €, Anrechnung der Einkommensteuer (nach Zucman).",
+facts:["Eigenes Konzept: Freibetrag 500 Mio. €, max. 4 % ab 10 Mrd. €","Erwartete Einnahmen: mind. 20 Mrd. €","Kritik am Linken-Modell: Umgehung, Verwaltungsaufwand, Rechtssicherheit"],
+tasks:["Vergleiche in einer Tabelle Linke und Grüne: Freibetrag, Höchstsatz, Zahl der Betroffenen, Einnahmen.","Welches der drei Probleme der Grünen (Umgehung, Aufwand, Recht) hängt direkt am Satz von 12 %?","Welche Vor- und Nachteile hat eine Steuer für nur wenige Hundert Personen?"],
+interest:"Die Grünen sind Oppositionspartei und stellen ihr Konzept als „mehrheitsfähiger“ dar. Die 20 Mrd. € sind eine Erwartung der Fraktion."},
+{id:"D3",title:"Grünen-Antrag und die Kritik daran",src:"Euronews (Laura Fleischmann, dpa-Foto), 13.11.2026",type:"Nachricht",url:"https://de.euronews.com/2026/11/13/vermogenssteuer-fur-extremreiche-grune-fordern-zwei-prozent-ab-500-millionen-euro",
+text:"Die Grünen-Fraktion beantragt eine Steuer für Vermögen über 500 Mio. €: darüber 2 %, ab 1 Mrd. € 3 %, ab 10 Mrd. € 4 %. Als Begründung nennt sie die angespannte Haushaltslage und „Gerechtigkeitslücken“ im Steuersystem. Die Grünen-Abgeordnete Karoline Otte sagt, Extremreiche zahlten weniger Steuern als Pflegekräfte. Die Initiative Neue Soziale Marktwirtschaft (von Arbeitgeberverbänden finanziert) lehnt jede Vermögensteuer ab: Sie belaste den Standort, schwäche Investitionsanreize und begünstige Abwanderung. Der Bund der Steuerzahler nennt sie kontraproduktiv und verweist auf eine Studie, nach der trotz Einnahmen per Saldo 24 bis 31 Mrd. € Mindereinnahmen entstünden. Für 2028 bis 2030 fehlen im Bundeshaushalt insgesamt rund 109 Mrd. € (nach Angaben der Bundesregierung).",
+facts:["Staffel: 2 % / 3 % ab 1 Mrd. € / 4 % ab 10 Mrd. €","Haushaltslücke 2028–2030: ca. 109 Mrd. €","Kritiker: INSM, Bund der Steuerzahler"],
+tasks:["Markiere eine Aussage, die sich mit Daten prüfen lässt, und eine, die eine Behauptung ist (Beispiel: Pflegekräfte).","Von wem stammt die Zahl 24 bis 31 Mrd. €, und worauf bezieht sie sich?","Vergleiche die Einnahmenerwartung der Grünen mit der der Linken. Warum so unterschiedlich?"],
+interest:"Der Artikel kennzeichnet die INSM als arbeitgeberfinanziert. Die Zahl 24–31 Mrd. € entspricht der Angabe einer ifo-Studie von 2018 für ein anderes Modell (Freibetrag 1 Mio. €), die in C4 genannt wird. Ob der Bund der Steuerzahler genau diese Studie meint, nennt der Artikel nicht; auf das Grünen-Konzept lässt sich die Zahl nicht einfach übertragen."},
+{id:"D4",title:"Pro und Contra im Parlament-Gastkommentar",src:"Das Parlament (Wochenzeitung des Bundestages), Gastkommentare, 05.03.2026 – nur Auszug gelesen",type:"Kommentar/Meinung",url:"https://www.das-parlament.de/wirtschaft/finanzen/vermoegensteuer-wieder-einfuehren-ein-pro-und-contra",
+text:"Zwei Gastautor*innen argumentieren gegeneinander. Ulrike Herrmann (Pro) verweist darauf, dass eine ungleichere Gesellschaft anfälliger für Populismus sei, und greift den Vorschlag des Ökonomen Gabriel Zucman auf: Hyperreiche sollen zwei Prozent Steuer auf ihr Vermögen zahlen, bei einem Freibetrag von 100 Mio. €; bei Renditen von etwa sechs Prozent sei das mühelos möglich. Manfred Schäfers (Contra) nennt die Steuer einen „Zombie“, der beerdigt gehöre, führt wirtschaftliche Überlegungen an und weist darauf hin, dass viele Länder sie abgeschafft haben.",
+facts:["Pro: Zucman-Modell 2 % ab 100 Mio. €","Contra: „Zombie“-Steuer, viele Länder haben sie abgeschafft","Hinweis: Auszug aus einer Quelle, die nicht vollständig abgerufen werden konnte"],
+tasks:["Welche Rolle spielt das Zucman-Modell (siehe auch D1, D2)? Erkläre es in zwei Sätzen.","Prüfe die Behauptung „viele Länder haben sie abgeschafft“: Welche Länder erheben sie laut C4 noch?","Warum sind Kommentare mit Autorenhaltung als Belegquelle nur eingeschränkt geeignet?"],
+interest:"Gastkommentare geben persönliche Meinungen wieder. Sie sind nützlich, um Argumente zu sammeln, aber nicht, um Fakten zu belegen. Für das Zitat „Zombie“ gilt: Es ist ein Bild, kein Beleg."}
+]
+};
+const CHECK={
+A:["147,4 Mrd. € pro Jahr laut DIW (ohne Anpassungsreaktionen)","Freibeträge 1 Mio. € / 5 Mio. €","Tarif 1 %, 5 % ab 50 Mio. €, 12 % ab 1 Mrd. €","Einnahmen gehen an Länder und Kommunen","Machtkonzentration als politisches Ziel","Gegenargument zu Kapitalflucht (höherer Freibetrag, Infrastruktur)","Erbschaftsteuer allein reicht laut Linke nicht","FÖS: 11–28 Mrd. € je nach Ausgestaltung"],
+B:["Eigenkapital und Investitionen (Union)","Bewertungsproblem als Grund der Aussetzung 1997","Zahlung in Unternehmensanteilen = Teilenteignung (Union)","Länderfinanzausgleich","12 % liegt über der Rendite von ca. 6 % (AfD)","Unternehmenswert ist keine Liquidität","BDA: Kapitalflucht","IW: Einkommen/Kapitalerträge besteuern; zwei Drittel Betriebsvermögen"],
+C:["147 Mrd. € ohne Reaktionen, ca. 100 Mrd. € wahrscheinlicher","Freibetrag 10 Mio. € → 125 Mrd., 100 Mio. € → 76 Mrd.","Worst Case −80 % → noch gut 29 Mrd. €","Schrittweise, international koordiniert","Fratzscher: Grundsteuer/Immobilien als bessere Wege","Typische Schätzungen 4–20 Mrd. €, Erhebungskosten 7–12 %","Rentenanwartschaften: Gini 0,78 → 0,60","Verfassung: Art. 14 und Art. 3 GG setzen Grenzen"],
+D:["SPD: Problem real, Konzept unzureichend","SPD: Bewertung, Freibeträge, internationale Koordination","Grüne: Kritik 12 % (Umgehung, Aufwand, Rechtssicherheit)","Grünen-Konzept: 500 Mio. € Freibetrag, max. 4 %","Erwartung der Grünen: mind. 20 Mrd. €","Zucman-Modell: 2 % für Hyperreiche","INSM und Bund der Steuerzahler als Kritiker","Haushaltslücke 2028–2030: ca. 109 Mrd. €"]
+};
+const QUIZ=[
+{q:"Warum wird die Vermögensteuer seit 1997 nicht mehr erhoben?",o:["Sie wurde vom Bundestag abgeschafft, weil sie zu wenig einbrachte","Das Bundesverfassungsgericht beanstandete die Bewertung (Gleichheitsgrundsatz); die Regierung setzte sie danach aus","Die EU hat sie verboten","Die Länder wollten sie nicht"],a:1,s:"B3 (Stuttgarter Zeitung): Urteil des Bundesverfassungsgerichts, ungleiche Bewertung von Immobilien und Geldvermögen; die Steuer wurde ausgesetzt, nicht förmlich abgeschafft."},
+{q:"Welche Freibeträge sieht das Konzept der Linken vor?",o:["500.000 € privat, 1 Mio. € Betrieb","1 Mio. € privat, 5 Mio. € zusätzlich für Unternehmensvermögen","5 Mio. € privat, 1 Mio. € Betrieb","Keinen Freibetrag"],a:1,s:"A1, A3, B3."},
+{q:"Wie bewertet das DIW die Zahl von 147 Mrd. € pro Jahr?",o:["Als sichere Einnahme","Als Idealfall ohne Reaktionen; es hält etwa 100 Mrd. € für wahrscheinlicher","Als viel zu hoch; realistisch seien 10 Mrd. €","Das DIW hat keine Einnahmen berechnet"],a:1,s:"C1: Ausweichreaktionen werden erwartet."},
+{q:"Wer trüge laut DIW den größten Teil der Steuerlast?",o:["Die Mittelschicht","Etwa die Hälfte aller Haushalte","Über 90 % träfen das reichste Tausendstel (ab ca. 13,8 Mio. €)","Ausschließlich Milliardäre"],a:2,s:"C1/C2. Die Berichte nennen 91 % (C2) bzw. 92 % (C1)."},
+{q:"Welches Argument der Union betrifft den Föderalismus?",o:["Die Steuer sei zu hoch","Als Ländersteuer beeinflusse sie den Länderfinanzausgleich; reiche Länder müssten Mehreinnahmen teilweise abgeben","Der Bund erhalte zu wenig","Die EU müsse zustimmen"],a:1,s:"B1."},
+{q:"Wie stimmten die Fraktionen im Finanzausschuss über den Linken-Antrag ab?",o:["Nur die AfD lehnte ab","CDU/CSU, AfD, SPD und Grüne lehnten ab, nur die Linke stimmte dafür","SPD und Grüne stimmten zu","Einstimmig angenommen"],a:1,s:"A3, D1, D2 (Drucksache 21/8481, 07.10.2026)."},
+{q:"Was schlagen die Grünen in ihrem Antrag (November 2026) vor?",o:["1 % ab 1 Mio. €","Freibetrag 500 Mio. €, dann 2 %, ab 1 Mrd. € 3 %, ab 10 Mrd. € 4 %","12 % ab 1 Mrd. €","Eine einmalige Abgabe"],a:1,s:"D2, D3."},
+{q:"Welche Alternative nennt DIW-Präsident Fratzscher?",o:["Keine, er lehnt jede Besteuerung ab","Eine Reform der Grundsteuer und der Immobilienbesteuerung","Eine höhere Mehrwertsteuer","Eine Abschaffung der Erbschaftsteuer"],a:1,s:"C3."},
+{q:"Was gilt für die Schätzungen des jährlichen Aufkommens?",o:["Sie liegen alle ähnlich bei 100 Mrd. €","Sie streuen stark (typisch 4–20 Mrd. € bis über 100 Mrd. €), je nach Konzept, Annahmen und Auftraggeber","Sie sind amtlich festgelegt","Sie beziehen sich nur auf Immobilien"],a:1,s:"C4, A4, C1."}
+];
+const FIT=[
+{t:"„Die starke Konzentration großer Vermögen ist ein reales Problem, aber der Antrag ist in der Ausgestaltung unzureichend.“",a:"D",s:"SPD (D1)"},
+{t:"Eine jährliche Steuer kann Unternehmen Liquidität entziehen, weil ein Unternehmenswert nicht als Geld auf dem Konto liegt.",a:"B",s:"AfD (B2)"},
+{t:"Kapitalflucht ist ein Pseudoargument; für Betriebe gilt ein höherer Freibetrag.",a:"A",s:"Reichinnek, Linke (A2)"},
+{t:"Eine Vermögensteuer sollte nur schrittweise und möglichst international koordiniert eingeführt werden.",a:"C",s:"DIW-Studie (C1)"},
+{t:"Ein Satz von 12 % liegt über der typischen Rendite; die Steuer könnte erdrosselnd wirken.",a:"D",s:"Grüne (D2) – ähnlich AfD (B2)"},
+{t:"Die Zahlung in Unternehmensanteilen ist eine Teilenteignung.",a:"B",s:"Union (B1)"},
+{t:"Eine Reform von Grundsteuer und Immobilienbesteuerung wäre einfacher und gerechter als eine nationale Vermögensteuer.",a:"C",s:"Fratzscher (C3)"},
+{t:"Große Vermögen sind eine Quelle von Machtkonzentration; die Kommunen brauchen Mittel für die Sanierung.",a:"A",s:"Linke im Ausschuss (A3)"}
+];
+const TERMS={
+"Freibetrag":"Betrag, bis zu dem keine Steuer anfällt.",
+"Substanzsteuer":"Steuer auf den Bestand eines Vermögens, nicht auf dessen Erträge.",
+"Betriebsvermögen":"Vermögen, das in einem Unternehmen steckt (z. B. Gebäude, Maschinen, Beteiligungen).",
+"Ausweichreaktion":"Betroffene ändern ihr Verhalten (z. B. Wegzug, Vermögensverschiebung), um Steuer zu vermeiden.",
+"Gleichheitsgrundsatz":"Art. 3 GG: Vergleichbares muss gleich behandelt werden, z. B. bei der Bewertung von Immobilien und Wertpapieren.",
+"Länderfinanzausgleich":"Mechanismus, mit dem finanzstarke Länder finanzschwächere unterstützen.",
+"Progressiver Tarif":"Der Steuersatz steigt mit der Höhe des Vermögens.",
+"Bemessungsgrundlage":"Der Betrag, auf den der Steuersatz angewendet wird.",
+"Erdrosselnde Wirkung":"Eine Steuer ist so hoch, dass sie die Steuerquelle selbst zerstört (verfassungsrechtlich problematisch).",
+"Kapitalflucht":"Vermögen oder Wohnsitz werden ins Ausland verlagert, um der Steuer zu entgehen."
+};
+const GL=[
+["Vermögens?steuern?","Vermögensteuer","Jährliche Steuer auf das gesamte Vermögen (Immobilien, Unternehmensanteile, Geld, Wertpapiere) oberhalb eines Freibetrags, nicht auf Einkommen. Nach einem Urteil des Bundesverfassungsgerichts wird sie seit 1997 nicht mehr erhoben (ausgesetzt, nicht förmlich abgeschafft). Die Einnahmen stünden den Ländern zu."],
+["Freibetr(?:ag|äge|ags|ägen)","Freibetrag","Betrag, bis zu dem keine Steuer anfällt. Nur das Vermögen darüber wird besteuert."],
+["Betriebsvermögen|Unternehmensvermögen","Betriebsvermögen","Vermögen, das in einem Unternehmen steckt (Gebäude, Maschinen, Beteiligungen). Es ist selten als Geld verfügbar. Deshalb ist umstritten, ob und wie es besteuert werden soll."],
+["Wegzugsteuer","Wegzugsteuer","Steuer, die beim Umzug ins Ausland auf nicht realisierte Wertsteigerungen (vor allem von Unternehmensanteilen) fällig werden kann. Sie soll verhindern, dass man sich der Besteuerung durch Wegzug entzieht."],
+["Kapitalflucht|Wegzug","Kapitalflucht / Wegzug","Vermögen, Firmensitz oder Wohnsitz werden ins Ausland verlagert, um einer Steuer zu entgehen. Wie stark das tatsächlich geschieht, ist umstritten."],
+["Ausweichreaktion(?:en)?|Anpassungsreaktion(?:en)?|Verhaltensreaktion(?:en)?|Steuergestaltung|Vermeidungsstrategien","Ausweichreaktionen","Betroffene ändern ihr Verhalten, um weniger Steuer zu zahlen: Sie verlagern Vermögen, ziehen um, investieren weniger oder nutzen legale Gestaltungen. Dadurch sinken die tatsächlichen Einnahmen."],
+["Länderfinanzausgleich","Länderfinanzausgleich","Mechanismus, mit dem finanzstarke Bundesländer finanzschwächere unterstützen. Eine Ländersteuer wie die Vermögensteuer verändert diese Rechnung."],
+["Erbschaftsteuern?","Erbschaftsteuer","Steuer auf Vermögen, das durch Erbe oder Schenkung übergeht. Sie kennt Freibeträge. Betriebsvermögen wird unter bestimmten Bedingungen verschont."],
+["Grundsteuer","Grundsteuer","Steuer auf Grundbesitz (Grundstücke, Gebäude). Sie fließt an die Kommunen und kann über die Nebenkosten auf Mieter umgelegt werden."],
+["Bewertungsproblem|Bewertung(?:en)?|Neubewertung","Bewertung","Um Vermögen zu besteuern, muss man seinen Wert kennen. Für Immobilien, Unternehmen oder Kunst gibt es nicht jedes Jahr einen Marktpreis, also muss geschätzt werden. Das ist aufwendig und streitanfällig."],
+["Gleichheitsgrundsatz|Gleichheitssatz|Art\\. 3","Gleichheitsgrundsatz (Art. 3 GG)","Vergleichbares muss gleich behandelt werden. Bei Steuern heißt das zum Beispiel: Immobilien und Wertpapiere dürfen bei der Bewertung nicht ungleich behandelt werden."],
+["Eigentumsschutz|Eigentumsgarantie|Art\\. 14","Eigentumsgarantie (Art. 14 GG)","Eigentum ist geschützt, verpflichtet aber auch. Steuern sind erlaubt, dürfen das Eigentum aber nicht faktisch aushöhlen."],
+["Bundesverfassungsgerichts?","Bundesverfassungsgericht","Höchstes deutsches Gericht in Verfassungsfragen (Karlsruhe). Es prüft, ob Gesetze mit dem Grundgesetz vereinbar sind."],
+["[Ee]rdrosselnd(?:e|en)?","erdrosselnd","Eine Steuer ist so hoch, dass sie die Steuerquelle selbst zerstört. Das wäre verfassungsrechtlich problematisch."],
+["Eigenkapital(?:basis)?","Eigenkapital","Der Teil der Unternehmensfinanzierung, der den Eigentümern gehört (im Gegensatz zu Krediten). Es ist ein Puffer in Krisen und Grundlage für Investitionen."],
+["Liquidität","Liquidität","Verfügbares Geld oder schnell in Geld umwandelbare Mittel. Ein Unternehmen kann sehr viel wert sein und trotzdem wenig Liquidität haben."],
+["Vermögenssubstanz|Substanzsteuern?|Substanzeingriff|Substanz","Substanz / Substanzsteuer","Besteuert wird der Bestand des Vermögens, nicht der Ertrag. Reicht der Ertrag nicht für die Steuer, muss Vermögen verkauft werden, und die Substanz schrumpft."],
+["Rendite(?:n|erwartung)?","Rendite","Jährlicher Ertrag einer Geldanlage in Prozent des eingesetzten Vermögens. Liegt der Steuersatz über der Rendite, wird die Steuer aus dem Vermögen selbst bezahlt."],
+["Steuertarif|Tarif|Staffel","Tarif / Staffel","Legt fest, welcher Steuersatz bei welcher Höhe gilt. Ein progressiver Tarif heißt: Je mehr Vermögen, desto höher der Satz."],
+["Bemessungsgrundlage","Bemessungsgrundlage","Der Betrag, auf den der Steuersatz angewendet wird. Bei der Vermögensteuer ist es das Vermögen oberhalb des Freibetrags."],
+["Gini(?:-Wert)?","Gini-Wert","Maß für Ungleichheit von 0 (alle besitzen gleich viel) bis 1 (eine Person besitzt alles). Je höher, desto ungleicher die Verteilung."],
+["Rentenanwartschaften","Rentenanwartschaften","Ansprüche auf künftige gesetzliche Rente. Sie fehlen meist in Vermögensstatistiken, sind für viele Haushalte aber ein wichtiger Wert."],
+["Nettovermögen","Nettovermögen","Vermögen nach Abzug der Schulden."],
+["Kommunen|[Kk]ommunal(?:e|en|er|es)?","Kommunen","Städte, Gemeinden und Landkreise. Sie sind vor Ort für Schulen, Straßen, Kitas und vieles mehr zuständig."],
+["Finanzausschuss","Finanzausschuss","Ausschuss des Bundestags, der Vorlagen zu Steuern und Finanzen vorberät. Seine Beschlussempfehlung geht an das Plenum."],
+["Beschlussempfehlung","Beschlussempfehlung","Vorschlag eines Bundestagsausschusses an das Plenum, wie über eine Vorlage abgestimmt werden soll (annehmen oder ablehnen)."],
+["Drucksache","Drucksache","Offiziell nummeriertes Bundestagsdokument. Die Zahl 21/8481 bedeutet: 21. Wahlperiode, Nummer 8481."],
+["Anträge?","Antrag (im Bundestag)","Eine Fraktion fordert darin zum Beispiel die Regierung zu etwas auf oder will etwas prüfen lassen. Ein Antrag ist noch kein Gesetz."],
+["Zucman(?:-Modell)?","Zucman-Modell","Gabriel Zucman, ein französischer Ökonom, schlägt eine Mindeststeuer von 2 % auf sehr große Vermögen vor (ab 100 Mio. €). Sie soll nur wenige Hyperreiche treffen."],
+["Modellrechnung","Modellrechnung","Eine Berechnung auf Grundlage von Annahmen. Das Ergebnis ist nur so verlässlich wie diese Annahmen."],
+["Teilenteignung","Teilenteignung","Politische Wertung der Union: Wer Steuern in Firmenanteilen zahlt, gibt einen Teil seines Eigentums ab. Rechtlich ist Enteignung etwas anderes (Art. 14 Abs. 3 GG)."],
+["Anrechnung","Anrechnung","Bereits gezahlte Steuer (hier Einkommensteuer) wird von der neuen Steuer abgezogen, damit nicht doppelt belastet wird."],
+["Rezession|Konjunktur","Konjunktur / Rezession","Konjunktur: das Auf und Ab der Wirtschaftsleistung. Rezession: Die Wirtschaftsleistung schrumpft über längere Zeit."],
+["Anleihemärkte","Anleihemärkte","Märkte, auf denen Schuldverschreibungen gehandelt werden. Auch Staaten leihen sich dort Geld."],
+["Machtkonzentration","Machtkonzentration","Wenige Personen haben durch großes Vermögen besonders viel Einfluss auf Politik, Medien oder Wirtschaft."],
+["Hyperreiche|Extremreiche","Hyperreiche","Sehr kleine Gruppe mit Vermögen in Hundert-Millionen- oder Milliardenhöhe. Eine feste Definition gibt es nicht."],
+["Populismus","Populismus","Politikstil, der „das Volk“ gegen „die Eliten“ stellt und komplexe Probleme stark vereinfacht."],
+["BIP","Bruttoinlandsprodukt (BIP)","Wert aller Waren und Dienstleistungen, die in einem Jahr in einem Land hergestellt werden. Es misst die Wirtschaftsleistung."],
+["Mrd\\.","Mrd.","Milliarde = 1.000 Millionen."],
+["Billion(?:en)?","Billion","1 Billion = 1.000 Milliarden (deutsche Zählweise)."],
+["DIW","DIW","Deutsches Institut für Wirtschaftsforschung (Berlin). Forschungsinstitut, das die Studie für die Linke berechnet hat. Der tagesschau-Artikel ordnet es als arbeitnehmernah ein."],
+["IW","IW","Institut der deutschen Wirtschaft (Köln). Wirtschaftsforschungsinstitut, das als arbeitgebernah eingeordnet wird."],
+["FÖS","FÖS","Forschungs- und Beratungsinstitut für ökologisch-soziale Steuer- und Finanzpolitik."],
+["ifo(?:-Studie)?","ifo-Institut","Wirtschaftsforschungsinstitut in München."],
+["Initiative Neue Soziale Marktwirtschaft|INSM","INSM","Initiative Neue Soziale Marktwirtschaft. Sie wird von Arbeitgeberverbänden finanziert und wirbt für wirtschaftsliberale Politik."],
+["BDA","BDA","Bundesvereinigung der Deutschen Arbeitgeberverbände, die Interessenvertretung der Arbeitgeber."],
+["Bund der Steuerzahler","Bund der Steuerzahler","Verein, der sich für niedrigere Steuern und sparsames Haushalten des Staates einsetzt."],
+["Einkommensteuer","Einkommensteuer","Steuer auf Einkünfte (Lohn, Gewinne, Kapitalerträge). Der Steuersatz steigt mit dem Einkommen."],
+["Kapitalerträgen?","Kapitalerträge","Einnahmen aus Geldvermögen: Zinsen, Dividenden und Kursgewinne."],
+["Kapitalertragsteuer","Kapitalertragsteuer","Steuer auf Kapitalerträge. Sie wird in Deutschland meist direkt bei der Bank abgeführt."],
+["Erhebungskosten|Verwaltungsaufwand|Verwaltungskosten","Erhebungskosten","Kosten, die Behörden und Betroffenen entstehen, damit die Steuer berechnet, geprüft und eingezogen werden kann."],
+["Minderaufkommen|Mindereinnahmen","Mindereinnahmen","Der Staat nimmt insgesamt weniger ein, zum Beispiel weil andere Steuern sinken, wenn Vermögende ausweichen."],
+["per Saldo","per Saldo","Unter dem Strich: Einnahmen und Verluste an anderer Stelle werden gegeneinander verrechnet."],
+["Aufkommens?","Aufkommen","Gesamteinnahmen aus einer Steuer in einem Jahr."],
+["Steuerpflichtige(?:n)?","Steuerpflichtige","Personen, die die Steuer zahlen müssen."],
+["Worst Case","Worst Case","Der ungünstigste angenommene Fall in einer Berechnung."],
+["Privilegierung","Privilegierung","Bevorzugung, zum Beispiel Ausnahmen oder Entlastungen für Betriebsvermögen."],
+["globale Mindeststeuer","Globale Mindeststeuer","Vereinbarung vieler Staaten (OECD), dass große Konzerne weltweit mindestens 15 % Steuern auf Gewinne zahlen. Sie gilt als Vorbild für internationale Abstimmung."],
+["verschont(?:e|en)?|Verschonung","Verschonung","Bestimmte Vermögen (z. B. Betriebsvermögen) werden ganz oder teilweise von der Steuer ausgenommen."],
+["Standortattraktivität|Standort","Standort","Wie attraktiv ein Land für Unternehmen und Investitionen ist (Steuern, Fachkräfte, Infrastruktur)."],
+["Vermögensbildungspolitik","Vermögensbildungspolitik","Maßnahmen, die Menschen mit wenig Vermögen beim Sparen und Vermögensaufbau unterstützen."],
+["Haushaltslücke|Haushaltslage","Haushaltslücke","Unterschied zwischen geplanten Ausgaben und erwarteten Einnahmen im Staatshaushalt."],
+["Koalition","Koalition","Bündnis von Parteien, die gemeinsam regieren (im Bund: Union und SPD)."],
+["Oppositionspartei","Oppositionspartei","Partei, die nicht an der Regierung beteiligt ist und sie kontrolliert."],
+["Unionsfraktionschef|Fraktionschefin|Fraktionschef|Fraktionen?","Fraktion","Zusammenschluss der Abgeordneten einer Partei im Bundestag. Die Fraktionschefin oder der Fraktionschef führt sie an."],
+["Rechtsgutachten|Gutachten","Gutachten","Fachliche Stellungnahme, oft im Auftrag einer Organisation. Wer sie bestellt, gehört zur Einordnung."],
+["Gastkommentare?|Kommentare?|Kolumne","Kommentar / Kolumne","Meinungsbeitrag, keine Nachricht. Er enthält Wertungen der Autorin oder des Autors und taugt nur eingeschränkt als Faktenbeleg."],
+["Steuervollzug","Steuervollzug","Die tatsächliche Durchsetzung und Einziehung einer Steuer durch die Behörden."]
+];
+const GRE=new RegExp("(^|[^A-Za-zÄÖÜäöüß0-9])(?:"+GL.map(g=>"("+g[0]+")").join("|")+")(?![A-Za-zÄÖÜäöüß])","g");
+function annotate(t,seen){seen=seen||new Set();return t.replace(GRE,function(){const a=arguments;let i=-1;for(let j=2;j<=GL.length+1;j++){if(a[j]!==undefined){i=j-2;break}}
+if(i<0||seen.has(i))return a[0];seen.add(i);return a[1]+'<span class="gl" tabindex="0" data-g="'+i+'">'+a[i+2]+'</span>'})}
+const tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);let pin=null;
+function hideTip(){tip.style.display="none"}
+function showTip(e){const g=GL[+e.dataset.g];tip.innerHTML="<b>"+g[1]+"</b>"+g[2];tip.style.display="block";const r=e.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;const x=Math.max(8,Math.min(innerWidth-w-8,r.left));let y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);tip.style.left=x+"px";tip.style.top=y+"px"}
+const glOf=ev=>ev.target&&ev.target.closest?ev.target.closest(".gl"):null;
+document.addEventListener("mouseover",ev=>{const g=glOf(ev);if(g)showTip(g)});
+document.addEventListener("mouseout",ev=>{const g=glOf(ev);if(g&&!pin)hideTip()});
+document.addEventListener("focusin",ev=>{const g=glOf(ev);if(g)showTip(g)});
+document.addEventListener("focusout",ev=>{if(glOf(ev)&&!pin)hideTip()});
+document.addEventListener("click",ev=>{const g=glOf(ev);if(g){if(pin===g){pin=null;hideTip()}else{pin=g;showTip(g)}}else{pin=null;hideTip()}});
+window.addEventListener("scroll",()=>{pin=null;hideTip()},{passive:true});
+let S;try{S=JSON.parse(localStorage.getItem("vst_state")||"{}")}catch(e){S={}}
+S.notes=S.notes||{A:[],B:[],C:[],D:[]};S.check=S.check||{};S.dark=!!S.dark;S.step=+S.step||0;S.seen=S.seen||{};
+function save(){try{localStorage.setItem("vst_state",JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+const STEPS=[{k:"start",n:"Start"},{k:"room",r:"A",n:"A · Befürworter"},{k:"room",r:"B",n:"B · Kritiker"},{k:"room",r:"C",n:"C · Wissenschaft"},{k:"room",r:"D",n:"D · Dazwischen"},{k:"quiz",n:"Verständnis-Check"}];
+if(S.step<0||S.step>=STEPS.length)S.step=0;
+function go(i){S.step=Math.max(0,Math.min(STEPS.length-1,i));save();render()}
+function renderTabs(){const t=$("#tabs");t.innerHTML="";STEPS.forEach((s,i)=>{const b=el("button",(S.step===i?"on":S.seen[i]?"seen":""),s.n);b.onclick=()=>go(i);t.appendChild(b)})}
+function navEl(){const n=el("div","nav");
+if(S.step>0){const b=el("button","","← Zur Übersicht");b.onclick=()=>go(0);n.appendChild(b)}
+if(S.step>0&&S.step<STEPS.length-1){const b=el("button","primary","Zum Verständnis-Check →");b.onclick=()=>go(STEPS.length-1);n.appendChild(b)}
+return n}
+function render(){pin=null;hideTip();S.seen[S.step]=1;save();renderTabs();document.body.classList.toggle("dark",S.dark);const v=$("#view");v.innerHTML="";window.scrollTo(0,0);const s=STEPS[S.step];
+({start:rStart,room:x=>rRoom(x,s.r),quiz:rQuiz})[s.k](v);v.appendChild(navEl())}
+function rStart(v){
+v.appendChild(el("div","card",`<h2>Soll die Vermögensteuer in Deutschland wieder eingeführt werden?</h2>
+<p>Leitfrage der Lerneinheit. Du arbeitest mit Quellen aus dem Jahr 2026: Nachrichten, Kommentaren, Bundestagsdokumenten und Studien. Am Ende kannst du die Argumente beider Seiten belegen, Zahlen einordnen und Quellen kritisch bewerten.</p>
+<p><b>Wichtig:</b> Eine Quelle ist nicht schon deshalb richtig, weil sie eine Zahl nennt. Achte immer auf <b>Wer sagt das? Mit welchem Interesse? Mit welchen Annahmen? Aus welchem Jahr?</b></p>
+<div class="hint"><b>Fachwörter:</b> Gepunktet unterstrichene Wörter erklären sich, wenn du mit der Maus darüberfährst (am Tablet oder Handy: antippen). Probier es aus: ${annotate("Die Vermögensteuer ist eine Substanzsteuer mit einem Freibetrag.")}</div>`));
+v.appendChild(el("h3","","Wähle einen Raum (Reihenfolge beliebig)"));
+const g=el("div","grid");Object.entries(ROOMS).forEach(([k,r],i)=>{const d=el("button","door",`<b>${r.name}</b>${r.who}<br><small>${MAT[k].length} Materialien${S.seen[i+1]?" · besucht ✓":""}</small>`);d.style.setProperty("--c",r.c);d.onclick=()=>go(i+1);g.appendChild(d)});
+const dq=el("button","door","<b>Verständnis-Check</b>9 Fragen und Fachwörter<br><small>"+(S.seen[5]?"besucht ✓":"Am besten nach den Räumen")+"</small>");dq.style.setProperty("--c","var(--acc)");dq.onclick=()=>go(STEPS.length-1);g.appendChild(dq);v.appendChild(g);
+v.appendChild(el("div","card",`<h3>Die Quellen im Überblick</h3><p class="mut">Journalistische Berichte: tagesschau.de, Stuttgarter Zeitung/dpa, Heidelberg24, t-online, Euronews · Kommentare: der Freitag, Das Parlament · Amtlich: Bundestag-Drucksache 21/8481 · Forschung: DIW, Wirtschaftsdienst</p>`))}
+function rRoom(v,k){
+const R=ROOMS[k];
+v.appendChild(el("div","card",`<h2 style="color:${R.c}">${R.name}</h2><p>${annotate(R.intro)}</p><div class="hint"><b>So gehst du vor:</b> 1. Lies die ${MAT[k].length} Materialien und bearbeite die Aufträge. 2. Notiere Argumente mit Beleg und Quelle auf deinem Papier-Arbeitsblatt. 3. Hake unten die Kernpunkte ab, die du gefunden hast.</div>`));
+const list=el("div");MAT[k].forEach(m=>{const d=matEl(m,R);d.open=true;list.appendChild(d)});v.appendChild(list);
+v.appendChild(checkEl(k,R));
+}
+function matEl(m,R){
+const d=document.createElement("details");d.className="m";d.dataset.id=m.id;d.style.setProperty("--c",R.c);
+const s=el("summary","",`<span><span class="tag">${m.id}</span><span class="tag">${m.type}</span><br>${m.title}</span>`);d.appendChild(s);
+const b=el("div","body");
+const seen=new Set();const A=t=>annotate(t,seen);
+b.innerHTML=`<div class="src">${m.src} · <a href="${m.url}" target="_blank" rel="noopener">Quelle öffnen</a></div><p>${A(m.text)}</p><div class="facts"><b>Zahlen und Fakten</b><ul>${m.facts.map(f=>`<li>${A(f)}</li>`).join("")}</ul></div>`;
+m.tasks.forEach((t,i)=>{b.appendChild(el("div","task",`<b>Auftrag ${i+1}:</b> ${A(t)}`))});
+const rb=el("button","","Wer steckt dahinter? Quellenkritik anzeigen");const rv=el("div","reveal",A(m.interest));rb.onclick=()=>rv.classList.toggle("on");b.appendChild(rb);b.appendChild(rv);
+d.appendChild(b);return d}
+function notesEl(k,R){
+const c=el("div","card");c.innerHTML=`<h3>Mein Arbeitsblatt – ${R.name}</h3><p class="mut"><small>Trage Argumente mit Beleg und Quelle ein (z. B. „A1“). Die Einträge erscheinen im Gesamtbild.</small></p>`;
+const t=document.createElement("table");t.className="notes";t.innerHTML="<tr><th style='width:110px'>Art</th><th>Argument</th><th>Beleg (Zahl, Fakt) und Quelle</th></tr>";
+S.notes[k]=S.notes[k]||[];while(S.notes[k].length<4)S.notes[k].push({t:"pro",a:"",b:""});
+function row(n){const tr=document.createElement("tr");const td1=document.createElement("td");const sel=document.createElement("select");["pro","kontra","Frage/offen"].forEach(o=>{const op=document.createElement("option");op.textContent=o;op.value=o;if(n.t===o)op.selected=true;sel.appendChild(op)});sel.onchange=()=>{n.t=sel.value;save()};td1.appendChild(sel);
+const td2=document.createElement("td");const a=document.createElement("textarea");a.value=n.a;a.oninput=()=>{n.a=a.value;save()};td2.appendChild(a);
+const td3=document.createElement("td");const b=document.createElement("textarea");b.value=n.b;b.oninput=()=>{n.b=b.value;save()};td3.appendChild(b);tr.append(td1,td2,td3);return tr}
+S.notes[k].forEach(n=>t.appendChild(row(n)));c.appendChild(t);
+const add=el("button","","+ Zeile");add.style.marginTop="8px";add.onclick=()=>{const n={t:"pro",a:"",b:""};S.notes[k].push(n);t.appendChild(row(n));save()};c.appendChild(add);return c}
+function checkEl(k,R){
+const c=el("div","card tick");c.innerHTML=`<h3>Selbstprüfung: Habe ich das gefunden?</h3><p class="mut"><small>Hake ab, was du in deinem Arbeitsblatt oder im Material gefunden und erklärt hast. Erst danach vergleichen.</small></p>`;
+S.check[k]=S.check[k]||{};
+const bar=el("div","bar","<i></i>");const txt=el("div","mut");
+function upd(){const n=CHECK[k].length;const d=CHECK[k].filter((_,i)=>S.check[k][i]).length;bar.firstChild.style.width=(100*d/n)+"%";txt.textContent=d+" von "+n+" Kernpunkten"}
+CHECK[k].forEach((t,i)=>{const l=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!S.check[k][i];cb.onchange=()=>{S.check[k][i]=cb.checked;save();upd()};l.appendChild(cb);l.appendChild(document.createTextNode(" "+t));c.appendChild(l)});
+c.appendChild(bar);c.appendChild(txt);upd();return c}
+function rQuiz(v){
+v.appendChild(el("div","card","<h2>Teil 1: Verständnis-Check</h2><p>Wähle die richtige Antwort. Nach dem Prüfen siehst du, in welchem Material die Antwort steht. Danach folgt eine Fachwort-Zuordnung.</p>"));
+let score=0;const res=el("div","card");res.style.display="none";
+QUIZ.forEach((q,qi)=>{const box=el("div","card q");box.appendChild(el("b","",(qi+1)+". "+annotate(q.q)));const labels=[];
+q.o.forEach((o,oi)=>{const l=document.createElement("label");const r=document.createElement("input");r.type="radio";r.name="q"+qi;r.value=oi;l.appendChild(r);l.appendChild(document.createTextNode(" "+o));box.appendChild(l);labels.push(l)});
+const b=el("button","","Prüfen");const fb=el("div","fb");b.onclick=()=>{const sel=box.querySelector("input:checked");if(!sel)return;const v2=+sel.value;labels.forEach((l,i)=>{l.classList.remove("right","wrong");if(i===q.a)l.classList.add("right");else if(i===v2)l.classList.add("wrong")});const ok=v2===q.a;fb.innerHTML=(ok?"<span class='ok'>Richtig.</span> ":"<span class='bad'>Nicht ganz.</span> ")+q.s;if(!box.dataset.done){box.dataset.done=1;if(ok)score++;const done=document.querySelectorAll(".q[data-done]").length;if(done===QUIZ.length){res.style.display="block";res.innerHTML="<b>Ergebnis: "+score+" von "+QUIZ.length+" richtig.</b> Lies die Hinweise bei den falschen Antworten noch einmal in den Materialien nach."}}};
+box.appendChild(b);box.appendChild(fb);v.appendChild(box)});v.appendChild(res);rWords(v)}
+function rFit(v){
+v.appendChild(el("div","card","<h2>Passt das zu uns?</h2><p>Wem würdest du die Aussage zuordnen? Wähle den Raum, dessen Position sie am besten wiedergibt. <span class='mut'>(Manche Aussagen kommen in mehreren Räumen vor; entscheide nach dem Hauptakteur.)</span></p>"));
+FIT.forEach((f,i)=>{const c=el("div","card");c.appendChild(el("p","",(i+1)+". "+annotate(f.t)));const s=el("div","stm");const fb=el("div","fb");
+["A","B","C","D"].forEach(k=>{const b=el("button","",k);b.title=ROOMS[k].name;b.onclick=()=>{const ok=k===f.a;fb.innerHTML=(ok?"<span class='ok'>Passt.</span> ":"<span class='bad'>Eher nicht.</span> Richtig wäre Raum "+f.a+". ")+"Quelle: "+f.s};s.appendChild(b)});c.appendChild(s);c.appendChild(fb);v.appendChild(c)})}
+function rWords(v){
+v.appendChild(el("div","card","<h2>Teil 2: Fachwörter</h2><p>Ordne jeder Erklärung den passenden Begriff zu.</p>"));
+const terms=Object.keys(TERMS);const items=terms.slice().sort(()=>Math.random()-.5);
+const c=el("div","card");let sels=[];
+items.forEach(t=>{const row=el("div","q");row.appendChild(el("p","",TERMS[t]));const s=document.createElement("select");const o0=document.createElement("option");o0.value="";o0.textContent="– Begriff wählen –";s.appendChild(o0);terms.slice().sort().forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;s.appendChild(o)});row.appendChild(s);const fb=el("span","fb");row.appendChild(fb);sels.push([s,t,fb]);c.appendChild(row)});
+const b=el("button","primary","Prüfen");const out=el("div","fb");b.onclick=()=>{let n=0;sels.forEach(([s,t,fb])=>{if(s.value===t){n++;fb.innerHTML=" <span class='ok'>richtig</span>"}else fb.innerHTML=" <span class='bad'>noch einmal</span>"});out.innerHTML="<b>"+n+" von "+terms.length+" richtig.</b>"};
+c.appendChild(b);c.appendChild(out);v.appendChild(c)}
+function rOverview(v){
+v.appendChild(el("div","card","<h2>Gesamtbild</h2><p>Hier siehst du deine Einträge aus allen Räumen und kannst Pro und Kontra gegenüberstellen. Entscheide am Ende: <b>Soll die Vermögensteuer wieder eingeführt werden?</b> Begründe mit mindestens zwei Belegen aus verschiedenen Quellen und gehe auf ein Gegenargument ein.</p>"));
+const cols=el("div","cols");const pro=el("div","card","<h3>Dafür</h3>"),con=el("div","card","<h3>Dagegen</h3>");
+Object.keys(ROOMS).forEach(k=>(S.notes[k]||[]).forEach(n=>{if(!n.a&&!n.b)return;const d=el("div","q");const b=document.createElement("b");b.textContent=k+": "+n.a;d.appendChild(b);const p=document.createElement("div");p.className="mut";p.textContent=n.b;d.appendChild(p);if(n.t==="pro")pro.appendChild(d);else if(n.t==="kontra")con.appendChild(d)}));
+if(pro.children.length===1)pro.appendChild(el("p","mut","Noch keine Einträge als „pro“."));if(con.children.length===1)con.appendChild(el("p","mut","Noch keine Einträge als „kontra“."));
+cols.appendChild(pro);cols.appendChild(con);v.appendChild(cols);
+const tot=Object.keys(CHECK).reduce((a,k)=>a+CHECK[k].length,0),got=Object.keys(CHECK).reduce((a,k)=>a+CHECK[k].filter((_,i)=>(S.check[k]||{})[i]).length,0);
+v.appendChild(el("div","card",`<h3>Kernpunkte gefunden</h3><div class="bar"><i style="width:${100*got/tot}%"></i></div><p>${got} von ${tot}</p>`));
+const f=el("div","card");f.innerHTML="<h3>Dein Urteil</h3><p class='mut'><small>Schreibe 4–6 Sätze. Hilfen: „Meiner Ansicht nach sollte … weil …“ · „Für … spricht, dass … (Quelle)“ · „Dagegen wird eingewendet, … Das überzeugt (nicht), weil …“ · „Für mich wiegt … schwerer als …, weil …“</small></p>";
+const ta=document.createElement("textarea");ta.style.cssText="width:100%;min-height:160px;border:1px solid var(--line);border-radius:10px;padding:10px;background:transparent";ta.value=S.verdict||"";ta.oninput=()=>{S.verdict=ta.value;save()};f.appendChild(ta);v.appendChild(f);
+const src=el("div","card");src.innerHTML="<h3>Quellenverzeichnis</h3>";const ul=document.createElement("ul");const seen={};Object.values(MAT).flat().forEach(m=>{if(seen[m.url+m.src])return;seen[m.url+m.src]=1;const li=document.createElement("li");li.innerHTML=m.id+": "+m.src+" – <a href='"+m.url+"' target='_blank' rel='noopener'>Link</a>";ul.appendChild(li)});src.appendChild(ul);src.appendChild(el("p","mut","<small>Stand der Recherche: 09.12.2026. Texte sind eigene Zusammenfassungen der Quellen. Ein Gesetzgebungsverfahren zur Wiedereinführung der Vermögensteuer gab es nach den gefundenen Quellen nicht; der Antrag der Linken wurde im Finanzausschuss zur Ablehnung empfohlen (Drs. 21/8481).</small>"));v.appendChild(src)}
+$("#bDark").onclick=()=>{S.dark=!S.dark;save();document.body.classList.toggle("dark",S.dark)};
+$("#bReset").onclick=()=>{if(confirm("Alle Eingaben auf diesem Gerät löschen?")){S={notes:{A:[],B:[],C:[],D:[]},check:{},dark:S.dark,step:0,seen:{}};save();render()}};
+const dlg=$("#intro");$("#introGo").onclick=()=>{dlg.close();try{sessionStorage.setItem("vst_intro","1")}catch(e){}};
+render();
+let seenIntro=false;try{seenIntro=sessionStorage.getItem("vst_intro")==="1"}catch(e){}
+const PW=7187861177833332;
+const hh=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+function unlock(){document.body.classList.remove("locked");try{sessionStorage.setItem("vst_auth","1")}catch(e){}if(!seenIntro&&dlg.showModal)dlg.showModal()}
+function tryPw(){if(hh($("#gpw").value.trim())===PW){unlock()}else{$("#gerr").textContent="Das Kennwort stimmt nicht.";$("#gpw").select()}}
+$("#gbtn").onclick=tryPw;$("#gpw").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();tryPw()}};
+let authed=false;try{authed=sessionStorage.getItem("vst_auth")==="1"}catch(e){}
+if(authed)unlock();else $("#gpw").focus();
+</script>
+</body>
+</html>
