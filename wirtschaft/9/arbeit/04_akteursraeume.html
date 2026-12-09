@@ -307,6 +307,31 @@
   .chip.locked{cursor:default;border-color:var(--ok);background:transparent;width:100%;padding:6px 8px}
   .drag{position:fixed;z-index:999;pointer-events:none;transform:rotate(-2deg) scale(1.03);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 
+
+  /* Glücksrad */
+  .draw{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+  .wheel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}
+  .wt{position:relative;border:3px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;background:var(--box);transition:background .12s,transform .12s,border-color .12s}
+  .wt .wi{display:block;font-size:30px;line-height:1.1}
+  .wt .wn{display:block;font-weight:700;font-size:16px;margin-top:4px}
+  .wt .wf{display:none;font-size:13px;font-weight:700;margin-top:4px}
+  .wt[data-i="0"]{--wc:#ff5c5c}.wt[data-i="1"]{--wc:#ffc83d}.wt[data-i="2"]{--wc:#36d07f}.wt[data-i="3"]{--wc:#4fb3ff}
+  .wt.lit{background:var(--wc);border-color:var(--wc);color:#111;transform:scale(1.06);box-shadow:0 0 22px var(--wc)}
+  .wt.win{background:var(--wc);border-color:var(--ink);color:#111;box-shadow:0 0 16px var(--wc)}
+  .wt.win .wf{display:block}
+  .wt.win:after{content:"★";position:absolute;top:4px;right:8px;font-size:18px}
+  .wt.lose{opacity:.4}
+  .wt.pop{animation:pop .5s}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .drawbtn{max-width:360px;display:block;margin:0 auto}
+  details.mat .star,details.mat .xtra{display:none;font-size:13px;font-weight:700;border-radius:20px;padding:2px 10px;margin-left:auto;white-space:nowrap}
+  details.mat.mine .star{display:inline-block;border:2px solid var(--ink)}
+  details.mat.extra .xtra{display:inline-block;border:2px dashed var(--muted);color:var(--muted)}
+  details.mat.mine > summary .chev,details.mat.extra > summary .chev{margin-left:8px}
+  details.mat.lockd{opacity:.45}
+  details.mat.lockd > summary .chev .o:before{content:"🔒 "}
+  details.mat.nudge{animation:shake .4s}
+  @media (max-width:820px){.wheel{grid-template-columns:1fr 1fr}}
   /* Sperren + Teaser */
   .locked-card{display:none}
   .teaser{border:2px dashed var(--line);opacity:.8;box-shadow:none;background:transparent;font-size:17px}
@@ -546,7 +571,7 @@
       <ul><li>dein <b>iPad</b></li><li>das <b>Arbeitsblatt</b> eurer Gruppe</li><li>einen <b>Stift</b></li><li>den <b>Raum-Code</b> eurer Gruppe (bekommt ihr von der Lehrkraft)</li></ul></div>
     <div class="gsec"><h3>3. Was erwartet dich?</h3>
       <ol><li>Du betrittst den <b>Raum deines Akteurs</b> und liest einen kurzen <b>Einführungstext</b>.</li>
-      <li>Du öffnest die <b>Materialien</b> (Zitate, Erklärungen, Zahlen) und arbeitest die Argumente deines Akteurs auf dem <b>Arbeitsblatt</b> heraus.</li>
+      <li>Ein <b>Glücksrad</b> lost dir <b>zwei Materialbereiche</b> aus. Daraus arbeitest du Argumente und Belege deines Akteurs heraus und notierst sie auf dem <b>Arbeitsblatt</b>.</li>
       <li>Du überprüfst dein Verständnis im <b>Verständnis-Check</b> und in der Übung <b>„Passt das zu uns?“</b>.</li>
       <li>Zum Schluss löst du eine <b>Fachwort-Übung</b>.</li></ol>
       <p>⏱ Zeit: höchstens 30 Minuten.</p></div>
@@ -1085,10 +1110,52 @@ $("roomCancel").addEventListener("click",()=>{$("gateRoom").hidden=true;});
 /* =====================================================================
    RAUM
    ===================================================================== */
+/* ---------- Zusatzfragen je Materialbereich + Zuordnung Frage/Aussage → Bereich (-1 = Einführungstext) ---------- */
+ROOMS.gew.mc.push(
+ {q:"Warum wollen die Gewerkschaften die 4-Tage-Woche nur mit vollem Lohnausgleich?", o:[
+  ["Weil sich sonst nur Menschen mit hohem Einkommen weniger Arbeit leisten könnten.",1,"Richtig. Lohneinbußen von 20 % sind für die meisten „schlicht unmöglich“."],
+  ["Weil die Unternehmen dann mehr Gewinn machen.",0,"Nein. Schau im Bereich „Lohn“ nach."],
+  ["Weil der Staat den Lohn bezahlt.",0,"Nein. Schau im Bereich „Lohn“ nach."]]},
+ {q:"Was wäre laut Jörg Hofmann, wenn 10 % der Frauen in Teilzeit auf die Vier-Tage-Vollzeit wechseln?", o:[
+  ["Es würde insgesamt mehr gearbeitet als durch 400.000 Fachkräfte aus dem Ausland pro Jahr.",1,"Richtig. Das Arbeitsvolumen würde stärker steigen."],
+  ["Es gäbe weniger Arbeitsplätze.",0,"Nein. Schau im Bereich „Frauen und junge Menschen“ nach."],
+  ["Die Löhne würden sinken.",0,"Nein. Schau im Bereich „Frauen und junge Menschen“ nach."]]});
+ROOMS.ag.mc.push(
+ {q:"Warum kann liegen gebliebene Arbeit laut den Arbeitgeberverbänden nicht einfach von anderen übernommen werden?", o:[
+  ["Weil es schon heute zu wenige Fachkräfte gibt.",1,"Richtig. Schon heute gibt es 2 Millionen offene Stellen."],
+  ["Weil Beschäftigte keine Überstunden machen dürfen.",0,"Nein. Schau im Bereich „Personal“ nach."],
+  ["Weil Maschinen die Arbeit übernehmen.",0,"Nein. Schau im Bereich „Personal“ nach."]]},
+ {q:"Was sagt der Arbeitgeberverband der Chemie-Industrie über eine 4-Tage-Woche mit 40 Stunden?", o:[
+  ["Sie ist schon heute gesetzlich möglich.",1,"Richtig. Dafür braucht man keine neue Regel für alle."],
+  ["Sie ist verboten.",0,"Nein. Schau im Bereich „Flexibilität“ nach."],
+  ["Sie soll für alle Pflicht werden.",0,"Nein. Die Arbeitgeber wollen „kein Flächenmodell“."]]});
+ROOMS.cdu.mc.push(
+ {q:"Worauf beruhen laut Carsten Linnemann unser Wohlstand und unsere Rente?", o:[
+  ["darauf, dass wir produktiv sind",1,"Richtig. Deshalb will die CDU nicht weniger arbeiten."],
+  ["darauf, dass wir weniger arbeiten",0,"Nein. Schau im Bereich „Wohlstand“ nach."],
+  ["auf hohen Steuern",0,"Nein. Schau im Bereich „Wohlstand“ nach."]]},
+ {q:"Was würde laut Hermann Gröhe der Wettbewerbsfähigkeit einen „Bärendienst“ erweisen?", o:[
+  ["bei Fachkräftemangel die Arbeitszeit zu verkürzen und die Arbeit zu verteuern",1,"Richtig. Das würde den Unternehmen schaden."],
+  ["mehr Menschen aus dem Ausland einzustellen",0,"Nein. Schau im Bereich „Wettbewerb“ nach."],
+  ["die Arbeitszeit flexibel zu verteilen",0,"Nein. Das will die CDU sogar."]]});
+ROOMS.lin.mc.push(
+ {q:"Warum ist die 4-Tage-Woche laut Sefika Minte gerechter für Frauen?", o:[
+  ["Weniger Frauen müssten in Teilzeit arbeiten. Das hilft ihrem Beruf und ihrer Rente.",1,"Richtig. Beruf und Familie passen besser zusammen."],
+  ["Frauen bekämen einen höheren Stundenlohn als Männer.",0,"Nein. Schau im Bereich „Familie“ nach."],
+  ["Frauen müssten gar nicht mehr arbeiten.",0,"Nein. Schau im Bereich „Familie“ nach."]]},
+ {q:"Wie viele Vollzeit-Pflegekräfte könnten laut Hans-Böckler-Stiftung zurückkommen?", o:[
+  ["300.000, wenn sich die Arbeitsbedingungen deutlich verbessern",1,"Richtig. Eine 4-Tage-Woche wäre dafür ein Argument."],
+  ["3.000",0,"Nein. Schau im Bereich „Fachkräfte“ nach."],
+  ["2 Millionen",0,"Nein. Schau im Bereich „Fachkräfte“ nach."]]});
+const MC_AREA={gew:[-1,0,1,2,3],ag:[-1,0,2,1,3],cdu:[-1,2,1,0,3],lin:[-1,0,3,1,2]};
+const SORT_AREA={gew:[-1,1,-1,0,-1,3],ag:[-1,-1,-1,1,2,-1],cdu:[-1,-1,-1,3,2,-1],lin:[-1,-1,-1,2,-1,-1]};
+const DRAW_N=2;
+
 let S=null; /* Zustand des aktuellen Raums */
+function rname(k){return k==="lin"?"der Linken":k==="cdu"?"der CDU":"der "+ROOMS[k].name;}
 function enterRoom(k){
   const r=ROOMS[k];
-  S={k, seen:new Set(), mc:new Set(), sort:new Set(), words:false};
+  S={k, seen:new Set(), mc:new Set(), sort:new Set(), words:false, drawn:null};
   document.body.dataset.room=k;
   $("tbTitle").textContent="Raum "+r.letter+" · "+r.name;
   let h='<div class="card scene">'+scene(k)+'<div class="sc-cap"><div><span class="roomsign">'+r.sign+'</span><h1>'+r.h1+'<small>'+r.sub+'</small></h1></div><button class="backbtn" id="backBtn" type="button">← zurück in den Flur</button></div></div>';
@@ -1096,37 +1163,46 @@ function enterRoom(k){
   h+='<div class="card" id="c1"><div class="task-title"><div class="num">1</div><h2>Wer seid ihr?</h2></div>'
     +'<div class="introgrid"><div class="text"><span class="stance">'+r.stance+'</span>'+r.intro.map(p=>'<p>'+p+'</p>').join("")+'</div>'+glHTML(r.gl)+'</div>'
     +'<div class="auftrag"><div class="at"><span class="pen">✎</span> Euer Arbeitsauftrag</div>'
-    +'<p><b>Arbeitet</b> aus den Materialien unten die Position und die Argumente der '+(k==="lin"?"Linken":k==="cdu"?"CDU":r.name)+' zur 4-Tage-Woche <b>heraus</b>. Haltet eure Ergebnisse auf eurem <b>Arbeitsblatt</b> fest.</p>'
-    +'<ol class="aol"><li><b>Aufgabe 1</b> auf dem Arbeitsblatt: Ordnet eure Position auf der Linie ein und stellt sie in ein bis zwei Sätzen dar. Die Infos stehen im Text oben.</li>'
-    +'<li><b>Aufgabe 2</b> auf dem Arbeitsblatt: Öffnet die vier Materialbereiche unten. Notiert aus jedem Bereich ein Argument: Behauptung, Begründung, Beleg und Schlussfolgerung. Kreuzt die passende Kategorie an.</li></ol></div></div>';
-  /* 2 Materialien */
-  h+='<div class="card" id="c2"><div class="task-title"><div class="num">2</div><h2>Materialien</h2><span class="done-badge">✓ alle geöffnet</span></div>'
-    +'<p class="instr">Öffne nacheinander alle vier Bereiche. Tippe auf die <b>Zahlen</b> und <b>Balken</b>, um sie aufzudecken. Halte das Wichtigste auf deinem Arbeitsblatt fest.</p><div class="mats">';
-  r.mats.forEach((m,i)=>{h+='<details class="mat" data-i="'+i+'"><summary><span class="mi">'+m.icon+'</span><span class="mt">'+m.t+'<small>'+m.q+'</small></span><span class="chev"><span class="o">öffnen ▾</span><span class="c">schließen ▴</span></span></summary>'
+    +'<p><b>Arbeitet</b> die Position und die Argumente '+rname(k)+' zur 4-Tage-Woche <b>heraus</b>. Haltet eure Ergebnisse direkt beim Arbeiten auf eurem <b>Arbeitsblatt</b> fest.</p>'
+    +'<ol class="aol"><li>Kreuzt auf dem Arbeitsblatt an, ob ihr <b>für oder gegen</b> die 4-Tage-Woche seid. Die Infos stehen im Text oben.</li>'
+    +'<li>Lost unten mit dem Glücksrad <b>zwei Materialbereiche</b> aus. Notiert aus jedem Bereich ein <b>Argument</b> und einen <b>Beleg</b> (Studie, Zahl, Zitat).</li>'
+    +'<li>Wenn ihr Zeit habt, öffnet die anderen Bereiche und notiert weitere Argumente.</li></ol></div></div>';
+  /* 2 Materialien + Glücksrad */
+  h+='<div class="card" id="c2"><div class="task-title"><div class="num">2</div><h2>Materialien</h2><span class="done-badge">✓ erledigt</span></div>'
+    +'<div class="draw" id="draw"><p class="instr" id="drawTxt">Tippe auf <b>„Material auslosen“</b>. Das Glücksrad wählt <b>zwei Bereiche</b> für dich aus.</p>'
+    +'<div class="wheel">'+r.mats.map((m,i)=>'<div class="wt" data-i="'+i+'"><span class="wi">'+m.icon+'</span><span class="wn">'+m.t+'</span><span class="wf">dein Material</span></div>').join("")+'</div>'
+    +'<button class="gbtn drawbtn" id="drawBtn" type="button">🎲 Material auslosen</button></div>'
+    +'<p class="instr hide" id="matInstr">Öffne deine <b>zwei ausgelosten Bereiche</b> (mit ★). Tippe auf die <b>Zahlen</b> und <b>Balken</b>, um sie aufzudecken. Notiere Argumente und Belege auf deinem Arbeitsblatt.</p><div class="mats">';
+  r.mats.forEach((m,i)=>{h+='<details class="mat lockd" data-i="'+i+'"><summary><span class="mi">'+m.icon+'</span><span class="mt">'+m.t+'<small>'+m.q+'</small></span><span class="star">★ dein Material</span><span class="xtra">Zusatz</span><span class="chev"><span class="o">öffnen ▾</span><span class="c">schließen ▴</span></span></summary>'
     +'<div class="matgrid"><div class="matbody">'+m.items.map(itemHTML).join("")+'</div>'+glHTML(m.gl)+'</div></details>';});
-  h+='</div><div class="counter" id="matCount">Geöffnet: 0 von 4 Bereichen</div></div>';
+  h+='</div><div class="counter" id="matCount"></div></div>';
   /* 3 Verständnis-Check */
   h+='<div class="card locked-card" id="c3"><div class="task-title"><div class="num">3</div><h2>Verständnis-Check</h2><span class="done-badge">✓ erledigt</span></div><p class="instr">Tippe die richtige Antwort an.</p>';
-  r.mc.forEach((m,i)=>{h+='<div class="mc" data-i="'+i+'"><div class="q">'+(i+1)+'. '+m.q+'</div><div class="opts">'+shuffle(m.o).map(o=>'<button type="button" data-ok="'+o[1]+'" data-fb="'+o[2].replace(/"/g,"&quot;")+'">'+o[0]+'</button>').join("")+'</div><div class="fb"></div></div>';});
+  r.mc.forEach((m,i)=>{h+='<div class="mc" data-i="'+i+'" data-a="'+MC_AREA[k][i]+'"><div class="q"><span class="qn"></span>'+m.q+'</div><div class="opts">'+shuffle(m.o).map(o=>'<button type="button" data-ok="'+o[1]+'" data-fb="'+o[2].replace(/"/g,"&quot;")+'">'+o[0]+'</button>').join("")+'</div><div class="fb"></div></div>';});
   h+='</div>';
   /* 4 Passt das zu uns? */
-  h+='<div class="card locked-card" id="c4"><div class="task-title"><div class="num">4</div><h2>Passt das zu uns?</h2><span class="done-badge">✓ erledigt</span></div><p class="instr">Entscheide bei jeder Aussage: Passt sie zur Position '+(k==="lin"?"der Linken":k==="cdu"?"der CDU":"der "+r.name)+' oder nicht?</p>';
-  shuffle(r.sort.map((s,i)=>[s,i])).forEach(([s,i])=>{h+='<div class="srow" data-i="'+i+'" data-ok="'+s[1]+'"><div class="ss">„'+s[0]+'“</div><div class="sb"><button type="button" data-v="1">✓ passt zu uns</button><button type="button" data-v="0">✗ passt nicht zu uns</button></div><div class="fb"></div></div>';});
+  h+='<div class="card locked-card" id="c4"><div class="task-title"><div class="num">4</div><h2>Passt das zu uns?</h2><span class="done-badge">✓ erledigt</span></div><p class="instr">Entscheide bei jeder Aussage: Passt sie zur Position '+rname(k)+' oder nicht?</p>';
+  shuffle(r.sort.map((s,i)=>[s,i])).forEach(([s,i])=>{h+='<div class="srow" data-i="'+i+'" data-a="'+SORT_AREA[k][i]+'" data-ok="'+s[1]+'"><div class="ss">„'+s[0]+'“</div><div class="sb"><button type="button" data-v="1">✓ passt zu uns</button><button type="button" data-v="0">✗ passt nicht zu uns</button></div><div class="fb"></div></div>';});
   h+='</div>';
   /* 5 Wortwissen */
   h+='<div class="card locked-card" id="c5"><div class="task-title"><div class="num">5</div><h2>Wortwissen</h2><span class="done-badge">✓ erledigt</span></div><p class="instr">Ziehe jedes Fachwort zur passenden Erklärung. Du kannst ein Wort auch antippen und dann auf das Feld tippen.</p><div class="match" id="wmatch"></div><div class="pool" id="wpool"></div><div class="fb" id="wfb"></div></div>';
   /* Teaser + Abschluss */
   h+='<div class="card teaser" id="teaser"></div>';
-  h+='<div class="card finish locked-card" id="c6"><div class="task-title"><div class="num">✓</div><h2>Geschafft!</h2></div><p>Du kennst jetzt die Position deines Akteurs. Prüfe, ob auf deinem Arbeitsblatt alle Felder ausgefüllt sind. Leg dann das iPad zur Seite.</p></div>';
+  h+='<div class="card finish locked-card" id="c6"><div class="task-title"><div class="num">✓</div><h2>Geschafft!</h2></div><p>Du kennst jetzt die Position deines Akteurs. Prüfe, ob auf deinem Arbeitsblatt mindestens zwei Argumente mit Belegen stehen. Wenn du noch Zeit hast, öffne die Zusatz-Bereiche und ergänze weitere Argumente.</p></div>';
   const room=$("room");room.innerHTML=h;room.hidden=false;$("lobby").hidden=true;window.scrollTo(0,0);
   bindRoom();
-  if(teacher)unlockAll();
+  let saved=null;try{saved=JSON.parse(localStorage.getItem("ar-draw-"+k));}catch(e){}
+  if(teacher)unlockAll();else if(Array.isArray(saved)&&saved.length===DRAW_N)applyDraw(saved,false);
   update();
 }
 function bindRoom(){
   const r=ROOMS[S.k];
   $("backBtn").addEventListener("click",leaveRoom);
-  document.querySelectorAll("details.mat").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){S.seen.add(+d.dataset.i);d.classList.add("seen");update();}}));
+  $("drawBtn").addEventListener("click",spin);
+  document.querySelectorAll("details.mat").forEach(d=>{
+    d.querySelector("summary").addEventListener("click",e=>{if(d.classList.contains("lockd")){e.preventDefault();d.classList.remove("nudge");void d.offsetWidth;d.classList.add("nudge");}});
+    d.addEventListener("toggle",()=>{if(d.open){S.seen.add(+d.dataset.i);d.classList.add("seen");update();}});
+  });
   document.querySelectorAll("#room .brow").forEach(b=>b.addEventListener("click",()=>{b.classList.add("open");b.querySelector(".bfill").style.width=b.dataset.w+"%";}));
   document.querySelectorAll("#room .icons").forEach(b=>b.addEventListener("click",()=>b.classList.add("open")));
   document.querySelectorAll("#room .tile").forEach(t=>t.addEventListener("click",()=>t.classList.add("open")));
@@ -1138,34 +1214,75 @@ function bindRoom(){
   document.querySelectorAll("#room .srow").forEach(row=>row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
     const i=+row.dataset.i;if(S.sort.has(i))return;const fb=row.querySelector(".fb");const s=r.sort[i];
     if(b.dataset.v===row.dataset.ok){b.classList.add("right");row.classList.add("done");fb.className="fb show ok";fb.innerHTML="✓ "+s[2];S.sort.add(i);update();}
-    else{b.classList.add("wrong");fb.className="fb show bad";fb.innerHTML="✗ Noch einmal überlegen. Lies im passenden Materialbereich nach.";window.Lernschutz&&Lernschutz.falsch("c4");}
+    else{b.classList.add("wrong");fb.className="fb show bad";fb.innerHTML="✗ Noch einmal überlegen. Lies im Einführungstext oder in deinen Materialbereichen nach.";window.Lernschutz&&Lernschutz.falsch("c4");}
   })));
   buildMatch(r.words);
+}
+/* ---------- Glücksrad: lost DRAW_N Bereiche aus (Animation unter 4 Sekunden) ---------- */
+function spin(){
+  if(S.drawn||S.spinning)return;S.spinning=true;$("drawBtn").disabled=true;
+  const tiles=[...document.querySelectorAll("#draw .wt")];
+  const pick=shuffle([0,1,2,3]).slice(0,DRAW_N).sort((a,b)=>a-b);
+  let t=0,step=0,last=-1;const delays=[];
+  for(let d=55;t<2400;d*=1.12){delays.push(d);t+=d;}
+  const tick=()=>{
+    tiles.forEach(x=>x.classList.remove("lit"));
+    let i;do{i=Math.floor(Math.random()*4);}while(i===last);last=i;tiles[i].classList.add("lit");
+    if(step<delays.length){setTimeout(tick,delays[step++]);}
+    else{setTimeout(()=>{tiles.forEach(x=>x.classList.remove("lit"));applyDraw(pick,true);S.spinning=false;},250);}
+  };
+  tick();
+}
+function applyDraw(pick,anim){
+  S.drawn=pick;try{localStorage.setItem("ar-draw-"+S.k,JSON.stringify(pick));}catch(e){}
+  document.querySelectorAll("#draw .wt").forEach(x=>{const w=pick.includes(+x.dataset.i);x.classList.toggle("win",w);x.classList.toggle("lose",!w);if(w&&anim)x.classList.add("pop");});
+  $("drawBtn").classList.add("hide");
+  $("drawTxt").innerHTML="Dein Material: <b>"+pick.map(i=>ROOMS[S.k].mats[i].t).join("</b> und <b>")+"</b>.";
+  $("matInstr").classList.remove("hide");
+  document.querySelectorAll("details.mat").forEach(d=>{const w=pick.includes(+d.dataset.i);d.classList.toggle("mine",w);d.classList.toggle("extra",!w);if(w)d.classList.remove("lockd");});
+  filterChecks();update();
+}
+function filterChecks(){
+  const ok=a=>teacher||a===-1||(S.drawn&&S.drawn.includes(a));
+  let n=0;document.querySelectorAll("#room .mc").forEach(m=>{const v=ok(+m.dataset.a);m.classList.toggle("hide",!v);if(v)m.querySelector(".qn").textContent=(++n)+". ";});
+  document.querySelectorAll("#room .srow").forEach(m=>m.classList.toggle("hide",!ok(+m.dataset.a)));
 }
 function leaveRoom(){
   $("room").hidden=true;$("room").innerHTML="";$("lobby").hidden=false;delete document.body.dataset.room;S=null;
   $("tbTitle").textContent="Akteursräume: 4-Tage-Woche";$("bar").style.width="0";$("barTxt").textContent="Wähle den Raum deiner Gruppe";window.scrollTo(0,0);
 }
-const TOTAL=4+3+6+1;
 function update(){
   if(!S)return;
-  const n=S.seen.size+S.mc.size+S.sort.size+(S.words?1:0);
-  $("bar").style.width=(n/TOTAL*100)+"%";$("barTxt").textContent=n+" von "+TOTAL+" Schritten geschafft";
-  $("matCount").textContent="Geöffnet: "+S.seen.size+" von 4 Bereichen";
-  const done={c2:S.seen.size===4,c3:S.mc.size===3,c4:S.sort.size===6,c5:S.words};
+  const need=teacher?[0,1,2,3]:(S.drawn||[]);
+  const seenNeed=need.filter(i=>S.seen.has(i)).length;
+  const mcs=[...document.querySelectorAll("#room .mc:not(.hide)")].map(m=>+m.dataset.i);
+  const srs=[...document.querySelectorAll("#room .srow:not(.hide)")].map(m=>+m.dataset.i);
+  const mcDone=mcs.filter(i=>S.mc.has(i)).length, srDone=srs.filter(i=>S.sort.has(i)).length;
+  const total=1+DRAW_N+mcs.length+srs.length+1;
+  const n=(S.drawn?1:0)+Math.min(seenNeed,DRAW_N)+mcDone+srDone+(S.words?1:0);
+  $("bar").style.width=(n/total*100)+"%";$("barTxt").textContent=n+" von "+total+" Schritten geschafft";
+  $("matCount").textContent=S.drawn?("Geöffnet: "+Math.min(seenNeed,DRAW_N)+" von "+DRAW_N+" ausgelosten Bereichen"):"";
+  const c2=!!S.drawn&&seenNeed>=need.length&&need.length>0;
+  if(c2)document.querySelectorAll("details.mat.extra").forEach(d=>d.classList.remove("lockd"));
+  const done={c2,c3:c2&&mcDone===mcs.length,c4:c2&&mcDone===mcs.length&&srDone===srs.length,c5:S.words};
   Object.keys(done).forEach(id=>$(id).classList.toggle("solved",done[id]));
   if(done.c2)$("c3").classList.remove("locked-card");
   if(done.c3)$("c4").classList.remove("locked-card");
   if(done.c4)$("c5").classList.remove("locked-card");
   if(done.c5)$("c6").classList.remove("locked-card");
-  /* Teaser unter der letzten offenen Aufgabe */
-  const t=$("teaser");const steps=[["c3","Aufgabe 3","Aufgabe 2 (alle vier Materialbereiche geöffnet)"],["c4","Aufgabe 4","Aufgabe 3"],["c5","Aufgabe 5","Aufgabe 4"]];
+  const t=$("teaser");const steps=[["c3","Aufgabe 3",S.drawn?"deine zwei ausgelosten Bereiche geöffnet":"dein Material ausgelost und geöffnet"],["c4","Aufgabe 4","Aufgabe 3 vollständig gelöst"],["c5","Aufgabe 5","Aufgabe 4 vollständig gelöst"]];
   const next=steps.find(s=>$(s[0]).classList.contains("locked-card"));
-  if(next){t.classList.remove("hide");t.innerHTML="🔒 <b>"+next[1]+"</b> öffnet sich, sobald du "+next[2]+" vollständig gelöst hast.";
+  if(next){t.classList.remove("hide");t.innerHTML="🔒 <b>"+next[1]+"</b> öffnet sich, sobald du "+next[2]+" hast.";
     const last=["c2","c3","c4"].filter(id=>!$(id).classList.contains("locked-card")).pop();$(last).after(t);}
   else t.classList.add("hide");
 }
-function unlockAll(){document.querySelectorAll("#room .locked-card").forEach(c=>c.classList.remove("locked-card"));if($("teaser"))$("teaser").classList.add("hide");}
+function unlockAll(){
+  document.querySelectorAll("#room .locked-card").forEach(c=>c.classList.remove("locked-card"));
+  document.querySelectorAll("#room details.mat").forEach(d=>d.classList.remove("lockd"));
+  if($("teaser"))$("teaser").classList.add("hide");
+  if($("draw")&&!S.drawn){$("matInstr").classList.remove("hide");}
+  filterChecks();
+}
 
 /* ---------- Zuordnen (Wortwissen) ---------- */
 let selected=null;
@@ -1223,7 +1340,7 @@ document.addEventListener("click",e=>{const s=e.target.closest(".slot");if(s&&se
   $("gearBtn").addEventListener("click",e=>{e.stopPropagation();menu.hidden=!menu.hidden;});
   document.addEventListener("click",e=>{if(!menu.hidden&&!e.target.closest(".setwrap"))menu.hidden=true;});
   const rb=$("resetBtn");
-  rb.addEventListener("click",()=>{if(rb.dataset.c){location.reload();}else{rb.dataset.c=1;rb.textContent="Wirklich? Nochmal tippen";setTimeout(()=>{delete rb.dataset.c;rb.textContent="↺ Alles neu starten";},3000);}});
+  rb.addEventListener("click",()=>{if(rb.dataset.c){try{Object.keys(localStorage).filter(x=>x.indexOf("ar-draw-")===0).forEach(x=>localStorage.removeItem(x));}catch(e){}location.reload();}else{rb.dataset.c=1;rb.textContent="Wirklich? Nochmal tippen";setTimeout(()=>{delete rb.dataset.c;rb.textContent="↺ Alles neu starten";},3000);}});
   $("questBody").innerHTML=[...document.querySelectorAll("#gateStart .gsec")].map(x=>x.outerHTML).join("");
   $("questBtn").addEventListener("click",()=>{$("questBox").hidden=false;});
   $("questClose").addEventListener("click",()=>{$("questBox").hidden=true;});
@@ -1233,7 +1350,7 @@ $("eyeBtn").addEventListener("click",function(){
   if(teacher)return;teacher=true;this.classList.add("on");
   document.querySelector(".tb-left").insertAdjacentHTML("beforeend",'<span class="preview">Alles freigeschaltet</span>');
   document.querySelectorAll(".dgo").forEach(x=>x.textContent="Eintreten");
-  if(S)unlockAll();
+  if(S){unlockAll();update();}
 });
 
 /* =====================================================================
