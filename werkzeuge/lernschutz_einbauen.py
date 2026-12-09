@@ -15,7 +15,7 @@ def alle(root: Path) -> list[str]:
     ohne = []
     for f in sorted(root.rglob("*.html")):
         rel = f.relative_to(root)
-        if rel.parts[0] in (".git", "qr", "werkzeuge") or rel.as_posix() == "index.html":
+        if rel.parts[0] in (".git", "qr", "werkzeuge", "4-friends") or rel.as_posix() == "index.html":
             continue
         txt = f.read_text(encoding="utf-8")
         if BLOCK_RE.search(txt):

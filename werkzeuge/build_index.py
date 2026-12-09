@@ -12,7 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lernschutz_einbauen
 lernschutz_einbauen.alle(ROOT)
 BASE = "https://yfpysn5r78-svg.github.io/Unterricht/"
-FAECHER = [("geschichte", "Geschichte"), ("sozialwissenschaft", "Sozialwissenschaft"), ("wirtschaft", "Wirtschaft"), ("testumgebung", "Testumgebung")]
+FAECHER = [("geschichte", "Geschichte"), ("sozialwissenschaft", "Sozialwissenschaft"), ("wirtschaft", "Wirtschaft"), ("testumgebung", "Testumgebung"), ("4-friends", "4 Friends")]
+IMMER_ZEIGEN = {"4-friends"}  # auch ohne Seiten in der Übersicht anzeigen
 
 
 PW_DATEI = ROOT / "werkzeuge" / "passwoerter.json"
@@ -71,7 +72,7 @@ for ordner, fach in FAECHER:
             themen.setdefault(key, []).append(f)
         if not themen:
             continue
-        teile = [f'<h3>Jahrgang {html.escape(jdir.name)}</h3>']
+        teile = [f'<h3>{"Jahrgang " + jdir.name if jdir.name.isdigit() else html.escape(thema(jdir.name))}</h3>']
         for th in sorted(themen):
             teile.append(f'<div class="thema">{html.escape(th)}</div><ul>')
             for f in themen[th]:
@@ -81,6 +82,8 @@ for ordner, fach in FAECHER:
                              f'<button type="button" class="qr" data-qr="{qr}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}</li>')
             teile.append("</ul>")
         jahrgaenge.append("\n".join(teile))
+    if not jahrgaenge and ordner in IMMER_ZEIGEN:
+        jahrgaenge.append('<p class="leer">Noch keine Seiten.</p>')
     if jahrgaenge:
         blocks.append(f'<section><h2>{fach}</h2>\n' + "\n".join(jahrgaenge) + "</section>")
 
@@ -106,6 +109,7 @@ seite = f"""<!DOCTYPE html>
   button.qr{{flex:none;font:inherit;font-size:15px;font-weight:700;padding:0 14px;border:2px solid #1f2933;border-radius:10px;background:#1f2933;color:#fff;cursor:pointer;min-width:130px}}
   button.qr.ok{{background:#fff;color:#1f2933}}
   .pw{{flex:none;width:150px;display:flex;flex-direction:column;justify-content:center;padding:4px 12px;border:2px dashed #9aa5b1;border-radius:10px;font-weight:700;font-size:16px;line-height:1.2}}
+  .leer{{color:#52606d;margin:8px 0 2px}}
   .pw small{{font-size:12px;font-weight:600;color:#52606d;text-transform:uppercase;letter-spacing:.03em}}
   @media(max-width:600px){{li{{flex-wrap:wrap}} li a{{flex-basis:100%}} .pw{{flex:1}}}}
 </style>

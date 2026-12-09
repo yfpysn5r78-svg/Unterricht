@@ -4,13 +4,13 @@ Interaktive HTML-Lernseiten, veröffentlicht über GitHub Pages:
 https://yfpysn5r78-svg.github.io/Unterricht/
 
 ## Ordnerstruktur
-- `geschichte/5` … `geschichte/13`, `sozialwissenschaft/11` … `/13`, `wirtschaft/9`, `wirtschaft/10`, `testumgebung/`
+- `geschichte/5` … `geschichte/13`, `sozialwissenschaft/11` … `/13`, `wirtschaft/9`, `wirtschaft/10`, `testumgebung/`, `4-friends/` (Material von Freunden)
 - Jahrgangsordner heißen nur nach der Zahl (`13`, nicht `klasse-13`).
 - Darunter Themenordner, klein und mit Bindestrich (`weimarer-republik`, `arbeit`).
 - Dateinamen klein, ohne Leerzeichen.
 
-## Lernschutz (Pflicht für jede Lernseite)
-Jede Lernseite nutzt `werkzeuge/lernschutz.js` (setzt `build_index.py` automatisch vor `</head>` ein):
+## Lernschutz (Pflicht für jede Lernseite, außer `4-friends/`)
+Jede Lernseite (nicht in `4-friends/`, dort bleibt fremdes Material unverändert) nutzt `werkzeuge/lernschutz.js` (setzt `build_index.py` automatisch vor `</head>` ein):
 - Eine Aufgabe kann erst 20 Sekunden, nachdem sie sichtbar wurde, beantwortet werden; sonst Sperre + Pop-up „Nimm dir Zeit!“.
 - 3 Fehlversuche innerhalb von 30 Sekunden → Pop-up „Gib dir Mühe!“ mit Hinweis, dass Fehlversuche gespeichert werden und die Lehrkraft informiert wird (Zähler nur im Browser; keine echte Übermittlung).
 
