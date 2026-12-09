@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Akteursräume: Wer steht wo bei der 4-Tage-Woche?</title>
+<meta name="claude:search" content="Digitale Lernumgebung (iPad) mit vier Akteursräumen zur 4-Tage-Woche: Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke. Einführungstext, aufklappbare Materialien, Verständnis-Check, Wortwissen.">
+<style>
+  :root{
+    /* Fach-Design Wirtschaft (Flur) */
+    --bg:#0b2545; --bgimg:none; --card:#13315c; --box:rgba(255,255,255,.07); --box2:rgba(255,255,255,.15);
+    --ink:#ffffff; --muted:#b9c8de; --line:#2f548a;
+    --ok:#6ee7a0; --okbg:rgba(110,231,160,.16); --bad:#ff8a80; --badbg:rgba(255,138,128,.18);
+    --accent:#7fd1ff; --btn:#7fd1ff; --btnink:#0b2545; --hfont:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --qbg:rgba(255,255,255,.08); --radius:14px; --shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  /* ---------- Raum A: Gewerkschaften – kleines, rumpeliges Besprechungszimmer ---------- */
+  body[data-room=gew]{
+    --bg:#9c7148; --bgimg:radial-gradient(rgba(60,35,15,.35) 1.2px,transparent 1.6px) 0 0/9px 9px,radial-gradient(rgba(255,230,190,.18) 1px,transparent 1.4px) 4px 5px/13px 13px;
+    --card:#f5eedd; --box:rgba(90,60,30,.08); --box2:rgba(90,60,30,.18);
+    --ink:#2b2119; --muted:#6d5b49; --line:#c9b48e;
+    --ok:#1d7a3a; --okbg:rgba(29,122,58,.13); --bad:#b3261e; --badbg:rgba(179,38,30,.12);
+    --accent:#c62828; --btn:#c62828; --btnink:#fff; --hfont:"Marker Felt","Chalkboard SE","Comic Sans MS",cursive;
+    --qbg:#fff8c4; --radius:4px; --shadow:2px 4px 0 rgba(60,35,15,.35);
+  }
+  /* ---------- Raum B: Arbeitgeberverbände – schicker Konferenzraum ---------- */
+  body[data-room=ag]{
+    --bg:#121519; --bgimg:linear-gradient(160deg,#1c2129 0%,#0e1014 60%,#16130d 100%);
+    --card:rgba(255,255,255,.055); --box:rgba(255,255,255,.06); --box2:rgba(255,255,255,.14);
+    --ink:#f4f1ea; --muted:#b5ad9c; --line:rgba(201,164,92,.35);
+    --ok:#7fe0a6; --okbg:rgba(127,224,166,.14); --bad:#ff9a8f; --badbg:rgba(255,154,143,.15);
+    --accent:#d4b06a; --btn:#c9a45c; --btnink:#15130e; --hfont:"Didot","Bodoni 72",Georgia,"Times New Roman",serif;
+    --qbg:rgba(201,164,92,.10); --radius:18px; --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  /* ---------- Raum C: CDU – Sitzungssaal der Parteizentrale ---------- */
+  body[data-room=cdu]{
+    --bg:#dfe7eb; --bgimg:linear-gradient(180deg,#eef3f5 0%,#d5dfe4 100%);
+    --card:#ffffff; --box:rgba(16,32,42,.05); --box2:rgba(16,32,42,.12);
+    --ink:#10202a; --muted:#4d6270; --line:#c3d0d7;
+    --ok:#18794e; --okbg:rgba(24,121,78,.11); --bad:#b42318; --badbg:rgba(180,35,24,.10);
+    --accent:#1f97a3; --btn:#111a20; --btnink:#ffffff; --hfont:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+    --qbg:rgba(31,151,163,.09); --radius:10px; --shadow:0 4px 14px rgba(16,32,42,.12);
+  }
+  /* ---------- Raum D: Die Linke – Aktionsbüro im Hinterhof ---------- */
+  body[data-room=lin]{
+    --bg:#1d1220; --bgimg:linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/44px 22px,linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/44px 22px;
+    --card:#2a1830; --box:rgba(255,255,255,.07); --box2:rgba(255,255,255,.15);
+    --ink:#ffffff; --muted:#d8bfd8; --line:#5a3561;
+    --ok:#7af0b0; --okbg:rgba(122,240,176,.15); --bad:#ffb3c7; --badbg:rgba(255,179,199,.15);
+    --accent:#ff4f9a; --btn:#ff1f4b; --btnink:#ffffff; --hfont:Impact,"Arial Black","Helvetica Neue",sans-serif;
+    --qbg:rgba(255,79,154,.10); --radius:6px; --shadow:4px 4px 0 #ff1f4b;
+  }
+  /* ---------- Black-Modus (für alle Räume) ---------- */
+  html[data-mode=black] body{
+    --bg:#000; --bgimg:none; --card:#0f0f0f; --box:rgba(255,255,255,.07); --box2:rgba(255,255,255,.14);
+    --ink:#fff; --muted:#bbbbbb; --line:#333; --qbg:rgba(255,255,255,.06);
+    --ok:#6ee7a0; --okbg:rgba(110,231,160,.16); --bad:#ff8a80; --badbg:rgba(255,138,128,.18); --shadow:none;
+  }
+  html[data-mode=black] body[data-room=cdu]{--btn:#1f97a3;--btnink:#000}
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);background-image:var(--bgimg);background-attachment:fixed;color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.45;-webkit-user-select:none;user-select:none;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px 18px 70px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+  body[data-room=ag] .card{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  h1,h2{font-family:var(--hfont)}
+  h1{margin:0;font-size:32px;line-height:1.15}
+  h1 small{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:19px;font-weight:400;margin-top:6px;color:var(--muted)}
+  h2{font-size:23px;margin:0 0 8px;font-weight:700}
+  body[data-room=lin] h1,body[data-room=lin] h2{text-transform:uppercase;letter-spacing:.02em;font-weight:400}
+  body[data-room=ag] h1,body[data-room=ag] h2{font-weight:400;letter-spacing:.01em}
+  h3{font-size:18px;margin:12px 0 4px}
+  p{margin:6px 0}
+  dfn{font-style:normal;font-weight:700;border-bottom:2px dotted var(--muted)}
+  .pen{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:0 6px;font-size:15px;font-weight:700}
+  .hide{display:none!important}
+
+  /* ---------- Kopfzeile ---------- */
+  .topbar{position:sticky;top:0;z-index:1500;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  body[data-room=ag] .topbar{background:#15181d}
+  html[data-mode=black] body .topbar{background:#0f0f0f}
+  .tb-left{display:flex;align-items:center;gap:10px;min-width:0}
+  .subj{display:inline-block;font-size:14px;font-weight:700;color:#0b2545;background:#7fd1ff;border-radius:20px;padding:3px 12px}
+  .eye{background:none;border:1px solid transparent;border-radius:6px;font-size:12px;line-height:1;padding:2px 3px;cursor:pointer;opacity:.75}
+  .eye.on{opacity:1;border-color:var(--accent)}
+  .preview{font-size:12px;color:var(--accent);font-weight:700}
+  .tb-title{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar{height:10px;background:var(--box2);border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--btn);transition:width .3s}
+  .bar-txt{font-size:13px;color:var(--muted);margin-top:3px}
+  .tb-right{display:flex;align-items:center;gap:10px}
+  .quest{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:3px solid #7a4b00;background:radial-gradient(circle at 35% 30%,#ffe08a,#f5b301 60%,#d48800);animation:qpulse 2.2s infinite;padding:0;cursor:pointer}
+  .quest span{font-family:Georgia,"Times New Roman",serif;font-size:28px;font-weight:900;color:#3d2600;line-height:1;transform:translateY(1px)}
+  .quest.big{width:56px;height:56px;animation:none}
+  .quest.big span{font-size:34px}
+  @keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(245,179,1,.55)}70%{box-shadow:0 0 0 12px rgba(245,179,1,0)}100%{box-shadow:0 0 0 0 rgba(245,179,1,0)}}
+  .gear{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--box);color:var(--ink);font-size:24px;padding:0;cursor:pointer}
+  .setwrap{position:relative}
+  .setmenu{position:absolute;right:0;top:56px;width:260px;background:var(--card);border:2px solid var(--btn);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  body[data-room=ag] .setmenu{background:#1a1e24}
+  .setmenu[hidden]{display:none}
+  .sm-t{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;padding:8px 0;cursor:pointer}
+  .sw input{position:absolute;opacity:0;pointer-events:none}
+  .sw i{width:52px;height:30px;border-radius:15px;background:var(--box2);position:relative;flex:none;transition:background .2s}
+  .sw i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+  .sw input:checked + i{background:var(--btn)}
+  .sw input:checked + i:after{left:25px}
+  .sm-btn{margin-top:8px;width:100%;font-size:15px;padding:8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+
+  /* ---------- Zugang: Passcode + Start-Fenster ---------- */
+  body.locked{overflow:hidden}
+  .gate{position:fixed;inset:0;z-index:2000;background:rgba(3,12,26,.88);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+  .gate[hidden]{display:none}
+  .gbox{background:var(--card);border-radius:16px;border:2px solid var(--btn);max-width:640px;width:100%;padding:24px 26px;box-shadow:0 20px 50px rgba(0,0,0,.35);margin:auto;color:var(--ink)}
+  body[data-room=ag] .gbox{background:#1a1e24}
+  .gbox h2{font-size:24px;margin:0 0 6px}
+  .gbox .lockico{font-size:40px;line-height:1}
+  .gbox input[type=text]{font-size:26px;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:100%;padding:12px;border:2px solid var(--btn);background:var(--bg);color:var(--ink);border-radius:10px;margin:12px 0 10px;-webkit-user-select:text;user-select:text}
+  .gbtn{font-size:19px;font-weight:700;padding:13px 22px;border-radius:10px;border:0;background:var(--btn);color:var(--btnink);width:100%;cursor:pointer}
+  .gbtn:disabled{background:var(--box2);color:var(--muted)}
+  .gbtn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink);margin-top:8px;font-size:16px;padding:9px}
+  .gerr{color:var(--bad);font-weight:700;min-height:24px;font-size:16px;margin-top:6px}
+  .gsec{border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--box)}
+  .gsec h3{margin:0 0 4px;font-size:18px}
+  .gsec ul,.gsec ol{margin:4px 0;padding-left:22px;font-size:17px}
+  .gsec li{margin:3px 0}
+  .gcheck{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--ink);border-radius:10px;padding:12px 14px;margin:14px 0 12px;font-size:17px;font-weight:700;cursor:pointer}
+  .gcheck input{width:28px;height:28px;flex:none;margin:0;accent-color:var(--btn)}
+  .qhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .qhead h2{margin:0}
+  .shake2{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+  /* ---------- Flur (Raumwahl) ---------- */
+  .lobbyhero{background:linear-gradient(135deg,#13315c,#1f5596);border:1px solid var(--line)}
+  html[data-mode=black] .lobbyhero{background:#0f0f0f}
+  .lobbyhero p{max-width:820px}
+  .doors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .door{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:3px solid #7fd1ff;background:#0e2c55;cursor:pointer;text-align:left;padding:0;color:#fff;font:inherit;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s}
+  html[data-mode=black] .door{background:#0f0f0f;border-color:#555}
+  .door:active{transform:scale(.98)}
+  .door svg{display:block;width:100%;height:auto}
+  .door .dsign{display:flex;align-items:center;gap:12px;padding:12px 16px}
+  .door .dl{flex:none;width:42px;height:42px;border-radius:8px;background:#7fd1ff;color:#0b2545;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+  .door .dn{font-weight:700;font-size:19px;line-height:1.2}
+  .door .dn small{display:block;font-weight:400;font-size:14px;color:#b9c8de}
+  .door .dgo{margin-left:auto;font-size:15px;font-weight:700;border:2px solid #7fd1ff;border-radius:20px;padding:4px 12px;white-space:nowrap}
+  .lobbynote{font-size:15px;color:var(--muted);margin-top:4px}
+
+  /* ---------- Raum ---------- */
+  .scene{padding:0;overflow:hidden}
+  .scene svg{display:block;width:100%;height:auto;max-height:300px}
+  .scene .sc-cap{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:16px 22px 18px;flex-wrap:wrap}
+  .roomsign{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .backbtn{font-size:15px;font-weight:700;padding:8px 14px;border-radius:20px;border:2px solid var(--line);background:var(--box);color:var(--ink);cursor:pointer}
+  .task-title{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font-weight:700}
+  body[data-room=gew] .num{border-radius:4px;transform:rotate(-4deg)}
+  body[data-room=lin] .num{border-radius:4px;transform:rotate(3deg)}
+  .task-title h2{margin:0}
+  .done-badge{margin-left:auto;font-size:15px;font-weight:700;color:var(--ok);display:none;white-space:nowrap}
+  .solved .done-badge{display:inline}
+  .instr{margin:4px 0 12px}
+
+  /* Papier-Look Gewerkschaft: Klebestreifen */
+  body[data-room=gew] .card{position:relative}
+  body[data-room=gew] .card:not(.scene):before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(255,245,200,.75);border:1px solid rgba(160,130,80,.35);transform:rotate(-3deg)}
+  html[data-mode=black] body[data-room=gew] .card:before{display:none}
+  body[data-room=lin] .card{border:2px solid var(--line)}
+
+  .introgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+  .text{font-size:18px;max-width:780px}
+  .text p{margin:8px 0}
+  .stance{display:inline-block;font-weight:700;font-size:15px;border:2px solid var(--ink);border-radius:20px;padding:2px 12px;margin:4px 0 6px}
+  .auftrag{border:3px solid var(--btn);border-radius:12px;padding:14px 16px;margin-top:16px;background:var(--qbg)}
+  .auftrag .at{font-family:var(--hfont);font-size:21px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .auftrag .ph{margin-top:8px;border:2px dashed var(--muted);border-radius:8px;padding:8px 12px;font-size:15px;color:var(--muted)}
+
+  /* Wörter-Hilfe als Seitenleiste */
+  details.gl{background:var(--box);border-radius:10px;font-size:16px;border:1px solid var(--line)}
+  details.gl summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:6px;padding:10px 12px;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+  details.gl summary::-webkit-details-marker{display:none}
+  details.gl[open]{width:270px}
+  details.gl[open] summary{writing-mode:horizontal-tb;transform:none}
+  details.gl dl{margin:0;padding:0 14px 12px;display:grid;grid-template-columns:1fr;gap:2px}
+  details.gl dt{font-weight:700;margin-top:6px}
+  details.gl dd{margin:0}
+
+  /* Material-Bereiche */
+  .mats{display:flex;flex-direction:column;gap:12px}
+  details.mat{border:2px solid var(--line);border-radius:12px;background:var(--box);overflow:hidden}
+  body[data-room=gew] details.mat{border-radius:3px;background:#fffdf6;box-shadow:2px 3px 0 rgba(60,35,15,.2)}
+  html[data-mode=black] body[data-room=gew] details.mat{background:var(--box)}
+  details.mat > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;font-weight:700;font-size:19px}
+  details.mat > summary::-webkit-details-marker{display:none}
+  details.mat > summary .mi{font-size:26px;flex:none}
+  details.mat > summary .mt small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+  details.mat > summary .chev{margin-left:auto;flex:none;font-size:14px;border:2px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--muted);white-space:nowrap}
+  details.mat[open] > summary .chev .o{display:none}
+  details.mat:not([open]) > summary .chev .c{display:none}
+  details.mat.seen > summary .mt:after{content:" ✓";color:var(--ok)}
+  details.mat[open] > summary{border-bottom:1px solid var(--line)}
+  .matgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 16px;align-items:start}
+  .matbody > *{margin-bottom:14px}
+  .matbody > *:last-child{margin-bottom:0}
+  .counter{font-size:15px;color:var(--muted);margin-top:10px;font-weight:700}
+
+  /* Zitat */
+  .quote{background:var(--qbg);border-left:6px solid var(--accent);border-radius:8px;padding:12px 14px}
+  body[data-room=gew] .quote{border-left:0;border-radius:2px;transform:rotate(-.4deg);box-shadow:2px 3px 0 rgba(60,35,15,.18)}
+  html[data-mode=black] body[data-room=gew] .quote{background:var(--qbg)}
+  body[data-room=lin] .quote{border-left:0;border:2px dashed var(--accent)}
+  .quote .qw{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .quote .av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  .quote .qn{font-weight:700;line-height:1.2}
+  .quote .qn small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+  .quote blockquote{margin:0;font-size:18px}
+  .src{font-size:12px;color:var(--muted);margin-top:6px}
+  .info{border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px}
+  .info .it{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:block}
+  .study{border:2px solid var(--accent);border-radius:12px;padding:10px 14px}
+  .study .it{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);display:block;margin-bottom:2px}
+
+  /* Zahlen-Kacheln (antippen) */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .tile{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--box);cursor:pointer;text-align:center}
+  .tile .tv{font-size:30px;font-weight:800;font-family:var(--hfont);line-height:1.1;min-height:36px}
+  .tile .tv .q{font-size:16px;font-weight:700;color:var(--muted);font-family:-apple-system,Arial,sans-serif}
+  .tile .tl{font-size:15px;margin-top:4px}
+  .tile:not(.open) .tv .v{display:none}
+  .tile.open .tv .q{display:none}
+  .tiles-t{font-size:15px;font-weight:700;color:var(--muted);margin-bottom:6px}
+
+  /* Balken (antippen) */
+  .chart{background:var(--box);border-radius:10px;padding:10px 12px}
+  .chart .ct{font-size:15px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .brow{display:grid;grid-template-columns:170px 1fr;gap:8px;align-items:center;margin:6px 0;cursor:pointer}
+  .brow .bl{font-size:15px;line-height:1.2}
+  .btrack{height:30px;background:var(--box);border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+  .bfill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--btn) 0 6px,var(--accent) 6px 10px);transition:width .8s ease}
+  .bval{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-weight:700;font-size:16px;background:var(--card);color:var(--ink);border-radius:4px;padding:0 5px;opacity:0;transition:opacity .3s .5s}
+  .brow.open .bval{opacity:1}
+  .brow .q{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--muted)}
+  .brow.open .q{display:none}
+  .bexp{grid-column:2;font-size:14px;display:none;margin-top:-2px}
+  .brow.open .bexp{display:block}
+  .icons{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0;cursor:pointer}
+  .icons span{width:16px;height:16px;border:2px solid var(--ink);border-radius:3px;transition:background .2s}
+  .icons.open span.on{background:var(--ink)}
+  .icons.open span.off{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--muted) 3px 5px)}
+  .icap{font-size:15px;margin-top:2px}
+  .icap .hid{display:none}
+  .icons.open + .icap .hid{display:inline}
+  .icons.open + .icap .pre{display:none}
+
+  /* Woche (CDU-Beispiel) */
+  .weekcmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .wk{background:var(--box);border-radius:10px;padding:10px 12px}
+  .wk .wt{font-weight:700;font-size:15px;text-align:center;margin-bottom:6px}
+  .wk .days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;height:130px}
+  .wk .days div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .wk .days i{display:block;width:100%;border:2px solid var(--ink);border-radius:3px;background:repeating-linear-gradient(45deg,var(--accent) 0 5px,transparent 5px 9px);margin:3px 0}
+  .wk .days .free i{background:transparent;border-style:dashed}
+  .wk .days b{font-size:15px}
+  .wk .days span{font-size:13px}
+  .wk .sum{text-align:center;font-size:15px;margin-top:4px;font-weight:700}
+
+  /* Kurzfragen */
+  .mc{margin:14px 0 4px}
+  .mc .q{font-weight:700;margin-bottom:6px}
+  .mc .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .mc button{font-size:16px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--box);color:var(--ink);text-align:left;flex:1 1 260px;cursor:pointer}
+  .mc button.right{border-color:var(--ok);background:var(--okbg);font-weight:700}
+  .mc button.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
+  .fb{margin-top:8px;border-radius:10px;padding:10px 14px;display:none;font-size:16px}
+  .fb.show{display:block}
+  .fb.bad{background:var(--badbg);border-left:6px solid var(--bad)}
+  .fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}
+
+  /* Passt das zu uns? */
+  .srow{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--box);margin-bottom:10px}
+  .srow .ss{font-size:17px;margin-bottom:8px}
+  .srow .sb{display:flex;gap:8px;flex-wrap:wrap}
+  .srow button{flex:1 1 200px;font-size:16px;font-weight:700;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .srow button.right{border-color:var(--ok);background:var(--okbg)}
+  .srow button.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
+  .srow.done button:not(.right){opacity:.35}
+  .srow .fb{margin-top:8px}
+
+  /* Zuordnen (Wortwissen) */
+  .match{display:grid;grid-template-columns:1fr;gap:8px}
+  .mrow{display:grid;grid-template-columns:1fr 250px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--box)}
+  .mrow .st{font-size:16px}
+  .slot{min-height:52px;border:2px dashed var(--muted);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:4px;color:var(--muted);font-size:14px;text-align:center;transition:background .15s,border-color .15s}
+  .slot.hover{background:var(--box2);border-color:var(--accent)}
+  .slot.filled{border-style:solid;border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+  .slot.shake{animation:shake .4s;border-color:var(--bad);background:var(--badbg)}
+  .pool{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;margin-top:14px;padding:12px;border-radius:10px;background:var(--box)}
+  .pool:empty{display:none}
+  .chip{touch-action:none;cursor:grab;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:9px 12px;font-weight:700;font-size:16px;text-align:center}
+  body[data-room=ag] .chip{background:#1f242c}
+  .chip.sel{outline:4px solid var(--accent);outline-offset:2px}
+  .chip.ghost{opacity:.3}
+  .chip.locked{cursor:default;border-color:var(--ok);background:transparent;width:100%;padding:6px 8px}
+  .drag{position:fixed;z-index:999;pointer-events:none;transform:rotate(-2deg) scale(1.03);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+
+  /* Sperren + Teaser */
+  .locked-card{display:none}
+  .teaser{border:2px dashed var(--line);opacity:.8;box-shadow:none;background:transparent;font-size:17px}
+  body[data-room=gew] .teaser:before{display:none}
+  .finish{border:3px solid var(--ok)}
+  .finish .ph{margin-top:8px;border:2px dashed var(--muted);border-radius:8px;padding:8px 12px;font-size:15px;color:var(--muted)}
+
+  @media (max-width:820px){
+    .doors{grid-template-columns:1fr}
+    .introgrid,.matgrid{grid-template-columns:1fr}
+    details.gl summary{writing-mode:horizontal-tb;transform:none}
+    details.gl[open]{width:auto}
+    .mrow{grid-template-columns:1fr}
+    .brow{grid-template-columns:110px 1fr}
+    .weekcmp{grid-template-columns:1fr}
+  }
+</style>
+<!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
+<script id="lernschutz">
+/* Lernschutz – gemeinsamer Baustein für alle Lernseiten im Repository „Unterricht“.
+   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
+   eingesetzt. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
+
+   1. Mindestzeit: Eine Aufgabe kann frühestens MINDESTZEIT ms, nachdem sie auf dem Bildschirm
+      erschienen ist, beantwortet werden. Frühere Antworten werden gesperrt (Pop-up „Nimm dir Zeit“).
+   2. Raten: RATEN_ANZAHL Fehlversuche innerhalb von RATEN_FENSTER ms lösen das Pop-up
+      „Gib dir Mühe“ aus.
+   Zähler werden im Browser gespeichert (localStorage, Schlüssel „lernschutz|<Pfad>“).
+
+   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
+     Lernschutz.einrichten({
+       aktiv: () => true,                // optional: false, solange z. B. ein Startbildschirm offen ist
+       aufgaben: [{
+         id: "t1",                       // Name der Aufgabe
+         bereich: "#t1",                 // Element mit Text + Aufgabe; die Zeit läuft, sobald es sichtbar ist
+         antwort: ".mc button",          // Bedienelemente, die als Antwort zählen (innerhalb von bereich)
+         schluessel: () => "t1-" + n     // optional: wechselt der Inhalt im selben Bereich (Schritte), neuer Schlüssel = neue Zeit
+       }]
+     });
+   Bei jeder falschen Antwort im Seitenskript:  Lernschutz.falsch("t1");
+*/
+(function () {
+  "use strict";
+  if (window.Lernschutz) return;
+
+  var MINDESTZEIT = 20000;
+  var RATEN_ANZAHL = 3;
+  var RATEN_FENSTER = 30000;
+  var GESPERRT = ".tlock,[hidden],[aria-hidden='true'],[inert]";
+
+  var cfg = { aktiv: function () { return true; }, aufgaben: [] };
+  var start = {};          // Schlüssel -> Zeitpunkt, ab dem die Aufgabe sichtbar war
+  var fehler = [];         // Zeitpunkte der letzten Fehlversuche
+  var letzteSperre = 0;
+  var pop = null, popTimer = null;
+  var SPEICHER = "lernschutz|" + location.pathname;
+
+  /* ---------- Speichern ---------- */
+  function lade() {
+    try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; }
+  }
+  function vermerke(art, aufgabe) {
+    var d = lade();
+    d.zuSchnell = d.zuSchnell || 0; d.fehlversuche = d.fehlversuche || 0; d.ratenWarnungen = d.ratenWarnungen || 0;
+    if (art === "zuSchnell") d.zuSchnell++;
+    if (art === "falsch") d.fehlversuche++;
+    if (art === "raten") d.ratenWarnungen++;
+    d.verlauf = (d.verlauf || []).concat([{ t: new Date().toISOString(), art: art, aufgabe: aufgabe }]).slice(-300);
+    try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {}
+  }
+
+  /* ---------- Sichtbarkeit ---------- */
+  function sichtbar(el) {
+    if (!el || !el.isConnected || el.closest(GESPERRT)) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    var drin = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    return drin >= Math.min(r.height, h) * 0.3 && getComputedStyle(el).visibility !== "hidden";
+  }
+  function schluessel(a, el, i, anzahl) {
+    if (a.schluessel) { try { var k = a.schluessel(el); if (k != null) return a.id + "|" + k; } catch (e) {} }
+    return anzahl > 1 ? a.id + "|" + i : a.id;
+  }
+  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
+  function pruefeSichtbarkeit() {
+    if (!aktiv() || document.hidden) return;
+    var jetzt = Date.now();
+    cfg.aufgaben.forEach(function (a) {
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        var k = schluessel(a, els[i], i, els.length);
+        if (!start[k] && sichtbar(els[i])) start[k] = jetzt;
+      }
+    });
+  }
+
+  /* ---------- Antworten abfangen ---------- */
+  function finde(ziel) {
+    for (var n = 0; n < cfg.aufgaben.length; n++) {
+      var a = cfg.aufgaben[n];
+      var ctl = ziel.closest(a.antwort);
+      if (!ctl) continue;
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].contains(ctl)) return { a: a, k: schluessel(a, els[i], i, els.length) };
+      }
+    }
+    return null;
+  }
+  function abfangen(e) {
+    if (pop && pop.contains(e.target)) return;
+    if (!(e.target instanceof Element) || !aktiv()) return;
+    if (e.type === "keydown" && !(e.key === "Enter" && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
+    var f = finde(e.target);
+    if (!f) return;
+    if (!start[f.k]) start[f.k] = Date.now();
+    var rest = MINDESTZEIT - (Date.now() - start[f.k]);
+    if (rest <= 0) return;
+    e.stopImmediatePropagation();
+    // pointerdown nur stoppen (Wischen/Scrollen bleibt möglich), Pop-up erst beim Loslassen/Klick
+    if (e.type === "pointerdown") return;
+    e.preventDefault();
+    if (Date.now() - letzteSperre > 1500) vermerke("zuSchnell", f.a.id);
+    letzteSperre = Date.now();
+    if (!pop) zeigeZeit(f.k);
+  }
+
+  /* ---------- Pop-up ---------- */
+  function stil() {
+    if (document.getElementById("ls-stil")) return;
+    var s = document.createElement("style");
+    s.id = "ls-stil";
+    s.textContent =
+      "#ls-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      "#ls-pop .ls-box{background:#fff;color:#111;max-width:440px;width:100%;border:3px solid #111;border-radius:14px;padding:22px 22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;animation:ls-in .18s ease-out}" +
+      "#ls-pop.ls-raten .ls-box{border-style:double;border-width:6px}" +
+      "#ls-pop .ls-sym{font-size:44px;line-height:1;margin-bottom:6px}" +
+      "#ls-pop h2{margin:0 0 10px;font-size:24px;font-weight:800;color:#111}" +
+      "#ls-pop p{margin:0 0 10px;font-size:17px;line-height:1.45;color:#111}" +
+      "#ls-pop .ls-hin{font-weight:700;border-top:2px dashed #111;padding-top:10px}" +
+      "#ls-pop .ls-zeit{font-size:15px;color:#444;font-variant-numeric:tabular-nums}" +
+      "#ls-pop button{margin-top:6px;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
+      "#ls-pop button:focus-visible{outline:3px solid #111;outline-offset:3px}" +
+      "@keyframes ls-in{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}";
+    document.head.appendChild(s);
+  }
+  function zeige(html, klasse) {
+    stil();
+    schliessen();
+    pop = document.createElement("div");
+    pop.id = "ls-pop";
+    if (klasse) pop.className = klasse;
+    pop.setAttribute("role", "alertdialog");
+    pop.setAttribute("aria-modal", "true");
+    pop.innerHTML = '<div class="ls-box">' + html + '<button type="button" class="ls-ok">Verstanden</button></div>';
+    document.body.appendChild(pop);
+    var b = pop.querySelector(".ls-ok");
+    b.addEventListener("click", schliessen);
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") schliessen(); });
+    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
+  }
+  function schliessen() {
+    if (popTimer) { clearInterval(popTimer); popTimer = null; }
+    if (pop) { pop.remove(); pop = null; }
+  }
+  function zeigeZeit(k) {
+    zeige('<div class="ls-sym" aria-hidden="true">⏳</div><h2>Nimm dir Zeit!</h2>' +
+      "<p>Lies den Text genau, denk über die Frage nach und entscheide in Ruhe.</p>" +
+      '<p class="ls-zeit"></p>');
+    var z = pop.querySelector(".ls-zeit");
+    var tick = function () {
+      var s = Math.ceil((MINDESTZEIT - (Date.now() - start[k])) / 1000);
+      z.textContent = s > 0 ? "Du kannst in " + s + " Sekunde" + (s === 1 ? "" : "n") + " antworten." : "Du kannst jetzt antworten.";
+      if (s <= 0 && popTimer) { clearInterval(popTimer); popTimer = null; }
+    };
+    tick();
+    popTimer = setInterval(tick, 250);
+  }
+  function zeigeRaten() {
+    zeige('<div class="ls-sym" aria-hidden="true">✋</div><h2>Gib dir Mühe!</h2>' +
+      "<p>Du hast mehrmals kurz hintereinander falsch geantwortet. Raten bringt dich nicht weiter. Lies noch einmal genau nach und überlege, bevor du antwortest.</p>" +
+      '<p class="ls-hin">Deine Fehlversuche werden gespeichert. Deine Lehrkraft wird darüber informiert.</p>', "ls-raten");
+  }
+
+  /* ---------- Schnittstelle ---------- */
+  window.Lernschutz = {
+    einrichten: function (c) {
+      if (c && typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
+      if (c && c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
+      pruefeSichtbarkeit();
+    },
+    falsch: function (id) {
+      var jetzt = Date.now();
+      vermerke("falsch", id || "");
+      fehler = fehler.filter(function (t) { return jetzt - t < RATEN_FENSTER; });
+      fehler.push(jetzt);
+      if (fehler.length >= RATEN_ANZAHL) {
+        fehler = [];
+        vermerke("raten", id || "");
+        setTimeout(zeigeRaten, 350);
+      }
+    },
+    daten: lade
+  };
+
+  ["pointerdown", "pointerup", "click", "keydown", "dragstart"].forEach(function (t) {
+    document.addEventListener(t, abfangen, { capture: true, passive: false });
+  });
+  setInterval(pruefeSichtbarkeit, 250);
+  document.addEventListener("scroll", pruefeSichtbarkeit, { capture: true, passive: true });
+})();
+</script>
+<!-- LERNSCHUTZ:ENDE -->
+</head>
+<body class="locked">
+
+<!-- ===== Passcode ===== -->
+<div class="gate" id="gateCode">
+  <div class="gbox" role="dialog" aria-labelledby="gcT">
+    <div class="lockico">🔒</div>
+    <h2 id="gcT">Bitte gib den Code ein</h2>
+    <p>Den Code bekommst du von deiner Lehrkraft.</p>
+    <input type="text" id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-label="Code">
+    <button class="gbtn" id="codeBtn" type="button">Öffnen</button>
+    <div class="gerr" id="codeErr"></div>
+  </div>
+</div>
+
+<!-- ===== Start-Fenster ===== -->
+<div class="gate" id="gateStart" hidden>
+  <div class="gbox" role="dialog" aria-labelledby="gsT">
+    <h2 id="gsT">Bevor du startest</h2>
+    <div class="gsec"><h3>1. Worum geht es?</h3>
+      <p>Nach den Ferien diskutieren wir über die Frage: <b>Sollte die 4-Tage-Woche zum Standard werden?</b> Jede Gruppe vertritt dabei einen <b>Akteur</b>. In dieser Lernumgebung findest du heraus, welche <b>Position</b> dein Akteur vertritt und mit welchen <b>Argumenten</b> er sie begründet.</p></div>
+    <div class="gsec"><h3>2. Was brauchst du?</h3>
+      <ul><li>dein <b>iPad</b></li><li>das <b>Arbeitsblatt</b> eurer Gruppe</li><li>einen <b>Stift</b></li><li>den <b>Raum-Code</b> eurer Gruppe (bekommt ihr von der Lehrkraft)</li></ul></div>
+    <div class="gsec"><h3>3. Was erwartet dich?</h3>
+      <ol><li>Du betrittst den <b>Raum deines Akteurs</b> und liest einen kurzen <b>Einführungstext</b>.</li>
+      <li>Du öffnest die <b>Materialien</b> (Zitate, Erklärungen, Zahlen) und arbeitest die Argumente deines Akteurs auf dem <b>Arbeitsblatt</b> heraus.</li>
+      <li>Du überprüfst dein Verständnis im <b>Verständnis-Check</b> und in der Übung <b>„Passt das zu uns?“</b>.</li>
+      <li>Zum Schluss löst du eine <b>Fachwort-Übung</b>.</li></ol>
+      <p>⏱ Zeit: höchstens 30 Minuten.</p></div>
+    <label class="gcheck"><input type="checkbox" id="readChk"> Ich habe alles gelesen und weiß, was ich tun soll.</label>
+    <button class="gbtn" id="startBtn" type="button" disabled>Los geht's</button>
+  </div>
+</div>
+
+<!-- ===== Raum-Code ===== -->
+<div class="gate" id="gateRoom" hidden>
+  <div class="gbox" role="dialog" aria-labelledby="grT">
+    <div class="lockico">🚪</div>
+    <h2 id="grT">Raum-Code</h2>
+    <p id="grTxt"></p>
+    <input type="text" id="roomIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" aria-label="Raum-Code">
+    <button class="gbtn" id="roomBtn" type="button">Eintreten</button>
+    <button class="gbtn ghost" id="roomCancel" type="button">Abbrechen</button>
+    <div class="gerr" id="roomErr"></div>
+  </div>
+</div>
+
+<!-- ===== Kopfzeile ===== -->
+<header class="topbar">
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Akteursräume: 4-Tage-Woche</b></div>
+  <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
+  <div class="tb-right">
+    <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
+    <div class="setwrap">
+      <button class="gear" id="gearBtn" type="button" aria-label="Einstellungen">⚙</button>
+      <div class="setmenu" id="setMenu" hidden>
+        <div class="sm-t">Einstellungen</div>
+        <label class="sw"><span>Black-Modus</span><input type="checkbox" id="modeChk"><i></i></label>
+        <button class="sm-btn" id="resetBtn" type="button">↺ Alles neu starten</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="gate" id="questBox" hidden>
+  <div class="gbox" role="dialog" aria-labelledby="qT">
+    <div class="qhead"><span class="quest big"><span>?</span></span><h2 id="qT">Was muss ich machen?</h2></div>
+    <div id="questBody"></div>
+    <button class="gbtn" id="questClose" type="button">Verstanden, weiter geht's</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- ===== Flur ===== -->
+  <section id="lobby">
+    <div class="card lobbyhero">
+      <h1>Wer steht wo?<small>Vier Akteure, vier Räume, eine Frage: Sollte die 4-Tage-Woche zum Standard werden?</small></h1>
+      <p style="margin-top:12px">Gemeint ist immer das Modell <b>100 – 80 – 100</b>: 80 % Arbeitszeit (z. B. 32 statt 40 Stunden), 100 % Lohn, 100 % Leistung.</p>
+      <p>Jede Gruppe hat einen eigenen Raum. Tippe auf die Tür <b>deiner Gruppe</b> und gib euren <b>Raum-Code</b> ein.</p>
+    </div>
+    <div class="doors" id="doors"></div>
+    <p class="lobbynote">Die anderen Räume sind verschlossen. Ihre Argumente lernst du am Ende der Stunde im Plenum kennen.</p>
+  </section>
+
+  <!-- ===== Raum (wird per Skript gefüllt) ===== -->
+  <section id="room" hidden></section>
+</div>
+
+<script>
+/* =====================================================================
+   EINSTELLUNGEN FÜR DIE LEHRKRAFT
+   ===================================================================== */
+const CODE = "C203";                       /* Passcode der Lernumgebung */
+const ROOM_CODES = {                       /* PLATZHALTER: Raum-Codes je Gruppe, später festlegen */
+  gew: "GEW",
+  ag:  "AGV",
+  cdu: "CDU",
+  lin: "LINKE"
+};
+
+/* =====================================================================
+   SZENEN (Raum-Illustrationen)
+   ===================================================================== */
+const SCENES = {
+gew:`<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kleines, vollgestelltes Besprechungszimmer mit Pinnwand, Plakat und Kaffeetasse">
+  <defs><pattern id="cork" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#b9864f"/><circle cx="2" cy="3" r="1" fill="#8e6234"/><circle cx="6" cy="6" r=".8" fill="#d7a76c"/></pattern>
+  <pattern id="wall" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#d8cbb0"/><path d="M0 40L40 0" stroke="#cdbf9f" stroke-width="1"/></pattern></defs>
+  <rect width="600" height="220" fill="url(#wall)"/>
+  <ellipse cx="520" cy="60" rx="38" ry="22" fill="#c4b28d" opacity=".6"/>
+  <!-- Fenster mit schiefer Jalousie -->
+  <rect x="420" y="20" width="150" height="120" fill="#9fb6c4" stroke="#6b5a45" stroke-width="5"/>
+  <g stroke="#e9e1cf" stroke-width="7"><line x1="424" y1="32" x2="566" y2="30"/><line x1="424" y1="46" x2="566" y2="44"/><line x1="424" y1="60" x2="566" y2="62"/><line x1="424" y1="74" x2="520" y2="86"/><line x1="424" y1="88" x2="566" y2="88"/></g>
+  <line x1="560" y1="20" x2="560" y2="110" stroke="#6b5a45" stroke-width="2"/>
+  <!-- Pinnwand -->
+  <rect x="30" y="18" width="250" height="140" fill="url(#cork)" stroke="#6b4a2a" stroke-width="7"/>
+  <g transform="rotate(-6 70 50)"><rect x="45" y="32" width="60" height="50" fill="#fff59d"/><path d="M52 46h44M52 56h38M52 66h42" stroke="#555" stroke-width="2"/><circle cx="75" cy="36" r="4" fill="#c62828"/></g>
+  <g transform="rotate(5 150 60)"><rect x="118" y="38" width="70" height="56" fill="#fff"/><path d="M125 52h56M125 62h50M125 72h54M125 82h30" stroke="#777" stroke-width="2"/><circle cx="153" cy="42" r="4" fill="#1565c0"/></g>
+  <g transform="rotate(-3 230 70)"><rect x="200" y="40" width="62" height="70" fill="#f8bbd0"/><text x="231" y="72" font-family="Marker Felt,Comic Sans MS,cursive" font-size="15" text-anchor="middle" fill="#333">32 Std.</text><text x="231" y="92" font-family="Marker Felt,Comic Sans MS,cursive" font-size="13" text-anchor="middle" fill="#333">voller Lohn!</text><circle cx="231" cy="44" r="4" fill="#2e7d32"/></g>
+  <g transform="rotate(4 90 120)"><rect x="55" y="98" width="80" height="46" fill="#fff59d"/><path d="M62 112h66M62 122h56M62 132h40" stroke="#555" stroke-width="2"/></g>
+  <rect x="150" y="106" width="100" height="40" fill="#fff" transform="rotate(-2 200 126)"/><text x="200" y="132" font-size="12" text-anchor="middle" fill="#444" font-family="Arial">Schichtplan KW 50</text>
+  <!-- Plakat -->
+  <g transform="rotate(2 345 70)"><rect x="300" y="22" width="95" height="120" fill="#c62828"/><text x="347" y="58" font-family="Impact,Arial Black" font-size="19" fill="#fff" text-anchor="middle">MEHR</text><text x="347" y="82" font-family="Impact,Arial Black" font-size="19" fill="#fff" text-anchor="middle">ZEIT</text><text x="347" y="106" font-family="Impact,Arial Black" font-size="19" fill="#fff" text-anchor="middle">FÜR UNS!</text><rect x="318" y="118" width="58" height="10" fill="#fff"/></g>
+  <!-- Tisch -->
+  <rect x="0" y="168" width="600" height="52" fill="#7a5636"/><rect x="0" y="164" width="600" height="8" fill="#8f6842"/>
+  <ellipse cx="420" cy="182" rx="26" ry="6" fill="none" stroke="#5c3f24" stroke-width="3" opacity=".6"/>
+  <!-- Tasse -->
+  <rect x="470" y="132" width="40" height="40" rx="5" fill="#f2f2f2" stroke="#999" stroke-width="2"/><path d="M510 142q16 0 16 12t-16 12" fill="none" stroke="#999" stroke-width="4"/><text x="490" y="158" font-size="10" text-anchor="middle" fill="#c62828" font-family="Arial" font-weight="bold">IG</text>
+  <path d="M482 126q-6-10 2-18M495 124q-6-10 2-18" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+  <!-- Papierstapel -->
+  <g fill="#fff" stroke="#bbb"><rect x="90" y="150" width="110" height="10" transform="rotate(-2 145 155)"/><rect x="95" y="142" width="104" height="10" transform="rotate(3 145 147)"/><rect x="92" y="134" width="108" height="10" transform="rotate(-4 145 139)"/></g>
+  <rect x="250" y="150" width="70" height="16" rx="3" fill="#455a64"/><text x="285" y="162" font-size="10" fill="#fff" text-anchor="middle" font-family="Arial">Tarif-Ordner</text>
+</svg>`,
+ag:`<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eleganter Konferenzraum mit Glasfront, Skyline, langem Holztisch und Ledersesseln">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1320"/><stop offset="1" stop-color="#2b3445"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3b22"/><stop offset="1" stop-color="#2b1a0e"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8803e"/><stop offset=".5" stop-color="#e8cc8a"/><stop offset="1" stop-color="#a8803e"/></linearGradient>
+  </defs>
+  <rect width="600" height="220" fill="url(#sky)"/>
+  <g fill="#141b27">
+    <rect x="10" y="70" width="50" height="150"/><rect x="65" y="40" width="40" height="180"/><rect x="110" y="90" width="60" height="130"/><rect x="180" y="25" width="45" height="195"/><rect x="232" y="80" width="55" height="140"/><rect x="300" y="50" width="38" height="170"/><rect x="345" y="95" width="70" height="125"/><rect x="420" y="35" width="48" height="185"/><rect x="475" y="75" width="60" height="145"/><rect x="540" y="55" width="50" height="165"/>
+  </g>
+  <g fill="#f3d98b" opacity=".8">
+    <rect x="72" y="52" width="5" height="5"/><rect x="88" y="66" width="5" height="5"/><rect x="190" y="40" width="5" height="5"/><rect x="205" y="60" width="5" height="5"/><rect x="190" y="88" width="5" height="5"/><rect x="430" y="50" width="5" height="5"/><rect x="448" y="72" width="5" height="5"/><rect x="310" y="64" width="5" height="5"/><rect x="555" y="70" width="5" height="5"/><rect x="120" y="104" width="5" height="5"/><rect x="360" y="110" width="5" height="5"/><rect x="490" y="90" width="5" height="5"/>
+  </g>
+  <g stroke="#3a4352" stroke-width="5"><line x1="150" y1="0" x2="150" y2="150"/><line x1="300" y1="0" x2="300" y2="150"/><line x1="450" y1="0" x2="450" y2="150"/></g>
+  <!-- Leuchten -->
+  <g><line x1="200" y1="0" x2="200" y2="30" stroke="#888"/><ellipse cx="200" cy="34" rx="34" ry="6" fill="url(#gold)"/><line x1="400" y1="0" x2="400" y2="30" stroke="#888"/><ellipse cx="400" cy="34" rx="34" ry="6" fill="url(#gold)"/></g>
+  <!-- Bildschirm -->
+  <rect x="250" y="48" width="100" height="62" rx="3" fill="#0f1720" stroke="#555" stroke-width="2"/><polyline points="260,98 280,90 298,94 318,72 340,60" fill="none" stroke="#e8cc8a" stroke-width="3"/>
+  <!-- Tisch -->
+  <polygon points="90,220 510,220 430,150 170,150" fill="url(#wood)"/>
+  <polygon points="170,150 430,150 436,156 164,156" fill="#7a5532"/>
+  <line x1="300" y1="152" x2="300" y2="220" stroke="#e8cc8a" stroke-width="2" opacity=".35"/>
+  <!-- Sessel -->
+  <g fill="#1b1b1d" stroke="#3a3a3d" stroke-width="2">
+    <rect x="118" y="140" width="40" height="60" rx="10"/><rect x="442" y="140" width="40" height="60" rx="10"/>
+    <rect x="80" y="165" width="44" height="55" rx="10"/><rect x="476" y="165" width="44" height="55" rx="10"/>
+  </g>
+  <!-- Gläser & Mappe -->
+  <g fill="rgba(200,230,255,.35)" stroke="#cfe3f2" stroke-width="1.5"><rect x="230" y="160" width="10" height="16" rx="2"/><rect x="360" y="160" width="10" height="16" rx="2"/></g>
+  <rect x="270" y="176" width="60" height="22" rx="2" fill="#111" stroke="url(#gold)" stroke-width="2"/>
+</svg>`,
+cdu:`<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heller Sitzungssaal mit Rednerpult, Fahnen und Stuhlreihen">
+  <rect width="600" height="220" fill="#eef3f5"/>
+  <rect x="0" y="0" width="600" height="18" fill="#d3dde2"/>
+  <g stroke="#dbe3e7" stroke-width="2"><line x1="100" y1="18" x2="100" y2="150"/><line x1="500" y1="18" x2="500" y2="150"/></g>
+  <!-- Banner -->
+  <rect x="150" y="30" width="300" height="56" fill="#1f97a3"/>
+  <text x="300" y="66" font-family="Avenir Next,Helvetica Neue,Arial" font-weight="800" font-size="24" text-anchor="middle" fill="#fff">Wohlstand sichern.</text>
+  <!-- Fahnen -->
+  <g><line x1="60" y1="20" x2="60" y2="170" stroke="#888" stroke-width="3"/><path d="M62 26h40v34q-20 6-40 0z" fill="#111"/><path d="M62 60q20 6 40 0v34q-20 6-40 0z" fill="#dd0000"/><path d="M62 94q20 6 40 0v34q-20 6-40 0z" fill="#ffce00"/></g>
+  <g><line x1="540" y1="20" x2="540" y2="170" stroke="#888" stroke-width="3"/><path d="M538 26h-40v102q20 6 40 0z" fill="#003399"/><g fill="#ffcc00"><circle cx="518" cy="50" r="3"/><circle cx="530" cy="62" r="3"/><circle cx="530" cy="80" r="3"/><circle cx="518" cy="92" r="3"/><circle cx="506" cy="80" r="3"/><circle cx="506" cy="62" r="3"/></g></g>
+  <!-- Bühne + Pult -->
+  <rect x="0" y="150" width="600" height="14" fill="#c9d4da"/>
+  <polygon points="262,92 338,92 330,150 270,150" fill="#111a20"/>
+  <rect x="262" y="92" width="76" height="10" fill="#1f97a3"/>
+  <path d="M300 92q0-22 14-30" stroke="#333" stroke-width="3" fill="none"/><ellipse cx="316" cy="60" rx="5" ry="7" fill="#222"/>
+  <!-- Stuhlreihen -->
+  <g fill="#2b3a44">
+    <rect x="40" y="176" width="44" height="40" rx="6"/><rect x="96" y="176" width="44" height="40" rx="6"/><rect x="152" y="176" width="44" height="40" rx="6"/><rect x="208" y="176" width="44" height="40" rx="6"/>
+    <rect x="348" y="176" width="44" height="40" rx="6"/><rect x="404" y="176" width="44" height="40" rx="6"/><rect x="460" y="176" width="44" height="40" rx="6"/><rect x="516" y="176" width="44" height="40" rx="6"/>
+  </g>
+  <rect x="0" y="212" width="600" height="8" fill="#b8c5cc"/>
+</svg>`,
+lin:`<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aktionsbüro mit Backsteinwand, selbst gemaltem Transparent, Stickern und Megafon">
+  <defs><pattern id="brick" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="#5b2a2a"/><rect x="1" y="1" width="58" height="13" fill="#7a3434"/><rect x="-29" y="16" width="58" height="13" fill="#6e2f2f"/><rect x="31" y="16" width="58" height="13" fill="#733232"/></pattern></defs>
+  <rect width="600" height="220" fill="url(#brick)"/>
+  <!-- Lichterkette -->
+  <path d="M0 14q150 30 300 0t300 0" fill="none" stroke="#222" stroke-width="2"/>
+  <g fill="#ffe27a"><circle cx="40" cy="20" r="4"/><circle cx="110" cy="28" r="4"/><circle cx="180" cy="26" r="4"/><circle cx="250" cy="16" r="4"/><circle cx="350" cy="16" r="4"/><circle cx="420" cy="26" r="4"/><circle cx="490" cy="28" r="4"/><circle cx="560" cy="20" r="4"/></g>
+  <!-- Transparent -->
+  <line x1="60" y1="42" x2="40" y2="30" stroke="#d8c7a0" stroke-width="3"/><line x1="440" y1="42" x2="470" y2="30" stroke="#d8c7a0" stroke-width="3"/>
+  <path d="M60 42q190 12 380 0l-6 78q-184 12-368 0z" fill="#f4f1ea"/>
+  <text x="250" y="80" font-family="Impact,Arial Black" font-size="34" text-anchor="middle" fill="#e3001b" transform="rotate(-1 250 80)">4 TAGE SIND GENUG!</text>
+  <text x="250" y="108" font-family="Marker Felt,Comic Sans MS,cursive" font-size="17" text-anchor="middle" fill="#8a1c7c">… bei vollem Lohn – für alle!</text>
+  <!-- Sticker -->
+  <g transform="rotate(-12 520 90)"><circle cx="520" cy="90" r="34" fill="#ff4f9a"/><text x="520" y="86" font-family="Arial Black" font-size="11" text-anchor="middle" fill="#fff">MEHR</text><text x="520" y="100" font-family="Arial Black" font-size="11" text-anchor="middle" fill="#fff">ZEIT!</text></g>
+  <g transform="rotate(8 520 160)"><rect x="480" y="140" width="84" height="36" fill="#ffe27a"/><text x="522" y="163" font-family="Arial Black" font-size="10" text-anchor="middle" fill="#3b1040">PFLEGE BRAUCHT ZEIT</text></g>
+  <circle cx="30" cy="140" r="18" fill="#e3001b"/><text x="30" y="144" font-size="12" text-anchor="middle" fill="#fff" font-family="Arial Black">★</text>
+  <!-- Tisch -->
+  <rect x="0" y="176" width="600" height="44" fill="#3a2a22"/><rect x="0" y="172" width="600" height="6" fill="#4a362b"/>
+  <!-- Megafon -->
+  <g transform="translate(120 140)"><polygon points="0,14 44,0 44,40 0,26" fill="#e3001b"/><rect x="-14" y="12" width="16" height="16" rx="3" fill="#ddd"/><rect x="10" y="26" width="8" height="16" fill="#222"/></g>
+  <!-- Farbeimer & Pinsel -->
+  <g transform="translate(330 140)"><rect x="0" y="6" width="36" height="34" fill="#bbb"/><ellipse cx="18" cy="6" rx="18" ry="5" fill="#e3001b"/><path d="M4 10q4 12 0 18" stroke="#e3001b" stroke-width="4" fill="none"/></g>
+  <rect x="380" y="164" width="60" height="6" rx="2" fill="#8d6e63" transform="rotate(-12 410 167)"/>
+  <!-- Flyer -->
+  <g fill="#fff"><rect x="220" y="158" width="40" height="26" transform="rotate(-8 240 171)"/><rect x="250" y="160" width="40" height="26" transform="rotate(6 270 173)"/></g>
+</svg>`
+};
+
+/* =====================================================================
+   INHALTE DER RÄUME
+   Typen: q = Zitat, p = Text, info = Hinweis, study = Studie/Beleg,
+          tiles = Zahlen zum Antippen, bars = Balken, icons = Kästchen, week = Wochenvergleich
+   ===================================================================== */
+const ROOMS = {
+/* ---------------------------------------------------------- A GEWERKSCHAFTEN */
+gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer der Gewerkschaft", short:"Die Vertretung der Beschäftigten",
+ h1:"Die Gewerkschaften", sub:"Mehr freie Zeit, aber nicht auf Kosten des Lohns",
+ stance:"Position: PRO",
+ intro:[
+  "Ihr vertretet in der Diskussion die Rolle der <b>Gewerkschaften</b>. Sie sind die Vertretung der <dfn>Beschäftigten</dfn>. In Gewerkschaften wie der IG Metall oder ver.di schließen sich Arbeitnehmerinnen und Arbeitnehmer zusammen. Gemeinsam verhandeln sie mit den Arbeitgebern über Lohn und Arbeitszeit, die Ergebnisse stehen in <dfn>Tarifverträgen</dfn>.",
+  "Die Gewerkschaften sind <b>für die 4-Tage-Woche</b>. Ihr Ziel ist, dass Beschäftigte weniger Stunden arbeiten, ohne dabei weniger Geld zu verdienen. Für sie gilt deshalb: 4-Tage-Woche ja, aber nur mit <dfn>vollem Lohnausgleich</dfn>. Besonders wichtig sind ihnen die <b>Gesundheit</b> der Beschäftigten und dass sich alle mehr freie Zeit leisten können, nicht nur Menschen mit hohem Einkommen.",
+  "In den aufklappbaren Bereichen unten findet ihr genauere Argumente, Zitate und Zahlen der Gewerkschaften."
+ ],
+ gl:[["Beschäftigte","Menschen, die für einen Arbeitgeber arbeiten und dafür Lohn bekommen"],["Tarifvertrag","Vertrag zwischen Gewerkschaft und Arbeitgebern über Lohn, Arbeitszeit und Urlaub"],["voller Lohnausgleich","Der Lohn bleibt gleich, obwohl man weniger Stunden arbeitet."]],
+ mats:[
+  {icon:"🩺", t:"Gesundheit", q:"Was passiert, wenn Menschen sehr lange arbeiten?",
+   items:[
+    {t:"q", av:"ver.di", who:"ver.di", role:"Gewerkschaft (z. B. Handel, Pflege, Verkehr)", text:"„Nach Erkenntnis der <dfn>Arbeitswissenschaft</dfn> nimmt nach acht Stunden Arbeitszeit die <dfn>Effektivität</dfn> der Arbeit deutlich ab und die Gesundheitsrisiken steigen. Ermüdung und schlechtere Konzentration nehmen zu, ebenso wie die Unfallgefahr.“", src:"Quelle: ver.di: Tarifimpulse 4/2023, 22.08.2023, Auszug"},
+    {t:"tiles", title:"📊 Überstunden in Deutschland 2022 · tippe auf die Kästen", tiles:[["1,3 Mrd.","Überstunden haben Beschäftigte 2022 insgesamt geleistet."],["702 Mio.","dieser Überstunden waren unbezahlt."],["800.000","Vollzeitstellen: So viel Arbeit wird „einfach so mitgearbeitet“, oft auf Kosten der Gesundheit."]], src:"Quelle: ver.di: Tarifimpulse 4/2023"},
+    {t:"study", head:"Darauf berufen sich die Gewerkschaften: Pilotprojekt Großbritannien 2022", html:"61 Unternehmen mit rund 2.900 Beschäftigten testeten sechs Monate lang die 4-Tage-Woche bei vollem Lohn.",
+     bars:{title:"Ergebnisse bei den Beschäftigten · tippe auf die Balken", rows:[["weniger Anzeichen von Burnout",71,"71 %","71 von 100 Beschäftigten zeigten am Ende weniger Anzeichen von Burnout."],["weniger Stress",39,"39 %","39 von 100 Beschäftigten gaben an, weniger gestresst zu sein."]]},
+     after:"Außerdem waren die Beschäftigten <b>seltener krank</b>: Der Krankenstand sank um rund zwei Drittel.", src:"Quellen: ARD alpha 2024; RAABE 2024"}
+   ],
+   gl:[["Arbeitswissenschaft","Forschung darüber, wie Arbeit Menschen belastet"],["Effektivität","wie gut man arbeitet"],["Überstunden","Stunden, die man zusätzlich zur vereinbarten Arbeitszeit arbeitet"],["Burnout","totale Erschöpfung durch zu viel Stress bei der Arbeit"],["Krankenstand","Anteil der Beschäftigten, die wegen Krankheit fehlen"]]},
+  {icon:"🏭", t:"Schichtarbeit", q:"Für wen ist die 4-Tage-Woche besonders wichtig?",
+   items:[
+    {t:"q", av:"IGM", who:"Jörg Hofmann", role:"bis Ende 2023 Vorsitzender der IG Metall", text:"„Zuallererst brauchen wir die Viertagewoche für Berufe, in denen kein <dfn>Homeoffice</dfn> möglich ist.“ Dies gelte beispielsweise auf Baustellen, bei <dfn>Schichtarbeit</dfn> und in der Stahlindustrie: „Wer mal früh, mal spät, mal nachts arbeiten muss, für den sind drei Tage Wochenende sehr entlastend.“", src:"Quelle: DER SPIEGEL, 30.04.2023, Auszug"},
+    {t:"bars", title:"📊 Umfrage DGB-Index „Gute Arbeit“ 2025 unter 4.000 Beschäftigten · tippe auf die Balken", rows:[["wollen höchstens 8 Stunden pro Tag arbeiten",72,"72 %","72 von 100 Beschäftigten wollen Arbeitstage von höchstens acht Stunden."],["arbeiten regelmäßig länger als 8 Stunden",43,"43 %","43 von 100 Beschäftigten arbeiten heute schon regelmäßig länger als acht Stunden pro Tag."]], src:"Quelle: IG Metall: „Zu faul? Die Realität in den Betrieben“, 2025"}
+   ],
+   gl:[["Homeoffice","von zu Hause aus arbeiten"],["Schichtarbeit","Arbeit zu wechselnden Zeiten, auch nachts"],["IG Metall","Gewerkschaft für die Metall- und Elektroindustrie"],["entlastend","Es nimmt Druck und Belastung weg."]]},
+  {icon:"💶", t:"Lohn", q:"Warum nur mit vollem Lohnausgleich?",
+   items:[
+    {t:"q", av:"ver.di", who:"ver.di", role:"Gewerkschaft", text:"„Ohne vollen <dfn>Lohnausgleich</dfn> könnten sich das aber nur <dfn>Besserverdienende</dfn> buchstäblich ‚leisten‘. Die übergroße Mehrheit ist auf ihr Einkommen angewiesen. […] <dfn>Lohneinbußen</dfn> von 20 Prozent sind für sie schlicht unmöglich.“", src:"Quelle: ver.di: Tarifimpulse 4/2023, 22.08.2023, Auszug"},
+    {t:"bars", title:"📊 Befragung von Vollzeitbeschäftigten 2022: Wollen Sie eine 4-Tage-Woche? · tippe auf die Balken", rows:[["ja, aber nur bei gleichem Lohn",73,"73 %","73 von 100 Vollzeitbeschäftigten wünschen sich eine 4-Tage-Woche, aber nur bei gleichem Lohn."],["ja, auch bei weniger Lohn",8,"8 %","Nur 8 von 100 würden auch weniger Lohn in Kauf nehmen."],["nein",17,"17 %","17 von 100 wünschen sich keine 4-Tage-Woche."]], src:"Quelle: WSI Policy Brief Nr. 79, 2023"},
+    {t:"info", head:"Wer steckt dahinter?", html:"Die Befragung stammt vom WSI der <b>Hans-Böckler-Stiftung</b>. Die Stiftung gehört zum Deutschen Gewerkschaftsbund (DGB)."}
+   ],
+   gl:[["Lohnausgleich","Der Lohn bleibt gleich, obwohl man weniger arbeitet."],["Besserverdienende","Menschen mit hohem Einkommen"],["Lohneinbußen","weniger Lohn als vorher"],["Vollzeit","volle Stundenzahl, z. B. 35 bis 40 Stunden pro Woche"]]},
+  {icon:"👩‍👧", t:"Frauen und junge Menschen", q:"Wer würde von der 4-Tage-Woche profitieren?",
+   items:[
+    {t:"p", html:"Laut Befragungen der IG Metall wären bei einer 4-Tage-Woche mit 32 Stunden mehr Frauen bereit, wieder in <dfn>Vollzeit</dfn> zu arbeiten, weil das Modell auch mit Familie funktioniert."},
+    {t:"q", av:"IGM", who:"Jörg Hofmann", role:"bis Ende 2023 Vorsitzender der IG Metall", text:"„Würden nur zehn Prozent der Frauen in <dfn>Teilzeit</dfn> auf die Vier-Tage-Vollzeit gehen, würde das <dfn>Arbeitsvolumen</dfn> stärker steigen als durch die von der Regierung angestrebte <dfn>Fachkräfteeinwanderung</dfn> von 400.000 Menschen pro Jahr.“", src:"Quelle: DER SPIEGEL, 30.04.2023, Auszug"},
+    {t:"q", av:"DGB", who:"Ernesto Harder", role:"Bezirkschef des Deutschen Gewerkschaftsbunds (DGB)", text:"„Viele junge Menschen sagen: Ich will gar nicht so lange arbeiten, ich hätte lieber montags oder freitags frei. Das ist eine berechtigte Forderung.“", src:"Quelle: dpa, in: Süddeutsche Zeitung, 09.01.2026, Auszug"}
+   ],
+   gl:[["Vollzeit","volle Stundenzahl, z. B. 35 bis 40 Stunden pro Woche"],["Teilzeit","weniger Stunden als Vollzeit, dafür weniger Lohn"],["Arbeitsvolumen","alle Arbeitsstunden, die in einem Land zusammen geleistet werden"],["Fachkräfteeinwanderung","Ausgebildete Arbeitskräfte kommen aus dem Ausland nach Deutschland."]]}
+ ],
+ mc:[
+  {q:"Wie stehen die Gewerkschaften zur 4-Tage-Woche?", o:[
+   ["Sie sind dafür, aber nur mit vollem Lohnausgleich.",1,"Richtig. Weniger Arbeitszeit ja, weniger Lohn nein."],
+   ["Sie sind dafür, auch wenn dafür der Lohn um 20 % sinkt.",0,"Nein. Laut ver.di sind Lohneinbußen von 20 % für die meisten „schlicht unmöglich“."],
+   ["Sie sind dagegen, weil die 4-Tage-Woche zu teuer ist.",0,"Nein. Dieses Argument nennen die Arbeitgeber. Lies noch einmal den Einführungstext."]]},
+  {q:"Was passiert laut ver.di nach acht Stunden Arbeit?", o:[
+   ["Man arbeitet schlechter und die Gesundheitsrisiken steigen.",1,"Richtig. Ermüdung, schlechtere Konzentration und Unfallgefahr nehmen zu."],
+   ["Man arbeitet schneller, weil man sich eingearbeitet hat.",0,"Nein. Schau im Bereich „Gesundheit“ nach."],
+   ["Es passiert nichts, solange Überstunden bezahlt werden.",0,"Nein. Schau im Bereich „Gesundheit“ nach."]]},
+  {q:"Für welche Berufe braucht man die 4-Tage-Woche laut IG Metall zuerst?", o:[
+   ["für Berufe ohne Homeoffice, z. B. Schichtarbeit oder Baustelle",1,"Richtig. Wer früh, spät und nachts arbeitet, wird durch drei Tage Wochenende entlastet."],
+   ["für Büroberufe mit viel Homeoffice",0,"Nein. Es geht um Berufe, in denen gerade kein Homeoffice möglich ist."],
+   ["für Menschen mit hohem Einkommen",0,"Nein. Die Gewerkschaften wollen, dass sich alle die 4-Tage-Woche leisten können."]]}
+ ],
+ sort:[
+  ["Wer weniger arbeitet, soll trotzdem den vollen Lohn bekommen.",1,"Das ist die zentrale Forderung der Gewerkschaften: voller Lohnausgleich."],
+  ["Drei Tage Wochenende entlasten Menschen, die im Schichtdienst arbeiten.",1,"Genau so argumentiert Jörg Hofmann von der IG Metall."],
+  ["Jeder Betrieb soll selbst entscheiden, ob er eine 4-Tage-Woche einführt.",0,"Das fordern die Arbeitgeberverbände. Die Gewerkschaften wollen gemeinsame Regeln in Tarifverträgen."],
+  ["Viele Überstunden gehen auf Kosten der Gesundheit.",1,"Richtig: 1,3 Milliarden Überstunden im Jahr 2022, oft auf Kosten der Gesundheit."],
+  ["In Deutschland muss wieder mehr gearbeitet werden.",0,"Das sagt die CDU (Friedrich Merz), nicht die Gewerkschaften."],
+  ["Mit einer 4-Tage-Woche würden mehr Frauen in Vollzeit arbeiten.",1,"So argumentiert die IG Metall: Das Modell funktioniert auch mit Familie."]
+ ],
+ words:[
+  {s:"Der Lohn bleibt gleich, obwohl man weniger Stunden arbeitet.",c:"voller Lohnausgleich"},
+  {s:"Arbeit zu wechselnden Zeiten, auch nachts",c:"Schichtarbeit"},
+  {s:"Stunden, die man zusätzlich zur vereinbarten Arbeitszeit arbeitet",c:"Überstunden"},
+  {s:"Zusammenschluss von Beschäftigten, der mit Arbeitgebern über Lohn und Arbeitszeit verhandelt",c:"Gewerkschaft"},
+  {s:"Vertrag über Lohn, Arbeitszeit und Urlaub für eine ganze Branche",c:"Tarifvertrag"}
+ ]},
+
+/* ---------------------------------------------------------- B ARBEITGEBERVERBÄNDE */
+ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzraum", short:"Die Vertretung der Unternehmen",
+ h1:"Die Arbeitgeberverbände", sub:"Wer weniger arbeitet, muss auch weniger verdienen",
+ stance:"Position: CONTRA",
+ intro:[
+  "Ihr vertretet in der Diskussion die Rolle der <b>Arbeitgeberverbände</b>. Sie sind die Vertretung der <dfn>Unternehmen</dfn>. In Arbeitgeberverbänden schließen sich Unternehmen zusammen. Sie verhandeln mit den Gewerkschaften über Lohn und Arbeitszeit. Ihr Dachverband ist die <dfn>BDA</dfn>.",
+  "Die Arbeitgeberverbände sind <b>gegen die 4-Tage-Woche bei vollem Lohnausgleich</b>. Für sie gilt: Wer weniger arbeitet, muss auch weniger verdienen. Ihr Ziel ist, dass die Unternehmen in Deutschland <dfn>wettbewerbsfähig</dfn> bleiben und genug Arbeitskräfte finden. Gegen eine 4-Tage-Woche mit <b>gleicher Stundenzahl</b> (z. B. 4 × 10 Stunden) haben sie nichts. Darüber soll aber jeder Betrieb selbst entscheiden.",
+  "In den aufklappbaren Bereichen unten findet ihr genauere Argumente, Zitate und Zahlen der Arbeitgeberverbände."
+ ],
+ gl:[["Unternehmen","Firmen, die Waren herstellen oder Dienstleistungen anbieten"],["BDA","Bundesvereinigung der Deutschen Arbeitgeberverbände"],["wettbewerbsfähig","Ein Unternehmen kann mit anderen Firmen, auch aus dem Ausland, mithalten."]],
+ mats:[
+  {icon:"💶", t:"Kosten", q:"Was bedeutet der volle Lohnausgleich für die Unternehmen?",
+   items:[
+    {t:"q", av:"BDA", who:"Steffen Kampeter", role:"Hauptgeschäftsführer der BDA", text:"„Deutlich weniger Arbeit bei vollem Lohnausgleich – wirtschaftlich ist das eine <dfn>Milchmädchenrechnung</dfn>.“", src:"Quelle: DER SPIEGEL, 30.04.2023, Auszug"},
+    {t:"q", av:"AGV", who:"Arbeitgeberverbände Ruhr/Westfalen", role:"Pressemitteilung, Bochum", text:"„Wenn für eine 4-Tage-Woche die Arbeitszeit nicht anders verteilt, sondern weniger gearbeitet wird, muss auch das <dfn>Entgelt</dfn> entsprechend sinken. Modelle, bei denen […] nicht auch gleichzeitig der Lohn sinkt, sind nichts anderes als eine deutliche Stundenlohnerhöhung. Für die Unternehmen verteuert das die Arbeitskosten <dfn>immens</dfn> – und dies wäre Gift für den <dfn>Standort</dfn>.“", src:"Quelle: Arbeitgeberverbände Ruhr/Westfalen: Pressemitteilung, Juni 2023, Auszug"},
+    {t:"info", head:"Beispielrechnung", html:"Wer bisher <b>40 Stunden</b> für 3.200 € arbeitet, bekommt <b>20 € pro Stunde</b>. Bei <b>32 Stunden</b> für 3.200 € sind es <b>25 € pro Stunde</b>. Der Stundenlohn steigt also um <b>25 %</b>."},
+    {t:"tiles", title:"📊 Zahlen aus dem Positionspapier der BDA · tippe auf die Kästen", tiles:[["39,50 €","kostet eine Stunde Arbeit in Deutschland den Arbeitgeber (2022)."],["30 %","mehr als im Durchschnitt der EU-Länder"]], src:"Quelle: BDA: Die „Vier-Tage-Woche“ – kein Arbeitszeitmodell für die Zukunft!, 26.10.2023"}
+   ],
+   gl:[["Milchmädchenrechnung","eine Rechnung, die nicht aufgeht"],["Entgelt","Lohn"],["immens","sehr stark"],["Standort","hier: Deutschland als Ort für Unternehmen"],["Arbeitskosten","alles, was ein Unternehmen für eine Arbeitsstunde bezahlt (Lohn und Abgaben)"]]},
+  {icon:"👷", t:"Personal", q:"Wer soll die fehlende Arbeit erledigen?",
+   items:[
+    {t:"q", av:"AGV", who:"Arbeitgeberverbände Ruhr/Westfalen", role:"Pressemitteilung, Bochum", text:"„In Zeiten des <dfn>Fachkräftemangels</dfn> kann […] liegen gebliebene Arbeit nicht einfach von neuen Arbeitskolleginnen und -kollegen übernommen werden. Unternehmen tun sich heute schwerer denn je, dringend benötigte Fachkräfte […] zu finden.“", src:"Quelle: Arbeitgeberverbände Ruhr/Westfalen: Pressemitteilung, Juni 2023, Auszug"},
+    {t:"tiles", title:"📊 Zahlen aus dem Positionspapier der BDA · tippe auf die Kästen", tiles:[["2 Mio.","<dfn>offene Stellen</dfn> gibt es schon heute."],["400.000","zusätzliche Arbeitskräfte braucht Deutschland jedes Jahr, um die Menschen zu ersetzen, die in Rente gehen."],["38,0 Std.","arbeiten Vollzeitbeschäftigte im Durchschnitt schon heute pro Woche, also weniger als 40 Stunden."]], src:"Quelle: BDA, 26.10.2023 (Zahlen: IAB 2023)"}
+   ],
+   gl:[["Fachkräftemangel","Es gibt zu wenige ausgebildete Arbeitskräfte."],["offene Stelle","Ein Arbeitsplatz ist frei, aber niemand ist dafür gefunden."],["Rente","Geld, das man im Alter bekommt, wenn man nicht mehr arbeitet"]]},
+  {icon:"📈", t:"Leistung", q:"Schafft man in 4 Tagen wirklich so viel wie in 5?",
+   items:[
+    {t:"study", head:"Darauf berufen sich die Arbeitgeber: Berechnung des IW 2023", html:"Wer einen Tag weniger arbeitet, arbeitet <b>20 % weniger</b>. Damit trotzdem gleich viel geschafft wird, müsste jede Arbeitsstunde viel <dfn>produktiver</dfn> werden.",
+     bars:{title:"Wie viel produktiver müssten die Beschäftigten sein? · tippe auf die Balken", rows:[["nötig für die 4-Tage-Woche",25,"+25 %","So viel produktiver müssten die Beschäftigten pro Stunde sein, um einen freien Tag auszugleichen."],["tatsächlicher Anstieg pro Jahr",0.8,"+0,8 %","So stark ist die Produktivität in den letzten 20 Jahren durchschnittlich pro Jahr gestiegen."]], max:25},
+     src:"Quelle: IW-Kurzbericht 58/2023"},
+    {t:"info", head:"Die Kritik des IW an den Pilotprojekten", html:"Es nahmen nur Unternehmen teil, die die 4-Tage-Woche <b>ausprobieren wollten</b>. Gemessen wurde der <dfn>Umsatz</dfn>, nicht die Produktivität. Und nur etwa <b>4 von 10</b> Unternehmen lieferten dazu Zahlen."},
+    {t:"q", av:"ifaa", who:"ifaa – Institut für angewandte Arbeitswissenschaft", role:"Institut der Metall- und Elektro-Arbeitgeber", text:"Das Modell 100 – 80 – 100 „kann […] zu mehr Stress und zusätzlicher Belastung im Beruf und Privatleben führen.“", src:"Quelle: ifaa: Faktenblatt 4-Tage-Woche, 2022, Auszug"},
+    {t:"info", head:"Wer steckt dahinter?", html:"Das <b>Institut der deutschen Wirtschaft (IW)</b> wird von Arbeitgeberverbänden und Unternehmen bezahlt. Auch das ifaa gehört zu den Arbeitgebern."}
+   ],
+   gl:[["produktiv","in einer bestimmten Zeit viel erledigen"],["Produktivität","wie viel man in einer Arbeitsstunde schafft"],["Umsatz","das Geld, das ein Unternehmen durch Verkäufe einnimmt"],["Institut","Einrichtung, in der geforscht wird"]]},
+  {icon:"🏢", t:"Flexibilität", q:"Wer soll über die Arbeitszeit entscheiden?",
+   items:[
+    {t:"q", av:"BDA", who:"Steffen Kampeter", role:"Hauptgeschäftsführer der BDA", text:"Offen zeigte sich Kampeter für Viertagewochen bei gleichbleibender Stundenzahl, das sollten Betriebe allerdings <dfn>individuell</dfn> lösen. „Wenn es möglich ist, 39 Stunden in der Woche auf vier Tage zu verteilen – auch gut.“", src:"Quelle: DER SPIEGEL, 30.04.2023, Auszug"},
+    {t:"q", av:"agv", who:"agvChemie", role:"Arbeitgeberverband der Chemie-Industrie in Baden-Württemberg", text:"„Eine generelle Forderung nach der 4-Tage-Woche lässt die Vielfalt der <dfn>Branchen</dfn> und die betrieblichen Erfordernisse im Wettbewerb unberücksichtigt. […] Tatsache ist, dass ein 4-Tage-Modell in Vollzeit (40 h/Woche) bereits heute gesetzlich möglich ist.“", src:"Quelle: agvChemie: Standpunkt „4-Tage-Woche – kein Flächenmodell“, 30.09.2024, Auszug"}
+   ],
+   gl:[["individuell","jeder für sich"],["Branche","alle Unternehmen, die Ähnliches herstellen oder anbieten, z. B. Pflege, Handel, Chemie"],["Erfordernisse","das, was nötig ist"],["gesetzlich möglich","Das Gesetz erlaubt es schon heute."]]}
+ ],
+ mc:[
+  {q:"Wie stehen die Arbeitgeberverbände zur 4-Tage-Woche?", o:[
+   ["Gegen weniger Stunden bei vollem Lohn, aber offen für 4 Tage mit gleicher Stundenzahl.",1,"Richtig. 39 oder 40 Stunden auf vier Tage verteilen: „auch gut“."],
+   ["Sie lehnen jede Form der 4-Tage-Woche ab.",0,"Nicht ganz. Gegen 4 Tage mit gleicher Stundenzahl haben sie nichts."],
+   ["Sie sind dafür, wenn der Staat die Kosten übernimmt.",0,"Nein. Davon ist in den Materialien keine Rede."]]},
+  {q:"Warum nennen die Arbeitgeber den vollen Lohnausgleich eine „Stundenlohnerhöhung“?", o:[
+   ["Weil sie den gleichen Lohn für weniger Stunden zahlen. Jede Stunde wird teurer.",1,"Richtig. Bei 32 statt 40 Stunden steigt der Stundenlohn um 25 %."],
+   ["Weil die Beschäftigten zusätzlich einen Bonus bekommen.",0,"Nein. Schau dir die Beispielrechnung im Bereich „Kosten“ an."],
+   ["Weil die Steuern steigen.",0,"Nein. Schau dir die Beispielrechnung im Bereich „Kosten“ an."]]},
+  {q:"Was hat das IW ausgerechnet?", o:[
+   ["Jede Stunde müsste um 25 % produktiver werden, real waren es zuletzt 0,8 % pro Jahr.",1,"Richtig. Für die Arbeitgeber ist das unrealistisch."],
+   ["Die Produktivität steigt mit der 4-Tage-Woche automatisch um 25 %.",0,"Nein. 25 % wären nötig, nicht erreicht."],
+   ["Die Unternehmen sparen mit der 4-Tage-Woche 25 % Kosten.",0,"Nein. Schau im Bereich „Leistung“ nach."]]}
+ ],
+ sort:[
+  ["Wer weniger arbeitet, muss auch weniger verdienen.",1,"Das ist die Kernaussage der Arbeitgeberverbände."],
+  ["Jeder Betrieb soll selbst über seine Arbeitszeitmodelle entscheiden.",1,"Richtig: „kein Flächenmodell“, Betriebe sollen das individuell lösen."],
+  ["Die 4-Tage-Woche bei vollem Lohn soll möglichst bald überall eingeführt werden.",0,"Das fordert die Linke. Die Arbeitgeber lehnen eine 4-Tage-Woche für alle ab."],
+  ["Bei 2 Millionen offenen Stellen kann niemand die liegen gebliebene Arbeit übernehmen.",1,"Genau so argumentieren die Arbeitgeberverbände Ruhr/Westfalen."],
+  ["Die Pilotprojekte beweisen, dass die 4-Tage-Woche überall funktioniert.",0,"Das IW kritisiert die Pilotprojekte: Nur interessierte Firmen nahmen teil."],
+  ["Nach acht Stunden Arbeit steigt die Unfallgefahr, deshalb sollen alle kürzer arbeiten.",0,"Das ist ein Argument der Gewerkschaft ver.di."]
+ ],
+ words:[
+  {s:"Es gibt zu wenige ausgebildete Arbeitskräfte.",c:"Fachkräftemangel"},
+  {s:"wie viel man in einer Arbeitsstunde schafft",c:"Produktivität"},
+  {s:"alles, was ein Unternehmen für eine Arbeitsstunde bezahlt",c:"Arbeitskosten"},
+  {s:"Deutschland als Ort, an dem Unternehmen arbeiten und produzieren",c:"Standort"},
+  {s:"Zusammenschluss von Unternehmen, der mit Gewerkschaften verhandelt",c:"Arbeitgeberverband"}
+ ]},
+
+/* ---------------------------------------------------------- C CDU */
+cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die Partei des Bundeskanzlers",
+ h1:"Die CDU", sub:"Mehr Freiheit bei der Einteilung, aber nicht weniger arbeiten",
+ stance:"Position: CONTRA (Arbeitszeit kürzen) · PRO (Arbeitszeit flexibel verteilen)",
+ intro:[
+  "Ihr vertretet in der Diskussion die Rolle der <b>CDU</b>. Die CDU ist eine <dfn>Partei</dfn>. Seit 2025 stellt die CDU mit Friedrich Merz den <dfn>Bundeskanzler</dfn> und regiert zusammen mit CSU und SPD.",
+  "Die CDU ist <b>gegen eine 4-Tage-Woche, bei der weniger gearbeitet wird</b>. Sie meint: In Deutschland muss wieder mehr gearbeitet werden, damit der <dfn>Wohlstand</dfn> erhalten bleibt. Die CDU ist aber dafür, dass Beschäftigte ihre Arbeitszeit <b>freier einteilen</b> dürfen, zum Beispiel 40 Stunden an vier Tagen. Wichtig ist ihr: Die Wochenarbeitszeit bleibt gleich.",
+  "In den aufklappbaren Bereichen unten findet ihr genauere Argumente, Zitate und Zahlen der CDU."
+ ],
+ gl:[["Partei","Gruppe von Menschen mit ähnlichen politischen Zielen, die bei Wahlen antritt"],["Bundeskanzler","Chef der Bundesregierung"],["Wohlstand","Den Menschen geht es wirtschaftlich gut."]],
+ mats:[
+  {icon:"💰", t:"Wohlstand", q:"Warum soll in Deutschland mehr gearbeitet werden?",
+   items:[
+    {t:"q", av:"FM", who:"Friedrich Merz", role:"Bundeskanzler (CDU)", text:"„Wir müssen in diesem Land wieder mehr und vor allem <dfn>effizienter</dfn> arbeiten. Mit Vier-Tage-Woche und Work-Life-Balance werden wir den <dfn>Wohlstand</dfn> dieses Landes nicht erhalten können.“", src:"Quelle: bpb, 19.05.2025, Auszug"},
+    {t:"q", av:"CL", who:"Carsten Linnemann", role:"Generalsekretär der CDU", text:"„Unser Wohlstand, unsere <dfn>sozialen Sicherungssysteme</dfn>, aber auch die Funktionsfähigkeit unseres Landes beruhen darauf, dass wir <dfn>produktiv</dfn> sind.“", src:"Quelle: cdu.de, 28.05.2025, Auszug"}
+   ],
+   gl:[["effizient","mit wenig Aufwand viel schaffen"],["Work-Life-Balance","ein gutes Gleichgewicht zwischen Arbeit und Freizeit"],["soziale Sicherungssysteme","Rente, Kranken- und Pflegeversicherung"],["produktiv","in der Arbeitszeit viel schaffen"]]},
+  {icon:"👷", t:"Arbeitskräfte", q:"Wer soll die Arbeit machen?",
+   items:[
+    {t:"q", av:"WR", who:"Wolfgang Steiger", role:"Generalsekretär des Wirtschaftsrats der CDU", text:"Rund zwei Millionen Arbeitsplätze sind in Deutschland unbesetzt. Der Arbeitskräftemangel wird sich in den kommenden Jahren noch dramatisch <dfn>zuspitzen</dfn>, wenn die <dfn>geburtenstarken Jahrgänge</dfn> in den Ruhestand gehen. „Wenn wir dagegen alle von einer Fünf- auf eine Vier-Tage-Woche umstellen, kann das nicht funktionieren. Es bedeutet, dass es 20 Prozent weniger Unterrichtsstunden gibt, 20 Prozent weniger Ärzte und Pfleger in den Krankenhäusern sind […] und letztlich auch 20 Prozent weniger Fahrzeuge vom Band rollen.“", src:"Quelle: Wirtschaftsrat der CDU e. V.: Pressemitteilung, 02.05.2023, Auszug"},
+    {t:"info", head:"Wer steckt dahinter?", html:"Der <b>Wirtschaftsrat</b> ist ein Unternehmerverband, der der CDU nahesteht. Er ist kein Teil der Partei, aber viele CDU-Politikerinnen und -Politiker teilen seine Sicht."},
+    {t:"tiles", title:"📊 Tippe auf die Kästen", tiles:[["2 Mio.","Arbeitsplätze sind in Deutschland unbesetzt."],["– 20 %","weniger Unterricht, Ärzte und Pfleger, Autos: Das befürchtet der Wirtschaftsrat bei der 4-Tage-Woche."]], src:"Quelle: Wirtschaftsrat der CDU e. V., 02.05.2023"}
+   ],
+   gl:[["zuspitzen","schlimmer werden"],["geburtenstarke Jahrgänge","„Babyboomer“: viele Menschen, die um 1955 bis 1969 geboren wurden und bald in Rente gehen"],["Ruhestand","Rente"],["Arbeitskräftemangel","Es gibt weniger Arbeitskräfte, als die Unternehmen brauchen."]]},
+  {icon:"🗓️", t:"Freiheit", q:"Vier Tage arbeiten, aber wie?",
+   items:[
+    {t:"q", av:"CDU", who:"CDU", role:"Internetseite der Partei", text:"„Die CDU will es ermöglichen, dass Arbeitnehmerinnen und Arbeitnehmer künftig freier gestalten können, wann und wie sie ihre Wochenarbeitszeit leisten – etwa gebündelt auf vier Tage oder angepasst an familiäre Bedürfnisse. Wichtig ist: Die Wochenarbeitszeit bleibt gleich – aber die Einteilung wird <dfn>flexibler</dfn>.“", src:"Quelle: cdu.de, 28.05.2025, Auszug"},
+    {t:"week"},
+    {t:"p", html:"Beispiel der CDU: Ein Vater arbeitet 40 Stunden pro Woche. Statt täglich acht Stunden arbeitet er montags bis donnerstags jeweils zehn Stunden und hat freitags frei, um mehr Zeit mit seinen Kindern zu verbringen."},
+    {t:"q", av:"DIW", who:"Marcel Fratzscher", role:"Präsident des Deutschen Instituts für Wirtschaftsforschung (DIW)", text:"Eine <dfn>Pflicht</dfn> zur Vier-Tage-Woche „könnte von vielen Menschen als unzulässiger Zwang und Einschränkung ihrer Freiheit empfunden werden“.", src:"Quelle: DIW Berlin, 2023, Auszug"},
+    {t:"info", head:"Achtung", html:"Fratzscher ist <b>nicht</b> grundsätzlich gegen die 4-Tage-Woche. Er rät, sie auszuprobieren. Er warnt aber davor, sie allen vorzuschreiben."}
+   ],
+   gl:[["flexibel","anpassbar, nicht starr festgelegt"],["Wochenarbeitszeit","alle Arbeitsstunden einer Woche zusammen"],["Pflicht","etwas, das alle machen müssen"]]},
+  {icon:"🏭", t:"Wettbewerb", q:"Was bedeutet die 4-Tage-Woche für die Wirtschaft?",
+   items:[
+    {t:"q", av:"HG", who:"Hermann Gröhe", role:"damals stellv. Vorsitzender der CDU/CSU-Fraktion im Bundestag", text:"„In Zeiten von <dfn>Fachkräftemangel</dfn> die Arbeitszeit zu verkürzen und die Arbeit zu verteuern, würde der <dfn>Wettbewerbsfähigkeit</dfn> einen <dfn>Bärendienst</dfn> erweisen.“", src:"Quelle: Süddeutsche Zeitung, 30.04.2023, Auszug"},
+    {t:"study", head:"Darauf kann sich die CDU berufen: Berechnung des IW 2023", html:"Wer einen Tag weniger arbeitet, arbeitet 20 % weniger. Damit trotzdem gleich viel geschafft wird, müsste jede Arbeitsstunde viel produktiver werden.",
+     bars:{title:"Wie viel produktiver müssten die Beschäftigten sein? · tippe auf die Balken", rows:[["nötig für die 4-Tage-Woche",25,"+25 %","So viel produktiver müssten die Beschäftigten pro Stunde sein, um einen freien Tag auszugleichen."],["tatsächlicher Anstieg pro Jahr",0.8,"+0,8 %","So stark ist die Produktivität in den letzten 20 Jahren durchschnittlich pro Jahr gestiegen."]], max:25},
+     src:"Quelle: IW-Kurzbericht 58/2023. Das IW wird von Arbeitgeberverbänden und Unternehmen bezahlt."}
+   ],
+   gl:[["Fachkräftemangel","Es gibt zu wenige ausgebildete Arbeitskräfte."],["Wettbewerbsfähigkeit","Unternehmen können mit Firmen aus anderen Ländern mithalten."],["einen Bärendienst erweisen","etwas gut meinen, aber damit schaden"],["Fraktion","alle Abgeordneten einer Partei im Parlament"]]}
+ ],
+ mc:[
+  {q:"Wie steht die CDU zur 4-Tage-Woche?", o:[
+   ["Gegen weniger Stunden, aber für eine flexible Verteilung der gleichen Stunden.",1,"Richtig. Die Wochenarbeitszeit bleibt gleich, nur die Einteilung wird flexibler."],
+   ["Sie ist dafür, dass alle 32 Stunden bei vollem Lohn arbeiten.",0,"Nein. Lies noch einmal den Einführungstext."],
+   ["Sie ist gegen jede Veränderung der Arbeitszeit.",0,"Nicht ganz. Die CDU will, dass man 40 Stunden auch auf vier Tage verteilen darf."]]},
+  {q:"Wie sieht die Woche im CDU-Beispiel mit dem Vater aus?", o:[
+   ["Montag bis Donnerstag je 10 Stunden, freitags frei: zusammen 40 Stunden",1,"Richtig. Gleiche Stunden, aber ein freier Tag."],
+   ["Montag bis Donnerstag je 8 Stunden, freitags frei: zusammen 32 Stunden",0,"Nein. Das wäre das Modell 100 – 80 – 100, das die CDU ablehnt."],
+   ["Montag bis Freitag je 8 Stunden: zusammen 40 Stunden",0,"Nein. Schau dir die Grafik im Bereich „Freiheit“ an."]]},
+  {q:"Warum hält der Wirtschaftsrat die 4-Tage-Woche für gefährlich?", o:[
+   ["Weil schon jetzt Arbeitskräfte fehlen und bald viele in Rente gehen.",1,"Richtig. 20 % weniger Arbeitszeit hieße z. B. 20 % weniger Ärzte und Pfleger."],
+   ["Weil die Beschäftigten zu viel Freizeit hätten.",0,"Nein. Schau im Bereich „Arbeitskräfte“ nach."],
+   ["Weil die 4-Tage-Woche verboten ist.",0,"Nein. Schau im Bereich „Arbeitskräfte“ nach."]]}
+ ],
+ sort:[
+  ["Wir müssen in Deutschland wieder mehr und effizienter arbeiten.",1,"Das sagt Bundeskanzler Friedrich Merz."],
+  ["Beschäftigte sollen ihre 40 Stunden auch auf vier Tage verteilen dürfen.",1,"Genau: flexible Einteilung bei gleicher Wochenarbeitszeit."],
+  ["Alle sollen 32 Stunden arbeiten und den vollen Lohn bekommen.",0,"Das fordern Gewerkschaften und Linke, die CDU lehnt es ab."],
+  ["Weniger Arbeitszeit bei Fachkräftemangel schadet der Wettbewerbsfähigkeit.",1,"So argumentiert Hermann Gröhe (CDU): ein „Bärendienst“."],
+  ["Die 4-Tage-Woche sollte für alle Pflicht werden.",0,"Die CDU will Freiheit bei der Einteilung, keine Pflicht."],
+  ["Mit der 4-Tage-Woche würden sich 300.000 Pflegekräfte zurückgewinnen lassen.",0,"Das ist ein Argument der Linken."]
+ ],
+ words:[
+  {s:"Den Menschen geht es wirtschaftlich gut.",c:"Wohlstand"},
+  {s:"mit wenig Aufwand viel schaffen",c:"effizient"},
+  {s:"anpassbar, nicht starr festgelegt",c:"flexibel"},
+  {s:"Unternehmen können mit Firmen aus anderen Ländern mithalten.",c:"Wettbewerbsfähigkeit"},
+  {s:"Es gibt weniger Arbeitskräfte, als die Unternehmen brauchen.",c:"Arbeitskräftemangel"}
+ ]},
+
+/* ---------------------------------------------------------- D DIE LINKE */
+lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Partei in der Opposition",
+ h1:"Die Linke", sub:"4-Tage-Woche bei vollem Lohn, und zwar für alle",
+ stance:"Position: PRO",
+ intro:[
+  "Ihr vertretet in der Diskussion die Rolle der <b>Linken</b>. Die Linke ist eine <dfn>Partei</dfn>. Im Bundestag ist sie in der <dfn>Opposition</dfn>, regiert also nicht mit.",
+  "Die Linke ist <b>für die 4-Tage-Woche bei vollem Lohnausgleich</b>, und zwar <dfn>flächendeckend</dfn>: Sie soll möglichst bald für alle Beschäftigten gelten, nicht nur als Test in einzelnen Firmen. Die Linke will Beschäftigte vor <b>Stress</b> schützen und erreichen, dass Arbeit und <b>Familie</b> besser zusammenpassen. Sie meint außerdem: Auch die Unternehmen profitieren davon.",
+  "In den aufklappbaren Bereichen unten findet ihr genauere Argumente, Zitate und Zahlen der Linken."
+ ],
+ gl:[["Partei","Gruppe von Menschen mit ähnlichen politischen Zielen, die bei Wahlen antritt"],["Opposition","Parteien im Parlament, die nicht mitregieren und die Regierung kontrollieren"],["flächendeckend","überall, für alle"]],
+ mats:[
+  {icon:"🔥", t:"Stress", q:"Was macht die Arbeit mit den Menschen?",
+   items:[
+    {t:"q", av:"AG", who:"Ates Gürpinar", role:"2024 stellv. Parteivorsitzender der Linken", text:"„Immer mehr Menschen macht der Stress auf Arbeit krank. Deutschland arbeitet sich kaputt. Millionen <dfn>ziehen die Reißleine</dfn> und gehen in Teilzeit. Sie müssen dafür erhebliche <dfn>Lohneinbußen</dfn> und geringere Renten in Kauf nehmen.“", src:"Quelle: Die Linke, 25.03.2024, Auszug"},
+    {t:"study", head:"Darauf beruft sich die Linke: Pilotprojekt Großbritannien 2022", html:"61 Unternehmen mit rund 2.900 Beschäftigten testeten sechs Monate lang die 4-Tage-Woche bei vollem Lohn.",
+     bars:{title:"Ergebnisse bei den Beschäftigten · tippe auf die Balken", rows:[["weniger Anzeichen von Burnout",71,"71 %","71 von 100 Beschäftigten zeigten am Ende weniger Anzeichen von Burnout."],["weniger Stress",39,"39 %","39 von 100 Beschäftigten gaben an, weniger gestresst zu sein."]]},
+     after:"Außerdem waren die Beschäftigten <b>seltener krank</b>: Der Krankenstand sank um rund zwei Drittel.", src:"Quellen: ARD alpha 2024; RAABE 2024"}
+   ],
+   gl:[["die Reißleine ziehen","etwas stoppen, bevor es schlimmer wird"],["Lohneinbußen","weniger Lohn"],["Teilzeit","weniger Stunden als Vollzeit, dafür weniger Lohn"],["Burnout","totale Erschöpfung durch zu viel Stress bei der Arbeit"]]},
+  {icon:"👩‍👧", t:"Familie", q:"Wer arbeitet in Teilzeit und warum?",
+   items:[
+    {t:"q", av:"SM", who:"Sefika Minte", role:"Die Linke NRW", text:"„Eine Vier-Tage-Woche bietet zudem eine deutlich bessere <dfn>Vereinbarkeit</dfn> von Erwerbsarbeit, <dfn>Care-Arbeit</dfn> und ehrenamtlichem Engagement. Insbesondere die Nachfrage nach Teilzeitarbeit, die vor allem Frauen in ihrer beruflichen Entwicklung behindert und mitverantwortlich für niedrige Renten von Frauen ist, könnte dadurch sinken. Die Einführung einer Vier-Tage-Woche bei vollem Lohnausgleich sollte deshalb zeitnah <dfn>flächendeckend</dfn> erfolgen.“", src:"Quelle: Die Linke NRW, 16.10.2024, Auszug"},
+    {t:"tiles", title:"📊 Tippe auf die Kästen", tiles:[["75 %","der Teilzeitbeschäftigten in NRW sind Frauen. Hauptgrund: Betreuung von Kindern oder pflegebedürftigen Angehörigen."],["76 %","der Beschäftigten sind laut einer Umfrage für eine 4-Tage-Woche."],["62,7 %","von ihnen wollen sie aber nur bei vollem Lohnausgleich."]], src:"Quellen: WDR, 25.01.2026 (Statistisches Landesamt NRW); Die Linke NRW, 16.10.2024 (YouGov-Umfrage)"}
+   ],
+   gl:[["Vereinbarkeit","Beides passt zusammen."],["Erwerbsarbeit","bezahlte Arbeit"],["Care-Arbeit","unbezahlte Sorgearbeit, z. B. Kinder betreuen oder Angehörige pflegen"],["ehrenamtlich","freiwillig und ohne Bezahlung, z. B. im Sportverein"]]},
+  {icon:"🏥", t:"Fachkräfte", q:"Wie lassen sich Menschen für ihren Beruf zurückgewinnen?",
+   items:[
+    {t:"q", av:"AG", who:"Ates Gürpinar", role:"2024 stellv. Parteivorsitzender der Linken", text:"„Alarmstufe Rot: Der <dfn>Personalnotstand</dfn> in Krankenhäusern und Pflegeheimen wird immer dramatischer. Viele Beschäftigte sind ausgelaugt und frustriert ob der schlimmen Arbeitsbedingungen. […] Eine 4-Tage-Woche wäre für viele ein Argument, in ihren Beruf zurückzukehren.“", src:"Quelle: Die Linke, 25.03.2024, Auszug"},
+    {t:"tiles", title:"📊 Pflege: Wer würde zurückkommen? · tippe auf den Kasten", tiles:[["300.000","Vollzeit-Pflegekräfte stünden durch Rückkehr in den Beruf oder mehr Arbeitsstunden zusätzlich zur Verfügung, „sofern sich die Arbeitsbedingungen in der Pflege deutlich verbessern“."]], src:"Quelle: Hans-Böckler-Stiftung, zitiert nach: Die Linke, 25.03.2024"}
+   ],
+   gl:[["Personalnotstand","Es fehlen so viele Beschäftigte, dass die Arbeit kaum noch zu schaffen ist."],["ausgelaugt","völlig erschöpft"],["Arbeitsbedingungen","wie die Arbeit gestaltet ist: Arbeitszeit, Belastung, Lohn"]]},
+  {icon:"🏢", t:"Unternehmen", q:"Haben auch die Firmen etwas davon?",
+   items:[
+    {t:"q", av:"AG", who:"Ates Gürpinar", role:"2024 stellv. Parteivorsitzender der Linken", text:"„Auch Firmen haben hier etwas zu gewinnen: Geringere Krankheitskosten, weniger <dfn>Fluktuation</dfn> […]. Gerade in Branchen mit Fachkräftemangel kann eine 4-Tage-Woche bei gleichem Lohn die <dfn>Attraktivität</dfn> der Arbeitsplätze deutlich erhöhen.“", src:"Quelle: Die Linke, 25.03.2024, Auszug"},
+    {t:"study", head:"Darauf beruft sich die Linke: Pilotprojekt Großbritannien 2022", html:"Während des Tests ging die Zahl der Kündigungen um <b>57 %</b> zurück.",
+     icons:{total:61,on:54,legend:"■ = noch dabei · ▨ = zurück zur 5-Tage-Woche ·",pre:"Wie viele Unternehmen arbeiteten ein Jahr später noch mit der 4-Tage-Woche? Tippe auf die Kästchen.",post:"<b>54 von 61 Unternehmen</b> behielten die 4-Tage-Woche auch ein Jahr nach dem Test bei."},
+     src:"Quellen: ARD alpha 2024; RAABE 2024"}
+   ],
+   gl:[["Fluktuation","Beschäftigte kündigen und wechseln den Job."],["Attraktivität","wie anziehend etwas ist"],["Branche","alle Unternehmen, die Ähnliches herstellen oder anbieten"]]}
+ ],
+ mc:[
+  {q:"Was fordert die Linke?", o:[
+   ["die 4-Tage-Woche bei vollem Lohn, möglichst bald für alle",1,"Richtig. „Zeitnah flächendeckend“, also überall."],
+   ["eine 4-Tage-Woche nur als Test in einzelnen Firmen",0,"Nein. Die Linke will sie „nicht nur testen, sondern einführen“."],
+   ["eine 4-Tage-Woche mit 40 Stunden an vier Tagen",0,"Nein. Das schlägt die CDU vor."]]},
+  {q:"Warum gehen laut Ates Gürpinar Millionen Menschen in Teilzeit?", o:[
+   ["Weil der Stress auf der Arbeit sie krank macht.",1,"Richtig. „Deutschland arbeitet sich kaputt.“"],
+   ["Weil sie mehr Geld verdienen wollen.",0,"Nein. In Teilzeit verdient man weniger. Schau im Bereich „Stress“ nach."],
+   ["Weil es zu wenig Arbeit gibt.",0,"Nein. Schau im Bereich „Stress“ nach."]]},
+  {q:"Was haben laut der Linken auch die Firmen von der 4-Tage-Woche?", o:[
+   ["weniger Krankheitskosten, weniger Kündigungen, attraktivere Arbeitsplätze",1,"Richtig. Im britischen Test sanken die Kündigungen um 57 %."],
+   ["höhere Preise für ihre Produkte",0,"Nein. Schau im Bereich „Unternehmen“ nach."],
+   ["Sie müssen weniger Lohn zahlen.",0,"Nein. Die Linke will den vollen Lohnausgleich."]]}
+ ],
+ sort:[
+  ["Die 4-Tage-Woche bei vollem Lohn soll möglichst bald für alle gelten.",1,"Genau: „zeitnah flächendeckend“."],
+  ["Wenn Beruf und Familie besser zusammenpassen, müssen weniger Frauen in Teilzeit arbeiten.",1,"So argumentiert Sefika Minte (Die Linke NRW)."],
+  ["Wer weniger arbeitet, muss auch weniger verdienen.",0,"Das sagen die Arbeitgeberverbände. Die Linke fordert vollen Lohnausgleich."],
+  ["Mit besseren Arbeitsbedingungen würden Pflegekräfte in ihren Beruf zurückkehren.",1,"Richtig: 300.000 Vollzeit-Pflegekräfte laut Hans-Böckler-Stiftung."],
+  ["Jeder Betrieb soll selbst entscheiden, ob er eine 4-Tage-Woche einführt.",0,"Das fordern die Arbeitgeberverbände. Die Linke will eine Regel für alle."],
+  ["Die 4-Tage-Woche schadet den Unternehmen.",0,"Im Gegenteil: Laut der Linken haben auch die Firmen etwas zu gewinnen."]
+ ],
+ words:[
+  {s:"überall, für alle",c:"flächendeckend"},
+  {s:"Beides passt zusammen.",c:"Vereinbarkeit"},
+  {s:"unbezahlte Sorgearbeit, z. B. Kinder betreuen",c:"Care-Arbeit"},
+  {s:"Beschäftigte kündigen und wechseln den Job.",c:"Fluktuation"},
+  {s:"Parteien im Parlament, die nicht mitregieren",c:"Opposition"}
+ ]}
+};
+const ORDER=["gew","ag","cdu","lin"];
+
+/* =====================================================================
+   HILFSFUNKTIONEN
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function glHTML(list){return '<details class="gl"><summary><span>📖</span><span>Wörter-Hilfe</span></summary><dl>'+list.map(w=>'<dt>'+w[0]+'</dt><dd>'+w[1]+'</dd>').join("")+'</dl></details>';}
+function barsHTML(c){
+  let h='<div class="chart"><div class="ct">'+c.title+'</div>';const max=c.max||100;
+  c.rows.forEach(r=>{h+='<div class="brow" data-w="'+Math.max(r[1]/max*100,1.5)+'"><div class="bl">'+r[0]+'</div><div class="btrack"><div class="bfill"></div><span class="q">? antippen</span><span class="bval">'+r[2]+'</span></div><div class="bexp">'+r[3]+'</div></div>';});
+  return h+'</div>';
+}
+function iconsHTML(ic){
+  let h='<div class="chart"><div class="ct">🔲 '+ic.pre+'</div><div class="icons">';
+  for(let i=0;i<ic.total;i++)h+='<span class="'+(i<ic.on?"on":"off")+'"></span>';
+  return h+'</div><div class="icap"><span class="pre">…</span><span class="hid">'+ic.legend+' '+ic.post+'</span></div></div>';
+}
+function weekHTML(){
+  const col=(h,l,free)=>'<div class="'+(free?"free":"")+'"><b>'+(free?"frei":h)+'</b><i style="height:'+(free?18:h*9)+'px"></i><span>'+l+'</span></div>';
+  const d=["Mo","Di","Mi","Do","Fr"];
+  return '<div class="weekcmp"><div class="wk"><div class="wt">bisher</div><div class="days">'+d.map(x=>col(8,x)).join("")+'</div><div class="sum">5 × 8 = 40 Stunden</div></div>'
+   +'<div class="wk"><div class="wt">CDU-Vorschlag</div><div class="days">'+d.map((x,i)=>col(10,x,i===4)).join("")+'</div><div class="sum">4 × 10 = 40 Stunden</div></div></div>';
+}
+function itemHTML(it){
+  if(it.t==="q")return '<div class="quote"><div class="qw"><span class="av">'+it.av+'</span><span class="qn">'+it.who+'<small>'+it.role+'</small></span></div><blockquote>'+it.text+'</blockquote><div class="src">'+it.src+'</div></div>';
+  if(it.t==="p")return '<p>'+it.html+'</p>';
+  if(it.t==="info")return '<div class="info"><span class="it">ℹ '+it.head+'</span>'+it.html+'</div>';
+  if(it.t==="tiles")return '<div><div class="tiles-t">'+it.title+'</div><div class="tiles">'+it.tiles.map(x=>'<div class="tile"><div class="tv"><span class="q">? antippen</span><span class="v">'+x[0]+'</span></div><div class="tl">'+x[1]+'</div></div>').join("")+'</div><div class="src">'+it.src+'</div></div>';
+  if(it.t==="bars")return '<div>'+barsHTML(it)+'<div class="src">'+it.src+'</div></div>';
+  if(it.t==="week")return weekHTML();
+  if(it.t==="study")return '<div class="study"><span class="it">🔬 '+it.head+'</span><p>'+it.html+'</p>'+(it.bars?barsHTML(it.bars):"")+(it.icons?iconsHTML(it.icons):"")+(it.after?'<p>'+it.after+'</p>':"")+'<div class="src">'+it.src+'</div></div>';
+  return "";
+}
+
+/* Szene mit eindeutigen IDs einsetzen (sonst fehlen Muster, wenn eine Kopie verborgen ist) */
+let sceneN=0;
+function scene(k){const n=++sceneN;return SCENES[k].replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ').replace(/id="([a-z]+)"/g,'id="$1_'+n+'"').replace(/url\(#([a-z]+)\)/g,'url(#$1_'+n+')');}
+
+/* =====================================================================
+   FLUR
+   ===================================================================== */
+$("doors").innerHTML=ORDER.map(k=>{const r=ROOMS[k];return '<button class="door" type="button" data-room="'+k+'">'+scene(k)+'<div class="dsign"><span class="dl">'+r.letter+'</span><span class="dn">'+r.name+'<small>'+r.short+'</small></span><span class="dgo">🔒 Eintreten</span></div></button>';}).join("");
+let pendingRoom=null, teacher=false;
+document.querySelectorAll(".door").forEach(d=>d.addEventListener("click",()=>{
+  const k=d.dataset.room;
+  if(teacher){enterRoom(k);return;}
+  pendingRoom=k;$("grTxt").innerHTML="Gib den Code für <b>Raum "+ROOMS[k].letter+" · "+ROOMS[k].name+"</b> ein.";
+  $("roomIn").value="";$("roomErr").textContent="";$("gateRoom").hidden=false;setTimeout(()=>$("roomIn").focus(),50);
+}));
+function checkRoom(){
+  const v=$("roomIn").value.trim().toUpperCase();
+  if(v===ROOM_CODES[pendingRoom].toUpperCase()){$("gateRoom").hidden=true;$("roomIn").blur();enterRoom(pendingRoom);}
+  else{$("roomErr").textContent="✗ Der Code passt nicht zu diesem Raum.";const i=$("roomIn");i.classList.remove("shake2");void i.offsetWidth;i.classList.add("shake2");i.select();}
+}
+$("roomBtn").addEventListener("click",checkRoom);
+$("roomIn").addEventListener("keydown",e=>{if(e.key==="Enter")checkRoom();});
+$("roomCancel").addEventListener("click",()=>{$("gateRoom").hidden=true;});
+
+/* =====================================================================
+   RAUM
+   ===================================================================== */
+let S=null; /* Zustand des aktuellen Raums */
+function enterRoom(k){
+  const r=ROOMS[k];
+  S={k, seen:new Set(), mc:new Set(), sort:new Set(), words:false};
+  document.body.dataset.room=k;
+  $("tbTitle").textContent="Raum "+r.letter+" · "+r.name;
+  let h='<div class="card scene">'+scene(k)+'<div class="sc-cap"><div><span class="roomsign">'+r.sign+'</span><h1>'+r.h1+'<small>'+r.sub+'</small></h1></div><button class="backbtn" id="backBtn" type="button">← zurück in den Flur</button></div></div>';
+  /* 1 Einführung */
+  h+='<div class="card" id="c1"><div class="task-title"><div class="num">1</div><h2>Wer seid ihr?</h2></div>'
+    +'<div class="introgrid"><div class="text"><span class="stance">'+r.stance+'</span>'+r.intro.map(p=>'<p>'+p+'</p>').join("")+'</div>'+glHTML(r.gl)+'</div>'
+    +'<div class="auftrag"><div class="at"><span class="pen">✎</span> Euer Arbeitsauftrag</div>'
+    +'<p><b>Arbeitet</b> aus den Materialien unten die Position und die Argumente der '+(k==="lin"?"Linken":k==="cdu"?"CDU":r.name)+' zur 4-Tage-Woche <b>heraus</b>. Haltet eure Ergebnisse auf eurem <b>Arbeitsblatt</b> fest.</p>'
+    +'<div class="ph">PLATZHALTER: Genauer Auftrag zum Papier-Arbeitsblatt folgt (Positionen, Argumente, Belege …).</div></div></div>';
+  /* 2 Materialien */
+  h+='<div class="card" id="c2"><div class="task-title"><div class="num">2</div><h2>Materialien</h2><span class="done-badge">✓ alle geöffnet</span></div>'
+    +'<p class="instr">Öffne nacheinander alle vier Bereiche. Tippe auf die <b>Zahlen</b> und <b>Balken</b>, um sie aufzudecken. Halte das Wichtigste auf deinem Arbeitsblatt fest.</p><div class="mats">';
+  r.mats.forEach((m,i)=>{h+='<details class="mat" data-i="'+i+'"><summary><span class="mi">'+m.icon+'</span><span class="mt">'+m.t+'<small>'+m.q+'</small></span><span class="chev"><span class="o">öffnen ▾</span><span class="c">schließen ▴</span></span></summary>'
+    +'<div class="matgrid"><div class="matbody">'+m.items.map(itemHTML).join("")+'</div>'+glHTML(m.gl)+'</div></details>';});
+  h+='</div><div class="counter" id="matCount">Geöffnet: 0 von 4 Bereichen</div></div>';
+  /* 3 Verständnis-Check */
+  h+='<div class="card locked-card" id="c3"><div class="task-title"><div class="num">3</div><h2>Verständnis-Check</h2><span class="done-badge">✓ erledigt</span></div><p class="instr">Tippe die richtige Antwort an.</p>';
+  r.mc.forEach((m,i)=>{h+='<div class="mc" data-i="'+i+'"><div class="q">'+(i+1)+'. '+m.q+'</div><div class="opts">'+shuffle(m.o).map(o=>'<button type="button" data-ok="'+o[1]+'" data-fb="'+o[2].replace(/"/g,"&quot;")+'">'+o[0]+'</button>').join("")+'</div><div class="fb"></div></div>';});
+  h+='</div>';
+  /* 4 Passt das zu uns? */
+  h+='<div class="card locked-card" id="c4"><div class="task-title"><div class="num">4</div><h2>Passt das zu uns?</h2><span class="done-badge">✓ erledigt</span></div><p class="instr">Entscheide bei jeder Aussage: Passt sie zur Position '+(k==="lin"?"der Linken":k==="cdu"?"der CDU":"der "+r.name)+' oder nicht?</p>';
+  shuffle(r.sort.map((s,i)=>[s,i])).forEach(([s,i])=>{h+='<div class="srow" data-i="'+i+'" data-ok="'+s[1]+'"><div class="ss">„'+s[0]+'“</div><div class="sb"><button type="button" data-v="1">✓ passt zu uns</button><button type="button" data-v="0">✗ passt nicht zu uns</button></div><div class="fb"></div></div>';});
+  h+='</div>';
+  /* 5 Wortwissen */
+  h+='<div class="card locked-card" id="c5"><div class="task-title"><div class="num">5</div><h2>Wortwissen</h2><span class="done-badge">✓ erledigt</span></div><p class="instr">Ziehe jedes Fachwort zur passenden Erklärung. Du kannst ein Wort auch antippen und dann auf das Feld tippen.</p><div class="match" id="wmatch"></div><div class="pool" id="wpool"></div><div class="fb" id="wfb"></div></div>';
+  /* Teaser + Abschluss */
+  h+='<div class="card teaser" id="teaser"></div>';
+  h+='<div class="card finish locked-card" id="c6"><div class="task-title"><div class="num">✓</div><h2>Geschafft!</h2></div><p>Du kennst jetzt die Position deines Akteurs. Leg das iPad zur Seite.</p><div class="ph">PLATZHALTER: Auftrag für den Austausch in der Gruppe folgt.</div></div>';
+  const room=$("room");room.innerHTML=h;room.hidden=false;$("lobby").hidden=true;window.scrollTo(0,0);
+  bindRoom();
+  if(teacher)unlockAll();
+  update();
+}
+function bindRoom(){
+  const r=ROOMS[S.k];
+  $("backBtn").addEventListener("click",leaveRoom);
+  document.querySelectorAll("details.mat").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){S.seen.add(+d.dataset.i);d.classList.add("seen");update();}}));
+  document.querySelectorAll("#room .brow").forEach(b=>b.addEventListener("click",()=>{b.classList.add("open");b.querySelector(".bfill").style.width=b.dataset.w+"%";}));
+  document.querySelectorAll("#room .icons").forEach(b=>b.addEventListener("click",()=>b.classList.add("open")));
+  document.querySelectorAll("#room .tile").forEach(t=>t.addEventListener("click",()=>t.classList.add("open")));
+  document.querySelectorAll("#room .mc").forEach(mc=>mc.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const i=+mc.dataset.i;if(S.mc.has(i))return;const fb=mc.querySelector(".fb");
+    if(b.dataset.ok==="1"){b.classList.add("right");fb.className="fb show ok";fb.innerHTML="✓ "+b.dataset.fb;S.mc.add(i);update();}
+    else{b.classList.add("wrong");fb.className="fb show bad";fb.innerHTML="✗ "+b.dataset.fb;window.Lernschutz&&Lernschutz.falsch("c3");}
+  })));
+  document.querySelectorAll("#room .srow").forEach(row=>row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const i=+row.dataset.i;if(S.sort.has(i))return;const fb=row.querySelector(".fb");const s=r.sort[i];
+    if(b.dataset.v===row.dataset.ok){b.classList.add("right");row.classList.add("done");fb.className="fb show ok";fb.innerHTML="✓ "+s[2];S.sort.add(i);update();}
+    else{b.classList.add("wrong");fb.className="fb show bad";fb.innerHTML="✗ Noch einmal überlegen. Lies im passenden Materialbereich nach.";window.Lernschutz&&Lernschutz.falsch("c4");}
+  })));
+  buildMatch(r.words);
+}
+function leaveRoom(){
+  $("room").hidden=true;$("room").innerHTML="";$("lobby").hidden=false;delete document.body.dataset.room;S=null;
+  $("tbTitle").textContent="Akteursräume: 4-Tage-Woche";$("bar").style.width="0";$("barTxt").textContent="Wähle den Raum deiner Gruppe";window.scrollTo(0,0);
+}
+const TOTAL=4+3+6+1;
+function update(){
+  if(!S)return;
+  const n=S.seen.size+S.mc.size+S.sort.size+(S.words?1:0);
+  $("bar").style.width=(n/TOTAL*100)+"%";$("barTxt").textContent=n+" von "+TOTAL+" Schritten geschafft";
+  $("matCount").textContent="Geöffnet: "+S.seen.size+" von 4 Bereichen";
+  const done={c2:S.seen.size===4,c3:S.mc.size===3,c4:S.sort.size===6,c5:S.words};
+  Object.keys(done).forEach(id=>$(id).classList.toggle("solved",done[id]));
+  if(done.c2)$("c3").classList.remove("locked-card");
+  if(done.c3)$("c4").classList.remove("locked-card");
+  if(done.c4)$("c5").classList.remove("locked-card");
+  if(done.c5)$("c6").classList.remove("locked-card");
+  /* Teaser unter der letzten offenen Aufgabe */
+  const t=$("teaser");const steps=[["c3","Aufgabe 3","Aufgabe 2 (alle vier Materialbereiche geöffnet)"],["c4","Aufgabe 4","Aufgabe 3"],["c5","Aufgabe 5","Aufgabe 4"]];
+  const next=steps.find(s=>$(s[0]).classList.contains("locked-card"));
+  if(next){t.classList.remove("hide");t.innerHTML="🔒 <b>"+next[1]+"</b> öffnet sich, sobald du "+next[2]+" vollständig gelöst hast.";
+    const last=["c2","c3","c4"].filter(id=>!$(id).classList.contains("locked-card")).pop();$(last).after(t);}
+  else t.classList.add("hide");
+}
+function unlockAll(){document.querySelectorAll("#room .locked-card").forEach(c=>c.classList.remove("locked-card"));if($("teaser"))$("teaser").classList.add("hide");}
+
+/* ---------- Zuordnen (Wortwissen) ---------- */
+let selected=null;
+function buildMatch(data){
+  const m=$("wmatch"),pool=$("wpool");
+  data.forEach(d=>{const r=document.createElement("div");r.className="mrow";r.innerHTML='<div class="st">'+d.s+'</div>';const s=document.createElement("div");s.className="slot";s.dataset.want=d.c;s.textContent="hier ablegen";r.appendChild(s);m.appendChild(r);});
+  shuffle(data).forEach(d=>{const k=document.createElement("div");k.className="chip";k.dataset.c=d.c;k.textContent=d.c;pool.appendChild(k);makeDraggable(k);});
+}
+function tryDrop(chip,slot){
+  if(!slot||slot.classList.contains("filled"))return;
+  const fb=$("wfb");
+  if(slot.dataset.want===chip.dataset.c){
+    slot.textContent="";chip.classList.remove("sel","ghost");chip.classList.add("locked");slot.appendChild(chip);slot.classList.add("filled");
+    const left=$("wpool").children.length;fb.className="fb show ok";
+    if(left===0){S.words=true;fb.innerHTML="✓ Stark! Alle Fachwörter sitzen.";update();}
+    else fb.innerHTML="✓ Passt! Noch "+left+".";
+  }else{
+    slot.classList.remove("shake");void slot.offsetWidth;slot.classList.add("shake");setTimeout(()=>slot.classList.remove("shake"),450);
+    fb.className="fb show bad";fb.innerHTML="✗ „"+chip.dataset.c+"“ passt hier nicht. Schau in die Wörter-Hilfe.";window.Lernschutz&&Lernschutz.falsch("c5");
+  }
+}
+function makeDraggable(chip){
+  let sx,sy,clone=null,moved=false,over=null;
+  chip.addEventListener("pointerdown",e=>{if(chip.classList.contains("locked"))return;e.preventDefault();chip.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;moved=false;});
+  chip.addEventListener("pointermove",e=>{
+    if(sx===undefined||chip.classList.contains("locked"))return;
+    if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;
+    if(!moved){moved=true;const r=chip.getBoundingClientRect();clone=chip.cloneNode(true);clone.classList.add("drag");clone.style.width=r.width+"px";clone.dataset.ox=sx-r.left;clone.dataset.oy=sy-r.top;document.body.appendChild(clone);chip.classList.add("ghost");}
+    clone.style.left=(e.clientX-clone.dataset.ox)+"px";clone.style.top=(e.clientY-clone.dataset.oy)+"px";
+    const t=document.elementFromPoint(e.clientX,e.clientY);const s=t&&t.closest(".slot");
+    if(over&&over!==s)over.classList.remove("hover");
+    if(s&&!s.classList.contains("filled")){s.classList.add("hover");over=s;}else over=null;
+  });
+  const end=()=>{
+    if(sx===undefined)return;
+    if(moved){clone.remove();clone=null;chip.classList.remove("ghost");if(over){over.classList.remove("hover");tryDrop(chip,over);}over=null;}
+    else{if(selected===chip){chip.classList.remove("sel");selected=null;}else{if(selected)selected.classList.remove("sel");selected=chip;chip.classList.add("sel");}}
+    sx=undefined;
+  };
+  chip.addEventListener("pointerup",end);
+  chip.addEventListener("pointercancel",()=>{if(clone){clone.remove();clone=null;}chip.classList.remove("ghost");sx=undefined;});
+}
+document.addEventListener("click",e=>{const s=e.target.closest(".slot");if(s&&selected){const c=selected;tryDrop(c,s);if(c.classList.contains("locked"))selected=null;}});
+
+/* =====================================================================
+   KOPFZEILE: Black-Modus, Einstellungen, Quest, Lehrkraft-Auge
+   ===================================================================== */
+{
+  const root=document.documentElement,chk=$("modeChk");
+  const apply=m=>{if(m==="black"){root.dataset.mode="black";chk.checked=true;}else{delete root.dataset.mode;chk.checked=false;}};
+  let saved=null;try{saved=localStorage.getItem("lu-mode");}catch(e){}
+  apply(saved);
+  chk.addEventListener("change",()=>{const m=chk.checked?"black":"blue";apply(m);try{localStorage.setItem("lu-mode",m);}catch(e){}});
+  const menu=$("setMenu");
+  $("gearBtn").addEventListener("click",e=>{e.stopPropagation();menu.hidden=!menu.hidden;});
+  document.addEventListener("click",e=>{if(!menu.hidden&&!e.target.closest(".setwrap"))menu.hidden=true;});
+  const rb=$("resetBtn");
+  rb.addEventListener("click",()=>{if(rb.dataset.c){location.reload();}else{rb.dataset.c=1;rb.textContent="Wirklich? Nochmal tippen";setTimeout(()=>{delete rb.dataset.c;rb.textContent="↺ Alles neu starten";},3000);}});
+  $("questBody").innerHTML=[...document.querySelectorAll("#gateStart .gsec")].map(x=>x.outerHTML).join("");
+  $("questBtn").addEventListener("click",()=>{$("questBox").hidden=false;});
+  $("questClose").addEventListener("click",()=>{$("questBox").hidden=true;});
+}
+/* Lehrkraft-Auge: ein Klick schaltet alle Aufgaben frei und öffnet alle Räume ohne Raum-Code */
+$("eyeBtn").addEventListener("click",function(){
+  if(teacher)return;teacher=true;this.classList.add("on");
+  document.querySelector(".tb-left").insertAdjacentHTML("beforeend",'<span class="preview">Alles freigeschaltet</span>');
+  document.querySelectorAll(".dgo").forEach(x=>x.textContent="Eintreten");
+  if(S)unlockAll();
+});
+
+/* =====================================================================
+   ZUGANG
+   ===================================================================== */
+{
+  const inp=$("codeIn"),err=$("codeErr");
+  const check=()=>{
+    if(inp.value.trim().toUpperCase()===CODE){$("gateCode").hidden=true;$("gateStart").hidden=false;inp.blur();}
+    else{err.textContent="✗ Der Code stimmt nicht. Versuch es noch einmal.";inp.classList.remove("shake2");void inp.offsetWidth;inp.classList.add("shake2");inp.select();}
+  };
+  $("codeBtn").addEventListener("click",check);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  const chk=$("readChk"),sb=$("startBtn");
+  chk.addEventListener("change",()=>{sb.disabled=!chk.checked;});
+  sb.addEventListener("click",()=>{if(!chk.checked)return;$("gateStart").hidden=true;document.body.classList.remove("locked");window.scrollTo(0,0);});
+}
+</script>
+<script>
+/* Lernschutz: Mindestzeit 20 s und Rate-Erkennung (werkzeuge/lernschutz.js) */
+if(window.Lernschutz)Lernschutz.einrichten({
+  aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("questBox").hidden,
+  aufgaben:[
+    {id:"c3",bereich:"#c3",antwort:".mc button",schluessel:()=>"c3-"+(S?S.k:"")},
+    {id:"c4",bereich:"#c4",antwort:".srow button",schluessel:()=>"c4-"+(S?S.k:"")},
+    {id:"c5",bereich:"#c5",antwort:".chip,.slot",schluessel:()=>"c5-"+(S?S.k:"")}
+  ]
+});
+</script>
+</body>
+</html>
