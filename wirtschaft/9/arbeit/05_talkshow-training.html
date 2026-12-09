@@ -925,15 +925,15 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
    ["Sie sind dafür, aber nur mit vollem Lohnausgleich.",1,"Richtig. Weniger Arbeitszeit ja, weniger Lohn nein."],
    ["Sie sind dafür, auch wenn dafür der Lohn um 20 % sinkt.",0,"Nein. Laut ver.di sind Lohneinbußen von 20 % für die meisten „schlicht unmöglich“."],
    ["Sie sind dagegen, weil die 4-Tage-Woche zu teuer ist.",0,"Nein. Dieses Argument nennen die Arbeitgeberverbände."]]},
-  {t:"gap", q:"Die Gewerkschaften wollen die 4-Tage-Woche nur mit vollem ____.", o:[
-   ["Lohnausgleich",1,"Richtig. Der Lohn soll gleich bleiben, obwohl man weniger arbeitet."],
-   ["Urlaub",0,"Nein. Es geht um den Lohn."],
-   ["Gewinn",0,"Nein. Gewinn machen die Unternehmen. Es geht um den Lohn der Beschäftigten."]]},
-  {t:"ms", q:"Welche zwei Aussagen passen zu euch? Tippe beide an.", o:[
+  {t:"gap", q:"Die Gewerkschaften sind die Vertretung der ____.", o:[
+   ["Beschäftigten",1,"Richtig. In Gewerkschaften schließen sich Arbeitnehmerinnen und Arbeitnehmer zusammen."],
+   ["Unternehmen",0,"Nein. Die Unternehmen werden von den Arbeitgeberverbänden vertreten."],
+   ["Parteien",0,"Nein. Gewerkschaften sind keine Parteien."]]},
+  {t:"mc", q:"Welche Aussage passt zu euch?", o:[
    ["Drei Tage Wochenende entlasten Menschen, die im Schichtdienst arbeiten.",1,"Richtig. So argumentiert die IG Metall."],
-   ["Nach acht Stunden Arbeit steigen die Gesundheitsrisiken.",1,"Richtig. So argumentiert ver.di."],
    ["Jeder Betrieb soll selbst entscheiden, ob er eine 4-Tage-Woche einführt.",0,"Nein. Das fordern die Arbeitgeberverbände."],
-   ["In Deutschland muss wieder mehr gearbeitet werden.",0,"Nein. Das sagt die CDU."]]}
+   ["In Deutschland muss wieder mehr gearbeitet werden.",0,"Nein. Das sagt die CDU."],
+   ["Jeder soll seine 40 Stunden einfach auf vier Tage verteilen.",0,"Nein. Das schlägt die CDU vor."]]}
  ],
  ex:{beh:"Die Beschäftigten in Deutschland arbeiten schon heute zu viel.",
      beg:"Viele machen regelmäßig Überstunden. Das geht auf Kosten ihrer Gesundheit und ihrer Freizeit.",
@@ -1008,15 +1008,15 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
    ["Gegen weniger Stunden bei vollem Lohn, aber offen für vier Tage mit gleicher Stundenzahl.",1,"Richtig. 39 oder 40 Stunden auf vier Tage verteilen: „auch gut“."],
    ["Sie lehnen jede Form der 4-Tage-Woche ab.",0,"Nicht ganz. Gegen vier Tage mit gleicher Stundenzahl haben sie nichts."],
    ["Sie sind dafür, wenn der Staat die Kosten übernimmt.",0,"Nein. Davon war in euren Materialien keine Rede."]]},
-  {t:"gap", q:"Wer weniger arbeitet, muss auch weniger ____.", o:[
-   ["verdienen",1,"Richtig. Das ist die Kernaussage der Arbeitgeberverbände."],
-   ["Urlaub haben",0,"Nein. Es geht um den Lohn."],
-   ["Steuern zahlen",0,"Nein. Es geht um den Lohn."]]},
-  {t:"ms", q:"Welche zwei Aussagen passen zu euch? Tippe beide an.", o:[
-   ["Schon heute gibt es 2 Millionen offene Stellen.",1,"Richtig. Das steht im Positionspapier der BDA."],
-   ["Jeder Betrieb soll selbst über seine Arbeitszeit entscheiden.",1,"Richtig: „kein Flächenmodell“."],
-   ["Nach acht Stunden Arbeit sinkt die Konzentration. Deshalb sollen alle weniger arbeiten.",0,"Nein. Das ist ein Argument von ver.di."],
-   ["Die 4-Tage-Woche soll für alle Pflicht werden.",0,"Nein. Das fordert die Linke."]]}
+  {t:"gap", q:"Die Arbeitgeberverbände sind die Vertretung der ____.", o:[
+   ["Unternehmen",1,"Richtig. In Arbeitgeberverbänden schließen sich Unternehmen zusammen."],
+   ["Beschäftigten",0,"Nein. Die Beschäftigten werden von den Gewerkschaften vertreten."],
+   ["Parteien",0,"Nein. Arbeitgeberverbände sind keine Parteien."]]},
+  {t:"mc", q:"Welche Aussage passt zu euch?", o:[
+   ["Bei 2 Millionen offenen Stellen kann niemand die liegen gebliebene Arbeit übernehmen.",1,"Richtig. So argumentieren die Arbeitgeberverbände Ruhr/Westfalen."],
+   ["Nach acht Stunden Arbeit steigen die Gesundheitsrisiken. Deshalb sollen alle weniger arbeiten.",0,"Nein. Das ist ein Argument von ver.di."],
+   ["Die 4-Tage-Woche bei vollem Lohn soll möglichst bald für alle gelten.",0,"Nein. Das fordert die Linke."],
+   ["Mit 32 Stunden würden mehr Frauen in Vollzeit arbeiten.",0,"Nein. So argumentieren die Gewerkschaften."]]}
  ],
  ex:{beh:"Eine 4-Tage-Woche ist schon heute möglich, wenn die Stundenzahl gleich bleibt.",
      beg:"Die Arbeitszeit kann auf vier lange Tage verteilt werden. Dann bleibt keine Arbeit liegen.",
@@ -1091,15 +1091,15 @@ cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die P
    ["Gegen weniger Stunden, aber für eine flexible Verteilung der gleichen Stunden.",1,"Richtig. Die Wochenarbeitszeit bleibt gleich, nur die Einteilung wird flexibler."],
    ["Sie ist dafür, dass alle 32 Stunden bei vollem Lohn arbeiten.",0,"Nein. Das fordern Gewerkschaften und Linke."],
    ["Sie ist gegen jede Veränderung der Arbeitszeit.",0,"Nicht ganz. Die CDU will, dass man 40 Stunden auch auf vier Tage verteilen darf."]]},
-  {t:"gap", q:"Die CDU will, dass Beschäftigte ihre Arbeitszeit ____ einteilen können, zum Beispiel 4 × 10 Stunden.", o:[
-   ["flexibel",1,"Richtig. Gleiche Stunden, aber freiere Einteilung."],
-   ["kürzer",0,"Nein. Die Stundenzahl soll gleich bleiben."],
-   ["gar nicht",0,"Nein. Die CDU will mehr Freiheit bei der Einteilung."]]},
-  {t:"ms", q:"Welche zwei Aussagen passen zu euch? Tippe beide an.", o:[
+  {t:"gap", q:"Seit 2025 stellt die CDU mit Friedrich Merz den ____.", o:[
+   ["Bundeskanzler",1,"Richtig. Die CDU regiert zusammen mit CSU und SPD."],
+   ["Bundespräsidenten",0,"Nein. Friedrich Merz ist der Chef der Bundesregierung."],
+   ["Gewerkschaftschef",0,"Nein. Die CDU ist eine Partei, keine Gewerkschaft."]]},
+  {t:"mc", q:"Welche Aussage passt zu euch?", o:[
    ["Wir müssen in Deutschland wieder mehr und effizienter arbeiten.",1,"Richtig. Das sagt Bundeskanzler Friedrich Merz."],
-   ["Eine Pflicht zur 4-Tage-Woche schränkt die Freiheit ein.",1,"Richtig. Davor warnt auch Marcel Fratzscher (DIW)."],
-   ["Alle sollen 32 Stunden bei vollem Lohn arbeiten.",0,"Nein. Das fordern Gewerkschaften und Linke."],
-   ["Mit der 4-Tage-Woche kommen 300.000 Pflegekräfte zurück.",0,"Nein. Das ist ein Argument der Linken."]]}
+   ["Alle sollen 32 Stunden arbeiten und den vollen Lohn bekommen.",0,"Nein. Das fordern Gewerkschaften und Linke."],
+   ["Mit der 4-Tage-Woche kommen 300.000 Pflegekräfte zurück in den Beruf.",0,"Nein. Das ist ein Argument der Linken."],
+   ["Ohne vollen Lohnausgleich könnten sich nur Besserverdienende weniger Arbeit leisten.",0,"Nein. So argumentieren die Gewerkschaften."]]}
  ],
  ex:{beh:"Wohlstand gibt es nur, wenn wir produktiv sind.",
      beg:"Mit dem Geld aus der Arbeit werden auch Renten, Krankenkassen und Pflege bezahlt.",
@@ -1174,15 +1174,15 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
    ["die 4-Tage-Woche bei vollem Lohn, möglichst bald für alle",1,"Richtig. „Zeitnah flächendeckend“, also überall."],
    ["eine 4-Tage-Woche nur als Test in einzelnen Firmen",0,"Nein. Die Linke will sie „nicht nur testen, sondern einführen“."],
    ["eine 4-Tage-Woche mit 40 Stunden an vier Tagen",0,"Nein. Das schlägt die CDU vor."]]},
-  {t:"gap", q:"Die Linke will die 4-Tage-Woche ____ einführen, also für alle Beschäftigten.", o:[
-   ["flächendeckend",1,"Richtig. Überall und für alle."],
-   ["nur als Test",0,"Nein. Die Linke will sie „nicht nur testen, sondern einführen“."],
-   ["nur für Besserverdienende",0,"Nein. Die Linke will sie für alle, mit vollem Lohn."]]},
-  {t:"ms", q:"Welche zwei Aussagen passen zu euch? Tippe beide an.", o:[
-   ["Immer mehr Menschen werden durch Stress auf der Arbeit krank.",1,"Richtig. „Deutschland arbeitet sich kaputt.“"],
-   ["Mit besseren Arbeitsbedingungen kehren Pflegekräfte in ihren Beruf zurück.",1,"Richtig: 300.000 Vollzeit-Pflegekräfte."],
+  {t:"gap", q:"Im Bundestag ist die Linke in der ____. Sie regiert also nicht mit.", o:[
+   ["Opposition",1,"Richtig. Die Opposition kontrolliert die Regierung und macht eigene Vorschläge."],
+   ["Regierung",0,"Nein. Die Linke regiert nicht mit."],
+   ["Gewerkschaft",0,"Nein. Die Linke ist eine Partei, keine Gewerkschaft."]]},
+  {t:"mc", q:"Welche Aussage passt zu euch?", o:[
+   ["Immer mehr Menschen werden durch den Stress auf der Arbeit krank.",1,"Richtig. „Deutschland arbeitet sich kaputt.“ (Ates Gürpinar)"],
    ["Wer weniger arbeitet, muss auch weniger verdienen.",0,"Nein. Das sagen die Arbeitgeberverbände."],
-   ["Jeder soll seine 40 Stunden auf vier Tage verteilen.",0,"Nein. Das schlägt die CDU vor."]]}
+   ["Jeder soll seine 40 Stunden einfach auf vier Tage verteilen.",0,"Nein. Das schlägt die CDU vor."],
+   ["Jeder Betrieb soll selbst entscheiden, ob er eine 4-Tage-Woche einführt.",0,"Nein. Das fordern die Arbeitgeberverbände."]]}
  ],
  ex:{beh:"Wer weniger arbeiten will, darf dafür nicht bestraft werden.",
      beg:"Heute gehen viele Menschen wegen Stress in Teilzeit. Dadurch verlieren sie Lohn und bekommen später weniger Rente.",
@@ -1254,7 +1254,7 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
 
 /* Bausteine eines Arguments + Urteilskategorien + Fachwörter */
 const BAU = [
-  {b:"beh", i:"📣", n:"Behauptung",      q:"Was sagen wir?",            t:"Die These, die ihr vertretet. Sie ist kurz und klar.",                              s:"„Wir sind der Meinung, dass …“"},
+  {b:"beh", i:"📣", n:"Behauptung",      q:"Was wollen wir sagen?",            t:"Die These, die ihr vertretet. Sie ist kurz und klar.",                              s:"„Wir sind der Meinung, dass …“"},
   {b:"beg", i:"💡", n:"Begründung",      q:"Warum ist das so?",         t:"Erklärt, warum die Behauptung stimmt.",                                            s:"„…, weil …“ / „Denn …“"},
   {b:"bel", i:"📊", n:"Beleg",           q:"Woher wissen wir das?",     t:"Stützt die Begründung mit einer Zahl, einer Studie oder einem Zitat.",           s:"„Das zeigt …“ / „Laut …“"},
   {b:"sch", i:"🎯", n:"Schlussfolgerung", q:"Was folgt daraus?",        t:"Zieht das Fazit und nennt eure Forderung. Damit bleibt ihr dem Publikum im Kopf.", s:"„Deshalb fordern wir …“"}
@@ -1268,7 +1268,7 @@ const WORDS = [
   {s:"Fazit am Ende eines Arguments, oft mit einer Forderung",c:"Schlussfolgerung"},
   {s:"Antwort, mit der man ein Gegenargument entkräftet",c:"Erwiderung"}
 ];
-const GL_INTRO = [["Argument","Gründe, mit denen man andere von seiner Meinung überzeugen will"],["überzeugen","erreichen, dass andere einem zustimmen"],["These","eine Aussage, die man in einer Diskussion vertritt"],["Studie","wissenschaftliche Untersuchung"],["Zitat","wörtlich wiedergegebene Aussage einer Person"],["Fazit","Ergebnis, Zusammenfassung am Schluss"]];
+const GL_INTRO = [["Argumentation","Aufbau aus Behauptung, Begründung, Beleg und Schlussfolgerung, mit dem man andere überzeugt"],["Argument","Gründe, mit denen man andere von seiner Meinung überzeugen will"],["überzeugen","erreichen, dass andere einem zustimmen"],["These","eine Aussage, die man in einer Diskussion vertritt"],["Studie","wissenschaftliche Untersuchung"],["Zitat","wörtlich wiedergegebene Aussage einer Person"],["Fazit","Ergebnis, Zusammenfassung am Schluss"]];
 const GL_GEG = [["Gegenargument","Argument der Gegenseite gegen die eigene Position"],["Erwiderung","Antwort, mit der man ein Gegenargument entkräftet"],["widerlegen","zeigen, dass ein Argument nicht stimmt oder nicht überzeugt"],["Eigentor","Man schadet ungewollt der eigenen Seite."]];
 const ORDER = ["gew","ag","cdu","lin"];
 
@@ -1335,21 +1335,21 @@ function enterRoom(k){
 
   /* c2 Erklärtext */
   h+='<div class="card locked-card" id="c2"><span class="phase">Phase I · Wie überzeuge ich?</span><div class="task-title"><div class="num">i</div><h2>So ist ein starkes Argument aufgebaut</h2></div>'
-    +'<div class="introgrid"><div class="text"><p>In einer Talkshow reicht es nicht, nur seine Meinung zu sagen. Das Publikum lässt sich überzeugen, wenn ein <dfn>Argument</dfn> <b>vollständig</b> ist. Ein vollständiges Argument besteht aus <b>vier Bausteinen</b>, die aufeinander aufbauen:</p></div>'+glHTML(GL_INTRO)+'</div>'
+    +'<div class="introgrid"><div class="text"><p>Das Publikum an den Fernsehern kann man vor allem dann gut überzeugen, wenn man eine <b>vollständige</b> <dfn>Argumentation</dfn> hat. Ein vollständiges <dfn>Argument</dfn> besteht aus <b>vier Bausteinen</b> 🧱, die aufeinander aufbauen:</p></div>'+glHTML(GL_INTRO)+'</div>'
     +'<div class="bricks">'+BAU.map(x=>'<div class="brick" data-b="'+x.b+'"><div class="bi">'+x.i+'</div><div class="bn">'+x.n+'</div><div class="bq">'+x.q+'</div><div class="bt">'+x.t+'</div><div class="bs">'+x.s+'</div></div>').join("")+'</div>'
     +'<div class="tipline"><b>Wichtig:</b> Eine Meinung oder eine Vermutung ist <b>kein Beleg</b>. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat einer Person, die sich auskennt. Ohne Beleg hat es die Gegenseite in der Talkshow leicht.</div></div>';
 
   /* c3 Ordnen */
-  h+='<div class="card locked-card" id="c3"><span class="phase">Phase I · Training</span><div class="task-title"><div class="num">2</div><h2>Bausteine ordnen</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c3"><span class="phase">Phase I · Training</span><div class="task-title"><div class="num">2</div><h2>🧱 Bausteine ordnen</h2><span class="done-badge">✓ erledigt</span></div>'
     +'<p class="instr"><span class="op">Ordne</span> die vier Sätze eines Arguments '+rname(k)+' in die passenden Bausteine <span class="op">ein</span>. Ziehe jeden Satz in das richtige Feld oder tippe erst den Satz und dann das Feld an.</p>'
     +flowHTML("ord")+'<div class="pool" id="ordPool">'+shuffle(BAU.map(x=>chipHTML("ord",x.b,r.ex[x.b]))).join("")+'</div><div class="fb" id="ordFb"></div></div>';
 
   /* c4 Was fehlt? */
   const missDef=[[0,"bel"],[1,"beg"]];
   h+='<div class="card locked-card" id="c4"><span class="phase">Phase I · Training</span><div class="task-title"><div class="num">3</div><h2>Was fehlt hier?</h2><span class="done-badge">✓ erledigt</span></div>'
-    +'<p class="instr">Diese Argumente sind nicht vollständig. <span class="op">Benenne</span> jeweils den Baustein, der fehlt.</p>';
+    +'<p>Jede Zeile ist ein 🧱 <b>Baustein</b> eines Arguments. Bei diesen Argumenten fehlt jeweils ein Baustein.</p><p class="instr"><span class="op">Benenne</span> jeweils den Baustein, der fehlt.</p>';
   missDef.forEach(([fi,gap],j)=>{const f=r.ford[fi];
-    h+='<div class="miss" data-j="'+j+'" data-gap="'+gap+'"><div class="ml">'+BAU.map(x=>x.b===gap?'<div class="ms gap">❓ Hier fehlt etwas.</div>':'<div class="ms">'+f[x.b]+'</div>').join("")+'</div>'
+    h+='<div class="miss" data-j="'+j+'" data-gap="'+gap+'"><div class="ml">'+BAU.map(x=>x.b===gap?'<div class="ms gap">🧱 ❓ Hier fehlt ein Baustein.</div>':'<div class="ms">🧱 '+f[x.b]+'</div>').join("")+'</div>'
       +'<div class="opts">'+BAU.map(x=>'<button type="button" data-b="'+x.b+'">'+x.i+' '+x.n+'</button>').join("")+'</div><div class="fb"></div></div>';});
   h+='</div>';
 
@@ -1392,7 +1392,7 @@ function enterRoom(k){
 
   /* c9 Gegner-Training */
   h+='<div class="card locked-card" id="c9"><span class="phase">Phase IV · Gegner-Training</span><div class="task-title"><div class="num">8</div><h2>Lasst die Luft raus!</h2><span class="done-badge">✓ erledigt</span></div>'
-    +'<div class="introgrid"><div class="text"><p>In der Talkshow greift euch die Gegenseite an. Hier trainierst du gegen aufblasbare Gegner. Jede richtige <dfn>Erwiderung</dfn> lässt Luft raus. Bei einer schwachen Antwort pumpt sich dein Gegner wieder auf.</p>'
+    +'<div class="introgrid"><div class="text"><p>In der Talkshow wird die Gegenseite Argumente haben, '+(k==="ag"||k==="cdu"?"warum die 4-Tage-Woche eingeführt werden sollte":"warum die 4-Tage-Woche ein Problem ist")+'. Hier kannst du gegen aufblasbare Gegner trainieren, was du ihnen entgegnen kannst. Jede richtige <dfn>Erwiderung</dfn> lässt Luft raus. Bei einer schwachen Antwort pumpt sich dein Gegner wieder auf.</p>'
     +'<p class="instr"><span class="op">Widerlege</span> die Gegenargumente. Tippe die Erwiderung an, die auf das Gegenargument eingeht und es mit einem Grund oder Beleg entkräftet.</p></div>'+glHTML(GL_GEG)+'</div>'
     +'<div id="gArena"></div></div>';
 
@@ -1428,7 +1428,7 @@ function bindRoom(){
   /* Was fehlt? */
   document.querySelectorAll("#c4 .miss").forEach(m=>m.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
     const j=+m.dataset.j;if(S.miss.has(j))return;const fb=m.querySelector(".fb");const gap=m.dataset.gap;
-    if(b.dataset.b===gap){b.classList.add("right");const g=m.querySelector(".ms.gap");g.textContent=BN[gap].i+" "+BN[gap].n+": "+r.ford[j][gap];g.classList.remove("gap");
+    if(b.dataset.b===gap){b.classList.add("right");const g=m.querySelector(".ms.gap");g.textContent="🧱 "+BN[gap].n+": "+r.ford[j][gap];g.classList.remove("gap");
       fbShow(fb,true,"Richtig. Hier fehlte "+(gap==="bel"?"der Beleg: Ohne Zahl, Studie oder Zitat hat es die Gegenseite leicht.":"die Begründung: Ohne sie weiß das Publikum nicht, warum die Behauptung stimmt."));S.miss.add(j);update();}
     else{b.classList.add("wrong");fbShow(fb,false,"Dieser Baustein ist schon da. Frag dich bei jedem Satz: "+BAU.map(x=>x.q).join(" · "));fail("c4");}
   })));
