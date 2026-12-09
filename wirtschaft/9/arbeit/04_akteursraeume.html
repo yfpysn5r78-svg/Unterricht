@@ -176,7 +176,8 @@
   .stance{display:inline-block;font-weight:700;font-size:15px;border:2px solid var(--ink);border-radius:20px;padding:2px 12px;margin:4px 0 6px}
   .auftrag{border:3px solid var(--btn);border-radius:12px;padding:14px 16px;margin-top:16px;background:var(--qbg)}
   .auftrag .at{font-family:var(--hfont);font-size:21px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
-  .auftrag .ph{margin-top:8px;border:2px dashed var(--muted);border-radius:8px;padding:8px 12px;font-size:15px;color:var(--muted)}
+  .auftrag .aol{margin:8px 0 0;padding-left:22px}
+  .auftrag .aol li{margin:4px 0}
 
   /* Wörter-Hilfe als Seitenleiste */
   details.gl{background:var(--box);border-radius:10px;font-size:16px;border:1px solid var(--line)}
@@ -612,7 +613,7 @@
    EINSTELLUNGEN FÜR DIE LEHRKRAFT
    ===================================================================== */
 const CODE = "C203";                       /* Passcode der Lernumgebung */
-const ROOM_CODES = {                       /* PLATZHALTER: Raum-Codes je Gruppe, später festlegen */
+const ROOM_CODES = {                       /* Raum-Codes je Gruppe */
   gew: "GEW",
   ag:  "AGV",
   cdu: "CDU",
@@ -1096,7 +1097,8 @@ function enterRoom(k){
     +'<div class="introgrid"><div class="text"><span class="stance">'+r.stance+'</span>'+r.intro.map(p=>'<p>'+p+'</p>').join("")+'</div>'+glHTML(r.gl)+'</div>'
     +'<div class="auftrag"><div class="at"><span class="pen">✎</span> Euer Arbeitsauftrag</div>'
     +'<p><b>Arbeitet</b> aus den Materialien unten die Position und die Argumente der '+(k==="lin"?"Linken":k==="cdu"?"CDU":r.name)+' zur 4-Tage-Woche <b>heraus</b>. Haltet eure Ergebnisse auf eurem <b>Arbeitsblatt</b> fest.</p>'
-    +'<div class="ph">PLATZHALTER: Genauer Auftrag zum Papier-Arbeitsblatt folgt (Positionen, Argumente, Belege …).</div></div></div>';
+    +'<ol class="aol"><li><b>Aufgabe 1</b> auf dem Arbeitsblatt: Ordnet eure Position auf der Linie ein und stellt sie in ein bis zwei Sätzen dar. Die Infos stehen im Text oben.</li>'
+    +'<li><b>Aufgabe 2</b> auf dem Arbeitsblatt: Öffnet die vier Materialbereiche unten. Notiert aus jedem Bereich ein Argument: Behauptung, Begründung, Beleg und Schlussfolgerung. Kreuzt die passende Kategorie an.</li></ol></div></div>';
   /* 2 Materialien */
   h+='<div class="card" id="c2"><div class="task-title"><div class="num">2</div><h2>Materialien</h2><span class="done-badge">✓ alle geöffnet</span></div>'
     +'<p class="instr">Öffne nacheinander alle vier Bereiche. Tippe auf die <b>Zahlen</b> und <b>Balken</b>, um sie aufzudecken. Halte das Wichtigste auf deinem Arbeitsblatt fest.</p><div class="mats">';
@@ -1115,7 +1117,7 @@ function enterRoom(k){
   h+='<div class="card locked-card" id="c5"><div class="task-title"><div class="num">5</div><h2>Wortwissen</h2><span class="done-badge">✓ erledigt</span></div><p class="instr">Ziehe jedes Fachwort zur passenden Erklärung. Du kannst ein Wort auch antippen und dann auf das Feld tippen.</p><div class="match" id="wmatch"></div><div class="pool" id="wpool"></div><div class="fb" id="wfb"></div></div>';
   /* Teaser + Abschluss */
   h+='<div class="card teaser" id="teaser"></div>';
-  h+='<div class="card finish locked-card" id="c6"><div class="task-title"><div class="num">✓</div><h2>Geschafft!</h2></div><p>Du kennst jetzt die Position deines Akteurs. Leg das iPad zur Seite.</p><div class="ph">PLATZHALTER: Auftrag für den Austausch in der Gruppe folgt.</div></div>';
+  h+='<div class="card finish locked-card" id="c6"><div class="task-title"><div class="num">✓</div><h2>Geschafft!</h2></div><p>Du kennst jetzt die Position deines Akteurs. Prüfe, ob auf deinem Arbeitsblatt alle Felder ausgefüllt sind. Leg dann das iPad zur Seite.</p></div>';
   const room=$("room");room.innerHTML=h;room.hidden=false;$("lobby").hidden=true;window.scrollTo(0,0);
   bindRoom();
   if(teacher)unlockAll();
