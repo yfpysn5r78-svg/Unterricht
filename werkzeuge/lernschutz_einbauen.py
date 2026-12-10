@@ -7,11 +7,16 @@ from pathlib import Path
 
 START, ENDE = "<!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->", "<!-- LERNSCHUTZ:ENDE -->"
 BLOCK_RE = re.compile(re.escape(START) + r".*?" + re.escape(ENDE), re.S)
+# Lernstand (Tracking + QR-Code): nur in Seiten, die Lernstand.einrichten(...) aufrufen
+LS_START, LS_ENDE = "<!-- LERNSTAND:START (automatisch, nicht bearbeiten) -->", "<!-- LERNSTAND:ENDE -->"
+LS_RE = re.compile(re.escape(LS_START) + r".*?" + re.escape(LS_ENDE), re.S)
 
 
 def alle(root: Path) -> list[str]:
     js = (root / "werkzeuge" / "lernschutz.js").read_text(encoding="utf-8")
     block = f'{START}\n<script id="lernschutz">\n{js}</script>\n{ENDE}'
+    ls_js = (root / "werkzeuge" / "lernstand.js").read_text(encoding="utf-8")
+    ls_block = f'{LS_START}\n<script id="lernstand">\n{ls_js}</script>\n{LS_ENDE}'
     ohne = []
     for f in sorted(root.rglob("*.html")):
         rel = f.relative_to(root)
@@ -26,6 +31,14 @@ def alle(root: Path) -> list[str]:
                 print(f"WARNUNG: kein </head> in {rel}", file=sys.stderr)
                 continue
             neu = txt[:i] + block + "\n" + txt[i:]
+        if "Lernstand.einrichten(" in LS_RE.sub("", neu):
+            if LS_RE.search(neu):
+                neu = LS_RE.sub(lambda _: ls_block, neu, count=1)
+            else:
+                i = neu.lower().find("</head>")
+                neu = neu[:i] + ls_block + "\n" + neu[i:]
+        else:
+            neu = LS_RE.sub("", neu)
         if neu != txt:
             f.write_text(neu, encoding="utf-8")
         if "Lernschutz.einrichten(" not in BLOCK_RE.sub("", neu):

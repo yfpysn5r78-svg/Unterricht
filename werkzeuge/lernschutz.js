@@ -48,6 +48,7 @@
     if (art === "raten") d.ratenWarnungen++;
     d.verlauf = (d.verlauf || []).concat([{ t: new Date().toISOString(), art: art, aufgabe: aufgabe }]).slice(-300);
     try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {}
+    if (window.Lernstand && window.Lernstand.lernschutz) window.Lernstand.lernschutz(art, aufgabe);
   }
 
   /* ---------- Sichtbarkeit ---------- */
