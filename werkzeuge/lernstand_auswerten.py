@@ -41,15 +41,22 @@ def lies_bild(pfad: Path) -> list[str]:
         return []
     try:
         import zxingcpp
-        r = [b.text for b in zxingcpp.read_barcodes(im)]
-        if r:
-            return r
-        # kleine Bilder vergrößern, große verkleinern
+        from PIL import ImageFilter
         w, h = im.size
-        f = 2 if max(w, h) < 900 else 0.5
-        r = [b.text for b in zxingcpp.read_barcodes(im.resize((int(w * f), int(h * f))))]
-        if r:
-            return r
+        # iPad-Fotos: schräg, unscharf, Spiegelungen, mehrere Codes. Mehrere Aufbereitungen probieren,
+        # alle gefundenen Codes sammeln (ein Foto kann mehrere iPads zeigen).
+        varianten = [lambda: im,
+                     lambda: im.resize((w * 2, h * 2)) if max(w, h) < 2500 else im.resize((w // 2, h // 2)),
+                     lambda: im.filter(ImageFilter.UnsharpMask(radius=3, percent=200, threshold=0)),
+                     lambda: im.resize((w * 2, h * 2)).filter(ImageFilter.UnsharpMask(radius=4, percent=250, threshold=0)),
+                     lambda: ImageOps.autocontrast(im.convert("L"), cutoff=2)]
+        gefunden = []
+        for v in varianten:
+            for b in zxingcpp.read_barcodes(v()):
+                if b.text not in gefunden:
+                    gefunden.append(b.text)
+        if gefunden:
+            return gefunden
     except ImportError:
         pass
     try:

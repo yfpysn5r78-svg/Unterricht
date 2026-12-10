@@ -852,7 +852,8 @@
    Datenschutz: Es werden KEINE Namen, Geräte- oder Netzdaten erfasst. Gespeichert wird nur im Browser
    (localStorage, Schlüssel „lernstand|<Pfad>“). Nichts wird gesendet. Am Ende zeigt die Seite ein
    kurzes Feedback und einen QR-Code mit den Bearbeitungsdaten (Raum, zufällige Kennung, Zeiten,
-   Fehlversuche, gewählte falsche Antworten, Wahlen). Die SuS laden einen Screenshot in Teams hoch.
+   Fehlversuche, gewählte falsche Antworten, Wahlen, Seite verlassen). Die Lehrkraft fotografiert den
+   QR-Code am Gerät der SuS mit ihrem iPad ab (kein Upload).
    Auswertung: werkzeuge/lernstand_auswerten.py.
 
    Einbindung in einer Seite (am Ende, nach dem Seitenskript):
@@ -1198,6 +1199,7 @@
       ".lst ul{list-style:none;padding:0;margin:0 0 14px}.lst li{display:flex;gap:8px;margin:6px 0;font-size:16px}" +
       ".lst .lst-qr{border-top:2px dashed #111;padding-top:12px;text-align:center}" +
       ".lst .lst-qr svg{width:min(78vw,340px);height:auto;display:block;margin:8px auto;border:1px solid #111}" +
+      ".lst .lst-ds{border:2px solid #111;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px}.lst .lst-ds p{margin:4px 0;color:#111}.lst .lst-ds ul{margin:4px 0 6px}.lst .lst-ds li{display:block;margin:3px 0;font-size:15px}" +
       ".lst .lst-qr p{margin:4px 0;font-size:15px;color:#111}.lst .lst-qr .lst-kl{font-size:13px;color:#444}" +
       "#lst-pop{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.6);overflow:auto;padding:16px}" +
       "#lst-pop .lst-zu{display:block;margin:12px auto 0;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}";
@@ -1220,9 +1222,17 @@
     return '<div class="lst"><h3>📊 Deine Rückmeldung</h3>' +
       "<table><thead><tr><th>Aufgabe</th><th>Ampel</th><th>Fehlversuche</th><th>Zeit</th></tr></thead><tbody>" + zeilen + "</tbody></table>" +
       "<ul>" + s + "</ul>" +
-      '<div class="lst-qr"><p><b>Dein Ergebnis-Code</b></p><p>Mache einen <b>Screenshot</b> von diesem QR-Code und lade ihn in <b>Teams</b> hoch.</p>' + qr +
-      '<p class="lst-kl">' + (raum ? esc(raum) + " · " : "") + "Kennung " + d.sid + (d.lehrer ? " · Lehrkraft-Modus" : "") + "</p>" +
-      '<p class="lst-kl">Der Code enthält keinen Namen, nur deinen Raum und deine Bearbeitung.</p></div></div>';
+      '<div class="lst-qr"><p><b>Dein Ergebnis-Code</b></p><p>Lass diese Seite offen. Deine Lehrkraft kommt vorbei und <b>fotografiert den Code ab</b>.</p>' + qr +
+      '<p class="lst-kl">' + (raum ? esc(raum) + " · " : "") + "Kennung " + d.sid + (d.lehrer ? " · Lehrkraft-Modus" : "") + "</p></div>" +
+      '<div class="lst-ds"><p><b>🔒 Was steht in deinem Code?</b></p><ul>' +
+      "<li>✓ in welchem Raum du gearbeitet hast</li>" +
+      "<li>✓ wie lange du für jede Aufgabe gebraucht hast</li>" +
+      "<li>✓ wie viele Versuche du gebraucht hast und welche falschen Antworten du angetippt hast</li>" +
+      "<li>✓ was du ausgewählt hast (z. B. beim Glücksrad)</li>" +
+      "<li>✓ wie oft du die Lernumgebung verlassen hast (z. B. eine andere App geöffnet)</li>" +
+      "<li>✗ <b>kein Name</b>, keine Klasse, keine iPad-Nummer, keine E-Mail-Adresse</li></ul>" +
+      "<p><b>Deine Lehrkraft weiß nicht, wer welches Ergebnis hat.</b> Sie sieht nur, wie viele Versuche und wie viel Zeit in einem Raum oder in der ganzen Klasse gebraucht wurden, zum Beispiel welche Fragen vielen schwergefallen sind. So kann sie den Unterricht besser planen.</p>" +
+      "<p>Die Kennung (z. B. " + d.sid + ") ist zufällig. Sie sorgt nur dafür, dass kein Code doppelt gezählt wird. Deine Daten bleiben auf diesem iPad. Es wird nichts ins Internet gesendet.</p></div></div>";
   }
 
   /* =================================================================
