@@ -2,41 +2,46 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.1">
+<meta name="version" content="2.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Börse: Der Weg zur Anlageentscheidung · v1.1</title>
-<meta name="claude:search" content="Digitale Lernumgebung (iPad, Einzelarbeit) für WPWA Klasse 10 auf Niveau Klasse 8: Einstiegsquiz zu Börse und Börsengang, dann Kompendium Basiswissen Börse Kapitel 3 (Notfall-Reserve, magisches Dreieck, Risiko-Regler, Kurse lesen, Fundamental- und technische Analyse), Lückentext, Bonus Rating, Nachhaltigkeit, Kosten.">
+<title>Börse: Der Weg zur Anlageentscheidung · v2.0</title>
+<meta name="claude:search" content="Digitale Lernumgebung (iPad, Einzelarbeit) für WPWA Klasse 10 im Börsen-Design: Einstiegsquiz zu Börse und Börsengang, dann Kompendium Basiswissen Börse Kapitel 3 (Notfall-Reserve, magisches Dreieck, Risiko-Regler, Kurstafel lesen, Fundamental- und technische Analyse), Lückentext, Reflexion zum Planspiel Börse, Bonus Rating, Nachhaltigkeit, Kosten. Texte umschaltbar auf einfache Sprache.">
 <style>
   :root{
-    /* Fach-Design Wirtschaft */
-    --bg:#0b2545; --card:#13315c; --box:rgba(255,255,255,.07); --box2:rgba(255,255,255,.15);
-    --ink:#ffffff; --muted:#b9c8de; --line:#2f548a;
-    --ok:#6ee7a0; --okbg:rgba(110,231,160,.16); --bad:#ff8a80; --badbg:rgba(255,138,128,.18);
-    --accent:#7fd1ff; --btn:#7fd1ff; --btnink:#0b2545; --hfont:-apple-system,"Helvetica Neue",Arial,sans-serif;
-    --qbg:rgba(255,255,255,.08); --radius:14px; --shadow:0 6px 20px rgba(0,0,0,.25);
+    /* Fach-Design Wirtschaft – Börsen-Look */
+    --bg:#07111f; --card:#0d1c30; --box:rgba(255,255,255,.06); --box2:rgba(255,255,255,.13);
+    --ink:#eaf2ff; --muted:#93a8c4; --line:#1f3a5c;
+    --ok:#22d39a; --okbg:rgba(34,211,154,.15); --bad:#ff6b7a; --badbg:rgba(255,107,122,.16);
+    --up:#22d39a; --down:#ff6b7a; --gold:#f5c451;
+    --accent:#22d39a; --btn:#22d39a; --btnink:#04121f; --hfont:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+    --qbg:rgba(34,211,154,.07); --radius:14px; --shadow:0 6px 20px rgba(0,0,0,.35);
   }
   /* ---------- Black-Modus ---------- */
   html[data-mode=black] body{
     --bg:#000; --card:#0f0f0f; --box:rgba(255,255,255,.07); --box2:rgba(255,255,255,.14);
-    --ink:#fff; --muted:#bbbbbb; --line:#333; --qbg:rgba(255,255,255,.06);
-    --ok:#6ee7a0; --okbg:rgba(110,231,160,.16); --bad:#ff8a80; --badbg:rgba(255,138,128,.18); --shadow:none;
+    --ink:#fff; --muted:#bbbbbb; --line:#333; --qbg:rgba(255,255,255,.06); --shadow:none;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
-  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.45;-webkit-user-select:none;user-select:none;min-height:100vh}
+  body{background-color:var(--bg);background-image:linear-gradient(rgba(34,211,154,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,154,.045) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed;color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.5;-webkit-user-select:none;user-select:none;min-height:100vh}
+  html[data-mode=black] body{background-image:none}
   .wrap{max-width:1100px;margin:0 auto;padding:16px 18px 70px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--btn);border-radius:var(--radius);padding:18px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
   h1,h2{font-family:var(--hfont)}
   h1{margin:0;font-size:32px;line-height:1.15}
   h1 small{display:block;font-size:19px;font-weight:400;margin-top:6px;color:var(--muted)}
   h2{font-size:23px;margin:0 0 8px;font-weight:700}
-  h3{font-size:18px;margin:16px 0 6px}
+  h3{font-size:19px;margin:16px 0 6px}
   p{margin:6px 0}
   dfn{font-style:normal;font-weight:700;border-bottom:2px dotted var(--muted)}
   .hide{display:none!important}
+  .mono{font-family:var(--mono)}
+  .up{color:var(--up)} .down{color:var(--down)}
 
-  /* ---------- Kopfzeile ---------- */
-  .topbar{position:sticky;top:0;z-index:1500;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  /* ---------- Kopfzeile + Ticker ---------- */
+  .topwrap{position:sticky;top:0;z-index:1500;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .topbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line)}
   html[data-mode=black] body .topbar{background:#0f0f0f}
   .tb-left{display:flex;align-items:center;gap:10px;min-width:0}
   .subj{display:inline-block;font-size:14px;font-weight:700;color:#0b2545;background:#7fd1ff;border-radius:20px;padding:3px 12px}
@@ -65,15 +70,22 @@
   .sw input:checked + i{background:var(--btn)}
   .sw input:checked + i:after{left:25px}
   .sm-btn{margin-top:8px;width:100%;font-size:15px;padding:8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+  .ticker{background:#030a14;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:14px;line-height:30px;height:30px}
+  html[data-mode=black] .ticker{background:#000}
+  .tk-track{display:inline-block;animation:tick 60s linear infinite;padding-left:100%}
+  .tk-track span{margin-right:34px}
+  .tk-track b{color:var(--ink);margin-right:6px}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+  @media (prefers-reduced-motion:reduce){.tk-track{animation:none;padding-left:12px}}
 
   /* ---------- Zugang: Passcode + Start-Fenster ---------- */
   body.locked{overflow:hidden}
-  .gate{position:fixed;inset:0;z-index:2000;background:rgba(3,12,26,.88);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+  .gate{position:fixed;inset:0;z-index:2000;background:rgba(2,8,16,.9);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
   .gate[hidden]{display:none}
   .gbox{background:var(--card);border-radius:16px;border:2px solid var(--btn);max-width:640px;width:100%;padding:24px 26px;box-shadow:0 20px 50px rgba(0,0,0,.35);margin:auto;color:var(--ink)}
   .gbox h2{font-size:24px;margin:0 0 6px}
   .gbox .lockico{font-size:40px;line-height:1}
-  .gbox input[type=text]{font-size:26px;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:100%;padding:12px;border:2px solid var(--btn);background:var(--bg);color:var(--ink);border-radius:10px;margin:12px 0 10px;-webkit-user-select:text;user-select:text}
+  .gbox input[type=text]{font-size:26px;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:100%;padding:12px;border:2px solid var(--btn);background:var(--bg);color:var(--ink);border-radius:10px;margin:12px 0 10px;font-family:var(--mono);-webkit-user-select:text;user-select:text}
   .gbtn{font-size:19px;font-weight:700;padding:13px 22px;border-radius:10px;border:0;background:var(--btn);color:var(--btnink);width:100%;cursor:pointer}
   .gbtn:disabled{background:var(--box2);color:var(--muted)}
   .gerr{color:var(--bad);font-weight:700;min-height:24px;font-size:16px;margin-top:6px}
@@ -88,23 +100,33 @@
   .shake2{animation:shake .4s}
   @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 
-  /* ---------- Aufgabenkarten ---------- */
-  .hero{background:linear-gradient(135deg,#13315c,#1f5596)}
+  /* ---------- Hero ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:center;background:linear-gradient(135deg,#0d1c30,#0f2c3a)}
   html[data-mode=black] .hero{background:#0f0f0f}
+  .hero .kicker{font-family:var(--mono);font-size:14px;color:var(--up);letter-spacing:.06em;margin-bottom:6px}
+  .hero svg{width:100%;height:auto;display:block}
+
+  /* ---------- Aufgabenkarten ---------- */
   .task-title{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-  .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .num{flex:none;width:40px;height:40px;border-radius:8px;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--mono)}
   .task-title h2{margin:0}
   .done-badge{margin-left:auto;font-size:15px;font-weight:700;color:var(--ok);display:none;white-space:nowrap}
   .solved .done-badge{display:inline}
-  .time{font-size:14px;color:var(--muted);font-weight:700;white-space:nowrap}
-  .solved .time{display:none}
   .instr{margin:4px 0 12px}
   .introgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
-  .text p{margin:7px 0}
-  .info{border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--qbg)}
-  .info .it{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:block;margin-bottom:2px}
   .part{border-top:2px dashed var(--line);margin-top:18px;padding-top:12px}
-  .part:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+  .scen{border:2px solid var(--gold);border-radius:12px;padding:12px 16px;background:rgba(245,196,81,.08);margin:6px 0 4px}
+  .scen .it{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);display:block;margin-bottom:2px;font-family:var(--mono)}
+
+  /* Text mit Umschalter normal / einfach */
+  .tx{position:relative;border-left:4px solid var(--line);padding:2px 0 2px 14px}
+  .tx .te{display:none}
+  .tx.easy .tn{display:none}
+  .tx.easy .te{display:block}
+  .tx.easy{border-left-color:var(--gold)}
+  .lvl{float:right;margin:0 0 6px 12px;font:inherit;font-size:14px;font-weight:700;padding:5px 12px;border-radius:20px;border:2px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+  .tx.easy .lvl{background:var(--gold);color:#1d1400}
+  .tx p{margin:7px 0}
 
   /* Wörter-Hilfe als Seitenleiste */
   details.gl{background:var(--box);border-radius:10px;font-size:16px;border:1px solid var(--line)}
@@ -122,6 +144,7 @@
   .mc .opts{display:flex;flex-wrap:wrap;gap:8px}
   .mc button{font-size:16px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--box);color:var(--ink);text-align:left;flex:1 1 260px;cursor:pointer}
   .mc.short button{flex:1 1 150px;text-align:center}
+  .mc.long button{flex:1 1 100%}
   .mc button.right{border-color:var(--ok);background:var(--okbg);font-weight:700}
   .mc button.right:before{content:"✓ "}
   .mc button.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
@@ -136,13 +159,13 @@
   .pool.empty{display:none}
   .chip{touch-action:none;cursor:grab;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:9px 12px;font-weight:700;font-size:16px;text-align:left;line-height:1.3}
   .chip small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
-  .chip.sel{outline:4px solid var(--accent);outline-offset:2px}
+  .chip.sel{outline:4px solid var(--gold);outline-offset:2px}
   .chip.ghost{opacity:.3}
   .chip.locked{cursor:default;border-color:var(--ok);background:var(--okbg)}
   .chip.locked:before{content:"✓ ";color:var(--ok)}
-  .drag{position:fixed;z-index:999;pointer-events:none;transform:rotate(-2deg) scale(1.03);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .drag{position:fixed;z-index:999;pointer-events:none;transform:rotate(-2deg) scale(1.03);box-shadow:0 10px 24px rgba(0,0,0,.35)}
   .slot{min-height:56px;border:2px dashed var(--muted);border-radius:10px;padding:6px;color:var(--muted);font-size:14px;transition:background .15s,border-color .15s}
-  .slot.hover{background:var(--box2);border-color:var(--accent)}
+  .slot.hover{background:var(--box2);border-color:var(--gold)}
   .slot.shake{animation:shake .4s;border-color:var(--bad);background:var(--badbg)}
   .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
   .bucket{display:flex;flex-direction:column;gap:8px;min-height:120px;border-style:solid;border-color:var(--line);background:var(--box)}
@@ -150,7 +173,7 @@
   .bucket .bh small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
   .rank{display:grid;gap:8px}
   .rrow{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
-  .rrow .rl{font-weight:800}
+  .rrow .rl{font-weight:800;font-family:var(--mono)}
   .rrow .slot{display:flex;align-items:center;justify-content:center}
   .rrow .slot.filled{border-style:solid;border-color:var(--ok);background:var(--okbg);padding:3px}
   .rrow .slot.filled .chip{width:100%;border:0;background:transparent}
@@ -169,9 +192,9 @@
   .scale{display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
   .profile{font-size:20px;font-weight:800;margin:6px 0}
   .rbar{display:flex;height:60px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:8px 0 6px}
-  .seg{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;transition:width .35s;white-space:nowrap;overflow:hidden}
+  .seg{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;transition:width .35s;white-space:nowrap;overflow:hidden;font-family:var(--mono)}
   .p-spar{background:var(--box2)}
-  .p-anl{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(127,209,255,.55) 6px 10px)}
+  .p-anl{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(34,211,154,.5) 6px 10px)}
   .p-akt{background:var(--btn);color:var(--btnink)}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
   .legend span{display:flex;align-items:center;gap:6px}
@@ -180,48 +203,65 @@
   .dots{letter-spacing:4px;font-size:22px}
 
   /* Kurstafel */
-  .kt{border:2px solid var(--ink);border-radius:12px;overflow:hidden;max-width:640px;background:var(--box)}
-  .kt .kh{background:var(--btn);color:var(--btnink);padding:8px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .kt{border:2px solid var(--ink);border-radius:12px;overflow:hidden;max-width:680px;background:#030a14}
+  html[data-mode=black] .kt{background:#000}
+  .kt .kh{background:var(--btn);color:var(--btnink);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
   .kt .kh b{font-size:20px}
-  .kt .kh span{font-size:14px}
+  .kt .kh .isin{font-family:var(--mono);font-size:14px}
   .kt .kg{display:grid;grid-template-columns:1fr 1fr}
-  .field{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 14px;text-align:left;font:inherit;cursor:pointer}
-  .field .lab{display:block;font-size:13px;color:var(--muted)}
-  .field .val{font-size:22px;font-weight:800}
+  .field{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;color:var(--ink)}
+  .field .lab{display:block;font-size:13px;color:var(--muted);min-height:18px}
+  .field .val{font-size:22px;font-weight:800;font-family:var(--mono)}
   .field.big{grid-column:1/3}
-  .field.big .val{font-size:34px}
-  .field.hit{background:var(--okbg);outline:3px solid var(--ok);outline-offset:-3px}
-  .field.no{animation:shake .4s;background:var(--badbg)}
-  div.field{cursor:default}
-  .steps{margin:10px 0 0;padding:0;list-style:none}
-  .steps li{padding:6px 10px;border-radius:8px;margin:4px 0;color:var(--muted)}
-  .steps li.now{background:var(--box2);color:var(--ink);font-weight:700;border-left:5px solid var(--btn)}
-  .steps li.fin{color:var(--ok)}
-  .steps li.fin:before{content:"✓ ";font-weight:800}
+  .field.big .val{font-size:36px}
+  .kt .slot{border-radius:0;border-width:2px;margin:0}
+  .kt .slot .hold{margin-top:6px;min-height:40px;border:2px dashed var(--muted);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+  .kt .slot.filled .hold{border:0}
+  .kt .slot.filled .hold .chip{width:100%;padding:4px 8px;font-size:15px}
+  .kt .isinslot{background:rgba(0,0,0,.15);border-color:var(--btnink)}
+  .kt .isinslot .hold{border-color:var(--btnink);color:var(--btnink);min-height:34px}
 
   /* Chart */
-  .chart{width:100%;max-width:740px;display:block;background:var(--box);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+  .chart{width:100%;max-width:740px;display:block;background:#030a14;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+  html[data-mode=black] .chart{background:#000}
 
   /* Gebühren */
   .costs{display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;align-items:center;margin-top:10px}
   .cbar{height:30px;border:2px solid var(--ink);border-radius:6px;transition:width .3s;min-width:4px}
-  .cb1{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(127,209,255,.6) 6px 10px)}
+  .cb1{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(34,211,154,.6) 6px 10px)}
   .cb2{background:var(--btn)}
   .big{font-size:22px;font-weight:800}
 
+  /* Rating-Skala */
+  .rscale{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;font-family:var(--mono);font-weight:800}
+  .rscale span{flex:1 1 50px;text-align:center;padding:6px 2px;border:2px solid var(--line);border-radius:6px;font-size:15px}
+  .rscale .ig{border-color:var(--up)}
+  .rscale .sg{border-style:dashed;border-color:var(--down)}
+  .rleg{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+
+  /* Reflexion */
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:6px 0 10px}
+  .checks label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--box);font-size:16px;cursor:pointer}
+  .checks input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--btn)}
+  .checks label:has(input:checked){border-color:var(--btn);background:var(--okbg)}
+  textarea.refl{width:100%;min-height:170px;font:inherit;font-size:17px;line-height:1.6;padding:12px 14px;border-radius:10px;border:2px solid var(--btn);background:#030a14;color:var(--ink);-webkit-user-select:text;user-select:text;resize:vertical}
+  .rbtn{margin-top:10px;max-width:320px}
+
   /* Sperren + Teaser */
   .locked-card{display:none}
-  .teaser{border:2px dashed var(--line);opacity:.8;box-shadow:none;background:transparent;font-size:17px}
+  .teaser{border:2px dashed var(--line);opacity:.85;box-shadow:none;background:transparent;font-size:17px}
   .finish{border:3px solid var(--ok)}
-  .bonus{border:2px dashed var(--accent)}
+  .bonus{border:2px dashed var(--gold);border-top:3px solid var(--gold)}
+  .bonus .num{background:var(--gold)}
 
   @media (max-width:820px){
-    .introgrid{grid-template-columns:1fr}
+    .introgrid,.hero{grid-template-columns:1fr}
+    .hero svg{max-width:360px}
     details.gl summary{writing-mode:horizontal-tb;transform:none}
     details.gl[open]{width:auto}
     .rrow{grid-template-columns:1fr}
     .stairs .rrow{margin-left:0!important}
-    .topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+    .topbar{gap:10px}
     .tb-title{display:none}
   }
   @media (max-width:560px){.kt .kg{grid-template-columns:1fr}.field.big{grid-column:auto}}
@@ -944,7 +984,8 @@
       <ul><li>dein <b>iPad</b></li><li>Du arbeitest <b>allein</b>.</li></ul></div>
     <div class="gsec"><h3>3. Was erwartet dich?</h3>
       <ul><li>Zuerst ein kurzes <b>Quiz</b> zu den letzten Stunden.</li>
-      <li>Dann <b>vier Stationen</b> und ein <b>Lückentext</b>. Jede Aufgabe öffnet sich, wenn du die vorherige gelöst hast.</li>
+      <li>Dann <b>vier Stationen</b>, ein <b>Lückentext</b> und eine Aufgabe zum <b>Nachdenken</b>. Jede Aufgabe öffnet sich, wenn du die vorherige gelöst hast.</li>
+      <li>Ist dir ein Text zu schwer? Tippe auf <b>🐣 einfacher</b>. Dann siehst du eine leichtere Fassung.</li>
       <li>Karten kannst du <b>ziehen</b> oder zuerst <b>antippen</b> und dann auf das Feld tippen.</li>
       <li>Schwierige Wörter findest du in der <b>📖 Wörter-Hilfe</b>.</li>
       <li>Wer schnell ist, macht am Ende die <b>Bonus-Aufgabe</b>.</li></ul>
@@ -955,21 +996,24 @@
 </div>
 
 <!-- ===== Kopfzeile ===== -->
-<header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title">Der Weg zur Anlageentscheidung</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v1.1</span></div>
-  <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt"></div></div>
-  <div class="tb-right">
-    <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
-    <div class="setwrap">
-      <button class="gear" id="gearBtn" type="button" aria-label="Einstellungen">⚙</button>
-      <div class="setmenu" id="setMenu" hidden>
-        <div class="sm-t">Einstellungen</div>
-        <label class="sw"><span>Black-Modus</span><input type="checkbox" id="modeChk"><i></i></label>
-        <button class="sm-btn" id="lsBtn" type="button">📊 Ergebnis-Code</button>
-        <button class="sm-btn" id="resetBtn" type="button">↺ Alles neu starten</button>
+<header class="topwrap">
+  <div class="topbar">
+    <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title">Der Weg zur Anlageentscheidung</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v2.0</span></div>
+    <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt"></div></div>
+    <div class="tb-right">
+      <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
+      <div class="setwrap">
+        <button class="gear" id="gearBtn" type="button" aria-label="Einstellungen">⚙</button>
+        <div class="setmenu" id="setMenu" hidden>
+          <div class="sm-t">Einstellungen</div>
+          <label class="sw"><span>Black-Modus</span><input type="checkbox" id="modeChk"><i></i></label>
+          <button class="sm-btn" id="lsBtn" type="button">📊 Ergebnis-Code</button>
+          <button class="sm-btn" id="resetBtn" type="button">↺ Alles neu starten</button>
+        </div>
       </div>
     </div>
   </div>
+  <div class="ticker" aria-hidden="true"><div class="tk-track" id="ticker"></div></div>
 </header>
 <div class="gate" id="questBox" hidden>
   <div class="gbox" role="dialog" aria-labelledby="qT">
@@ -981,24 +1025,48 @@
 
 <div class="wrap">
   <div class="card hero">
-    <h1>Der Weg zur Anlageentscheidung<small>Wie gehen Profis vor, bevor sie Geld anlegen?</small></h1>
+    <div>
+      <div class="kicker">▲ PLANSPIEL BÖRSE · TRADING DESK</div>
+      <h1>Der Weg zur Anlageentscheidung<small>Wie gehen Profis vor, bevor sie Geld anlegen?</small></h1>
+    </div>
+    <svg viewBox="0 0 300 130" role="img" aria-label="Kerzen-Chart als Dekoration">
+      <g stroke-width="2">
+        <line x1="20" y1="70" x2="20" y2="110" stroke="#ff6b7a"/><rect x="13" y="78" width="14" height="24" fill="#ff6b7a"/>
+        <line x1="50" y1="62" x2="50" y2="104" stroke="#22d39a"/><rect x="43" y="72" width="14" height="24" fill="#22d39a"/>
+        <line x1="80" y1="55" x2="80" y2="92" stroke="#22d39a"/><rect x="73" y="62" width="14" height="20" fill="#22d39a"/>
+        <line x1="110" y1="58" x2="110" y2="96" stroke="#ff6b7a"/><rect x="103" y="64" width="14" height="22" fill="#ff6b7a"/>
+        <line x1="140" y1="44" x2="140" y2="88" stroke="#22d39a"/><rect x="133" y="52" width="14" height="28" fill="#22d39a"/>
+        <line x1="170" y1="36" x2="170" y2="70" stroke="#22d39a"/><rect x="163" y="42" width="14" height="20" fill="#22d39a"/>
+        <line x1="200" y1="40" x2="200" y2="78" stroke="#ff6b7a"/><rect x="193" y="46" width="14" height="22" fill="#ff6b7a"/>
+        <line x1="230" y1="26" x2="230" y2="66" stroke="#22d39a"/><rect x="223" y="32" width="14" height="26" fill="#22d39a"/>
+        <line x1="260" y1="14" x2="260" y2="48" stroke="#22d39a"/><rect x="253" y="20" width="14" height="20" fill="#22d39a"/>
+      </g>
+      <polyline points="20,92 50,84 80,72 110,76 140,64 170,52 200,58 230,44 260,30 290,22" fill="none" stroke="#f5c451" stroke-width="2.5" stroke-dasharray="5 4"/>
+    </svg>
   </div>
 
   <!-- 1 QUIZ -->
   <div class="card" id="c1">
-    <div class="task-title"><div class="num">1</div><h2>Quiz: Was weißt du noch?</h2><span class="time">⏱ ca. 5 Min.</span><span class="done-badge">✓ erledigt</span></div>
+    <div class="task-title"><div class="num">1</div><h2>Quiz: Was weißt du noch?</h2><span class="done-badge">✓ erledigt</span></div>
     <p class="instr"><b>Nenne</b> jeweils die richtige Antwort. Tippe sie an.</p>
     <div id="quiz"></div>
   </div>
 
   <!-- 2 BEVOR DU ANLEGST -->
   <div class="card locked-card" id="c2">
-    <div class="task-title"><div class="num">2</div><h2>Bevor du Geld anlegst</h2><span class="time">⏱ ca. 5 Min.</span><span class="done-badge">✓ erledigt</span></div>
-    <div class="introgrid"><div class="text">
-      <p>Du willst sparen und dein Geld <dfn>anlegen</dfn>? Dann kaufst du nicht sofort Aktien.</p>
-      <p>Zuerst brauchst du Geld für Notfälle. Das ist die <dfn>Notfall-Reserve</dfn>.</p>
-      <p>Dann sparst du für Dinge, die du bald brauchst. Das ist die <dfn>Rücklage</dfn>.</p>
-      <p>Erst danach überlegst du: Was ist mein <b>Ziel</b>? Und welche <dfn>Geldanlage</dfn> passt dazu?</p>
+    <div class="task-title"><div class="num">2</div><h2>Bevor du Geld anlegst</h2><span class="done-badge">✓ erledigt</span></div>
+    <div class="introgrid"><div class="tx">
+      <div class="tn">
+        <p>Wer Geld <dfn>anlegen</dfn> will, steht vor einer großen Auswahl: Sparkonto, Anleihen, Aktien und vieles mehr. Die Wahl der passenden <dfn>Geldanlage</dfn> ist aber erst der <b>letzte</b> Schritt.</p>
+        <p>Welche Geldanlage passt, hängt nämlich vom <b>Ziel</b> ab: Will ich in einigen Jahren etwas Bestimmtes kaufen? Oder möchte ich über lange Zeit möglichst viel Gewinn machen? Ein solches Ziel kann man allerdings erst sinnvoll festlegen, wenn das Geld für Ausgaben, die bald anstehen, schon zur Seite gelegt ist. Dieses Geld für Dinge, die man in ein bis drei Jahren braucht, zum Beispiel für den Führerschein oder neue Möbel, nennt man <dfn>Rücklage</dfn>.</p>
+        <p>Noch vor der Rücklage kommt aber die <dfn>Notfall-Reserve</dfn>. Geht plötzlich das Handy kaputt oder steht eine teure Reparatur an, muss das Geld sofort verfügbar sein. Wer keine Reserve hat, muss im Notfall vielleicht seine Aktien verkaufen, und zwar auch dann, wenn ihr Kurs gerade sehr niedrig ist.</p>
+      </div>
+      <div class="te">
+        <p>Am Ende wählt man eine <dfn>Geldanlage</dfn>, zum Beispiel Aktien.</p>
+        <p>Welche Geldanlage passt, hängt vom <b>Ziel</b> ab. Das Ziel legt man fest, wenn die <dfn>Rücklage</dfn> schon da ist.</p>
+        <p>Die Rücklage ist Geld für Dinge, die man in 1 bis 3 Jahren braucht, zum Beispiel für den Führerschein.</p>
+        <p>Ganz am Anfang braucht man aber eine <dfn>Notfall-Reserve</dfn>. Das ist Geld für Notfälle, zum Beispiel wenn das Handy kaputt geht.</p>
+      </div>
     </div><div data-gl="c2"></div></div>
     <div class="part"><p class="instr"><b>Ordne</b> die vier Schritte in die richtige Reihenfolge <b>ein</b>. Stufe 1 ist der erste Schritt.</p><div id="d-stairs"></div></div>
     <div class="part" id="m-c2"></div>
@@ -1006,20 +1074,29 @@
 
   <!-- 3 MAGISCHES DREIECK -->
   <div class="card locked-card" id="c3">
-    <div class="task-title"><div class="num">3</div><h2>Was ist dir wichtig?</h2><span class="time">⏱ ca. 8 Min.</span><span class="done-badge">✓ erledigt</span></div>
-    <div class="introgrid"><div class="text">
+    <div class="task-title"><div class="num">3</div><h2>Was ist dir wichtig?</h2><span class="done-badge">✓ erledigt</span></div>
+    <div class="introgrid"><div>
       <svg class="tri" viewBox="-50 0 460 252" role="img" aria-label="Magisches Dreieck: Rendite, Sicherheit, Liquidität">
-        <polygon points="180,32 40,214 320,214" fill="none" stroke="currentColor" stroke-width="3"/>
+        <polygon points="180,32 40,214 320,214" fill="rgba(34,211,154,.06)" stroke="currentColor" stroke-width="3"/>
         <text x="180" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">📈 RENDITE</text>
         <text x="40" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">🛡️ SICHERHEIT</text>
         <text x="320" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">💧 LIQUIDITÄT</text>
         <text x="180" y="150" text-anchor="middle" font-size="15" fill="currentColor">Alles zusammen</text>
         <text x="180" y="170" text-anchor="middle" font-size="15" fill="currentColor">geht nicht!</text>
       </svg>
-      <p>🛡️ <dfn>Sicherheit</dfn>: Ich will kein Geld verlieren.</p>
-      <p>📈 <dfn>Rendite</dfn>: Ich will viel Gewinn machen.</p>
-      <p>💧 <dfn>Liquidität</dfn>: Ich will jederzeit an mein Geld kommen.</p>
-      <p>Eine Geldanlage kann nicht alles gleichzeitig. Man muss sich entscheiden. Das nennt man das <b>magische Dreieck</b>.</p>
+      <div class="tx">
+        <div class="tn">
+          <p>Jede Geldanlage wird an drei Zielen gemessen: 🛡️ <dfn>Sicherheit</dfn> (Bekomme ich mein Geld sicher zurück?), 📈 <dfn>Rendite</dfn> (Wie viel Gewinn bringt die Anlage?) und 💧 <dfn>Liquidität</dfn> (Wie schnell komme ich an mein Geld?).</p>
+          <p>Das Problem: Alle drei Ziele gleichzeitig erreicht keine Geldanlage. Wer hundertprozentige Sicherheit möchte, muss auf Rendite verzichten. Wer viel Rendite und dazu Liquidität möchte, bekommt nicht auch noch Sicherheit. Man muss also Kompromisse machen. Deshalb spricht man vom <b>magischen Dreieck</b> der Geldanlage.</p>
+          <p>Banken teilen ihre Kundinnen und Kunden deshalb in <b>Risikoprofile</b> ein: Wer mehr Sicherheit will, bekommt weniger riskante Anlagen. Wer mehr Rendite will, bekommt mehr Aktien. Welches Profil passt, hängt vom Ziel, vom Alter und von der persönlichen Einstellung ab.</p>
+        </div>
+        <div class="te">
+          <p>🛡️ <dfn>Sicherheit</dfn>: Ich will kein Geld verlieren.</p>
+          <p>📈 <dfn>Rendite</dfn>: Ich will viel Gewinn machen.</p>
+          <p>💧 <dfn>Liquidität</dfn>: Ich will jederzeit an mein Geld kommen.</p>
+          <p>Eine Geldanlage kann nicht alles gleichzeitig. Man muss sich entscheiden. Das nennt man das <b>magische Dreieck</b>.</p>
+        </div>
+      </div>
     </div><div data-gl="c3"></div></div>
     <div class="part"><p class="instr"><b>Ordne</b> die Personen <b>ein</b>: Was ist ihnen am wichtigsten?</p><div id="d-tri"></div></div>
     <div class="part">
@@ -1035,52 +1112,47 @@
     </div>
   </div>
 
-  <!-- 4 INFOS & KURSE -->
+  <!-- 4 KURSTAFEL -->
   <div class="card locked-card" id="c4">
-    <div class="task-title"><div class="num">4</div><h2>Infos finden und Kurse lesen</h2><span class="time">⏱ ca. 7 Min.</span><span class="done-badge">✓ erledigt</span></div>
-    <div class="introgrid"><div class="text">
-      <p>Wo findest du die <dfn>Kurse</dfn> von Aktien?</p>
-      <p>📰 In der <b>Zeitung</b> stehen die Kurse von gestern.</p>
-      <p>📺 Im <b>Fernsehen</b> gibt es Börsen-Nachrichten, meistens einmal am Tag.</p>
-      <p>📱 Im <b>Internet</b> und in <b>Apps</b> siehst du die Kurse in <dfn>Echtzeit</dfn>. Das nutzt du auch im Planspiel Börse.</p>
+    <div class="task-title"><div class="num">4</div><h2>Die Kurstafel lesen</h2><span class="done-badge">✓ erledigt</span></div>
+    <div class="introgrid"><div class="tx">
+      <div class="tn">
+        <p>Im Planspiel Börse und in Börsen-Apps gibt es zu jeder Aktie eine <b>Kurstafel</b>. Sie sieht auf den ersten Blick verwirrend aus, folgt aber immer demselben Aufbau.</p>
+        <p>Ganz oben stehen der <b>Name des Unternehmens</b> und die <dfn>ISIN</dfn>, eine Nummer aus zwölf Zeichen, mit der man die Aktie auf der ganzen Welt eindeutig findet. Die größte Zahl auf der Tafel ist der <b>aktuelle Kurs</b>: der Preis, zu dem die Aktie in diesem Moment gehandelt wird.</p>
+        <p>Daneben steht die <b>Veränderung zum <dfn>Vortag</dfn></b>. Sie vergleicht den aktuellen Kurs mit dem <dfn>Schlusskurs</dfn> von gestern, also mit dem letzten Kurs am Ende des vorherigen Börsentages. Die Veränderung wird in Euro und in Prozent angegeben. Ein ▲ mit Plus bedeutet, dass der Kurs gestiegen ist. Ein ▼ mit Minus bedeutet, dass er gefallen ist.</p>
+        <p><b>Tageshoch</b> und <b>Tagestief</b> zeigen den höchsten und den niedrigsten Kurs des heutigen Tages. Daran erkennt man, wie stark der Kurs heute geschwankt ist.</p>
+      </div>
+      <div class="te">
+        <p>Im Planspiel Börse siehst du zu jeder Aktie eine <b>Kurstafel</b>.</p>
+        <p>Oben stehen der <b>Name</b> der Firma und die <dfn>ISIN</dfn>. Die ISIN ist eine Nummer. Mit ihr findet man die Aktie überall auf der Welt.</p>
+        <p>Die größte Zahl ist der <b>aktuelle Kurs</b>. Das ist der Preis der Aktie jetzt.</p>
+        <p>Der <dfn>Schlusskurs</dfn> ist der Kurs von gestern Abend.</p>
+        <p>Die <b>Veränderung</b> zeigt: So viel ist der Kurs seit gestern gestiegen ▲ oder gefallen ▼.</p>
+        <p><b>Tageshoch</b> ist der höchste Kurs von heute. <b>Tagestief</b> ist der niedrigste Kurs von heute.</p>
+      </div>
     </div><div data-gl="c4"></div></div>
-    <div class="part"><p class="instr"><b>Ordne</b> die Quellen <b>ein</b>: Welche ist am aktuellsten?</p><div id="d-src"></div></div>
     <div class="part">
-      <p class="instr"><b>Nenne</b> die richtigen Angaben. Tippe dazu auf die passenden Felder in der Kurstafel.</p>
-      <div class="kt" id="kt">
-        <div class="kh"><b>BikeBoost AG</b><span>ISIN: DE000BIKE001</span></div>
-        <div class="kg">
-          <button class="field big" type="button" data-f="kurs"><span class="lab">Aktueller Kurs</span><span class="val">21,40 €</span></button>
-          <button class="field" type="button" data-f="chg"><span class="lab">Veränderung zum Vortag</span><span class="val">▲ +0,80 € (+3,9 %)</span></button>
-          <button class="field" type="button" data-f="vortag"><span class="lab">Schlusskurs gestern</span><span class="val">20,60 €</span></button>
-          <button class="field" type="button" data-f="hoch"><span class="lab">Tageshoch</span><span class="val">21,90 €</span></button>
-          <button class="field" type="button" data-f="tief"><span class="lab">Tagestief</span><span class="val">20,50 €</span></button>
-        </div>
-      </div>
-      <ol class="steps" id="ktSteps"></ol>
-      <div class="fb" id="ktFb"></div>
-    </div>
-    <div class="part">
-      <div class="kt">
-        <div class="kh"><b>SuperBike AG</b><span>ISIN: DE000SBIKE02</span></div>
-        <div class="kg">
-          <div class="field big"><span class="lab">Aktueller Kurs</span><span class="val">12,10 €</span></div>
-          <div class="field"><span class="lab">Veränderung zum Vortag</span><span class="val">▼ −0,55 € (−4,3 %)</span></div>
-          <div class="field"><span class="lab">Schlusskurs gestern</span><span class="val">12,65 €</span></div>
-        </div>
-      </div>
-      <div id="m-c4"></div>
+      <p class="instr"><b>Ordne</b> die Begriffe in die passenden Felder der Kurstafel <b>ein</b>. Lege jede Karte in das passende Feld.</p>
+      <div id="d-kt"></div>
     </div>
   </div>
 
   <!-- 5 ANALYSE -->
   <div class="card locked-card" id="c5">
-    <div class="task-title"><div class="num">5</div><h2>Wie schätzen Profis eine Aktie ein?</h2><span class="time">⏱ ca. 8 Min.</span><span class="done-badge">✓ erledigt</span></div>
-    <div class="introgrid"><div class="text">
-      <p>Profis versuchen vorherzusagen, wie sich ein Kurs entwickelt. Dafür gibt es zwei Methoden:</p>
-      <p>🏭 <dfn>Fundamentalanalyse</dfn>: Man schaut auf das <b>Unternehmen</b>. Hat es viele Aufträge? Wie stark ist die Konkurrenz? Wird die Firma gut geführt?</p>
-      <p>📉 <dfn>Technische Analyse</dfn>: Man schaut auf den <dfn>Chart</dfn>. Das ist die Kurslinie. Man sucht nach einem <dfn>Trend</dfn>.</p>
-      <p>Am besten nutzt man <b>beide</b> Methoden zusammen. Aber: Eine sichere <dfn>Prognose</dfn> gibt es nie.</p>
+    <div class="task-title"><div class="num">5</div><h2>Wie schätzen Profis eine Aktie ein?</h2><span class="done-badge">✓ erledigt</span></div>
+    <div class="introgrid"><div class="tx">
+      <div class="tn">
+        <p>Banken und Fachleute versuchen vorherzusagen, wie sich der Kurs einer Aktie entwickeln wird. Dafür nutzen sie vor allem zwei Methoden.</p>
+        <p>🏭 Bei der <dfn>Fundamentalanalyse</dfn> untersuchen sie das <b>Unternehmen selbst</b>: Wie viele Aufträge hat es? Wie stark ist die Konkurrenz? Wie gut wird es geführt und wie flexibel reagiert es auf neue Herausforderungen? Außerdem schauen sie, wie es der ganzen Branche und der Wirtschaft insgesamt geht. Aus all dem schätzen sie, wie erfolgreich das Unternehmen in Zukunft sein wird. Weil das sehr aufwendig ist, machen das meist spezielle Fachleute und nicht Privatpersonen.</p>
+        <p>📉 Bei der <dfn>technischen Analyse</dfn> schaut man dagegen nur auf den <dfn>Chart</dfn>, also auf die Kurslinie der Vergangenheit. Man sucht nach einem <dfn>Trend</dfn>: Steigt der Kurs über längere Zeit (Aufwärtstrend), fällt er (Abwärtstrend) oder bleibt er ungefähr gleich (Seitwärtstrend)? Die Idee dahinter: Ein Trend setzt sich oft eine Zeit lang fort. Endet ein Trend plötzlich, spricht man von einem <dfn>Trendbruch</dfn>. Heute werten meist Computerprogramme die Kurslinien aus.</p>
+        <p>Nur wer <b>beide Methoden zusammen</b> nutzt, bekommt eine halbwegs verlässliche <dfn>Prognose</dfn>. Eine Garantie gibt es trotzdem nie.</p>
+      </div>
+      <div class="te">
+        <p>Profis versuchen vorherzusagen, wie sich ein Kurs entwickelt. Dafür gibt es zwei Methoden:</p>
+        <p>🏭 <dfn>Fundamentalanalyse</dfn>: Man schaut auf das <b>Unternehmen</b>. Hat es viele Aufträge? Wie stark ist die Konkurrenz? Wird die Firma gut geführt?</p>
+        <p>📉 <dfn>Technische Analyse</dfn>: Man schaut auf den <dfn>Chart</dfn>. Das ist die Kurslinie. Man sucht nach einem <dfn>Trend</dfn>: Geht der Kurs nach oben, nach unten oder bleibt er gleich?</p>
+        <p>Am besten nutzt man <b>beide</b> Methoden zusammen. Aber: Eine sichere <dfn>Prognose</dfn> gibt es nie.</p>
+      </div>
     </div><div data-gl="c5"></div></div>
     <div class="part"><p class="instr"><b>Ordne</b> die Fragen in die passende Methode <b>ein</b>.</p><div id="d-ana"></div></div>
     <div class="part">
@@ -1089,14 +1161,44 @@
       <p class="hint">↗ Aufwärtstrend = Kurs steigt · → Seitwärtstrend = Kurs bleibt etwa gleich · ↘ Abwärtstrend = Kurs fällt</p>
       <div id="m-trend"></div>
     </div>
-    <div class="part" id="m-c5"></div>
+    <div class="part">
+      <div class="scen"><span class="it">⚡ Eilmeldung</span>
+        <p>Zuletzt ist der Kurs der BikeBoost-Aktie gefallen (Abschnitt C). Jetzt gibt es Neuigkeiten: <b>BikeBoost hat sehr viele neue Aufträge bekommen.</b></p>
+        <p>Eine Analystin einer Bank schaut sich beides an: den Chart und die neuen Aufträge.</p>
+      </div>
+      <div id="m-c5"></div>
+    </div>
   </div>
 
   <!-- 6 LÜCKENTEXT -->
   <div class="card locked-card" id="c6">
-    <div class="task-title"><div class="num">6</div><h2>Das habe ich gelernt</h2><span class="time">⏱ ca. 5 Min.</span><span class="done-badge">✓ erledigt</span></div>
+    <div class="task-title"><div class="num">6</div><h2>Das habe ich gelernt</h2><span class="done-badge">✓ erledigt</span></div>
     <p class="instr"><b>Nenne</b> die fehlenden Wörter. Lege dazu die Wortkarten in die richtigen Lücken.</p>
     <div id="d-cloze"></div>
+  </div>
+
+  <!-- 7 REFLEXION -->
+  <div class="card locked-card" id="c7">
+    <div class="task-title"><div class="num">7</div><h2>Nachdenken: Handle ich wie ein Profi?</h2><span class="done-badge">✓ erledigt</span></div>
+    <p>Denk an deine Käufe im <b>Planspiel Börse</b>. Darüber sprechen wir gleich gemeinsam in der Klasse.</p>
+    <h3>a) Was hast du vor deinem letzten Aktienkauf gemacht? Kreuze ehrlich an.</h3>
+    <div class="checks" id="reflChecks">
+      <label><input type="checkbox" value="ziel"> 🎯 Ich habe mir ein Ziel überlegt.</label>
+      <label><input type="checkbox" value="risiko"> 🛡️ Ich habe überlegt, wie viel Risiko ich eingehen will.</label>
+      <label><input type="checkbox" value="kurstafel"> 📋 Ich habe mir die Kurstafel angeschaut.</label>
+      <label><input type="checkbox" value="chart"> 📉 Ich habe mir den Chart und den Trend angeschaut.</label>
+      <label><input type="checkbox" value="firma"> 🏭 Ich habe Nachrichten über die Firma gelesen.</label>
+      <label><input type="checkbox" value="nichts"> 🎲 Nichts davon. Ich habe einfach gekauft.</label>
+    </div>
+    <h3>b) Beurteile dein Vorgehen.</h3>
+    <p class="instr"><b>Beurteile</b>, ob du im Planspiel Börse bisher wie ein Profi vorgegangen bist. Vervollständige dazu die Sätze.</p>
+    <textarea class="refl" id="reflTxt" spellcheck="false">Bisher bin ich beim Kauf von Aktien ... vorgegangen, weil ...
+
+Ein Profi hätte zusätzlich ...
+
+Beim nächsten Kauf achte ich darauf, dass ..., weil ...</textarea>
+    <button class="gbtn rbtn" id="reflBtn" type="button">✓ Fertig</button>
+    <div class="fb" id="reflFb"></div>
   </div>
 
   <div class="card teaser" id="teaser"></div>
@@ -1109,31 +1211,58 @@
     <div id="lsBox" style="margin-top:14px"></div>
   </div>
 
-  <!-- 7 BONUS -->
-  <div class="card bonus locked-card" id="c7">
+  <!-- 8 BONUS -->
+  <div class="card bonus locked-card" id="c8">
     <div class="task-title"><div class="num">⚡</div><h2>Bonus für Schnelle</h2><span class="done-badge">✓ erledigt</span></div>
-    <div class="introgrid"><div class="text">
-      <h3>⭐ Rating</h3>
-      <p>Firmen bekommen eine Art Schulnote. Sie zeigt, ob die Firma ihre Schulden zurückzahlen kann. Diese Note heißt <dfn>Rating</dfn>.</p>
-      <p><b>AAA</b> ist die beste Note. Je weiter hinten im Alphabet, desto schlechter. <b>D</b> heißt: Die Firma ist fast pleite.</p>
-    </div><div data-gl="c7"></div></div>
+    <h3>⭐ Rating: Wie zuverlässig ist eine Firma?</h3>
+    <div class="introgrid"><div class="tx">
+      <div class="tn">
+        <p>Wer einer Firma Geld leiht, zum Beispiel indem er eine Anleihe kauft, möchte wissen: Bekomme ich mein Geld mit Zinsen zurück? Genau das prüfen <dfn>Ratingagenturen</dfn>. Das sind private Unternehmen. Die drei größten heißen Standard &amp; Poor's, Moody's und Fitch und sitzen alle in New York.</p>
+        <p>Die Agenturen untersuchen die Zahlen eines Unternehmens, ähnlich wie bei der Fundamentalanalyse, und bewerten seine <dfn>Kreditwürdigkeit</dfn>. Das Ergebnis ist ein <dfn>Rating</dfn>, eine Art Schulnote aus Buchstaben. AAA ist die beste Note. Je weiter hinten im Alphabet, desto höher ist das Risiko. D bedeutet: Die Firma kann ihre Schulden nicht mehr bezahlen. Firmen mit schlechtem Rating müssen meist höhere Zinsen zahlen, weil das Risiko für die Geldgeber größer ist.</p>
+        <p>Aber Vorsicht: Auch Ratingagenturen können sich irren. In der Finanzkrise 2008 hatten viele Wertpapiere Bestnoten und waren kurz darauf fast nichts mehr wert. Kritisiert wird außerdem, dass die bewerteten Unternehmen die Agenturen oft selbst bezahlen. Ein Rating ist also eine wichtige Information, aber keine Garantie.</p>
+      </div>
+      <div class="te">
+        <p>Firmen bekommen eine Art Schulnote. Sie zeigt, ob die Firma ihre Schulden zurückzahlen kann. Diese Note heißt <dfn>Rating</dfn>.</p>
+        <p>Die Noten vergeben <dfn>Ratingagenturen</dfn>. Das sind Firmen in New York.</p>
+        <p><b>AAA</b> ist die beste Note. Je weiter hinten im Alphabet, desto schlechter. <b>D</b> heißt: Die Firma ist pleite.</p>
+        <p>Aber: Auch Ratingagenturen können sich irren. Ein gutes Rating ist keine Garantie.</p>
+      </div>
+      <div class="rscale"><span class="ig">AAA</span><span class="ig">AA</span><span class="ig">A</span><span class="ig">BBB</span><span class="sg">BB</span><span class="sg">B</span><span class="sg">CCC</span><span class="sg">CC</span><span class="sg">C</span><span class="sg">D</span></div>
+      <div class="rleg"><span>▲ geringes Risiko (durchgezogener Rahmen)</span><span>hohes Risiko (gestrichelter Rahmen) ▼</span></div>
+    </div><div data-gl="c8"></div></div>
     <div class="part"><p class="instr"><b>Ordne</b> die Ratings <b>ein</b>: vom besten zum schlechtesten.</p><div id="d-rat"></div><div id="m-rat"></div></div>
     <div class="part">
       <h3>🌳 Nachhaltigkeit</h3>
-      <p>Viele Menschen wollen ihr Geld nur in Firmen stecken, die verantwortungsvoll handeln. Man achtet auf drei Dinge: 🌳 <b>Umwelt</b>, 🤝 <b>Soziales</b> und 🏛️ <b>gute Unternehmensführung</b>.</p>
-      <p>Manche Firmen tun nur so, als wären sie umweltfreundlich. Das heißt <dfn>Greenwashing</dfn>. Das ist verboten.</p>
+      <div class="tx">
+        <div class="tn">
+          <p>Lange Zeit zählte bei der Geldanlage vor allem der Gewinn. Heute wollen immer mehr Menschen wissen, was mit ihrem Geld passiert. Nachhaltige Geldanlagen achten deshalb auf drei Bereiche: 🌳 <b>Umwelt</b>, 🤝 <b>Soziales</b> und 🏛️ <b>gute Unternehmensführung</b>. Abgekürzt heißt das ESG (Environmental, Social, Governance).</p>
+          <p>Manche Unternehmen stellen sich allerdings umweltfreundlicher dar, als sie wirklich sind, um ihr Image und ihre Verkaufszahlen zu verbessern. Das nennt man <dfn>Greenwashing</dfn>. Es ist strafbar und wird mit hohen Bußgeldern bestraft.</p>
+        </div>
+        <div class="te">
+          <p>Viele Menschen wollen ihr Geld nur in Firmen stecken, die verantwortungsvoll handeln. Man achtet auf drei Dinge: 🌳 <b>Umwelt</b>, 🤝 <b>Soziales</b> und 🏛️ <b>gute Unternehmensführung</b>.</p>
+          <p>Manche Firmen tun nur so, als wären sie umweltfreundlich. Das heißt <dfn>Greenwashing</dfn>. Das ist verboten.</p>
+        </div>
+      </div>
       <p class="instr"><b>Ordne</b> die Beispiele <b>ein</b>.</p><div id="d-esg"></div><div id="m-esg"></div>
     </div>
     <div class="part">
       <h3>💶 Kosten</h3>
-      <p>Wer Aktien kauft, zahlt eine <dfn>Gebühr</dfn>. 🏦 Bei vielen Banken kostet ein Kauf <b>1 %</b> vom Betrag. 📱 Bei manchen App-Banken (<dfn>Neobroker</dfn>) zahlt man immer gleich viel, zum Beispiel <b>4,90 €</b>.</p>
+      <div class="tx">
+        <div class="tn">
+          <p>Wer Aktien kauft oder verkauft, zahlt dafür eine <dfn>Gebühr</dfn>. Viele Banken berechnen einen Prozentsatz vom Auftragswert, oft bis zu 1 %. Bei einem Kauf für 1.000 € sind das 10 €. Andere Anbieter, vor allem sogenannte <dfn>Neobroker</dfn>, verlangen einen festen Betrag, egal wie groß der Auftrag ist. Welches Modell günstiger ist, hängt davon ab, wie oft und für wie viel Geld man kauft.</p>
+        </div>
+        <div class="te">
+          <p>Wer Aktien kauft, zahlt eine <dfn>Gebühr</dfn>. 🏦 Bei vielen Banken kostet ein Kauf <b>1 %</b> vom Betrag. 📱 Bei manchen App-Banken (<dfn>Neobroker</dfn>) zahlt man immer gleich viel.</p>
+        </div>
+      </div>
       <p class="instr">Schiebe den Regler. <b>Vergleiche</b> die Gebühren.</p>
       <div class="big" id="cAmt"></div>
       <input type="range" id="camt" min="100" max="2000" step="50" value="200" aria-label="Kaufbetrag">
       <div class="costs">
-        <span>🏦 Bank (1 %)</span><div><div class="cbar cb1" id="cb1"></div></div><b id="cv1"></b>
-        <span>📱 App (4,90 €)</span><div><div class="cbar cb2" id="cb2"></div></div><b id="cv2"></b>
+        <span>🏦 Bank (1 %)</span><div><div class="cbar cb1" id="cb1"></div></div><b class="mono" id="cv1"></b>
+        <span>📱 App (fest 4,90 €)</span><div><div class="cbar cb2" id="cb2"></div></div><b class="mono" id="cv2"></b>
       </div>
+      <p class="hint">Die 4,90 € sind ein Beispiel. Jeder Anbieter hat eigene Preise.</p>
       <p id="cWin" style="font-weight:700"></p>
       <div id="m-cost"></div>
     </div>
@@ -1147,28 +1276,33 @@
 const CODE = "C106";                       /* Passcode der Lernumgebung */
 
 /* =====================================================================
+   TICKER (erfundene Firmen aus dem Unterricht)
+   ===================================================================== */
+const TICKER=[["BIKEBOOST",21.40,3.9],["SUPERBIKE",12.10,-4.3],["STEPUP",48.75,2.1],["FRESHDRINK",17.32,-6.8],["RAILTEC",33.90,5.4],["SWEETCO",9.84,-2.2],["GAMEZONE",64.10,-1.5],["GOOD INVEST",102.50,0.8]];
+
+/* =====================================================================
    WÖRTER-HILFE
    ===================================================================== */
 const GL={
- c2:[["anlegen","Geld so aufbewahren, dass es mehr werden kann"],["Notfall-Reserve","Geld für Notfälle, z. B. wenn das Handy kaputt geht"],["Rücklage","Geld für etwas, das man in 1 bis 3 Jahren braucht, z. B. den Führerschein"],["Geldanlage","Ort, an dem man Geld spart, damit es mehr wird: z. B. Sparkonto, Anleihen, Aktien"]],
- c3:[["Sicherheit","Man verliert kein Geld."],["Rendite","der Gewinn, den eine Geldanlage bringt"],["Liquidität","Man kommt schnell und jederzeit an sein Geld."],["Sparkonto","Konto bei der Bank: sehr sicher, aber wenig Zinsen"],["Anleihe","Man leiht einer Firma oder dem Staat Geld und bekommt Zinsen. Sicherer als Aktien."],["Risiko","Gefahr, Geld zu verlieren"]],
- c4:[["Kurs","der Preis einer Aktie"],["Echtzeit","sofort, ohne Verzögerung"],["Vortag","der Tag davor, also gestern"],["Schlusskurs","der letzte Kurs am Ende eines Börsentages"],["Tageshoch / Tagestief","der höchste / der niedrigste Kurs an diesem Tag"],["ISIN","Nummer aus 12 Zeichen. Mit ihr findet man jede Aktie auf der Welt."]],
- c5:[["Fundamentalanalyse","Man untersucht das Unternehmen: Aufträge, Konkurrenz, Führung."],["Technische Analyse","Man untersucht die Kurslinie aus der Vergangenheit."],["Chart","Diagramm, das zeigt, wie sich der Kurs entwickelt hat"],["Trend","Richtung des Kurses über längere Zeit: nach oben, nach unten oder seitwärts"],["Prognose","Vorhersage für die Zukunft. Sie kann falsch sein."]],
- c7:[["Rating","Note für eine Firma: Kann sie ihre Schulden zurückzahlen? AAA ist am besten."],["pleite","Eine Firma kann ihre Rechnungen nicht mehr bezahlen."],["Greenwashing","Eine Firma tut so, als wäre sie umweltfreundlich, ist es aber nicht."],["Gebühr","Geld, das man für eine Leistung bezahlt, z. B. an die Bank"],["Neobroker","Bank, die man fast nur über eine App nutzt"]]
+ c2:[["anlegen","Geld so aufbewahren, dass es mehr werden kann"],["Geldanlage","Ort, an dem man Geld spart, damit es mehr wird: z. B. Sparkonto, Anleihen, Aktien"],["Rücklage","Geld für etwas, das man in 1 bis 3 Jahren braucht, z. B. den Führerschein"],["Notfall-Reserve","Geld für Notfälle, z. B. wenn das Handy kaputt geht"],["verfügbar","Man kann sofort darüber verfügen, also es benutzen."]],
+ c3:[["Sicherheit","Man verliert kein Geld."],["Rendite","der Gewinn, den eine Geldanlage bringt"],["Liquidität","Man kommt schnell und jederzeit an sein Geld."],["Kompromiss","Man bekommt nicht alles, was man will, sondern einigt sich auf einen Teil."],["Risikoprofil","Einteilung der Bank: Wie viel Risiko will ein Kunde eingehen?"],["Sparkonto","Konto bei der Bank: sehr sicher, aber wenig Zinsen"],["Anleihe","Man leiht einer Firma oder dem Staat Geld und bekommt Zinsen. Sicherer als Aktien."]],
+ c4:[["Kurs","der Preis einer Aktie"],["ISIN","Nummer aus 12 Zeichen. Mit ihr findet man jede Aktie auf der Welt."],["Vortag","der Tag davor, also gestern"],["Schlusskurs","der letzte Kurs am Ende eines Börsentages"],["schwanken","mal steigen, mal fallen"]],
+ c5:[["Fundamentalanalyse","Man untersucht das Unternehmen: Aufträge, Konkurrenz, Führung, Branche."],["Branche","alle Firmen, die Ähnliches herstellen, z. B. alle Fahrradhersteller"],["technische Analyse","Man untersucht die Kurslinie aus der Vergangenheit."],["Chart","Diagramm, das zeigt, wie sich der Kurs entwickelt hat"],["Trend","Richtung des Kurses über längere Zeit: nach oben, nach unten oder seitwärts"],["Trendbruch","Ein Trend endet plötzlich, z. B. fällt ein Kurs lange und steigt dann deutlich."],["Prognose","Vorhersage für die Zukunft. Sie kann falsch sein."],["Analystin / Analyst","Fachleute bei Banken, die Aktien untersuchen und bewerten"]],
+ c8:[["Ratingagentur","privates Unternehmen, das bewertet, ob Firmen ihre Schulden zurückzahlen können"],["Kreditwürdigkeit","Wie sicher zahlt jemand geliehenes Geld zurück?"],["Rating","Note für eine Firma. AAA ist am besten, D am schlechtesten."],["Finanzkrise 2008","große Krise, in der viele Banken und Wertpapiere stark an Wert verloren"],["Greenwashing","Eine Firma tut so, als wäre sie umweltfreundlich, ist es aber nicht."],["Gebühr","Geld, das man für eine Leistung bezahlt, z. B. an die Bank"],["Neobroker","Bank, die man fast nur über eine App nutzt"]]
 };
 
 /* =====================================================================
    AUFGABEN
-   mc: [Frage, [[Antwort, richtig 1/0, Rückmeldung], …]]
+   mc: [Frage, [[Antwort, richtig 1/0, Rückmeldung], …], Darstellung]
    ===================================================================== */
 const QUIZ=[
  ["Viele Menschen wollen eine Aktie kaufen. Nur wenige wollen sie verkaufen. Was passiert mit dem Kurs?",[
   ["▲ Der Kurs steigt.",1,"Richtig. Hohe Nachfrage und wenig Angebot: Der Preis steigt."],
   ["▼ Der Kurs sinkt.",0,"Nein. Denk an den Sneaker: Viele wollen ihn haben, es gibt nur wenige."],
   ["Der Kurs bleibt gleich.",0,"Nein. Wenn viele kaufen wollen, ändert sich der Preis."]]],
- ["Schlagzeile: „Schweres Unwetter: Tausende Häuser beschädigt.“ Was passiert mit dem Kurs von Versicherungen?",[
-  ["▼ Er sinkt.",1,"Richtig. Versicherungen müssen viel für die Schäden bezahlen. Viele Anleger verkaufen."],
-  ["▲ Er steigt.",0,"Nein. Wer muss die Schäden bezahlen? Verdient die Versicherung dann mehr oder weniger?"],
+ ["Schlagzeile: „Schweres Unwetter: Tausende Häuser beschädigt.“ Was passiert mit dem Kurs von Versicherungen, bei denen Menschen ihre Häuser versichert haben?",[
+  ["▼ Er sinkt.",1,"Richtig. Die Versicherungen müssen viel Geld für die Schäden bezahlen. Viele Anleger verkaufen ihre Aktien."],
+  ["▲ Er steigt.",0,"Nein. Wer muss die Schäden an den Häusern bezahlen? Verdient die Versicherung dann mehr oder weniger?"],
   ["Nichts passiert.",0,"Nein. Nachrichten bewegen Kurse."]]],
  ["Warum gehen Unternehmen an die Börse?",[
   ["Sie brauchen Geld, z. B. für neue Maschinen.",1,"Richtig. Das Geld aus dem Börsengang ist Eigenkapital und muss nicht zurückgezahlt werden."],
@@ -1178,10 +1312,10 @@ const QUIZ=[
   ["Lena",1,"Richtig. Das Unternehmen verkauft seine Aktien nur einmal beim Börsengang. Danach bekommt der Verkäufer das Geld."],
   ["BikeBoost",0,"Nein. BikeBoost hat seine Aktien nur einmal verkauft: beim Börsengang."],
   ["die Börse",0,"Nein. Die Börse bringt Käufer und Verkäufer nur zusammen."]]],
- ["Die Börse ist wie eine Brücke. Wohin fließt das Geld?",[
-  ["von Menschen, die sparen wollen, zu Unternehmen, die Geld brauchen",1,"Richtig. Unternehmen investieren das Geld. So können neue Arbeitsplätze entstehen."],
-  ["von Unternehmen zum Staat",0,"Nein. Denk an das Schaubild mit der Brücke."],
-  ["von der Bank zu den Kunden",0,"Nein. Denk an das Schaubild mit der Brücke."]]]
+ ["Der Kurs von BikeBoost ist sehr niedrig. Welche Gefahr droht dem Unternehmen?",[
+  ["Ein Konkurrent wie SuperBike kauft billig viele Aktien und übernimmt BikeBoost.",1,"Richtig. Das nennt man feindliche Übernahme."],
+  ["BikeBoost muss allen Aktionären ihr Geld zurückgeben.",0,"Nein. Geld aus Aktien ist Eigenkapital. Es muss nicht zurückgezahlt werden."],
+  ["Die Börse schließt BikeBoost aus.",0,"Nein. Denk an den Konkurrenten SuperBike."]]]
 ];
 const MC={
  c2:[["<b>Erkläre</b>: Warum braucht man zuerst eine Notfall-Reserve, bevor man Aktien kauft?",[
@@ -1195,23 +1329,25 @@ const MC={
   ["Ayla spart für ihren Führerschein. Welches Profil passt zu ihr?",[
   ["Profil I",1,"Richtig. Ayla darf nichts verlieren. Für sie zählt Sicherheit."],
   ["Profil IV",0,"Nein. Bei Profil IV kann Ayla viel Geld verlieren. Das darf nicht passieren."]],"short"]],
- c4:[["<b>Beschreibe</b>: Wie hat sich der Kurs von SuperBike heute entwickelt?",[
-  ["Er ist um 4,3 % gefallen.",1,"Richtig. ▼ und das Minus zeigen: Der Kurs ist gefallen."],
-  ["Er ist um 4,3 % gestiegen.",0,"Nein. Achte auf ▲ oder ▼ und auf + oder −."],
-  ["Er ist gleich geblieben.",0,"Nein. Vergleiche den aktuellen Kurs mit dem Kurs von gestern."]]],
-  ["Kann man aus den Kursen von heute sicher sagen, wie der Kurs morgen ist?",[
-  ["Nein. Vielleicht klappt es, aber nicht immer.",1,"Richtig. Kurse können sich jederzeit ändern, z. B. durch Nachrichten."],
-  ["Ja, immer.",0,"Nein. Denk an die Nachrichten aus dem Quiz: Sie kommen oft überraschend."]],"short"]],
  trend:[["Abschnitt A",[["↗ Aufwärtstrend",1,"Richtig. Der Kurs steigt."],["→ Seitwärtstrend",0,"Nein. Schau, ob die Linie nach oben oder unten geht."],["↘ Abwärtstrend",0,"Nein. Die Linie geht nach oben."]],"short"],
   ["Abschnitt B",[["→ Seitwärtstrend",1,"Richtig. Der Kurs bleibt etwa gleich."],["↗ Aufwärtstrend",0,"Nein. Die Linie geht kaum nach oben."],["↘ Abwärtstrend",0,"Nein. Die Linie geht kaum nach unten."]],"short"],
   ["Abschnitt C",[["↘ Abwärtstrend",1,"Richtig. Der Kurs fällt."],["↗ Aufwärtstrend",0,"Nein. Die Linie geht nach unten."],["→ Seitwärtstrend",0,"Nein. Die Linie geht deutlich nach unten."]],"short"]],
- c5:[["<b>Erkläre</b>: Der Chart von BikeBoost zeigt einen Abwärtstrend. Ein Profi schaut sich auch die Firma an: BikeBoost hat gerade sehr viele neue Aufträge bekommen. Was stimmt?",[
-  ["Es gibt Gründe für beide Richtungen. Eine sichere Prognose gibt es nicht.",1,"Richtig. Darum nutzen Profis beide Methoden. Trotzdem können auch sie sich irren."],
-  ["Der Kurs wird sicher weiter fallen.",0,"Nein. Die vielen Aufträge sprechen für einen steigenden Kurs."],
-  ["Der Kurs wird sicher steigen.",0,"Nein. Der Chart spricht für einen fallenden Kurs. Sicher ist nichts."]]]],
+ c5:[["<b>Erkläre</b>, wie die Analystin die Lage einschätzt. Welche Aussage trifft am besten zu?",[
+  ["Der Chart zeigt einen Abwärtstrend, die neuen Aufträge sprechen aber für das Unternehmen. Wenn viele Anleger davon erfahren, könnte die Nachfrage steigen und der Trend brechen. Sicher ist das aber nicht.",1,"Richtig. Sie verbindet beide Methoden und weiß: Eine Prognose bleibt unsicher."],
+  ["Sie verlässt sich auf den Chart: Der Trend zeigt nach unten, also wird der Kurs sicher weiter fallen.",0,"Nein. Sie nutzt hier nur die technische Analyse und übersieht die neuen Aufträge. Außerdem ist nichts sicher."],
+  ["Viele Aufträge bedeuten immer sofort einen höheren Kurs. Den Chart braucht sie nicht mehr.",0,"Nein. Sie nutzt hier nur die Fundamentalanalyse. Und „immer sofort“ gibt es an der Börse nicht."],
+  ["Sie kann gar nichts sagen. Analysen sind an der Börse sinnlos.",0,"Nein. Analysen geben wichtige Hinweise, auch wenn sie keine Garantie sind."]],"long"],
+  ["Was wäre bei BikeBoost ein <b>Trendbruch</b>?",[
+  ["Der Kurs fällt über längere Zeit und beginnt dann plötzlich deutlich zu steigen.",1,"Richtig. Der Abwärtstrend endet, ein neuer Trend beginnt."],
+  ["Der Kurs fällt an einem Tag kurz um ein paar Cent.",0,"Nein. Ein Trend zeigt sich über längere Zeit, nicht an einem Tag."],
+  ["Der Kurs fällt immer weiter wie bisher.",0,"Nein. Dann setzt sich der Trend fort, er bricht nicht."]],"long"]],
  rat:[["Eine Firma hat das Rating D. Was bedeutet das für dich?",[
-  ["Finger weg! Die Firma ist fast pleite.",1,"Richtig. Bei D kann die Firma ihre Schulden wahrscheinlich nicht mehr bezahlen."],
-  ["Super, die Firma ist sehr sicher.",0,"Nein. AAA ist die beste Note, D die schlechteste."]]]],
+  ["Finger weg! Die Firma kann ihre Schulden nicht mehr bezahlen.",1,"Richtig. D ist die schlechteste Note."],
+  ["Super, die Firma ist sehr sicher.",0,"Nein. AAA ist die beste Note, D die schlechteste."]]],
+  ["Warum sollte man sich nicht blind auf ein Rating verlassen?",[
+  ["Auch Ratingagenturen irren sich, und oft bezahlen die bewerteten Firmen sie selbst.",1,"Richtig. In der Finanzkrise 2008 hatten viele Wertpapiere Bestnoten und waren kurz darauf fast wertlos."],
+  ["Weil Ratings vom Staat geheim gehalten werden.",0,"Nein. Ratings sind öffentlich."],
+  ["Weil Ratings nur für Sparkonten gelten.",0,"Nein. Ratings bewerten Firmen und ihre Anleihen."]],"long"]],
  esg:[["Eine Firma wirbt mit „100 % grün!“. Heimlich leitet sie aber Abwasser in einen Fluss. Wie nennt man das?",[
   ["Greenwashing",1,"Richtig. Die Firma tut nur so, als wäre sie umweltfreundlich."],
   ["Rating",0,"Nein. Ein Rating ist eine Note für Firmen."],
@@ -1223,23 +1359,29 @@ const MC={
   ["📱 bei der App",1,"Richtig. Bank: 10,00 €. App: 4,90 €."],
   ["🏦 bei der Bank",0,"Nein. Stell den Regler auf 1.000 € und vergleiche."]],"short"]]
 };
-/* Zuordnen: layout buckets (mehrere Karten je Feld) oder rank (eine Karte je Feld) */
+/* Zuordnen: layout buckets (mehrere Karten je Feld), rank (eine Karte je Feld) oder html (eigene Felder) */
+const KT_HTML='<div class="kt"><div class="kh"><b>BikeBoost AG</b><div class="slot single isinslot" data-want="isin" style="min-height:0;padding:4px 6px;border-radius:8px"><span class="isin">DE000BIKE001</span><div class="hold">Feld?</div></div></div><div class="kg">'
+ +'<div class="field big slot single" data-want="kurs"><span class="val">21,40 €</span><div class="hold">Was ist das?</div></div>'
+ +'<div class="field slot single" data-want="chg"><span class="val up">▲ +0,80 € (+3,9 %)</span><div class="hold">Was ist das?</div></div>'
+ +'<div class="field slot single" data-want="schluss"><span class="val">20,60 €</span><div class="hold">Was ist das?</div></div>'
+ +'<div class="field slot single" data-want="hoch"><span class="val">21,90 €</span><div class="hold">Was ist das?</div></div>'
+ +'<div class="field slot single" data-want="tief"><span class="val">20,50 €</span><div class="hold">Was ist das?</div></div></div></div>';
 const DND={
  stairs:{task:"c2",layout:"rank",extra:"stairs",targets:[["1","Stufe 1"],["2","Stufe 2"],["3","Stufe 3"],["4","Stufe 4 🏁"]],
-  chips:[["1","🆘 Notfall-Reserve sparen<small>z. B. für eine Reparatur</small>"],["2","🚗 Rücklage sparen<small>z. B. für den Führerschein</small>"],["3","🎯 Ziel festlegen<small>Was will ich erreichen?</small>"],["4","📊 Geldanlage wählen<small>z. B. Sparkonto oder Aktien</small>"]],
-  bad:"Diese Stufe passt noch nicht. Was braucht man zuerst?"},
+  chips:[["1","🆘 Notfall-Reserve sparen<small>Geld für Notfälle</small>"],["2","🚗 Rücklage sparen<small>Geld für Dinge in 1–3 Jahren</small>"],["3","🎯 Ziel festlegen<small>Was will ich erreichen?</small>"],["4","📊 Geldanlage wählen<small>z. B. Sparkonto oder Aktien</small>"]],
+  bad:"Diese Stufe passt noch nicht. Lies im Text nach: Was muss zuerst da sein?"},
  tri:{task:"c3",layout:"buckets",targets:[["S","🛡️ Sicherheit<small>nichts verlieren</small>"],["R","📈 Rendite<small>viel Gewinn</small>"],["L","💧 Liquidität<small>schnell an das Geld kommen</small>"]],
   chips:[["S","Ayla spart für ihren Führerschein. Sie darf auf keinen Fall Geld verlieren."],["S","Herr Yilmaz spart für seine Kinder. Er will kein Risiko."],["R","Frau Kaya legt Geld für 20 Jahre an. Sie will möglichst viel Gewinn."],["R","Mehmet hofft auf hohen Gewinn. Dafür nimmt er ein Risiko in Kauf."],["L","Jonas will jeden Tag an sein Geld kommen können."],["L","Lara will ihr Geld für Notfälle sofort abheben können."]],
   bad:"Das passt nicht. Was ist der Person am wichtigsten?"},
- src:{task:"c4",layout:"rank",targets:[["1","1 · am aktuellsten"],["2","2"],["3","3 · am ältesten"]],
-  chips:[["1","📱 Börsen-App / Internet"],["2","📺 Börsen-Nachrichten im Fernsehen"],["3","📰 Zeitung"]],
-  bad:"Das passt nicht. Wo siehst du die Kurse sofort?"},
+ kt:{task:"c4",layout:"html",html:KT_HTML,
+  chips:[["kurs","Aktueller Kurs<small>Preis der Aktie jetzt</small>"],["chg","Veränderung zum Vortag<small>seit gestern gestiegen oder gefallen</small>"],["schluss","Schlusskurs gestern<small>letzter Kurs am Vortag</small>"],["hoch","Tageshoch<small>höchster Kurs heute</small>"],["tief","Tagestief<small>niedrigster Kurs heute</small>"],["isin","ISIN<small>weltweite Nummer der Aktie</small>"]],
+  bad:"Das passt nicht. Tipp: Der Schlusskurs ist kleiner als der aktuelle Kurs, weil der Kurs heute gestiegen ist."},
  ana:{task:"c5",layout:"buckets",targets:[["F","🏭 Fundamentalanalyse<small>schaut auf das Unternehmen</small>"],["T","📉 Technische Analyse<small>schaut auf den Chart</small>"]],
-  chips:[["F","Hat die Firma viele Aufträge?"],["F","Wie stark ist die Konkurrenz?"],["F","Wird die Firma gut geführt?"],["T","Wie hat sich der Kurs früher entwickelt?"],["T","Steigt die Kurslinie seit Wochen?"],["T","Ein Computer wertet die Kurslinie aus."]],
+  chips:[["F","Hat die Firma viele Aufträge?"],["F","Wie stark ist die Konkurrenz?"],["F","Wie geht es der ganzen Branche?"],["T","Wie hat sich der Kurs früher entwickelt?"],["T","Steigt die Kurslinie seit Wochen?"],["T","Ein Computer wertet die Kurslinie aus."]],
   bad:"Das passt nicht. Geht es um die Firma oder um die Kurslinie?"},
- rat:{task:"c7",layout:"rank",targets:[["1","1 · am besten"],["2","2"],["3","3"],["4","4"],["5","5 · am schlechtesten"]],
+ rat:{task:"c8",layout:"rank",targets:[["1","1 · am besten"],["2","2"],["3","3"],["4","4"],["5","5 · am schlechtesten"]],
   chips:[["1","AAA"],["2","AA"],["3","BBB"],["4","B"],["5","D"]],bad:"Das passt nicht. AAA ist am besten, je weiter hinten im Alphabet, desto schlechter."},
- esg:{task:"c7",layout:"buckets",targets:[["E","🌳 Umwelt"],["S","🤝 Soziales"],["G","🏛️ gute Unternehmensführung"]],
+ esg:{task:"c8",layout:"buckets",targets:[["E","🌳 Umwelt"],["S","🤝 Soziales"],["G","🏛️ gute Unternehmensführung"]],
   chips:[["E","Die Firma spart Strom und nutzt Solarenergie."],["S","Die Firma zahlt faire Löhne."],["G","Die Firma hält sich an Gesetze und besticht niemanden."]],bad:"Das passt nicht. Geht es um Natur, um Menschen oder um ehrliche Führung?"}
 };
 const CLOZE={task:"c6",
@@ -1248,17 +1390,14 @@ const CLOZE={task:"c6",
   "Wer jederzeit an sein Geld kommen will, achtet auf die [Liquidität].",
   "Alle drei Ziele im magischen Dreieck gleichzeitig zu erreichen, geht [nicht].",
   "Mehr Aktien bedeuten mehr Gewinnchance, aber weniger [Sicherheit].",
-  "Aktuelle Kurse in Echtzeit findet man im [Internet].",
+  "Der Preis, den eine Aktie gerade hat, heißt aktueller [Kurs].",
+  "Die Veränderung zeigt, wie sich der Kurs seit dem [Vortag] entwickelt hat.",
   "Bei der Fundamentalanalyse schaut man auf das [Unternehmen].",
   "Bei der technischen Analyse schaut man auf den [Chart].",
   "Eine sichere [Prognose] gibt es an der Börse nie."],
  extra:["Zeitung","Dividende"]};
-const KT=[["kurs","Tippe auf den <b>aktuellen Kurs</b>.","Der aktuelle Kurs ist der Preis, den die Aktie jetzt hat."],
- ["chg","Tippe auf die <b>Veränderung</b> seit gestern.","Suche das Feld mit ▲ oder ▼."],
- ["vortag","Tippe auf den <b>Kurs von gestern</b>.","Gestern ist der Vortag. Suche „Schlusskurs“."],
- ["hoch","Tippe auf den <b>höchsten Kurs heute</b>.","„Hoch“ ist der höchste Wert."]];
-const TITEL={c1:"Quiz",c2:"Bevor du anlegst",c3:"Was ist dir wichtig?",c4:"Infos und Kurse",c5:"Analyse",c6:"Lückentext",c7:"Bonus"};
-const CORE=["c1","c2","c3","c4","c5","c6"];
+const TITEL={c1:"Quiz",c2:"Bevor du anlegst",c3:"Was ist dir wichtig?",c4:"Kurstafel",c5:"Analyse",c6:"Lückentext",c7:"Nachdenken",c8:"Bonus"};
+const CORE=["c1","c2","c3","c4","c5","c6","c7"];
 
 /* =====================================================================
    HILFSFUNKTIONEN
@@ -1267,6 +1406,21 @@ const $=id=>document.getElementById(id);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function glHTML(list){return '<details class="gl"><summary><span>📖</span><span>Wörter-Hilfe</span></summary><dl>'+list.map(w=>'<dt>'+w[0]+'</dt><dd>'+w[1]+'</dd>').join("")+'</dl></details>';}
 document.querySelectorAll("[data-gl]").forEach(el=>el.outerHTML=glHTML(GL[el.dataset.gl]));
+
+/* Ticker */
+{
+  const eur=x=>x.toFixed(2).replace(".",",");
+  const one=TICKER.map(t=>'<span><b>'+t[0]+'</b>'+eur(t[1])+' <span class="'+(t[2]>=0?"up":"down")+'">'+(t[2]>=0?"▲ +":"▼ ")+String(t[2]).replace(".",",").replace("-","−")+' %</span></span>').join("");
+  $("ticker").innerHTML=one+one;
+}
+
+/* Texte: Umschalter normal / einfach */
+let easyCount=0;
+document.querySelectorAll(".tx").forEach(tx=>{
+  const b=document.createElement("button");b.type="button";b.className="lvl";b.textContent="🐣 einfacher";
+  b.addEventListener("click",()=>{const e=tx.classList.toggle("easy");b.textContent=e?"🎓 normaler Text":"🐣 einfacher";if(e){easyCount++;window.Lernstand&&Lernstand.wahl("einfach",easyCount);}});
+  tx.prepend(b);
+});
 
 /* Fortschritt: jede Teilaufgabe hat einen Schlüssel „cX:…“ */
 const NEED=new Set(), DONE=new Set();
@@ -1279,10 +1433,9 @@ function wrong(task,item,wahl){window.Lernschutz&&Lernschutz.falsch(task);window
 function addMC(parent,task,key,list){
   list.forEach((m,i)=>{
     const k=task+":"+key+i;need(k);
-    const d=document.createElement("div");d.className="mc"+(m[2]==="short"?" short":"");
+    const d=document.createElement("div");d.className="mc"+(m[2]?" "+m[2]:"");
     d.innerHTML='<div class="q">'+m[0]+'</div><div class="opts">'+shuffle(m[1].map((o,j)=>o.concat(j))).map(o=>'<button type="button" data-ok="'+o[1]+'" data-o="'+o[3]+'"></button>').join("")+'</div><div class="fb"></div>';
-    const btns=d.querySelectorAll("button");
-    btns.forEach(b=>{const o=m[1][+b.dataset.o];b.innerHTML=o[0];
+    d.querySelectorAll("button").forEach(b=>{const o=m[1][+b.dataset.o];b.innerHTML=o[0];
       b.addEventListener("click",()=>{
         if(d.classList.contains("done")||b.classList.contains("wrong"))return;const fb=d.querySelector(".fb");
         if(b.dataset.ok==="1"){b.classList.add("right");d.classList.add("done");fb.className="fb show ok";fb.innerHTML="✓ "+o[2];done(task,k,key+i);}
@@ -1298,9 +1451,10 @@ function addDND(parent,name,cfg){
   const task=cfg.task;
   let h='<div class="pool"></div>';
   if(cfg.layout==="rank")h+='<div class="rank '+(cfg.extra||"")+'">'+cfg.targets.map(t=>'<div class="rrow"><span class="rl">'+t[1]+'</span><div class="slot single" data-want="'+t[0]+'">hier ablegen</div></div>').join("")+'</div>';
+  else if(cfg.layout==="html")h+=cfg.html;
   else h+='<div class="buckets">'+cfg.targets.map(t=>'<div class="slot bucket" data-want="'+t[0]+'"><div class="bh">'+t[1]+'</div></div>').join("")+'</div>';
   h+='<div class="fb"></div>';
-  const w=document.createElement("div");w.className="dnd";w.dataset.task=task;w.dataset.name=name;w.dataset.bad=cfg.bad;w.innerHTML=h;
+  const w=document.createElement("div");w.className="dnd";w.dataset.task=task;w.dataset.bad=cfg.bad;w.innerHTML=h;
   const pool=w.querySelector(".pool");
   shuffle(cfg.chips.map((c,i)=>c.concat(i))).forEach(c=>{
     const k=task+":"+name+c[2];need(k);
@@ -1310,7 +1464,7 @@ function addDND(parent,name,cfg){
   parent.appendChild(w);
 }
 function addCloze(parent,cfg){
-  const task=cfg.task,w=document.createElement("div");w.className="dnd cloze";w.dataset.task=task;w.dataset.name="l";w.dataset.bad="Dieses Wort passt hier nicht. Lies den Satz noch einmal.";
+  const task=cfg.task,w=document.createElement("div");w.className="dnd cloze";w.dataset.task=task;w.dataset.bad="Dieses Wort passt hier nicht. Lies den Satz noch einmal.";
   const words=[];let n=0;
   const lines=cfg.lines.map(l=>'<p>'+l.replace(/\[([^\]]+)\]/g,(m,wd)=>{words.push(wd);return '<span class="slot single gap" data-want="'+wd+'" data-i="'+(n++)+'"></span>';})+'</p>').join("");
   w.innerHTML='<div class="pool"></div><div>'+lines+'</div><div class="fb"></div>';
@@ -1328,8 +1482,9 @@ function tryDrop(chip,slot){
   const fb=w.querySelector(":scope > .fb"),task=w.dataset.task;
   if(slot.dataset.want===chip.dataset.c){
     chip.classList.remove("sel","ghost");chip.classList.add("locked");
-    if(slot.classList.contains("single")){slot.textContent="";slot.classList.add("filled");}
-    slot.appendChild(chip);
+    const hold=slot.querySelector(".hold");
+    if(hold){hold.textContent="";hold.appendChild(chip);slot.classList.add("filled");}
+    else{if(slot.classList.contains("single")){slot.textContent="";slot.classList.add("filled");}slot.appendChild(chip);}
     if(selected===chip)selected=null;
     const left=[...w.querySelectorAll(".pool .chip")].filter(c=>c.dataset.k).length;
     if(!left)w.querySelector(".pool").classList.add("empty");
@@ -1370,12 +1525,12 @@ document.addEventListener("click",e=>{const s=e.target.closest(".slot");if(s&&se
 addMC($("quiz"),"c1","q",QUIZ);
 addDND($("d-stairs"),"s",DND.stairs);addMC($("m-c2"),"c2","m",MC.c2);
 addDND($("d-tri"),"p",DND.tri);addMC($("m-c3"),"c3","m",MC.c3);
-addDND($("d-src"),"s",DND.src);addMC($("m-c4"),"c4","m",MC.c4);
+addDND($("d-kt"),"k",DND.kt);
 addDND($("d-ana"),"a",DND.ana);addMC($("m-trend"),"c5","t",MC.trend);addMC($("m-c5"),"c5","m",MC.c5);
 addCloze($("d-cloze"),CLOZE);
-addDND($("d-rat"),"r",DND.rat);addMC($("m-rat"),"c7","r",MC.rat);
-addDND($("d-esg"),"e",DND.esg);addMC($("m-esg"),"c7","e",MC.esg);
-addMC($("m-cost"),"c7","k",MC.cost);
+addDND($("d-rat"),"r",DND.rat);addMC($("m-rat"),"c8","r",MC.rat);
+addDND($("d-esg"),"e",DND.esg);addMC($("m-esg"),"c8","e",MC.esg);
+addMC($("m-cost"),"c8","k",MC.cost);
 
 /* ---------- Risiko-Regler ---------- */
 {
@@ -1386,31 +1541,19 @@ addMC($("m-cost"),"c7","k",MC.cost);
   r.addEventListener("input",draw);draw();
 }
 
-/* ---------- Kurstafel ---------- */
-{
-  let i=0;KT.forEach((_,j)=>need("c4:kt"+j));
-  const ol=$("ktSteps"),fb=$("ktFb");
-  KT.forEach(t=>{const li=document.createElement("li");li.innerHTML=t[1];ol.appendChild(li);});
-  const mark=()=>[...ol.children].forEach((li,j)=>{li.className=j<i?"fin":j===i?"now":"";});mark();
-  document.querySelectorAll("#kt .field").forEach(b=>b.addEventListener("click",()=>{
-    if(i>=KT.length)return;
-    if(b.dataset.f===KT[i][0]){b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),900);done("c4","c4:kt"+i,"kt"+i);i++;mark();
-      if(i>=KT.length){fb.className="fb show ok";fb.innerHTML="✓ Super! Heute ist der Kurs um 0,80 € gestiegen. Das sind +3,9 %.";}else fb.className="fb";}
-    else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");fb.className="fb show bad";fb.innerHTML="✗ Nicht ganz. "+KT[i][2];wrong("c4","kt"+i,b.dataset.f);}
-  }));
-}
-
 /* ---------- Chart: A steigt, B seitwärts, C fällt ---------- */
 {
   const wig=[0,1.2,-0.8,1.5,-0.4,1.1,-1,0.9,-0.6,1.3,-0.5,0.8,-1.1,0.7,-0.3,1,-0.9,0.6,-0.4,0.5,-0.8,0.4,-1.2,0.9,-0.7,0.6,-0.5,0.8,-0.6,0.3,-0.4];
   const pts=[];for(let d=0;d<=30;d++){const b=d<=10?100+d*1.9:d<=20?119:119-(d-20)*1.8;pts.push([d,b+wig[d]*1.6]);}
   const X=d=>60+d*20,Y=v=>260-(v-95)*7.5;let s="";
-  [[0,10,"A"],[10,20,"B"],[20,30,"C"]].forEach(([a,b,l],i)=>{s+='<rect x="'+X(a)+'" y="20" width="'+(X(b)-X(a))+'" height="240" fill="currentColor" fill-opacity="'+(i%2?.08:0)+'"/><text x="'+(X(a)+X(b))/2+'" y="44" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">'+l+'</text>';});
+  [[0,10,"A"],[10,20,"B"],[20,30,"C"]].forEach(([a,b,l],i)=>{s+='<rect x="'+X(a)+'" y="20" width="'+(X(b)-X(a))+'" height="240" fill="currentColor" fill-opacity="'+(i%2?.07:0)+'"/><text x="'+(X(a)+X(b))/2+'" y="44" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">'+l+'</text>';});
+  [105,110,115,120,125].forEach(v=>s+='<line x1="60" y1="'+Y(v)+'" x2="'+X(30)+'" y2="'+Y(v)+'" stroke="currentColor" stroke-opacity=".12"/>');
   [10,20].forEach(d=>s+='<line x1="'+X(d)+'" y1="20" x2="'+X(d)+'" y2="260" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="6 5" stroke-width="2"/>');
   s+='<line x1="60" y1="260" x2="'+X(30)+'" y2="260" stroke="currentColor" stroke-width="2"/><line x1="60" y1="20" x2="60" y2="260" stroke="currentColor" stroke-width="2"/>';
-  [100,110,120].forEach(v=>s+='<text x="52" y="'+(Y(v)+5)+'" text-anchor="end" font-size="14" fill="currentColor">'+v+' €</text>');
+  [100,110,120].forEach(v=>s+='<text x="52" y="'+(Y(v)+5)+'" text-anchor="end" font-size="14" fill="currentColor" font-family="Menlo,monospace">'+v+' €</text>');
   [0,10,20,30].forEach(d=>s+='<text x="'+X(d)+'" y="284" text-anchor="middle" font-size="14" fill="currentColor">Tag '+d+'</text>');
-  s+='<polyline fill="none" stroke="#7fd1ff" stroke-width="4" stroke-linejoin="round" points="'+pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")+'"/>';
+  s+='<polyline fill="none" stroke="#22d39a" stroke-width="4" stroke-linejoin="round" points="'+pts.slice(0,21).map(p=>X(p[0])+","+Y(p[1])).join(" ")+'"/>';
+  s+='<polyline fill="none" stroke="#ff6b7a" stroke-width="4" stroke-linejoin="round" stroke-dasharray="1 0" points="'+pts.slice(20).map(p=>X(p[0])+","+Y(p[1])).join(" ")+'"/>';
   $("chart").innerHTML=s;
 }
 
@@ -1424,6 +1567,23 @@ addMC($("m-cost"),"c7","k",MC.cost);
   r.addEventListener("input",draw);draw();
 }
 
+/* ---------- Reflexion ---------- */
+{
+  need("c7:r");
+  const ta=$("reflTxt"),start=ta.value,fb=$("reflFb");
+  try{const s=localStorage.getItem("an-refl");if(s)ta.value=s;}catch(e){}
+  ta.addEventListener("input",()=>{try{localStorage.setItem("an-refl",ta.value);}catch(e){}});
+  $("reflBtn").addEventListener("click",()=>{
+    const checked=[...document.querySelectorAll("#reflChecks input:checked")].map(x=>x.value);
+    const plus=ta.value.replace(/\s+/g," ").length-start.replace(/\s+/g," ").length;
+    if(!checked.length){fb.className="fb show bad";fb.textContent="✗ Kreuze bei a) zuerst an, was du gemacht hast.";return;}
+    if(ta.value.indexOf("...")>=0||plus<30){fb.className="fb show bad";fb.textContent="✗ Ersetze alle „...“ in den Sätzen durch deine eigenen Gedanken.";return;}
+    fb.className="fb show ok";fb.textContent="✓ Danke! Behalte deine Gedanken im Kopf. Wir sprechen gleich gemeinsam darüber.";
+    window.Lernstand&&Lernstand.wahl("refl",checked.join("-"));
+    done("c7","c7:r","r");
+  });
+}
+
 /* =====================================================================
    FORTSCHRITT + FREISCHALTEN
    ===================================================================== */
@@ -1432,17 +1592,17 @@ function update(){
   const core=[...NEED].filter(k=>CORE.includes(k.split(":")[0]));
   const n=core.filter(k=>DONE.has(k)).length;
   $("bar").style.width=(n/core.length*100)+"%";
-  $("barTxt").textContent=n+" von "+core.length+" Schritten geschafft"+(solved("c7")?" · ⚡ Bonus geschafft":"");
+  $("barTxt").textContent=n+" von "+core.length+" Schritten geschafft"+(solved("c8")?" · ⚡ Bonus geschafft":"");
   let open=true;
-  CORE.forEach((t,i)=>{
+  CORE.forEach(t=>{
     const s=solved(t);$(t).classList.toggle("solved",s);
     if(s&&window.Lernstand)Lernstand.erledigt(t);
     if(open||teacher)$(t).classList.remove("locked-card");
     open=open&&s;
   });
   const all=CORE.every(solved);
-  if(all||teacher){$("fin").classList.remove("locked-card");$("c7").classList.remove("locked-card");}
-  const b=solved("c7");$("c7").classList.toggle("solved",b);if(b&&window.Lernstand)Lernstand.erledigt("c7");
+  if(all||teacher){$("fin").classList.remove("locked-card");$("c8").classList.remove("locked-card");}
+  const b=solved("c8");$("c8").classList.toggle("solved",b);if(b&&window.Lernstand)Lernstand.erledigt("c8");
   if(all&&window.Lernstand)Lernstand.zeigen($("lsBox"));
   const t=$("teaser"),next=CORE.findIndex(x=>$(x).classList.contains("locked-card"));
   if(next>0){t.classList.remove("hide");t.innerHTML="🔒 <b>Aufgabe "+(next+1)+"</b> öffnet sich, sobald du Aufgabe "+next+" vollständig gelöst hast.";$(CORE[next-1]).after(t);}
@@ -1464,7 +1624,7 @@ update();
   document.addEventListener("click",e=>{if(!menu.hidden&&!e.target.closest(".setwrap"))menu.hidden=true;});
   $("lsBtn").addEventListener("click",()=>{menu.hidden=true;window.Lernstand&&Lernstand.dialog();});
   const rb=$("resetBtn");
-  rb.addEventListener("click",()=>{if(rb.dataset.c){window.Lernstand&&Lernstand.zuruecksetzen();location.reload();}else{rb.dataset.c=1;rb.textContent="Wirklich? Nochmal tippen";setTimeout(()=>{delete rb.dataset.c;rb.textContent="↺ Alles neu starten";},3000);}});
+  rb.addEventListener("click",()=>{if(rb.dataset.c){try{localStorage.removeItem("an-refl");}catch(e){}window.Lernstand&&Lernstand.zuruecksetzen();location.reload();}else{rb.dataset.c=1;rb.textContent="Wirklich? Nochmal tippen";setTimeout(()=>{delete rb.dataset.c;rb.textContent="↺ Alles neu starten";},3000);}});
   $("questBody").innerHTML=[...document.querySelectorAll("#gateStart .gsec")].map(x=>x.outerHTML).join("");
   $("questBtn").addEventListener("click",()=>{$("questBox").hidden=false;});
   $("questClose").addEventListener("click",()=>{$("questBox").hidden=true;});
@@ -1497,16 +1657,16 @@ $("eyeBtn").addEventListener("click",function(){
 if(window.Lernstand)Lernstand.einrichten({
   seite:"an",
   aktiv:()=>!document.body.classList.contains("locked")&&$("questBox").hidden,
-  aufgaben:["c1","c2","c3","c4","c5","c6","c7"].map(id=>({id,titel:TITEL[id],bereich:"#"+id,antworten:true})),
+  aufgaben:["c1","c2","c3","c4","c5","c6","c7","c8"].map(id=>({id,titel:TITEL[id],bereich:"#"+id,antworten:id!=="c7"})),
   katalog:()=>({quiz:QUIZ.map(q=>({text:q[0],optionen:q[1].map(o=>o[0]),richtig:0})),
     fragen:Object.fromEntries(Object.entries(MC).map(([k,l])=>[k,l.map(q=>({text:q[0],optionen:q[1].map(o=>o[0]),richtig:0}))])),
     zuordnen:Object.fromEntries(Object.entries(DND).map(([k,d])=>[k,d.chips.map(c=>({text:c[1],ziel:c[0]}))])),
-    lueckentext:CLOZE.lines,kurstafel:KT.map(x=>x[0])})
+    lueckentext:CLOZE.lines})
 });
 /* Lernschutz: Mindestzeit 20 s und Rate-Erkennung (werkzeuge/lernschutz.js) */
 if(window.Lernschutz)Lernschutz.einrichten({
   aktiv:()=>!document.body.classList.contains("locked")&&$("questBox").hidden,
-  aufgaben:["c1","c2","c3","c4","c5","c6","c7"].map(id=>({id,bereich:"#"+id,antwort:".mc button,.chip,.slot,.field"}))
+  aufgaben:["c1","c2","c3","c4","c5","c6","c8"].map(id=>({id,bereich:"#"+id,antwort:".mc button,.chip,.slot"})).concat([{id:"c7",bereich:"#c7",antwort:"#reflBtn"}])
 });
 </script>
 </body>
