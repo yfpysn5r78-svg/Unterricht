@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Börse: Der Weg zur Anlageentscheidung · v1.0</title>
+<meta name="claude:search" content="Digitale Lernumgebung (iPad, Einzelarbeit) für WPWA Klasse 10 auf Niveau Klasse 8: Einstiegsquiz zu Börse und Börsengang, dann Kompendium Basiswissen Börse Kapitel 3 (Notfall-Reserve, magisches Dreieck, Risiko-Regler, Kurse lesen, Fundamental- und technische Analyse), Lückentext, Bonus Rating, Nachhaltigkeit, Kosten.">
+<style>
+  :root{
+    /* Fach-Design Wirtschaft */
+    --bg:#0b2545; --card:#13315c; --box:rgba(255,255,255,.07); --box2:rgba(255,255,255,.15);
+    --ink:#ffffff; --muted:#b9c8de; --line:#2f548a;
+    --ok:#6ee7a0; --okbg:rgba(110,231,160,.16); --bad:#ff8a80; --badbg:rgba(255,138,128,.18);
+    --accent:#7fd1ff; --btn:#7fd1ff; --btnink:#0b2545; --hfont:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --qbg:rgba(255,255,255,.08); --radius:14px; --shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  /* ---------- Black-Modus ---------- */
+  html[data-mode=black] body{
+    --bg:#000; --card:#0f0f0f; --box:rgba(255,255,255,.07); --box2:rgba(255,255,255,.14);
+    --ink:#fff; --muted:#bbbbbb; --line:#333; --qbg:rgba(255,255,255,.06);
+    --ok:#6ee7a0; --okbg:rgba(110,231,160,.16); --bad:#ff8a80; --badbg:rgba(255,138,128,.18); --shadow:none;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.45;-webkit-user-select:none;user-select:none;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px 18px 70px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
+  h1,h2{font-family:var(--hfont)}
+  h1{margin:0;font-size:32px;line-height:1.15}
+  h1 small{display:block;font-size:19px;font-weight:400;margin-top:6px;color:var(--muted)}
+  h2{font-size:23px;margin:0 0 8px;font-weight:700}
+  h3{font-size:18px;margin:16px 0 6px}
+  p{margin:6px 0}
+  dfn{font-style:normal;font-weight:700;border-bottom:2px dotted var(--muted)}
+  .hide{display:none!important}
+
+  /* ---------- Kopfzeile ---------- */
+  .topbar{position:sticky;top:0;z-index:1500;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  html[data-mode=black] body .topbar{background:#0f0f0f}
+  .tb-left{display:flex;align-items:center;gap:10px;min-width:0}
+  .subj{display:inline-block;font-size:14px;font-weight:700;color:#0b2545;background:#7fd1ff;border-radius:20px;padding:3px 12px}
+  .eye{background:none;border:1px solid transparent;border-radius:6px;font-size:12px;line-height:1;padding:2px 3px;cursor:pointer;opacity:.75}
+  .eye.on{opacity:1;border-color:var(--accent)}
+  .preview{font-size:12px;color:var(--accent);font-weight:700}
+  .tb-title{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar{height:10px;background:var(--box2);border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--btn);transition:width .3s}
+  .bar-txt{font-size:13px;color:var(--muted);margin-top:3px}
+  .tb-right{display:flex;align-items:center;gap:10px}
+  .quest{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:3px solid #7a4b00;background:radial-gradient(circle at 35% 30%,#ffe08a,#f5b301 60%,#d48800);animation:qpulse 2.2s infinite;padding:0;cursor:pointer}
+  .quest span{font-family:Georgia,"Times New Roman",serif;font-size:28px;font-weight:900;color:#3d2600;line-height:1;transform:translateY(1px)}
+  .quest.big{width:56px;height:56px;animation:none}
+  .quest.big span{font-size:34px}
+  @keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(245,179,1,.55)}70%{box-shadow:0 0 0 12px rgba(245,179,1,0)}100%{box-shadow:0 0 0 0 rgba(245,179,1,0)}}
+  .gear{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--box);color:var(--ink);font-size:24px;padding:0;cursor:pointer}
+  .setwrap{position:relative}
+  .setmenu{position:absolute;right:0;top:56px;width:260px;background:var(--card);border:2px solid var(--btn);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .setmenu[hidden]{display:none}
+  .sm-t{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;padding:8px 0;cursor:pointer}
+  .sw input{position:absolute;opacity:0;pointer-events:none}
+  .sw i{width:52px;height:30px;border-radius:15px;background:var(--box2);position:relative;flex:none;transition:background .2s}
+  .sw i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+  .sw input:checked + i{background:var(--btn)}
+  .sw input:checked + i:after{left:25px}
+  .sm-btn{margin-top:8px;width:100%;font-size:15px;padding:8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+
+  /* ---------- Zugang: Passcode + Start-Fenster ---------- */
+  body.locked{overflow:hidden}
+  .gate{position:fixed;inset:0;z-index:2000;background:rgba(3,12,26,.88);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+  .gate[hidden]{display:none}
+  .gbox{background:var(--card);border-radius:16px;border:2px solid var(--btn);max-width:640px;width:100%;padding:24px 26px;box-shadow:0 20px 50px rgba(0,0,0,.35);margin:auto;color:var(--ink)}
+  .gbox h2{font-size:24px;margin:0 0 6px}
+  .gbox .lockico{font-size:40px;line-height:1}
+  .gbox input[type=text]{font-size:26px;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:100%;padding:12px;border:2px solid var(--btn);background:var(--bg);color:var(--ink);border-radius:10px;margin:12px 0 10px;-webkit-user-select:text;user-select:text}
+  .gbtn{font-size:19px;font-weight:700;padding:13px 22px;border-radius:10px;border:0;background:var(--btn);color:var(--btnink);width:100%;cursor:pointer}
+  .gbtn:disabled{background:var(--box2);color:var(--muted)}
+  .gerr{color:var(--bad);font-weight:700;min-height:24px;font-size:16px;margin-top:6px}
+  .gsec{border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--box)}
+  .gsec h3{margin:0 0 4px;font-size:18px}
+  .gsec ul{margin:4px 0;padding-left:22px;font-size:17px}
+  .gsec li{margin:3px 0}
+  .gcheck{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--ink);border-radius:10px;padding:12px 14px;margin:14px 0 12px;font-size:17px;font-weight:700;cursor:pointer}
+  .gcheck input{width:28px;height:28px;flex:none;margin:0;accent-color:var(--btn)}
+  .qhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .qhead h2{margin:0}
+  .shake2{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+  /* ---------- Aufgabenkarten ---------- */
+  .hero{background:linear-gradient(135deg,#13315c,#1f5596)}
+  html[data-mode=black] .hero{background:#0f0f0f}
+  .task-title{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .task-title h2{margin:0}
+  .done-badge{margin-left:auto;font-size:15px;font-weight:700;color:var(--ok);display:none;white-space:nowrap}
+  .solved .done-badge{display:inline}
+  .time{font-size:14px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .solved .time{display:none}
+  .instr{margin:4px 0 12px}
+  .introgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+  .text p{margin:7px 0}
+  .info{border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--qbg)}
+  .info .it{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:block;margin-bottom:2px}
+  .part{border-top:2px dashed var(--line);margin-top:18px;padding-top:12px}
+  .part:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+
+  /* Wörter-Hilfe als Seitenleiste */
+  details.gl{background:var(--box);border-radius:10px;font-size:16px;border:1px solid var(--line)}
+  details.gl summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:6px;padding:10px 12px;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+  details.gl summary::-webkit-details-marker{display:none}
+  details.gl[open]{width:270px}
+  details.gl[open] summary{writing-mode:horizontal-tb;transform:none}
+  details.gl dl{margin:0;padding:0 14px 12px;display:grid;grid-template-columns:1fr;gap:2px}
+  details.gl dt{font-weight:700;margin-top:6px}
+  details.gl dd{margin:0}
+
+  /* Kurzfragen */
+  .mc{margin:14px 0 4px}
+  .mc .q{font-weight:700;margin-bottom:6px}
+  .mc .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .mc button{font-size:16px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--box);color:var(--ink);text-align:left;flex:1 1 260px;cursor:pointer}
+  .mc.short button{flex:1 1 150px;text-align:center}
+  .mc button.right{border-color:var(--ok);background:var(--okbg);font-weight:700}
+  .mc button.right:before{content:"✓ "}
+  .mc button.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
+  .mc.done button:not(.right){opacity:.4}
+  .fb{margin-top:8px;border-radius:10px;padding:10px 14px;display:none;font-size:16px}
+  .fb.show{display:block}
+  .fb.bad{background:var(--badbg);border-left:6px solid var(--bad)}
+  .fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}
+
+  /* Zuordnen: Karten ziehen oder antippen */
+  .pool{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;margin:6px 0 14px;padding:12px;border-radius:10px;background:var(--box);border:2px dashed var(--line)}
+  .pool.empty{display:none}
+  .chip{touch-action:none;cursor:grab;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:9px 12px;font-weight:700;font-size:16px;text-align:left;line-height:1.3}
+  .chip small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+  .chip.sel{outline:4px solid var(--accent);outline-offset:2px}
+  .chip.ghost{opacity:.3}
+  .chip.locked{cursor:default;border-color:var(--ok);background:var(--okbg)}
+  .chip.locked:before{content:"✓ ";color:var(--ok)}
+  .drag{position:fixed;z-index:999;pointer-events:none;transform:rotate(-2deg) scale(1.03);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .slot{min-height:56px;border:2px dashed var(--muted);border-radius:10px;padding:6px;color:var(--muted);font-size:14px;transition:background .15s,border-color .15s}
+  .slot.hover{background:var(--box2);border-color:var(--accent)}
+  .slot.shake{animation:shake .4s;border-color:var(--bad);background:var(--badbg)}
+  .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .bucket{display:flex;flex-direction:column;gap:8px;min-height:120px;border-style:solid;border-color:var(--line);background:var(--box)}
+  .bucket .bh{font-weight:800;font-size:17px;color:var(--ink);padding:2px 4px 6px;border-bottom:2px solid var(--line)}
+  .bucket .bh small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+  .rank{display:grid;gap:8px}
+  .rrow{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+  .rrow .rl{font-weight:800}
+  .rrow .slot{display:flex;align-items:center;justify-content:center}
+  .rrow .slot.filled{border-style:solid;border-color:var(--ok);background:var(--okbg);padding:3px}
+  .rrow .slot.filled .chip{width:100%;border:0;background:transparent}
+  .stairs .rrow:nth-child(2){margin-left:5%}.stairs .rrow:nth-child(3){margin-left:10%}.stairs .rrow:nth-child(4){margin-left:15%}
+  .hint{font-size:15px;color:var(--muted);margin:2px 0 8px}
+
+  /* Lückentext */
+  .cloze p{margin:0 0 12px;line-height:2.5}
+  .gap{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;min-width:160px;min-height:46px;margin:0 3px;padding:3px}
+  .gap.filled{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+  .gap.filled .chip{border:0;background:transparent;padding:4px 8px}
+
+  /* Magisches Dreieck + Risiko-Regler */
+  .tri{display:block;margin:4px auto 8px;max-width:380px;width:100%;color:var(--ink)}
+  input[type=range]{width:100%;height:40px;accent-color:var(--btn)}
+  .scale{display:flex;justify-content:space-between;font-size:15px;color:var(--muted)}
+  .profile{font-size:20px;font-weight:800;margin:6px 0}
+  .rbar{display:flex;height:60px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:8px 0 6px}
+  .seg{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;transition:width .35s;white-space:nowrap;overflow:hidden}
+  .p-spar{background:var(--box2)}
+  .p-anl{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(127,209,255,.55) 6px 10px)}
+  .p-akt{background:var(--btn);color:var(--btnink)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .lsw{display:inline-block;width:24px;height:16px;border:1.5px solid var(--ink)}
+  .meters{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px;font-size:17px;align-items:center}
+  .dots{letter-spacing:4px;font-size:22px}
+
+  /* Kurstafel */
+  .kt{border:2px solid var(--ink);border-radius:12px;overflow:hidden;max-width:640px;background:var(--box)}
+  .kt .kh{background:var(--btn);color:var(--btnink);padding:8px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .kt .kh b{font-size:20px}
+  .kt .kh span{font-size:14px}
+  .kt .kg{display:grid;grid-template-columns:1fr 1fr}
+  .field{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 14px;text-align:left;font:inherit;cursor:pointer}
+  .field .lab{display:block;font-size:13px;color:var(--muted)}
+  .field .val{font-size:22px;font-weight:800}
+  .field.big{grid-column:1/3}
+  .field.big .val{font-size:34px}
+  .field.hit{background:var(--okbg);outline:3px solid var(--ok);outline-offset:-3px}
+  .field.no{animation:shake .4s;background:var(--badbg)}
+  div.field{cursor:default}
+  .steps{margin:10px 0 0;padding:0;list-style:none}
+  .steps li{padding:6px 10px;border-radius:8px;margin:4px 0;color:var(--muted)}
+  .steps li.now{background:var(--box2);color:var(--ink);font-weight:700;border-left:5px solid var(--btn)}
+  .steps li.fin{color:var(--ok)}
+  .steps li.fin:before{content:"✓ ";font-weight:800}
+
+  /* Chart */
+  .chart{width:100%;max-width:740px;display:block;background:var(--box);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+
+  /* Gebühren */
+  .costs{display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;align-items:center;margin-top:10px}
+  .cbar{height:30px;border:2px solid var(--ink);border-radius:6px;transition:width .3s;min-width:4px}
+  .cb1{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(127,209,255,.6) 6px 10px)}
+  .cb2{background:var(--btn)}
+  .big{font-size:22px;font-weight:800}
+
+  /* Sperren + Teaser */
+  .locked-card{display:none}
+  .teaser{border:2px dashed var(--line);opacity:.8;box-shadow:none;background:transparent;font-size:17px}
+  .finish{border:3px solid var(--ok)}
+  .bonus{border:2px dashed var(--accent)}
+
+  @media (max-width:820px){
+    .introgrid{grid-template-columns:1fr}
+    details.gl summary{writing-mode:horizontal-tb;transform:none}
+    details.gl[open]{width:auto}
+    .rrow{grid-template-columns:1fr}
+    .stairs .rrow{margin-left:0!important}
+    .topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+    .tb-title{display:none}
+  }
+  @media (max-width:560px){.kt .kg{grid-template-columns:1fr}.field.big{grid-column:auto}}
+</style>
+<!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
+<script id="lernschutz">
+/* Lernschutz – gemeinsamer Baustein für alle Lernseiten im Repository „Unterricht“.
+   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
+   eingesetzt. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
+
+   1. Mindestzeit: Eine Aufgabe kann frühestens MINDESTZEIT ms, nachdem sie auf dem Bildschirm
+      erschienen ist, beantwortet werden. Frühere Antworten werden gesperrt (Pop-up „Nimm dir Zeit“).
+   2. Raten: RATEN_ANZAHL Fehlversuche innerhalb von RATEN_FENSTER ms lösen das Pop-up
+      „Gib dir Mühe“ aus.
+   Zähler werden im Browser gespeichert (localStorage, Schlüssel „lernschutz|<Pfad>“).
+
+   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
+     Lernschutz.einrichten({
+       aktiv: () => true,                // optional: false, solange z. B. ein Startbildschirm offen ist
+       aufgaben: [{
+         id: "t1",                       // Name der Aufgabe
+         bereich: "#t1",                 // Element mit Text + Aufgabe; die Zeit läuft, sobald es sichtbar ist
+         antwort: ".mc button",          // Bedienelemente, die als Antwort zählen (innerhalb von bereich)
+         schluessel: () => "t1-" + n     // optional: wechselt der Inhalt im selben Bereich (Schritte), neuer Schlüssel = neue Zeit
+       }]
+     });
+   Bei jeder falschen Antwort im Seitenskript:  Lernschutz.falsch("t1");
+*/
+(function () {
+  "use strict";
+  if (window.Lernschutz) return;
+
+  var MINDESTZEIT = 20000;
+  var RATEN_ANZAHL = 3;
+  var RATEN_FENSTER = 30000;
+  var GESPERRT = ".tlock,[hidden],[aria-hidden='true'],[inert]";
+
+  var cfg = { aktiv: function () { return true; }, aufgaben: [] };
+  var start = {};          // Schlüssel -> Zeitpunkt, ab dem die Aufgabe sichtbar war
+  var fehler = [];         // Zeitpunkte der letzten Fehlversuche
+  var letzteSperre = 0;
+  var pop = null, popTimer = null;
+  var SPEICHER = "lernschutz|" + location.pathname;
+
+  /* ---------- Speichern ---------- */
+  function lade() {
+    try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; }
+  }
+  function vermerke(art, aufgabe) {
+    var d = lade();
+    d.zuSchnell = d.zuSchnell || 0; d.fehlversuche = d.fehlversuche || 0; d.ratenWarnungen = d.ratenWarnungen || 0;
+    if (art === "zuSchnell") d.zuSchnell++;
+    if (art === "falsch") d.fehlversuche++;
+    if (art === "raten") d.ratenWarnungen++;
+    d.verlauf = (d.verlauf || []).concat([{ t: new Date().toISOString(), art: art, aufgabe: aufgabe }]).slice(-300);
+    try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {}
+    if (window.Lernstand && window.Lernstand.lernschutz) window.Lernstand.lernschutz(art, aufgabe);
+  }
+
+  /* ---------- Sichtbarkeit ---------- */
+  function sichtbar(el) {
+    if (!el || !el.isConnected || el.closest(GESPERRT)) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    var drin = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    return drin >= Math.min(r.height, h) * 0.3 && getComputedStyle(el).visibility !== "hidden";
+  }
+  function schluessel(a, el, i, anzahl) {
+    if (a.schluessel) { try { var k = a.schluessel(el); if (k != null) return a.id + "|" + k; } catch (e) {} }
+    return anzahl > 1 ? a.id + "|" + i : a.id;
+  }
+  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
+  function pruefeSichtbarkeit() {
+    if (!aktiv() || document.hidden) return;
+    var jetzt = Date.now();
+    cfg.aufgaben.forEach(function (a) {
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        var k = schluessel(a, els[i], i, els.length);
+        if (!start[k] && sichtbar(els[i])) start[k] = jetzt;
+      }
+    });
+  }
+
+  /* ---------- Antworten abfangen ---------- */
+  function finde(ziel) {
+    for (var n = 0; n < cfg.aufgaben.length; n++) {
+      var a = cfg.aufgaben[n];
+      var ctl = ziel.closest(a.antwort);
+      if (!ctl) continue;
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].contains(ctl)) return { a: a, k: schluessel(a, els[i], i, els.length) };
+      }
+    }
+    return null;
+  }
+  function abfangen(e) {
+    if (pop && pop.contains(e.target)) return;
+    if (!(e.target instanceof Element) || !aktiv()) return;
+    if (e.type === "keydown" && !(e.key === "Enter" && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
+    var f = finde(e.target);
+    if (!f) return;
+    if (!start[f.k]) start[f.k] = Date.now();
+    var rest = MINDESTZEIT - (Date.now() - start[f.k]);
+    if (rest <= 0) return;
+    e.stopImmediatePropagation();
+    // pointerdown nur stoppen (Wischen/Scrollen bleibt möglich), Pop-up erst beim Loslassen/Klick
+    if (e.type === "pointerdown") return;
+    e.preventDefault();
+    if (Date.now() - letzteSperre > 1500) vermerke("zuSchnell", f.a.id);
+    letzteSperre = Date.now();
+    if (!pop) zeigeZeit(f.k);
+  }
+
+  /* ---------- Pop-up ---------- */
+  function stil() {
+    if (document.getElementById("ls-stil")) return;
+    var s = document.createElement("style");
+    s.id = "ls-stil";
+    s.textContent =
+      "#ls-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      "#ls-pop .ls-box{background:#fff;color:#111;max-width:440px;width:100%;border:3px solid #111;border-radius:14px;padding:22px 22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;animation:ls-in .18s ease-out}" +
+      "#ls-pop.ls-raten .ls-box{border-style:double;border-width:6px}" +
+      "#ls-pop .ls-sym{font-size:44px;line-height:1;margin-bottom:6px}" +
+      "#ls-pop h2{margin:0 0 10px;font-size:24px;font-weight:800;color:#111}" +
+      "#ls-pop p{margin:0 0 10px;font-size:17px;line-height:1.45;color:#111}" +
+      "#ls-pop .ls-hin{font-weight:700;border-top:2px dashed #111;padding-top:10px}" +
+      "#ls-pop .ls-zeit{font-size:15px;color:#444;font-variant-numeric:tabular-nums}" +
+      "#ls-pop button{margin-top:6px;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
+      "#ls-pop button:focus-visible{outline:3px solid #111;outline-offset:3px}" +
+      "@keyframes ls-in{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}";
+    document.head.appendChild(s);
+  }
+  function zeige(html, klasse) {
+    stil();
+    schliessen();
+    pop = document.createElement("div");
+    pop.id = "ls-pop";
+    if (klasse) pop.className = klasse;
+    pop.setAttribute("role", "alertdialog");
+    pop.setAttribute("aria-modal", "true");
+    pop.innerHTML = '<div class="ls-box">' + html + '<button type="button" class="ls-ok">Verstanden</button></div>';
+    document.body.appendChild(pop);
+    var b = pop.querySelector(".ls-ok");
+    b.addEventListener("click", schliessen);
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") schliessen(); });
+    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
+  }
+  function schliessen() {
+    if (popTimer) { clearInterval(popTimer); popTimer = null; }
+    if (pop) { pop.remove(); pop = null; }
+  }
+  function zeigeZeit(k) {
+    zeige('<div class="ls-sym" aria-hidden="true">⏳</div><h2>Nimm dir Zeit!</h2>' +
+      "<p>Lies den Text genau, denk über die Frage nach und entscheide in Ruhe.</p>" +
+      '<p class="ls-zeit"></p>');
+    var z = pop.querySelector(".ls-zeit");
+    var tick = function () {
+      var s = Math.ceil((MINDESTZEIT - (Date.now() - start[k])) / 1000);
+      z.textContent = s > 0 ? "Du kannst in " + s + " Sekunde" + (s === 1 ? "" : "n") + " antworten." : "Du kannst jetzt antworten.";
+      if (s <= 0 && popTimer) { clearInterval(popTimer); popTimer = null; }
+    };
+    tick();
+    popTimer = setInterval(tick, 250);
+  }
+  function zeigeRaten() {
+    zeige('<div class="ls-sym" aria-hidden="true">✋</div><h2>Gib dir Mühe!</h2>' +
+      "<p>Du hast mehrmals kurz hintereinander falsch geantwortet. Raten bringt dich nicht weiter. Lies noch einmal genau nach und überlege, bevor du antwortest.</p>" +
+      '<p class="ls-hin">Deine Fehlversuche werden gespeichert. Deine Lehrkraft wird darüber informiert.</p>', "ls-raten");
+  }
+
+  /* ---------- Schnittstelle ---------- */
+  window.Lernschutz = {
+    einrichten: function (c) {
+      if (c && typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
+      if (c && c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
+      pruefeSichtbarkeit();
+    },
+    falsch: function (id) {
+      var jetzt = Date.now();
+      vermerke("falsch", id || "");
+      fehler = fehler.filter(function (t) { return jetzt - t < RATEN_FENSTER; });
+      fehler.push(jetzt);
+      if (fehler.length >= RATEN_ANZAHL) {
+        fehler = [];
+        vermerke("raten", id || "");
+        setTimeout(zeigeRaten, 350);
+      }
+    },
+    daten: lade
+  };
+
+  ["pointerdown", "pointerup", "click", "keydown", "dragstart"].forEach(function (t) {
+    document.addEventListener(t, abfangen, { capture: true, passive: false });
+  });
+  setInterval(pruefeSichtbarkeit, 250);
+  document.addEventListener("scroll", pruefeSichtbarkeit, { capture: true, passive: true });
+})();
+</script>
+<!-- LERNSCHUTZ:ENDE -->
+<!-- LERNSTAND:START (automatisch, nicht bearbeiten) -->
+<script id="lernstand">
+/* Lernstand – gemeinsamer Baustein für das Lernstands-Tracking mit QR-Code.
+   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
+   eingesetzt, die Lernstand.einrichten(...) aufruft. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
+
+   Datenschutz: Es werden KEINE Namen, Geräte- oder Netzdaten erfasst. Gespeichert wird nur im Browser
+   (localStorage, Schlüssel „lernstand|<Pfad>“). Nichts wird gesendet. Am Ende zeigt die Seite ein
+   kurzes Feedback und einen QR-Code mit den Bearbeitungsdaten (Raum, zufällige Kennung, Zeiten,
+   Fehlversuche, gewählte falsche Antworten, Wahlen, Seite verlassen). Die Lehrkraft fotografiert den
+   QR-Code am Gerät der SuS mit ihrem iPad ab (kein Upload).
+   Auswertung: werkzeuge/lernstand_auswerten.py.
+
+   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
+     Lernstand.einrichten({
+       seite: "ak",                                   // Kürzel der Seite (steht im QR-Code)
+       aktiv: () => true,                             // optional: false, solange Start-/Code-Bildschirm offen
+       aufgaben: [{ id: "c3", titel: "Verständnis-Check", bereich: "#c3", antworten: true }],
+       katalog: () => ({ ... })                       // optional: Texte der Aufgaben für die Auswertung
+     });
+   Im Seitenskript:
+     Lernstand.raum("gew")                 Raum/Gruppe setzen (Wechsel = Neubeginn der Daten)
+     Lernstand.falsch("c3", "0", 2)        Aufgabe, Teilaufgabe, gewählte falsche Antwort (Index)
+     Lernstand.richtig("c3", "0")          Teilaufgabe gelöst
+     Lernstand.erledigt("c3")              Aufgabe vollständig gelöst
+     Lernstand.wahl("los", "0-2")          Wahl der SuS (z. B. Glücksrad)
+     Lernstand.lehrer()                    Lehrkraft-Modus (Daten werden markiert)
+     Lernstand.zeigen(element)             Feedback + QR-Code in ein Element schreiben
+     Lernstand.dialog()                    Feedback + QR-Code als Fenster
+     Lernstand.zuruecksetzen()             beim Neustart der Seite
+*/
+(function () {
+  "use strict";
+  if (window.Lernstand) return;
+
+  /* =================================================================
+     QR-Code-Erzeuger (Byte-Modus, Fehlerkorrektur M, Version 1–40)
+     ================================================================= */
+  var QR = (function () {
+    var ECC_M = [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+    var BLK_M = [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+    var FORMAT_M = 0;
+
+    function rawModules(v) {
+      var r = (16 * v + 128) * v + 64;
+      if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+      return r;
+    }
+    function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC_M[v] * BLK_M[v]; }
+    function mul(x, y) {
+      var z = 0;
+      for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; }
+      return z & 0xFF;
+    }
+    function divisor(deg) {
+      var r = []; for (var i = 0; i < deg - 1; i++) r.push(0); r.push(1);
+      var root = 1;
+      for (i = 0; i < deg; i++) {
+        for (var j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; }
+        root = mul(root, 2);
+      }
+      return r;
+    }
+    function remainder(data, div) {
+      var r = div.map(function () { return 0; });
+      data.forEach(function (b) {
+        var f = b ^ r.shift(); r.push(0);
+        div.forEach(function (c, i) { r[i] ^= mul(c, f); });
+      });
+      return r;
+    }
+    function alignPos(v, size) {
+      if (v === 1) return [];
+      var n = Math.floor(v / 7) + 2;
+      var step = Math.floor((v * 8 + n * 3 + 5) / (n * 4 - 4)) * 2;
+      var r = [6];
+      for (var p = size - 7; r.length < n; p -= step) r.splice(1, 0, p);
+      return r;
+    }
+
+    function erzeuge(text, maskeFest) {
+      var bytes = Array.prototype.slice.call(new TextEncoder().encode(text));
+      var v, cap;
+      for (v = 1; v <= 40; v++) {
+        cap = dataCodewords(v) * 8;
+        if (4 + (v <= 9 ? 8 : 16) + bytes.length * 8 <= cap) break;
+      }
+      if (v > 40) throw new Error("Daten zu lang für einen QR-Code");
+      /* Bitfolge */
+      var bits = [];
+      var put = function (val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+      put(4, 4); put(bytes.length, v <= 9 ? 8 : 16);
+      bytes.forEach(function (b) { put(b, 8); });
+      put(0, Math.min(4, cap - bits.length));
+      put(0, (8 - bits.length % 8) % 8);
+      var data = [];
+      for (var i = 0; i < bits.length; i += 8) { var b = 0; for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+      for (var pad = 0xEC; data.length < cap / 8; pad ^= 0xEC ^ 0x11) data.push(pad);
+      /* Fehlerkorrektur + Verschachtelung */
+      var nb = BLK_M[v], el = ECC_M[v], raw = Math.floor(rawModules(v) / 8);
+      var nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(el);
+      var blocks = [], k = 0;
+      for (i = 0; i < nb; i++) {
+        var dat = data.slice(k, k + shortLen - el + (i < nShort ? 0 : 1)); k += dat.length;
+        var ecc = remainder(dat, div);
+        if (i < nShort) dat.push(0);
+        blocks.push(dat.concat(ecc));
+      }
+      var cw = [];
+      for (i = 0; i < blocks[0].length; i++)
+        for (j = 0; j < blocks.length; j++)
+          if (i !== shortLen - el || j >= nShort) cw.push(blocks[j][i]);
+      /* Matrix */
+      var size = v * 4 + 17, M = [], F = [];
+      for (i = 0; i < size; i++) { M.push(new Array(size).fill(false)); F.push(new Array(size).fill(false)); }
+      var set = function (x, y, d) { M[y][x] = d; F[y][x] = true; };
+      for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+      [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (c) {
+        for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+          var d = Math.max(Math.abs(dx), Math.abs(dy)), x = c[0] + dx, y = c[1] + dy;
+          if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4);
+        }
+      });
+      var ap = alignPos(v, size), na = ap.length;
+      for (i = 0; i < na; i++) for (j = 0; j < na; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+        for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++)
+          set(ap[i] + dx2, ap[j] + dy2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1);
+      }
+      var formatBits = function (mask) {
+        var d = (FORMAT_M << 3) | mask, r = d;
+        for (var q = 0; q < 10; q++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+        var fb = ((d << 10) | r) ^ 0x5412, bit = function (n) { return ((fb >>> n) & 1) !== 0; };
+        for (q = 0; q <= 5; q++) set(8, q, bit(q));
+        set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+        for (q = 9; q < 15; q++) set(14 - q, 8, bit(q));
+        for (q = 0; q < 8; q++) set(size - 1 - q, 8, bit(q));
+        for (q = 8; q < 15; q++) set(8, size - 15 + q, bit(q));
+        set(8, size - 8, true);
+      };
+      formatBits(0);
+      if (v >= 7) {
+        var r = v;
+        for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+        var vb = (v << 12) | r;
+        for (i = 0; i < 18; i++) {
+          var bt = ((vb >>> i) & 1) !== 0, a = size - 11 + i % 3, c2 = Math.floor(i / 3);
+          set(a, c2, bt); set(c2, a, bt);
+        }
+      }
+      /* Datenbits einsetzen */
+      var n = 0;
+      for (var right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) {
+          var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+          if (!F[y][x] && n < cw.length * 8) { M[y][x] = ((cw[n >>> 3] >>> (7 - (n & 7))) & 1) !== 0; n++; }
+        }
+      }
+      var maske = function (m) {
+        for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+          var inv;
+          switch (m) {
+            case 0: inv = (x + y) % 2 === 0; break;
+            case 1: inv = y % 2 === 0; break;
+            case 2: inv = x % 3 === 0; break;
+            case 3: inv = (x + y) % 3 === 0; break;
+            case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
+            case 5: inv = x * y % 2 + x * y % 3 === 0; break;
+            case 6: inv = (x * y % 2 + x * y % 3) % 2 === 0; break;
+            default: inv = ((x + y) % 2 + x * y % 3) % 2 === 0;
+          }
+          if (!F[y][x] && inv) M[y][x] = !M[y][x];
+        }
+      };
+      var strafe = function () {
+        var p = 0, dark = 0, y, x, run, prev;
+        for (y = 0; y < size; y++) {
+          run = 0; prev = null;
+          for (x = 0; x < size; x++) { if (M[y][x] === prev) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else { prev = M[y][x]; run = 1; } if (M[y][x]) dark++; }
+        }
+        for (x = 0; x < size; x++) {
+          run = 0; prev = null;
+          for (y = 0; y < size; y++) { if (M[y][x] === prev) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else { prev = M[y][x]; run = 1; } }
+        }
+        for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) {
+          var c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3;
+        }
+        var tot = size * size;
+        p += (Math.ceil(Math.abs(dark * 20 - tot * 10) / tot) - 1) * 10;
+        return p;
+      };
+      var best = maskeFest, bestP = Infinity;
+      if (best == null) {
+        for (var m = 0; m < 8; m++) {
+          maske(m); formatBits(m);
+          var pp = strafe(); if (pp < bestP) { bestP = pp; best = m; }
+          maske(m);
+        }
+      }
+      maske(best); formatBits(best);
+      return { version: v, maske: best, size: size, module: M };
+    }
+    function svg(text) {
+      var q = erzeuge(text), rand = 4, s = q.size + 2 * rand, d = "";
+      for (var y = 0; y < q.size; y++) for (var x = 0; x < q.size; x++)
+        if (q.module[y][x]) d += "M" + (x + rand) + " " + (y + rand) + "h1v1h-1z";
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + " " + s + '" shape-rendering="crispEdges" role="img" aria-label="QR-Code mit deinen Ergebnissen">' +
+        '<rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+    }
+    return { erzeuge: erzeuge, svg: svg };
+  })();
+
+  /* =================================================================
+     Speicher
+     ================================================================= */
+  var SPEICHER = "lernstand|" + location.pathname;
+  var cfg = { seite: "x", aktiv: function () { return true; }, aufgaben: [], katalog: null };
+  var D = null;
+
+  function neu(raum) {
+    var sid = "", z = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    for (var i = 0; i < 4; i++) sid += z[Math.floor(Math.random() * z.length)];
+    return { v: 1, sid: sid, t0: 0, tl: 0, raum: raum || "", lehrer: 0, a: {}, i: {}, w: {}, z: 0, r: 0, h: 0, hs: 0 };
+  }
+  function lade() {
+    if (D) return D;
+    try { D = JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) { D = null; }
+    if (!D || D.v !== 1) D = neu();
+    return D;
+  }
+  function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(D)); } catch (e) {} }
+  function tick() { var d = lade(), t = Date.now(); if (!d.t0) d.t0 = t; d.tl = t; return d; }
+  function aufg(id) { var d = lade(); return d.a[id] || (d.a[id] = {}); }
+  function item(aufgabe, it) {
+    var d = lade(), k = aufgabe + "-" + it;
+    return d.i[k] || (d.i[k] = { f: 0, w: [], s: 0 });
+  }
+  function rein(s) { return String(s == null ? "" : s).replace(/[;,:=|\/_+\s]/g, "-").slice(0, 24); }
+
+  /* =================================================================
+     Sichtbarkeit: Zeit einer Aufgabe läuft ab dem ersten Erscheinen
+     ================================================================= */
+  function sichtbar(el) {
+    if (!el || !el.isConnected || el.closest("[hidden],[inert],[aria-hidden='true']")) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    return Math.min(r.bottom, h) - Math.max(r.top, 0) > Math.min(r.height, h) * 0.2;
+  }
+  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
+  function pruefe() {
+    if (!aktiv() || document.hidden) return;
+    var neuGesehen = false;
+    cfg.aufgaben.forEach(function (a) {
+      if (!a.bereich) return;
+      var x = aufg(a.id);
+      if (!x.g && sichtbar(document.querySelector(a.bereich))) { tick(); x.g = Date.now(); neuGesehen = true; }
+    });
+    if (neuGesehen) sichere();
+  }
+
+  /* =================================================================
+     QR-Inhalt (kompakt, Version „LS1“)
+     LS1;seite;raum;kennung;flags;gesamtSek;aufgaben;teilaufgaben;wahlen;lernschutz
+       aufgaben:      id.sek.fertig        (z. B. c3.184.1)
+       teilaufgaben:  aufgabe/teil±fehler[_falsch_falsch]/teil±fehler…   (+ = gelöst, - = offen)
+       wahlen:        name=wert
+       lernschutz:    z<zu schnell>r<Rate-Warnungen>h<Seite verlassen>s<Sekunden außerhalb>
+     ================================================================= */
+  function sek(x, d) {
+    if (!x || !x.g) return null;
+    return Math.max(0, Math.round(((x.e || d.tl || x.g) - x.g) / 1000));
+  }
+  function code() {
+    var d = lade();
+    var aufgaben = cfg.aufgaben.map(function (a) {
+      var x = d.a[a.id] || {}, s = sek(x, d);
+      return a.id + "." + (s == null ? "-" : s) + "." + (x.e ? 1 : 0);
+    }).join(",");
+    var gruppen = {}, reihe = [];
+    Object.keys(d.i).forEach(function (k) {
+      var a = k.split("-")[0], n = k.slice(a.length + 1), x = d.i[k];
+      if (!gruppen[a]) { gruppen[a] = []; reihe.push(a); }
+      gruppen[a].push(n + (x.s ? "+" : "-") + x.f + (x.w.length ? "_" + x.w.join("_") : ""));
+    });
+    var teile = reihe.map(function (a) { return a + "/" + gruppen[a].join("/"); }).join(",");
+    var wahlen = Object.keys(d.w).map(function (k) { return k + "=" + d.w[k]; }).join(",");
+    var gesamt = d.t0 ? Math.round((d.tl - d.t0) / 1000) : 0;
+    return ["LS1", rein(cfg.seite), rein(d.raum) || "-", d.sid, d.lehrer ? "L" : "S", gesamt,
+      aufgaben, teile, wahlen, "z" + d.z + "r" + d.r + "h" + (d.h || 0) + "s" + Math.round((d.hs || 0) / 1000)].join(";");
+  }
+
+  /* =================================================================
+     Feedback (Ampel je Aufgabe + drei Sätze)
+     ================================================================= */
+  var STUFEN = [
+    { k: "gut", wort: "sicher", pos: 0 },
+    { k: "mittel", wort: "teilweise sicher", pos: 1 },
+    { k: "schwach", wort: "noch üben", pos: 2 }
+  ];
+  function auswertung() {
+    var d = lade();
+    return cfg.aufgaben.filter(function (a) { return a.antworten; }).map(function (a) {
+      var x = d.a[a.id] || {}, teile = 0, fehler = 0, geloest = 0;
+      Object.keys(d.i).forEach(function (k) {
+        if (k.split("-")[0] !== a.id) return;
+        teile++; fehler += d.i[k].f; if (d.i[k].s) geloest++;
+      });
+      var s = sek(x, d), quote = teile ? fehler / teile : 0, stufe = null;
+      if (x.e || geloest) stufe = quote <= 0.2 ? STUFEN[0] : quote <= 0.6 ? STUFEN[1] : STUFEN[2];
+      return { id: a.id, titel: a.titel, fertig: !!x.e, teile: teile, fehler: fehler, quote: quote,
+        sek: s, proTeil: s != null && teile ? s / teile : null, stufe: stufe };
+    });
+  }
+  function zeitText(s) {
+    if (s == null) return "–";
+    var m = Math.floor(s / 60), r = s % 60;
+    return m ? m + " min " + (r < 10 ? "0" : "") + r + " s" : r + " s";
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function saetze(ae) {
+    var fertig = ae.filter(function (x) { return x.fertig; });
+    var out = [];
+    var schnell = fertig.filter(function (x) { return x.proTeil != null; }).sort(function (a, b) { return a.proTeil - b.proTeil; });
+    if (schnell.length >= 2) out.push(["⚡", "Zügig gearbeitet hast du bei <b>" + esc(schnell[0].titel) + "</b>."]);
+    else if (schnell.length === 1) out.push(["⚡", "Für <b>" + esc(schnell[0].titel) + "</b> hast du " + zeitText(schnell[0].sek) + " gebraucht."]);
+    var sicher = fertig.slice().sort(function (a, b) { return a.quote - b.quote; });
+    if (sicher.length && sicher[0].quote <= 0.2) out.push(["🎯", "Besonders sicher warst du bei <b>" + esc(sicher[0].titel) + "</b>" + (sicher[0].fehler ? "." : ": ohne Fehlversuch.")]);
+    else if (sicher.length) out.push(["🎯", "Am sichersten warst du bei <b>" + esc(sicher[0].titel) + "</b>."]);
+    var schwach = ae.filter(function (x) { return x.stufe && x.stufe.k !== "gut"; }).sort(function (a, b) { return b.quote - a.quote; });
+    var offen = ae.filter(function (x) { return !x.fertig; });
+    if (schwach.length) out.push(["🔁", "Wiederhole noch einmal <b>" + esc(schwach[0].titel) + "</b>. Dort hattest du die meisten Fehlversuche."]);
+    else if (offen.length) out.push(["🔁", "Noch nicht beendet: <b>" + offen.map(function (x) { return esc(x.titel); }).join(", ") + "</b>."]);
+    else if (fertig.length) out.push(["🔁", "Du hast in allen Aufgaben sicher gearbeitet."]);
+    return out;
+  }
+  function stil() {
+    if (document.getElementById("lst-stil")) return;
+    var s = document.createElement("style");
+    s.id = "lst-stil";
+    s.textContent =
+      ".lst{background:#fff;color:#111;border:3px solid #111;border-radius:14px;padding:18px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.4;max-width:640px;margin:0 auto;text-align:left}" +
+      ".lst h3{margin:0 0 10px;font-size:20px;color:#111}" +
+      ".lst table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}" +
+      ".lst th,.lst td{border-bottom:1px solid #999;padding:6px 4px;text-align:left;vertical-align:middle;color:#111}" +
+      ".lst th{font-size:13px;text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid #111}" +
+      ".lst .lst-amp{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}" +
+      ".lst .lst-amp i{width:14px;height:14px;border-radius:50%;border:2px solid #111;display:inline-block}" +
+      ".lst .lst-amp i.on.p0{background:#1f9d55}.lst .lst-amp i.on.p1{background:#e0a800}.lst .lst-amp i.on.p2{background:#d33}" +
+      ".lst .lst-amp i.on{box-shadow:inset 0 0 0 1px #fff;border-width:3px}" +
+      ".lst .lst-amp.leer i{border-style:dashed;border-color:#777}" +
+      ".lst .lst-w{font-weight:700}" +
+      ".lst ul{list-style:none;padding:0;margin:0 0 14px}.lst li{display:flex;gap:8px;margin:6px 0;font-size:16px}" +
+      ".lst .lst-qr{border-top:2px dashed #111;padding-top:12px;text-align:center}" +
+      ".lst .lst-qr svg{width:min(78vw,340px);height:auto;display:block;margin:8px auto;border:1px solid #111}" +
+      ".lst .lst-ds{border:2px solid #111;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px}.lst .lst-ds p{margin:4px 0;color:#111}.lst .lst-ds ul{margin:4px 0 6px}.lst .lst-ds li{display:block;margin:3px 0;font-size:15px}" +
+      ".lst .lst-qr p{margin:4px 0;font-size:15px;color:#111}.lst .lst-qr .lst-kl{font-size:13px;color:#444}" +
+      "#lst-pop{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.6);overflow:auto;padding:16px}" +
+      "#lst-pop .lst-zu{display:block;margin:12px auto 0;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}";
+    document.head.appendChild(s);
+  }
+  function html() {
+    var d = lade(), ae = auswertung();
+    var zeilen = ae.map(function (x) {
+      var amp = '<span class="lst-amp' + (x.stufe ? "" : " leer") + '" aria-hidden="true">' + [0, 1, 2].map(function (p) {
+        return '<i class="p' + p + (x.stufe && x.stufe.pos === p ? " on" : "") + '"></i>';
+      }).join("") + "</span>";
+      var wort = x.stufe ? x.stufe.wort : "nicht beendet";
+      return "<tr><td>" + esc(x.titel) + '</td><td>' + amp + '<span class="lst-w">' + wort + "</span></td><td>" + x.fehler +
+        "</td><td>" + zeitText(x.sek) + "</td></tr>";
+    }).join("");
+    var s = saetze(ae).map(function (z) { return '<li><span aria-hidden="true">' + z[0] + "</span><span>" + z[1] + "</span></li>"; }).join("");
+    var raum = cfg.raumName ? cfg.raumName(d.raum) : d.raum;
+    var qr;
+    try { qr = QR.svg(code()); } catch (e) { qr = "<p>Der Code konnte nicht erzeugt werden.</p>"; }
+    return '<div class="lst"><h3>📊 Deine Rückmeldung</h3>' +
+      "<table><thead><tr><th>Aufgabe</th><th>Ampel</th><th>Fehlversuche</th><th>Zeit</th></tr></thead><tbody>" + zeilen + "</tbody></table>" +
+      "<ul>" + s + "</ul>" +
+      '<div class="lst-qr"><p><b>Dein Ergebnis-Code</b></p><p>Lass diese Seite offen. Deine Lehrkraft kommt vorbei und <b>fotografiert den Code ab</b>.</p>' + qr +
+      '<p class="lst-kl">' + (raum ? esc(raum) + " · " : "") + "Kennung " + d.sid + (d.lehrer ? " · Lehrkraft-Modus" : "") + "</p></div>" +
+      '<div class="lst-ds"><p><b>🔒 Was steht in deinem Code?</b></p><ul>' +
+      "<li>✓ in welchem Raum du gearbeitet hast</li>" +
+      "<li>✓ wie lange du für jede Aufgabe gebraucht hast</li>" +
+      "<li>✓ wie viele Versuche du gebraucht hast und welche falschen Antworten du angetippt hast</li>" +
+      "<li>✓ was du ausgewählt hast (z. B. beim Glücksrad)</li>" +
+      "<li>✓ wie oft du die Lernumgebung verlassen hast (z. B. eine andere App geöffnet)</li>" +
+      "<li>✗ <b>kein Name</b>, keine Klasse, keine iPad-Nummer, keine E-Mail-Adresse</li></ul>" +
+      "<p><b>Deine Lehrkraft weiß nicht, wer welches Ergebnis hat.</b> Sie sieht nur, wie viele Versuche und wie viel Zeit in einem Raum oder in der ganzen Klasse gebraucht wurden, zum Beispiel welche Fragen vielen schwergefallen sind. So kann sie den Unterricht besser planen.</p>" +
+      "<p>Die Kennung (z. B. " + d.sid + ") ist zufällig. Sie sorgt nur dafür, dass kein Code doppelt gezählt wird. Deine Daten bleiben auf diesem iPad. Es wird nichts ins Internet gesendet.</p></div></div>";
+  }
+
+  /* =================================================================
+     Katalog für die Auswertung (wird beim Laden als JSON in die Seite geschrieben)
+     ================================================================= */
+  function katalogSchreiben() {
+    if (!cfg.katalog) return;
+    var k;
+    try { k = cfg.katalog(); } catch (e) { return; }
+    var el = document.getElementById("lernstand-katalog");
+    if (!el) { el = document.createElement("script"); el.type = "application/json"; el.id = "lernstand-katalog"; document.body.appendChild(el); }
+    el.textContent = JSON.stringify({ seite: cfg.seite, aufgaben: cfg.aufgaben.map(function (a) { return { id: a.id, titel: a.titel, antworten: !!a.antworten }; }), daten: k });
+  }
+
+  /* =================================================================
+     Schnittstelle
+     ================================================================= */
+  window.Lernstand = {
+    einrichten: function (c) {
+      c = c || {};
+      if (c.seite) cfg.seite = c.seite;
+      if (typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
+      if (c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
+      if (c.katalog) cfg.katalog = c.katalog;
+      if (c.raumName) cfg.raumName = c.raumName;
+      lade();
+      katalogSchreiben();
+      pruefe();
+    },
+    raum: function (r) {
+      var d = lade();
+      r = rein(r);
+      if (d.raum && d.raum !== r && (Object.keys(d.i).length || Object.keys(d.a).length)) {
+        var l = d.lehrer; D = neu(r); D.lehrer = l; d = D;
+      }
+      d.raum = r; tick(); sichere();
+    },
+    lehrer: function () { lade().lehrer = 1; sichere(); },
+    falsch: function (aufgabe, it, wahl) {
+      tick();
+      var x = item(aufgabe, rein(it));
+      if (x.s) return;
+      x.f++;
+      if (wahl != null && x.w.length < 6) x.w.push(rein(wahl));
+      if (!aufg(aufgabe).g) aufg(aufgabe).g = Date.now();
+      sichere();
+    },
+    richtig: function (aufgabe, it) {
+      tick();
+      var x = item(aufgabe, rein(it));
+      x.s = 1;
+      if (!aufg(aufgabe).g) aufg(aufgabe).g = Date.now();
+      sichere();
+    },
+    erledigt: function (aufgabe) {
+      tick();
+      var x = aufg(aufgabe);
+      if (!x.g) x.g = Date.now();
+      if (!x.e) x.e = Date.now();
+      sichere();
+    },
+    wahl: function (name, wert) { tick(); lade().w[rein(name)] = rein(wert); sichere(); },
+    lernschutz: function (art) {
+      var d = lade();
+      if (art === "zuSchnell") d.z++;
+      if (art === "raten") d.r++;
+      sichere();
+    },
+    zeigen: function (el) { if (!el) return; stil(); el.innerHTML = html(); },
+    dialog: function () {
+      stil();
+      var p = document.getElementById("lst-pop");
+      if (p) p.remove();
+      p = document.createElement("div");
+      p.id = "lst-pop"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true");
+      p.innerHTML = html() + '<button type="button" class="lst-zu">Schließen</button>';
+      document.body.appendChild(p);
+      p.querySelector(".lst-zu").addEventListener("click", function () { p.remove(); });
+    },
+    zuruecksetzen: function () { D = neu(); try { localStorage.removeItem(SPEICHER); } catch (e) {} },
+    code: code,
+    daten: lade,
+    qr: QR
+  };
+
+  /* Seite verlassen (App-/Tab-Wechsel, Bildschirm gesperrt): nur Anzahl und Dauer, keine App-Namen */
+  var wegSeit = 0, entladen = false;
+  /* Neuladen/Schließen: „pagehide“ kommt vor „unsichtbar“ und zählt nicht als Verlassen */
+  window.addEventListener("pagehide", function () {
+    entladen = true;
+    if (wegSeit && Date.now() - wegSeit < 1500) { var d = lade(); d.h = Math.max(0, (d.h || 0) - 1); wegSeit = 0; sichere(); }
+  });
+  window.addEventListener("pageshow", function () { entladen = false; });
+  document.addEventListener("visibilitychange", function () {
+    var d = lade();
+    if (entladen || !d.t0 || !aktiv()) return;
+    if (document.hidden) { wegSeit = Date.now(); d.h = (d.h || 0) + 1; sichere(); }
+    else if (wegSeit) { d.hs = (d.hs || 0) + (Date.now() - wegSeit); wegSeit = 0; sichere(); }
+  });
+
+  setInterval(pruefe, 500);
+  document.addEventListener("scroll", pruefe, { capture: true, passive: true });
+})();
+</script>
+<!-- LERNSTAND:ENDE -->
+</head>
+<body class="locked">
+
+<!-- ===== Passcode ===== -->
+<div class="gate" id="gateCode">
+  <div class="gbox" role="dialog" aria-labelledby="gcT">
+    <div class="lockico">🔒</div>
+    <h2 id="gcT">Bitte gib den Code ein</h2>
+    <p>Den Code bekommst du von deiner Lehrkraft.</p>
+    <input type="text" id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" aria-label="Code">
+    <button class="gbtn" id="codeBtn" type="button">Öffnen</button>
+    <div class="gerr" id="codeErr"></div>
+  </div>
+</div>
+
+<!-- ===== Start-Fenster ===== -->
+<div class="gate" id="gateStart" hidden>
+  <div class="gbox" role="dialog" aria-labelledby="gsT">
+    <h2 id="gsT">Bevor du startest</h2>
+    <div class="gsec"><h3>1. Worum geht es?</h3>
+      <p>Im Planspiel Börse kaufen viele einfach irgendeine Aktie. Profis gehen anders vor: <b>Schritt für Schritt</b>. Heute lernst du diese Schritte kennen.</p></div>
+    <div class="gsec"><h3>2. Was brauchst du?</h3>
+      <ul><li>dein <b>iPad</b></li><li>Du arbeitest <b>allein</b>.</li></ul></div>
+    <div class="gsec"><h3>3. Was erwartet dich?</h3>
+      <ul><li>Zuerst ein kurzes <b>Quiz</b> zu den letzten Stunden.</li>
+      <li>Dann <b>vier Stationen</b> und ein <b>Lückentext</b>. Jede Aufgabe öffnet sich, wenn du die vorherige gelöst hast.</li>
+      <li>Karten kannst du <b>ziehen</b> oder zuerst <b>antippen</b> und dann auf das Feld tippen.</li>
+      <li>Schwierige Wörter findest du in der <b>📖 Wörter-Hilfe</b>.</li>
+      <li>Wer schnell ist, macht am Ende die <b>Bonus-Aufgabe</b>.</li></ul>
+      <p>⏱ Zeit: etwa 40 Minuten.</p></div>
+    <label class="gcheck"><input type="checkbox" id="readChk"> Ich habe alles gelesen und weiß, was ich tun soll.</label>
+    <button class="gbtn" id="startBtn" type="button" disabled>Los geht's</button>
+  </div>
+</div>
+
+<!-- ===== Kopfzeile ===== -->
+<header class="topbar">
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title">Der Weg zur Anlageentscheidung</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v1.0</span></div>
+  <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt"></div></div>
+  <div class="tb-right">
+    <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
+    <div class="setwrap">
+      <button class="gear" id="gearBtn" type="button" aria-label="Einstellungen">⚙</button>
+      <div class="setmenu" id="setMenu" hidden>
+        <div class="sm-t">Einstellungen</div>
+        <label class="sw"><span>Black-Modus</span><input type="checkbox" id="modeChk"><i></i></label>
+        <button class="sm-btn" id="lsBtn" type="button">📊 Ergebnis-Code</button>
+        <button class="sm-btn" id="resetBtn" type="button">↺ Alles neu starten</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="gate" id="questBox" hidden>
+  <div class="gbox" role="dialog" aria-labelledby="qT">
+    <div class="qhead"><span class="quest big"><span>?</span></span><h2 id="qT">Was muss ich machen?</h2></div>
+    <div id="questBody"></div>
+    <button class="gbtn" id="questClose" type="button">Verstanden, weiter geht's</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card hero">
+    <h1>Der Weg zur Anlageentscheidung<small>Wie gehen Profis vor, bevor sie Geld anlegen?</small></h1>
+  </div>
+
+  <!-- 1 QUIZ -->
+  <div class="card" id="c1">
+    <div class="task-title"><div class="num">1</div><h2>Quiz: Was weißt du noch?</h2><span class="time">⏱ ca. 5 Min.</span><span class="done-badge">✓ erledigt</span></div>
+    <p class="instr"><b>Nenne</b> jeweils die richtige Antwort. Tippe sie an.</p>
+    <div id="quiz"></div>
+  </div>
+
+  <!-- 2 BEVOR DU ANLEGST -->
+  <div class="card locked-card" id="c2">
+    <div class="task-title"><div class="num">2</div><h2>Bevor du Geld anlegst</h2><span class="time">⏱ ca. 5 Min.</span><span class="done-badge">✓ erledigt</span></div>
+    <div class="introgrid"><div class="text">
+      <p>Du willst sparen und dein Geld <dfn>anlegen</dfn>? Dann kaufst du nicht sofort Aktien.</p>
+      <p>Zuerst brauchst du Geld für Notfälle. Das ist die <dfn>Notfall-Reserve</dfn>.</p>
+      <p>Dann sparst du für Dinge, die du bald brauchst. Das ist die <dfn>Rücklage</dfn>.</p>
+      <p>Erst danach überlegst du: Was ist mein <b>Ziel</b>? Und welche <dfn>Geldanlage</dfn> passt dazu?</p>
+    </div><div data-gl="c2"></div></div>
+    <div class="part"><p class="instr"><b>Ordne</b> die vier Schritte in die richtige Reihenfolge <b>ein</b>. Stufe 1 ist der erste Schritt.</p><div id="d-stairs"></div></div>
+    <div class="part" id="m-c2"></div>
+  </div>
+
+  <!-- 3 MAGISCHES DREIECK -->
+  <div class="card locked-card" id="c3">
+    <div class="task-title"><div class="num">3</div><h2>Was ist dir wichtig?</h2><span class="time">⏱ ca. 8 Min.</span><span class="done-badge">✓ erledigt</span></div>
+    <div class="introgrid"><div class="text">
+      <svg class="tri" viewBox="-50 0 460 252" role="img" aria-label="Magisches Dreieck: Rendite, Sicherheit, Liquidität">
+        <polygon points="180,32 40,214 320,214" fill="none" stroke="currentColor" stroke-width="3"/>
+        <text x="180" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">📈 RENDITE</text>
+        <text x="40" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">🛡️ SICHERHEIT</text>
+        <text x="320" y="242" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">💧 LIQUIDITÄT</text>
+        <text x="180" y="150" text-anchor="middle" font-size="15" fill="currentColor">Alles zusammen</text>
+        <text x="180" y="170" text-anchor="middle" font-size="15" fill="currentColor">geht nicht!</text>
+      </svg>
+      <p>🛡️ <dfn>Sicherheit</dfn>: Ich will kein Geld verlieren.</p>
+      <p>📈 <dfn>Rendite</dfn>: Ich will viel Gewinn machen.</p>
+      <p>💧 <dfn>Liquidität</dfn>: Ich will jederzeit an mein Geld kommen.</p>
+      <p>Eine Geldanlage kann nicht alles gleichzeitig. Man muss sich entscheiden. Das nennt man das <b>magische Dreieck</b>.</p>
+    </div><div data-gl="c3"></div></div>
+    <div class="part"><p class="instr"><b>Ordne</b> die Personen <b>ein</b>: Was ist ihnen am wichtigsten?</p><div id="d-tri"></div></div>
+    <div class="part">
+      <p class="instr">Schiebe den Regler. <b>Beschreibe</b> danach, was sich verändert. Tippe dazu unten die richtige Antwort an.</p>
+      <p class="hint">So könnte eine Bank das Geld aufteilen. Jede Bank macht es etwas anders.</p>
+      <input type="range" id="risk" min="1" max="4" step="1" value="1" aria-label="Risiko-Regler">
+      <div class="scale"><span>🛡️ sehr sicher</span><span>riskant 🎢</span></div>
+      <div class="profile" id="rprof"></div>
+      <div class="rbar" id="rbar"><div class="seg p-spar"></div><div class="seg p-anl"></div><div class="seg p-akt"></div></div>
+      <div class="legend"><span><i class="lsw p-spar"></i>Sparkonto</span><span><i class="lsw p-anl"></i>Anleihen</span><span><i class="lsw p-akt"></i>Aktien</span></div>
+      <div class="meters"><span>🛡️ Sicherheit</span><span class="dots" id="mS"></span><span>📈 Gewinnchance</span><span class="dots" id="mR"></span></div>
+      <div id="m-c3"></div>
+    </div>
+  </div>
+
+  <!-- 4 INFOS & KURSE -->
+  <div class="card locked-card" id="c4">
+    <div class="task-title"><div class="num">4</div><h2>Infos finden und Kurse lesen</h2><span class="time">⏱ ca. 7 Min.</span><span class="done-badge">✓ erledigt</span></div>
+    <div class="introgrid"><div class="text">
+      <p>Wo findest du die <dfn>Kurse</dfn> von Aktien?</p>
+      <p>📰 In der <b>Zeitung</b> stehen die Kurse von gestern.</p>
+      <p>📺 Im <b>Fernsehen</b> gibt es Börsen-Nachrichten, meistens einmal am Tag.</p>
+      <p>📱 Im <b>Internet</b> und in <b>Apps</b> siehst du die Kurse in <dfn>Echtzeit</dfn>. Das nutzt du auch im Planspiel Börse.</p>
+    </div><div data-gl="c4"></div></div>
+    <div class="part"><p class="instr"><b>Ordne</b> die Quellen <b>ein</b>: Welche ist am aktuellsten?</p><div id="d-src"></div></div>
+    <div class="part">
+      <p class="instr"><b>Nenne</b> die richtigen Angaben. Tippe dazu auf die passenden Felder in der Kurstafel.</p>
+      <div class="kt" id="kt">
+        <div class="kh"><b>BikeBoost AG</b><span>ISIN: DE000BIKE001</span></div>
+        <div class="kg">
+          <button class="field big" type="button" data-f="kurs"><span class="lab">Aktueller Kurs</span><span class="val">21,40 €</span></button>
+          <button class="field" type="button" data-f="chg"><span class="lab">Veränderung zum Vortag</span><span class="val">▲ +0,80 € (+3,9 %)</span></button>
+          <button class="field" type="button" data-f="vortag"><span class="lab">Schlusskurs gestern</span><span class="val">20,60 €</span></button>
+          <button class="field" type="button" data-f="hoch"><span class="lab">Tageshoch</span><span class="val">21,90 €</span></button>
+          <button class="field" type="button" data-f="tief"><span class="lab">Tagestief</span><span class="val">20,50 €</span></button>
+        </div>
+      </div>
+      <ol class="steps" id="ktSteps"></ol>
+      <div class="fb" id="ktFb"></div>
+    </div>
+    <div class="part">
+      <div class="kt">
+        <div class="kh"><b>SuperBike AG</b><span>ISIN: DE000SBIKE02</span></div>
+        <div class="kg">
+          <div class="field big"><span class="lab">Aktueller Kurs</span><span class="val">12,10 €</span></div>
+          <div class="field"><span class="lab">Veränderung zum Vortag</span><span class="val">▼ −0,55 € (−4,3 %)</span></div>
+          <div class="field"><span class="lab">Schlusskurs gestern</span><span class="val">12,65 €</span></div>
+        </div>
+      </div>
+      <div id="m-c4"></div>
+    </div>
+  </div>
+
+  <!-- 5 ANALYSE -->
+  <div class="card locked-card" id="c5">
+    <div class="task-title"><div class="num">5</div><h2>Wie schätzen Profis eine Aktie ein?</h2><span class="time">⏱ ca. 8 Min.</span><span class="done-badge">✓ erledigt</span></div>
+    <div class="introgrid"><div class="text">
+      <p>Profis versuchen vorherzusagen, wie sich ein Kurs entwickelt. Dafür gibt es zwei Methoden:</p>
+      <p>🏭 <dfn>Fundamentalanalyse</dfn>: Man schaut auf das <b>Unternehmen</b>. Hat es viele Aufträge? Wie stark ist die Konkurrenz? Wird die Firma gut geführt?</p>
+      <p>📉 <dfn>Technische Analyse</dfn>: Man schaut auf den <dfn>Chart</dfn>. Das ist die Kurslinie. Man sucht nach einem <dfn>Trend</dfn>.</p>
+      <p>Am besten nutzt man <b>beide</b> Methoden zusammen. Aber: Eine sichere <dfn>Prognose</dfn> gibt es nie.</p>
+    </div><div data-gl="c5"></div></div>
+    <div class="part"><p class="instr"><b>Ordne</b> die Fragen in die passende Methode <b>ein</b>.</p><div id="d-ana"></div></div>
+    <div class="part">
+      <p class="instr"><b>Beschreibe</b> den Chart der BikeBoost-Aktie. Welcher Trend ist in Abschnitt A, B und C zu sehen?</p>
+      <svg class="chart" id="chart" viewBox="0 0 720 300" role="img" aria-label="Kursverlauf der BikeBoost-Aktie über 30 Tage"></svg>
+      <p class="hint">↗ Aufwärtstrend = Kurs steigt · → Seitwärtstrend = Kurs bleibt etwa gleich · ↘ Abwärtstrend = Kurs fällt</p>
+      <div id="m-trend"></div>
+    </div>
+    <div class="part" id="m-c5"></div>
+  </div>
+
+  <!-- 6 LÜCKENTEXT -->
+  <div class="card locked-card" id="c6">
+    <div class="task-title"><div class="num">6</div><h2>Das habe ich gelernt</h2><span class="time">⏱ ca. 5 Min.</span><span class="done-badge">✓ erledigt</span></div>
+    <p class="instr"><b>Nenne</b> die fehlenden Wörter. Lege dazu die Wortkarten in die richtigen Lücken.</p>
+    <div id="d-cloze"></div>
+  </div>
+
+  <div class="card teaser" id="teaser"></div>
+
+  <!-- ABSCHLUSS -->
+  <div class="card finish locked-card" id="fin">
+    <div class="task-title"><div class="num">✓</div><h2>Geschafft!</h2></div>
+    <p>Du kennst jetzt den Weg zur Anlageentscheidung. Lass diese Seite offen. Deine Lehrkraft schaut sich dein Ergebnis an.</p>
+    <p>Du hast noch Zeit? Dann mach unten die <b>Bonus-Aufgabe</b>.</p>
+    <div id="lsBox" style="margin-top:14px"></div>
+  </div>
+
+  <!-- 7 BONUS -->
+  <div class="card bonus locked-card" id="c7">
+    <div class="task-title"><div class="num">⚡</div><h2>Bonus für Schnelle</h2><span class="done-badge">✓ erledigt</span></div>
+    <div class="introgrid"><div class="text">
+      <h3>⭐ Rating</h3>
+      <p>Firmen bekommen eine Art Schulnote. Sie zeigt, ob die Firma ihre Schulden zurückzahlen kann. Diese Note heißt <dfn>Rating</dfn>.</p>
+      <p><b>AAA</b> ist die beste Note. Je weiter hinten im Alphabet, desto schlechter. <b>D</b> heißt: Die Firma ist fast pleite.</p>
+    </div><div data-gl="c7"></div></div>
+    <div class="part"><p class="instr"><b>Ordne</b> die Ratings <b>ein</b>: vom besten zum schlechtesten.</p><div id="d-rat"></div><div id="m-rat"></div></div>
+    <div class="part">
+      <h3>🌳 Nachhaltigkeit</h3>
+      <p>Viele Menschen wollen ihr Geld nur in Firmen stecken, die verantwortungsvoll handeln. Man achtet auf drei Dinge: 🌳 <b>Umwelt</b>, 🤝 <b>Soziales</b> und 🏛️ <b>gute Unternehmensführung</b>.</p>
+      <p>Manche Firmen tun nur so, als wären sie umweltfreundlich. Das heißt <dfn>Greenwashing</dfn>. Das ist verboten.</p>
+      <p class="instr"><b>Ordne</b> die Beispiele <b>ein</b>.</p><div id="d-esg"></div><div id="m-esg"></div>
+    </div>
+    <div class="part">
+      <h3>💶 Kosten</h3>
+      <p>Wer Aktien kauft, zahlt eine <dfn>Gebühr</dfn>. 🏦 Bei vielen Banken kostet ein Kauf <b>1 %</b> vom Betrag. 📱 Bei manchen App-Banken (<dfn>Neobroker</dfn>) zahlt man immer gleich viel, zum Beispiel <b>4,90 €</b>.</p>
+      <p class="instr">Schiebe den Regler. <b>Vergleiche</b> die Gebühren.</p>
+      <div class="big" id="cAmt"></div>
+      <input type="range" id="camt" min="100" max="2000" step="50" value="200" aria-label="Kaufbetrag">
+      <div class="costs">
+        <span>🏦 Bank (1 %)</span><div><div class="cbar cb1" id="cb1"></div></div><b id="cv1"></b>
+        <span>📱 App (4,90 €)</span><div><div class="cbar cb2" id="cb2"></div></div><b id="cv2"></b>
+      </div>
+      <p id="cWin" style="font-weight:700"></p>
+      <div id="m-cost"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   EINSTELLUNGEN FÜR DIE LEHRKRAFT
+   ===================================================================== */
+const CODE = "W10B";                       /* Passcode der Lernumgebung */
+
+/* =====================================================================
+   WÖRTER-HILFE
+   ===================================================================== */
+const GL={
+ c2:[["anlegen","Geld so aufbewahren, dass es mehr werden kann"],["Notfall-Reserve","Geld für Notfälle, z. B. wenn das Handy kaputt geht"],["Rücklage","Geld für etwas, das man in 1 bis 3 Jahren braucht, z. B. den Führerschein"],["Geldanlage","Ort, an dem man Geld spart, damit es mehr wird: z. B. Sparkonto, Anleihen, Aktien"]],
+ c3:[["Sicherheit","Man verliert kein Geld."],["Rendite","der Gewinn, den eine Geldanlage bringt"],["Liquidität","Man kommt schnell und jederzeit an sein Geld."],["Sparkonto","Konto bei der Bank: sehr sicher, aber wenig Zinsen"],["Anleihe","Man leiht einer Firma oder dem Staat Geld und bekommt Zinsen. Sicherer als Aktien."],["Risiko","Gefahr, Geld zu verlieren"]],
+ c4:[["Kurs","der Preis einer Aktie"],["Echtzeit","sofort, ohne Verzögerung"],["Vortag","der Tag davor, also gestern"],["Schlusskurs","der letzte Kurs am Ende eines Börsentages"],["Tageshoch / Tagestief","der höchste / der niedrigste Kurs an diesem Tag"],["ISIN","Nummer aus 12 Zeichen. Mit ihr findet man jede Aktie auf der Welt."]],
+ c5:[["Fundamentalanalyse","Man untersucht das Unternehmen: Aufträge, Konkurrenz, Führung."],["Technische Analyse","Man untersucht die Kurslinie aus der Vergangenheit."],["Chart","Diagramm, das zeigt, wie sich der Kurs entwickelt hat"],["Trend","Richtung des Kurses über längere Zeit: nach oben, nach unten oder seitwärts"],["Prognose","Vorhersage für die Zukunft. Sie kann falsch sein."]],
+ c7:[["Rating","Note für eine Firma: Kann sie ihre Schulden zurückzahlen? AAA ist am besten."],["pleite","Eine Firma kann ihre Rechnungen nicht mehr bezahlen."],["Greenwashing","Eine Firma tut so, als wäre sie umweltfreundlich, ist es aber nicht."],["Gebühr","Geld, das man für eine Leistung bezahlt, z. B. an die Bank"],["Neobroker","Bank, die man fast nur über eine App nutzt"]]
+};
+
+/* =====================================================================
+   AUFGABEN
+   mc: [Frage, [[Antwort, richtig 1/0, Rückmeldung], …]]
+   ===================================================================== */
+const QUIZ=[
+ ["Viele Menschen wollen eine Aktie kaufen. Nur wenige wollen sie verkaufen. Was passiert mit dem Kurs?",[
+  ["▲ Der Kurs steigt.",1,"Richtig. Hohe Nachfrage und wenig Angebot: Der Preis steigt."],
+  ["▼ Der Kurs sinkt.",0,"Nein. Denk an den Sneaker: Viele wollen ihn haben, es gibt nur wenige."],
+  ["Der Kurs bleibt gleich.",0,"Nein. Wenn viele kaufen wollen, ändert sich der Preis."]]],
+ ["Schlagzeile: „Schweres Unwetter: Tausende Häuser beschädigt.“ Was passiert mit dem Kurs von Versicherungen?",[
+  ["▼ Er sinkt.",1,"Richtig. Versicherungen müssen viel für die Schäden bezahlen. Viele Anleger verkaufen."],
+  ["▲ Er steigt.",0,"Nein. Wer muss die Schäden bezahlen? Verdient die Versicherung dann mehr oder weniger?"],
+  ["Nichts passiert.",0,"Nein. Nachrichten bewegen Kurse."]]],
+ ["Warum gehen Unternehmen an die Börse?",[
+  ["Sie brauchen Geld, z. B. für neue Maschinen.",1,"Richtig. Das Geld aus dem Börsengang ist Eigenkapital und muss nicht zurückgezahlt werden."],
+  ["Sie müssen es per Gesetz.",0,"Nein. Kein Unternehmen muss an die Börse."],
+  ["Sie wollen keine Steuern zahlen.",0,"Nein. Es geht um frisches Geld für das Unternehmen."]]],
+ ["Lena verkauft ihre BikeBoost-Aktie an der Börse an Tim. Wer bekommt das Geld?",[
+  ["Lena",1,"Richtig. Das Unternehmen verkauft seine Aktien nur einmal beim Börsengang. Danach bekommt der Verkäufer das Geld."],
+  ["BikeBoost",0,"Nein. BikeBoost hat seine Aktien nur einmal verkauft: beim Börsengang."],
+  ["die Börse",0,"Nein. Die Börse bringt Käufer und Verkäufer nur zusammen."]]],
+ ["Die Börse ist wie eine Brücke. Wohin fließt das Geld?",[
+  ["von Menschen, die sparen wollen, zu Unternehmen, die Geld brauchen",1,"Richtig. Unternehmen investieren das Geld. So können neue Arbeitsplätze entstehen."],
+  ["von Unternehmen zum Staat",0,"Nein. Denk an das Schaubild mit der Brücke."],
+  ["von der Bank zu den Kunden",0,"Nein. Denk an das Schaubild mit der Brücke."]]]
+];
+const MC={
+ c2:[["<b>Erkläre</b>: Warum braucht man zuerst eine Notfall-Reserve, bevor man Aktien kauft?",[
+  ["Sonst muss man bei einem Notfall die Aktien verkaufen, vielleicht gerade dann, wenn der Kurs niedrig ist.",1,"Richtig. Mit einer Reserve kann man warten, bis der Kurs wieder steigt."],
+  ["Sonst darf man keine Aktien kaufen.",0,"Nein. Es gibt kein Verbot. Überlege: Was passiert, wenn du plötzlich Geld brauchst?"],
+  ["Eine Notfall-Reserve bringt viel Gewinn.",0,"Nein. Die Reserve soll sicher sein, nicht viel Gewinn bringen."]]]],
+ c3:[["Was passiert, wenn du den Regler nach rechts schiebst?",[
+  ["Es gibt mehr Aktien. Die Gewinnchance steigt, aber die Sicherheit sinkt.",1,"Richtig. Mehr Rendite heißt mehr Aktien und weniger Sicherheit."],
+  ["Es gibt mehr Sparkonto. Alles wird sicherer.",0,"Nein. Schau auf die Balken: Welcher Teil wird größer?"],
+  ["Sicherheit und Gewinnchance steigen beide.",0,"Nein. Schau auf die Punkte bei Sicherheit und Gewinnchance."]]],
+  ["Ayla spart für ihren Führerschein. Welches Profil passt zu ihr?",[
+  ["Profil I",1,"Richtig. Ayla darf nichts verlieren. Für sie zählt Sicherheit."],
+  ["Profil IV",0,"Nein. Bei Profil IV kann Ayla viel Geld verlieren. Das darf nicht passieren."]],"short"]],
+ c4:[["<b>Beschreibe</b>: Wie hat sich der Kurs von SuperBike heute entwickelt?",[
+  ["Er ist um 4,3 % gefallen.",1,"Richtig. ▼ und das Minus zeigen: Der Kurs ist gefallen."],
+  ["Er ist um 4,3 % gestiegen.",0,"Nein. Achte auf ▲ oder ▼ und auf + oder −."],
+  ["Er ist gleich geblieben.",0,"Nein. Vergleiche den aktuellen Kurs mit dem Kurs von gestern."]]],
+  ["Kann man aus den Kursen von heute sicher sagen, wie der Kurs morgen ist?",[
+  ["Nein. Vielleicht klappt es, aber nicht immer.",1,"Richtig. Kurse können sich jederzeit ändern, z. B. durch Nachrichten."],
+  ["Ja, immer.",0,"Nein. Denk an die Nachrichten aus dem Quiz: Sie kommen oft überraschend."]],"short"]],
+ trend:[["Abschnitt A",[["↗ Aufwärtstrend",1,"Richtig. Der Kurs steigt."],["→ Seitwärtstrend",0,"Nein. Schau, ob die Linie nach oben oder unten geht."],["↘ Abwärtstrend",0,"Nein. Die Linie geht nach oben."]],"short"],
+  ["Abschnitt B",[["→ Seitwärtstrend",1,"Richtig. Der Kurs bleibt etwa gleich."],["↗ Aufwärtstrend",0,"Nein. Die Linie geht kaum nach oben."],["↘ Abwärtstrend",0,"Nein. Die Linie geht kaum nach unten."]],"short"],
+  ["Abschnitt C",[["↘ Abwärtstrend",1,"Richtig. Der Kurs fällt."],["↗ Aufwärtstrend",0,"Nein. Die Linie geht nach unten."],["→ Seitwärtstrend",0,"Nein. Die Linie geht deutlich nach unten."]],"short"]],
+ c5:[["<b>Erkläre</b>: Der Chart von BikeBoost zeigt einen Abwärtstrend. Ein Profi schaut sich auch die Firma an: BikeBoost hat gerade sehr viele neue Aufträge bekommen. Was stimmt?",[
+  ["Es gibt Gründe für beide Richtungen. Eine sichere Prognose gibt es nicht.",1,"Richtig. Darum nutzen Profis beide Methoden. Trotzdem können auch sie sich irren."],
+  ["Der Kurs wird sicher weiter fallen.",0,"Nein. Die vielen Aufträge sprechen für einen steigenden Kurs."],
+  ["Der Kurs wird sicher steigen.",0,"Nein. Der Chart spricht für einen fallenden Kurs. Sicher ist nichts."]]]],
+ rat:[["Eine Firma hat das Rating D. Was bedeutet das für dich?",[
+  ["Finger weg! Die Firma ist fast pleite.",1,"Richtig. Bei D kann die Firma ihre Schulden wahrscheinlich nicht mehr bezahlen."],
+  ["Super, die Firma ist sehr sicher.",0,"Nein. AAA ist die beste Note, D die schlechteste."]]]],
+ esg:[["Eine Firma wirbt mit „100 % grün!“. Heimlich leitet sie aber Abwasser in einen Fluss. Wie nennt man das?",[
+  ["Greenwashing",1,"Richtig. Die Firma tut nur so, als wäre sie umweltfreundlich."],
+  ["Rating",0,"Nein. Ein Rating ist eine Note für Firmen."],
+  ["Dividende",0,"Nein. Die Dividende ist ein Teil vom Gewinn für die Aktionäre."]],"short"]],
+ cost:[["Lisa kauft für 200 € Aktien. Wo zahlt sie weniger Gebühren?",[
+  ["🏦 bei der Bank",1,"Richtig. Bank: 2,00 €. App: 4,90 €."],
+  ["📱 bei der App",0,"Nein. Stell den Regler auf 200 € und vergleiche."]],"short"],
+  ["Tom kauft für 1.000 € Aktien. Wo zahlt er weniger Gebühren?",[
+  ["📱 bei der App",1,"Richtig. Bank: 10,00 €. App: 4,90 €."],
+  ["🏦 bei der Bank",0,"Nein. Stell den Regler auf 1.000 € und vergleiche."]],"short"]]
+};
+/* Zuordnen: layout buckets (mehrere Karten je Feld) oder rank (eine Karte je Feld) */
+const DND={
+ stairs:{task:"c2",layout:"rank",extra:"stairs",targets:[["1","Stufe 1"],["2","Stufe 2"],["3","Stufe 3"],["4","Stufe 4 🏁"]],
+  chips:[["1","🆘 Notfall-Reserve sparen<small>z. B. für eine Reparatur</small>"],["2","🚗 Rücklage sparen<small>z. B. für den Führerschein</small>"],["3","🎯 Ziel festlegen<small>Was will ich erreichen?</small>"],["4","📊 Geldanlage wählen<small>z. B. Sparkonto oder Aktien</small>"]],
+  bad:"Diese Stufe passt noch nicht. Was braucht man zuerst?"},
+ tri:{task:"c3",layout:"buckets",targets:[["S","🛡️ Sicherheit<small>nichts verlieren</small>"],["R","📈 Rendite<small>viel Gewinn</small>"],["L","💧 Liquidität<small>schnell an das Geld kommen</small>"]],
+  chips:[["S","Ayla spart für ihren Führerschein. Sie darf auf keinen Fall Geld verlieren."],["S","Herr Yilmaz spart für seine Kinder. Er will kein Risiko."],["R","Frau Kaya legt Geld für 20 Jahre an. Sie will möglichst viel Gewinn."],["R","Mehmet hofft auf hohen Gewinn. Dafür nimmt er ein Risiko in Kauf."],["L","Jonas will jeden Tag an sein Geld kommen können."],["L","Lara will ihr Geld für Notfälle sofort abheben können."]],
+  bad:"Das passt nicht. Was ist der Person am wichtigsten?"},
+ src:{task:"c4",layout:"rank",targets:[["1","1 · am aktuellsten"],["2","2"],["3","3 · am ältesten"]],
+  chips:[["1","📱 Börsen-App / Internet"],["2","📺 Börsen-Nachrichten im Fernsehen"],["3","📰 Zeitung"]],
+  bad:"Das passt nicht. Wo siehst du die Kurse sofort?"},
+ ana:{task:"c5",layout:"buckets",targets:[["F","🏭 Fundamentalanalyse<small>schaut auf das Unternehmen</small>"],["T","📉 Technische Analyse<small>schaut auf den Chart</small>"]],
+  chips:[["F","Hat die Firma viele Aufträge?"],["F","Wie stark ist die Konkurrenz?"],["F","Wird die Firma gut geführt?"],["T","Wie hat sich der Kurs früher entwickelt?"],["T","Steigt die Kurslinie seit Wochen?"],["T","Ein Computer wertet die Kurslinie aus."]],
+  bad:"Das passt nicht. Geht es um die Firma oder um die Kurslinie?"},
+ rat:{task:"c7",layout:"rank",targets:[["1","1 · am besten"],["2","2"],["3","3"],["4","4"],["5","5 · am schlechtesten"]],
+  chips:[["1","AAA"],["2","AA"],["3","BBB"],["4","B"],["5","D"]],bad:"Das passt nicht. AAA ist am besten, je weiter hinten im Alphabet, desto schlechter."},
+ esg:{task:"c7",layout:"buckets",targets:[["E","🌳 Umwelt"],["S","🤝 Soziales"],["G","🏛️ gute Unternehmensführung"]],
+  chips:[["E","Die Firma spart Strom und nutzt Solarenergie."],["S","Die Firma zahlt faire Löhne."],["G","Die Firma hält sich an Gesetze und besticht niemanden."]],bad:"Das passt nicht. Geht es um Natur, um Menschen oder um ehrliche Führung?"}
+};
+const CLOZE={task:"c6",
+ lines:["Bevor man Geld anlegt, braucht man zuerst eine [Notfall-Reserve].",
+  "Wer viel Gewinn machen will, achtet auf die [Rendite].",
+  "Wer jederzeit an sein Geld kommen will, achtet auf die [Liquidität].",
+  "Alle drei Ziele im magischen Dreieck gleichzeitig zu erreichen, geht [nicht].",
+  "Mehr Aktien bedeuten mehr Gewinnchance, aber weniger [Sicherheit].",
+  "Aktuelle Kurse in Echtzeit findet man im [Internet].",
+  "Bei der Fundamentalanalyse schaut man auf das [Unternehmen].",
+  "Bei der technischen Analyse schaut man auf den [Chart].",
+  "Eine sichere [Prognose] gibt es an der Börse nie."],
+ extra:["Zeitung","Dividende"]};
+const KT=[["kurs","Tippe auf den <b>aktuellen Kurs</b>.","Der aktuelle Kurs ist der Preis, den die Aktie jetzt hat."],
+ ["chg","Tippe auf die <b>Veränderung</b> seit gestern.","Suche das Feld mit ▲ oder ▼."],
+ ["vortag","Tippe auf den <b>Kurs von gestern</b>.","Gestern ist der Vortag. Suche „Schlusskurs“."],
+ ["hoch","Tippe auf den <b>höchsten Kurs heute</b>.","„Hoch“ ist der höchste Wert."]];
+const TITEL={c1:"Quiz",c2:"Bevor du anlegst",c3:"Was ist dir wichtig?",c4:"Infos und Kurse",c5:"Analyse",c6:"Lückentext",c7:"Bonus"};
+const CORE=["c1","c2","c3","c4","c5","c6"];
+
+/* =====================================================================
+   HILFSFUNKTIONEN
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function glHTML(list){return '<details class="gl"><summary><span>📖</span><span>Wörter-Hilfe</span></summary><dl>'+list.map(w=>'<dt>'+w[0]+'</dt><dd>'+w[1]+'</dd>').join("")+'</dl></details>';}
+document.querySelectorAll("[data-gl]").forEach(el=>el.outerHTML=glHTML(GL[el.dataset.gl]));
+
+/* Fortschritt: jede Teilaufgabe hat einen Schlüssel „cX:…“ */
+const NEED=new Set(), DONE=new Set();
+let teacher=false;
+function need(k){NEED.add(k);}
+function done(task,k,item){if(DONE.has(k))return;DONE.add(k);window.Lernstand&&Lernstand.richtig(task,item);update();}
+function wrong(task,item,wahl){window.Lernschutz&&Lernschutz.falsch(task);window.Lernstand&&Lernstand.falsch(task,item,wahl);}
+
+/* ---------- Kurzfragen ---------- */
+function addMC(parent,task,key,list){
+  list.forEach((m,i)=>{
+    const k=task+":"+key+i;need(k);
+    const d=document.createElement("div");d.className="mc"+(m[2]==="short"?" short":"");
+    d.innerHTML='<div class="q">'+m[0]+'</div><div class="opts">'+shuffle(m[1].map((o,j)=>o.concat(j))).map(o=>'<button type="button" data-ok="'+o[1]+'" data-o="'+o[3]+'"></button>').join("")+'</div><div class="fb"></div>';
+    const btns=d.querySelectorAll("button");
+    btns.forEach(b=>{const o=m[1][+b.dataset.o];b.innerHTML=o[0];
+      b.addEventListener("click",()=>{
+        if(d.classList.contains("done")||b.classList.contains("wrong"))return;const fb=d.querySelector(".fb");
+        if(b.dataset.ok==="1"){b.classList.add("right");d.classList.add("done");fb.className="fb show ok";fb.innerHTML="✓ "+o[2];done(task,k,key+i);}
+        else{b.classList.add("wrong");fb.className="fb show bad";fb.innerHTML="✗ "+o[2];wrong(task,key+i,b.dataset.o);}
+      });});
+    parent.appendChild(d);
+  });
+}
+
+/* ---------- Zuordnen (Karten ziehen oder antippen) ---------- */
+let selected=null;
+function addDND(parent,name,cfg){
+  const task=cfg.task;
+  let h='<div class="pool"></div>';
+  if(cfg.layout==="rank")h+='<div class="rank '+(cfg.extra||"")+'">'+cfg.targets.map(t=>'<div class="rrow"><span class="rl">'+t[1]+'</span><div class="slot single" data-want="'+t[0]+'">hier ablegen</div></div>').join("")+'</div>';
+  else h+='<div class="buckets">'+cfg.targets.map(t=>'<div class="slot bucket" data-want="'+t[0]+'"><div class="bh">'+t[1]+'</div></div>').join("")+'</div>';
+  h+='<div class="fb"></div>';
+  const w=document.createElement("div");w.className="dnd";w.dataset.task=task;w.dataset.name=name;w.dataset.bad=cfg.bad;w.innerHTML=h;
+  const pool=w.querySelector(".pool");
+  shuffle(cfg.chips.map((c,i)=>c.concat(i))).forEach(c=>{
+    const k=task+":"+name+c[2];need(k);
+    const chip=document.createElement("div");chip.className="chip";chip.dataset.c=c[0];chip.dataset.k=k;chip.dataset.item=name+c[2];chip.innerHTML=c[1];
+    pool.appendChild(chip);makeDraggable(chip);
+  });
+  parent.appendChild(w);
+}
+function addCloze(parent,cfg){
+  const task=cfg.task,w=document.createElement("div");w.className="dnd cloze";w.dataset.task=task;w.dataset.name="l";w.dataset.bad="Dieses Wort passt hier nicht. Lies den Satz noch einmal.";
+  const words=[];let n=0;
+  const lines=cfg.lines.map(l=>'<p>'+l.replace(/\[([^\]]+)\]/g,(m,wd)=>{words.push(wd);return '<span class="slot single gap" data-want="'+wd+'" data-i="'+(n++)+'"></span>';})+'</p>').join("");
+  w.innerHTML='<div class="pool"></div><div>'+lines+'</div><div class="fb"></div>';
+  const pool=w.querySelector(".pool");
+  shuffle(words.map((wd,i)=>[wd,i]).concat(cfg.extra.map(x=>[x,-1]))).forEach(([wd,i])=>{
+    const chip=document.createElement("div");chip.className="chip";chip.dataset.c=wd;chip.textContent=wd;
+    if(i>=0){const k=task+":l"+i;need(k);chip.dataset.k=k;chip.dataset.item="l"+i;}else{chip.dataset.item="x";}
+    pool.appendChild(chip);makeDraggable(chip);
+  });
+  parent.appendChild(w);
+}
+function tryDrop(chip,slot){
+  if(!slot||slot.classList.contains("filled"))return;
+  const w=slot.closest(".dnd");if(!w||!w.contains(chip))return;
+  const fb=w.querySelector(":scope > .fb"),task=w.dataset.task;
+  if(slot.dataset.want===chip.dataset.c){
+    chip.classList.remove("sel","ghost");chip.classList.add("locked");
+    if(slot.classList.contains("single")){slot.textContent="";slot.classList.add("filled");}
+    slot.appendChild(chip);
+    if(selected===chip)selected=null;
+    const left=[...w.querySelectorAll(".pool .chip")].filter(c=>c.dataset.k).length;
+    if(!left)w.querySelector(".pool").classList.add("empty");
+    fb.className="fb show ok";fb.innerHTML=left?"✓ Passt! Noch "+left+".":"✓ Super, alles richtig!";
+    done(task,chip.dataset.k,chip.dataset.item);
+  }else{
+    slot.classList.remove("shake");void slot.offsetWidth;slot.classList.add("shake");setTimeout(()=>slot.classList.remove("shake"),450);
+    fb.className="fb show bad";fb.innerHTML="✗ "+w.dataset.bad;
+    wrong(task,chip.dataset.item,slot.dataset.i||slot.dataset.want);
+  }
+}
+function makeDraggable(chip){
+  let sx,sy,clone=null,moved=false,over=null;
+  chip.addEventListener("pointerdown",e=>{if(chip.classList.contains("locked"))return;e.preventDefault();chip.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;moved=false;});
+  chip.addEventListener("pointermove",e=>{
+    if(sx===undefined||chip.classList.contains("locked"))return;
+    if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;
+    if(!moved){moved=true;const r=chip.getBoundingClientRect();clone=chip.cloneNode(true);clone.classList.add("drag");clone.style.width=r.width+"px";clone.dataset.ox=sx-r.left;clone.dataset.oy=sy-r.top;document.body.appendChild(clone);chip.classList.add("ghost");}
+    clone.style.left=(e.clientX-clone.dataset.ox)+"px";clone.style.top=(e.clientY-clone.dataset.oy)+"px";
+    const t=document.elementFromPoint(e.clientX,e.clientY);const s=t&&t.closest(".slot");
+    if(over&&over!==s)over.classList.remove("hover");
+    if(s&&!s.classList.contains("filled")){s.classList.add("hover");over=s;}else over=null;
+  });
+  const end=()=>{
+    if(sx===undefined)return;
+    if(moved){clone.remove();clone=null;chip.classList.remove("ghost");if(over){over.classList.remove("hover");tryDrop(chip,over);}over=null;}
+    else{if(selected===chip){chip.classList.remove("sel");selected=null;}else{if(selected)selected.classList.remove("sel");selected=chip;chip.classList.add("sel");}}
+    sx=undefined;
+  };
+  chip.addEventListener("pointerup",end);
+  chip.addEventListener("pointercancel",()=>{if(clone){clone.remove();clone=null;}chip.classList.remove("ghost");sx=undefined;});
+}
+document.addEventListener("click",e=>{const s=e.target.closest(".slot");if(s&&selected){tryDrop(selected,s);}});
+
+/* =====================================================================
+   AUFBAU
+   ===================================================================== */
+addMC($("quiz"),"c1","q",QUIZ);
+addDND($("d-stairs"),"s",DND.stairs);addMC($("m-c2"),"c2","m",MC.c2);
+addDND($("d-tri"),"p",DND.tri);addMC($("m-c3"),"c3","m",MC.c3);
+addDND($("d-src"),"s",DND.src);addMC($("m-c4"),"c4","m",MC.c4);
+addDND($("d-ana"),"a",DND.ana);addMC($("m-trend"),"c5","t",MC.trend);addMC($("m-c5"),"c5","m",MC.c5);
+addCloze($("d-cloze"),CLOZE);
+addDND($("d-rat"),"r",DND.rat);addMC($("m-rat"),"c7","r",MC.rat);
+addDND($("d-esg"),"e",DND.esg);addMC($("m-esg"),"c7","e",MC.esg);
+addMC($("m-cost"),"c7","k",MC.cost);
+
+/* ---------- Risiko-Regler ---------- */
+{
+  const P=[null,{n:"Profil I: höchste Sicherheit, kaum Rendite",v:[90,10,0],s:4,r:1},{n:"Profil II: hohe Sicherheit, etwas Rendite",v:[50,35,15],s:3,r:2},
+           {n:"Profil III: weniger Sicherheit, mehr Rendite",v:[25,35,40],s:2,r:3},{n:"Profil IV: geringe Sicherheit, hohe Rendite",v:[10,20,70],s:1,r:4}];
+  const r=$("risk"),segs=document.querySelectorAll("#rbar .seg"),dots=n=>"●".repeat(n)+"○".repeat(4-n);
+  const draw=()=>{const p=P[+r.value];$("rprof").textContent=p.n;p.v.forEach((x,i)=>{segs[i].style.width=x+"%";segs[i].textContent=x>=12?x+" %":"";});$("mS").textContent=dots(p.s);$("mR").textContent=dots(p.r);};
+  r.addEventListener("input",draw);draw();
+}
+
+/* ---------- Kurstafel ---------- */
+{
+  let i=0;KT.forEach((_,j)=>need("c4:kt"+j));
+  const ol=$("ktSteps"),fb=$("ktFb");
+  KT.forEach(t=>{const li=document.createElement("li");li.innerHTML=t[1];ol.appendChild(li);});
+  const mark=()=>[...ol.children].forEach((li,j)=>{li.className=j<i?"fin":j===i?"now":"";});mark();
+  document.querySelectorAll("#kt .field").forEach(b=>b.addEventListener("click",()=>{
+    if(i>=KT.length)return;
+    if(b.dataset.f===KT[i][0]){b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),900);done("c4","c4:kt"+i,"kt"+i);i++;mark();
+      if(i>=KT.length){fb.className="fb show ok";fb.innerHTML="✓ Super! Heute ist der Kurs um 0,80 € gestiegen. Das sind +3,9 %.";}else fb.className="fb";}
+    else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");fb.className="fb show bad";fb.innerHTML="✗ Nicht ganz. "+KT[i][2];wrong("c4","kt"+i,b.dataset.f);}
+  }));
+}
+
+/* ---------- Chart: A steigt, B seitwärts, C fällt ---------- */
+{
+  const wig=[0,1.2,-0.8,1.5,-0.4,1.1,-1,0.9,-0.6,1.3,-0.5,0.8,-1.1,0.7,-0.3,1,-0.9,0.6,-0.4,0.5,-0.8,0.4,-1.2,0.9,-0.7,0.6,-0.5,0.8,-0.6,0.3,-0.4];
+  const pts=[];for(let d=0;d<=30;d++){const b=d<=10?100+d*1.9:d<=20?119:119-(d-20)*1.8;pts.push([d,b+wig[d]*1.6]);}
+  const X=d=>60+d*20,Y=v=>260-(v-95)*7.5;let s="";
+  [[0,10,"A"],[10,20,"B"],[20,30,"C"]].forEach(([a,b,l],i)=>{s+='<rect x="'+X(a)+'" y="20" width="'+(X(b)-X(a))+'" height="240" fill="currentColor" fill-opacity="'+(i%2?.08:0)+'"/><text x="'+(X(a)+X(b))/2+'" y="44" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">'+l+'</text>';});
+  [10,20].forEach(d=>s+='<line x1="'+X(d)+'" y1="20" x2="'+X(d)+'" y2="260" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="6 5" stroke-width="2"/>');
+  s+='<line x1="60" y1="260" x2="'+X(30)+'" y2="260" stroke="currentColor" stroke-width="2"/><line x1="60" y1="20" x2="60" y2="260" stroke="currentColor" stroke-width="2"/>';
+  [100,110,120].forEach(v=>s+='<text x="52" y="'+(Y(v)+5)+'" text-anchor="end" font-size="14" fill="currentColor">'+v+' €</text>');
+  [0,10,20,30].forEach(d=>s+='<text x="'+X(d)+'" y="284" text-anchor="middle" font-size="14" fill="currentColor">Tag '+d+'</text>');
+  s+='<polyline fill="none" stroke="#7fd1ff" stroke-width="4" stroke-linejoin="round" points="'+pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")+'"/>';
+  $("chart").innerHTML=s;
+}
+
+/* ---------- Gebühren-Regler ---------- */
+{
+  const r=$("camt"),eur=x=>x.toFixed(2).replace(".",",")+" €";
+  const draw=()=>{const a=+r.value,b=a*.01,c=4.9,mx=20;
+    $("cAmt").textContent="Du kaufst Aktien für "+a.toLocaleString("de-DE")+" €";
+    $("cb1").style.width=(b/mx*100)+"%";$("cb2").style.width=(c/mx*100)+"%";$("cv1").textContent=eur(b);$("cv2").textContent=eur(c);
+    $("cWin").textContent=b<c?"👍 Die Bank ist hier günstiger.":b>c?"👍 Die App ist hier günstiger.":"⚖️ Beide kosten gleich viel.";};
+  r.addEventListener("input",draw);draw();
+}
+
+/* =====================================================================
+   FORTSCHRITT + FREISCHALTEN
+   ===================================================================== */
+function solved(t){return [...NEED].filter(k=>k.startsWith(t+":")).every(k=>DONE.has(k));}
+function update(){
+  const core=[...NEED].filter(k=>CORE.includes(k.split(":")[0]));
+  const n=core.filter(k=>DONE.has(k)).length;
+  $("bar").style.width=(n/core.length*100)+"%";
+  $("barTxt").textContent=n+" von "+core.length+" Schritten geschafft"+(solved("c7")?" · ⚡ Bonus geschafft":"");
+  let open=true;
+  CORE.forEach((t,i)=>{
+    const s=solved(t);$(t).classList.toggle("solved",s);
+    if(s&&window.Lernstand)Lernstand.erledigt(t);
+    if(open||teacher)$(t).classList.remove("locked-card");
+    open=open&&s;
+  });
+  const all=CORE.every(solved);
+  if(all||teacher){$("fin").classList.remove("locked-card");$("c7").classList.remove("locked-card");}
+  const b=solved("c7");$("c7").classList.toggle("solved",b);if(b&&window.Lernstand)Lernstand.erledigt("c7");
+  if(all&&window.Lernstand)Lernstand.zeigen($("lsBox"));
+  const t=$("teaser"),next=CORE.findIndex(x=>$(x).classList.contains("locked-card"));
+  if(next>0){t.classList.remove("hide");t.innerHTML="🔒 <b>Aufgabe "+(next+1)+"</b> öffnet sich, sobald du Aufgabe "+next+" vollständig gelöst hast.";$(CORE[next-1]).after(t);}
+  else t.classList.add("hide");
+}
+update();
+
+/* =====================================================================
+   KOPFZEILE: Black-Modus, Einstellungen, Quest, Lehrkraft-Auge
+   ===================================================================== */
+{
+  const root=document.documentElement,chk=$("modeChk");
+  const apply=m=>{if(m==="black"){root.dataset.mode="black";chk.checked=true;}else{delete root.dataset.mode;chk.checked=false;}};
+  let saved=null;try{saved=localStorage.getItem("lu-mode");}catch(e){}
+  apply(saved);
+  chk.addEventListener("change",()=>{const m=chk.checked?"black":"blue";apply(m);try{localStorage.setItem("lu-mode",m);}catch(e){}});
+  const menu=$("setMenu");
+  $("gearBtn").addEventListener("click",e=>{e.stopPropagation();menu.hidden=!menu.hidden;});
+  document.addEventListener("click",e=>{if(!menu.hidden&&!e.target.closest(".setwrap"))menu.hidden=true;});
+  $("lsBtn").addEventListener("click",()=>{menu.hidden=true;window.Lernstand&&Lernstand.dialog();});
+  const rb=$("resetBtn");
+  rb.addEventListener("click",()=>{if(rb.dataset.c){window.Lernstand&&Lernstand.zuruecksetzen();location.reload();}else{rb.dataset.c=1;rb.textContent="Wirklich? Nochmal tippen";setTimeout(()=>{delete rb.dataset.c;rb.textContent="↺ Alles neu starten";},3000);}});
+  $("questBody").innerHTML=[...document.querySelectorAll("#gateStart .gsec")].map(x=>x.outerHTML).join("");
+  $("questBtn").addEventListener("click",()=>{$("questBox").hidden=false;});
+  $("questClose").addEventListener("click",()=>{$("questBox").hidden=true;});
+}
+/* Lehrkraft-Auge: ein Klick schaltet alle Aufgaben frei */
+$("eyeBtn").addEventListener("click",function(){
+  if(teacher)return;teacher=true;this.classList.add("on");window.Lernstand&&Lernstand.lehrer();
+  document.querySelector(".tb-left").insertAdjacentHTML("beforeend",'<span class="preview">Alles freigeschaltet</span>');
+  update();
+});
+
+/* =====================================================================
+   ZUGANG
+   ===================================================================== */
+{
+  const inp=$("codeIn"),err=$("codeErr");
+  const check=()=>{
+    if(inp.value.trim().toUpperCase()===CODE){$("gateCode").hidden=true;$("gateStart").hidden=false;inp.blur();}
+    else{err.textContent="✗ Der Code stimmt nicht. Versuch es noch einmal.";inp.classList.remove("shake2");void inp.offsetWidth;inp.classList.add("shake2");inp.select();}
+  };
+  $("codeBtn").addEventListener("click",check);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  const chk=$("readChk"),sb=$("startBtn");
+  chk.addEventListener("change",()=>{sb.disabled=!chk.checked;});
+  sb.addEventListener("click",()=>{if(!chk.checked)return;$("gateStart").hidden=true;document.body.classList.remove("locked");window.scrollTo(0,0);});
+}
+</script>
+<script>
+/* Lernstand: Tracking + Feedback + QR-Code (werkzeuge/lernstand.js) */
+if(window.Lernstand)Lernstand.einrichten({
+  seite:"an",
+  aktiv:()=>!document.body.classList.contains("locked")&&$("questBox").hidden,
+  aufgaben:["c1","c2","c3","c4","c5","c6","c7"].map(id=>({id,titel:TITEL[id],bereich:"#"+id,antworten:true})),
+  katalog:()=>({quiz:QUIZ.map(q=>({text:q[0],optionen:q[1].map(o=>o[0]),richtig:0})),
+    fragen:Object.fromEntries(Object.entries(MC).map(([k,l])=>[k,l.map(q=>({text:q[0],optionen:q[1].map(o=>o[0]),richtig:0}))])),
+    zuordnen:Object.fromEntries(Object.entries(DND).map(([k,d])=>[k,d.chips.map(c=>({text:c[1],ziel:c[0]}))])),
+    lueckentext:CLOZE.lines,kurstafel:KT.map(x=>x[0])})
+});
+/* Lernschutz: Mindestzeit 20 s und Rate-Erkennung (werkzeuge/lernschutz.js) */
+if(window.Lernschutz)Lernschutz.einrichten({
+  aktiv:()=>!document.body.classList.contains("locked")&&$("questBox").hidden,
+  aufgaben:["c1","c2","c3","c4","c5","c6","c7"].map(id=>({id,bereich:"#"+id,antwort:".mc button,.chip,.slot,.field"}))
+});
+</script>
+</body>
+</html>
