@@ -4,53 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unterricht – Übersicht</title>
+<script>try{if(localStorage.getItem("index-modus")==="dunkel")document.documentElement.classList.add("dunkel")}catch(e){}</script>
 <style>
-  body{margin:0;background:#f5f6f8;color:#1f2933;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.4}
+  :root{--bg:#f5f6f8;--fg:#1f2933;--card:#fff;--rand:#cbd2d9;--leise:#52606d;--hover:#e4e7eb;--strich:#9aa5b1;--btnbg:#1f2933;--btnfg:#fff}
+  html.dunkel{--bg:#0f1419;--fg:#e4e7eb;--card:#1b232c;--rand:#3e4c59;--leise:#9aa5b1;--hover:#2a3540;--strich:#616e7c;--btnbg:#e4e7eb;--btnfg:#0f1419;color-scheme:dark}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.4}
   .wrap{max-width:820px;margin:0 auto;padding:24px 18px 60px}
-  h1{font-size:30px;margin:0 0 20px}
-  section{background:#fff;border:1px solid #cbd2d9;border-radius:14px;padding:16px 22px;margin-bottom:18px}
-  h2{font-size:24px;margin:0 0 6px;padding-bottom:6px;border-bottom:3px solid #1f2933}
-  h3{font-size:19px;margin:16px 0 4px}
-  .thema{font-size:15px;font-weight:700;color:#52606d;text-transform:uppercase;letter-spacing:.03em;margin:8px 0 2px}
+  .kopf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+  h1{font-size:30px;margin:0;flex:1}
+  .kopf button{font:inherit;font-size:15px;font-weight:700;padding:8px 14px;border:2px solid var(--fg);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer}
+  details.fach{background:var(--card);border:1px solid var(--rand);border-radius:14px;padding:12px 22px;margin-bottom:18px}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary:before{content:"▸";flex:none;width:1em;color:var(--leise);transition:transform .15s}
+  details[open]>summary:before{transform:rotate(90deg)}
+  h2{font-size:24px;margin:0;flex:1}
+  details.fach[open]>summary{padding-bottom:6px;border-bottom:3px solid var(--fg);margin-bottom:4px}
+  h3{font-size:19px;margin:0}
+  details.jg{margin:10px 0 4px}
+  details.jg>summary{padding:4px 0}
+  details.jg[open]>summary{margin-bottom:4px}
+  .thema{font-size:15px;font-weight:700;color:var(--leise);text-transform:uppercase;letter-spacing:.03em;margin:8px 0 2px}
   ul{list-style:none;margin:0;padding:0}
   li{display:flex;gap:8px;align-items:stretch;margin:6px 0}
-  li a{flex:1;display:block;padding:10px 14px;margin:0;border:2px solid #1f2933;border-radius:10px;color:#1f2933;text-decoration:none;font-weight:600;background:#fff}
-  li a:active,li a:hover{background:#e4e7eb}
-  li a:after{content:" →";color:#52606d}
-  button.qr{flex:none;font:inherit;font-size:15px;font-weight:700;padding:0 14px;border:2px solid #1f2933;border-radius:10px;background:#1f2933;color:#fff;cursor:pointer;min-width:130px}
-  button.qr.ok{background:#fff;color:#1f2933}
-  .pw{flex:none;width:150px;display:flex;flex-direction:column;justify-content:center;padding:4px 12px;border:2px dashed #9aa5b1;border-radius:10px;font-weight:700;font-size:16px;line-height:1.2}
-  li.raeume{display:block;margin:-2px 0 10px;padding:6px 14px;border:2px dashed #9aa5b1;border-radius:10px;font-size:16px;color:#1f2933}
-  li.raeume small{font-size:12px;font-weight:600;color:#52606d;text-transform:uppercase;letter-spacing:.03em;margin-right:4px}
-  .leer{color:#52606d;margin:8px 0 2px}
-  .pw small{font-size:12px;font-weight:600;color:#52606d;text-transform:uppercase;letter-spacing:.03em}
+  li a{flex:1;display:block;padding:10px 14px;margin:0;border:2px solid var(--fg);border-radius:10px;color:var(--fg);text-decoration:none;font-weight:600;background:var(--card)}
+  li a:active,li a:hover{background:var(--hover)}
+  li a:after{content:" →";color:var(--leise)}
+  button.qr{flex:none;font:inherit;font-size:15px;font-weight:700;padding:0 14px;border:2px solid var(--btnbg);border-radius:10px;background:var(--btnbg);color:var(--btnfg);cursor:pointer;min-width:130px}
+  button.qr.ok{background:var(--card);color:var(--fg)}
+  .pw{flex:none;width:150px;display:flex;flex-direction:column;justify-content:center;padding:4px 12px;border:2px dashed var(--strich);border-radius:10px;font-weight:700;font-size:16px;line-height:1.2}
+  li.raeume{display:block;margin:-2px 0 10px;padding:6px 14px;border:2px dashed var(--strich);border-radius:10px;font-size:16px;color:var(--fg)}
+  li.raeume small{font-size:12px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.03em;margin-right:4px}
+  .leer{color:var(--leise);margin:8px 0 2px}
+  .pw small{font-size:12px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.03em}
   @media(max-width:600px){li{flex-wrap:wrap} li a{flex-basis:100%} .pw{flex:1}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>Unterricht – Übersicht</h1>
-<section><h2>Geschichte</h2>
-<h3>Jahrgang 13</h3>
+<div class="kopf"><h1>Unterricht – Übersicht</h1>
+<button type="button" onclick="alleAuf(true)">Alle auf</button>
+<button type="button" onclick="alleAuf(false)">Alle zu</button>
+<button type="button" id="modus" onclick="wechsleModus()">🌙 Dunkel</button></div>
+<details class="fach" data-id="geschichte"><summary><h2>Geschichte</h2></summary>
+<details class="jg" data-id="geschichte/13"><summary><h3>Jahrgang 13</h3></summary>
 <div class="thema">Weimarer Republik</div><ul>
 <li><a href="geschichte/13/weimarer-republik/13_countdown_diktatur.html">Countdown zur Diktatur – Lernumgebung 1933</a><button type="button" class="qr" data-qr="qr/geschichte/13/weimarer-republik/13_countdown_diktatur.png" onclick="kopiereQR(this)">QR kopieren</button><span class="pw"><small>Passwort</small>D105</span></li>
-</ul></section>
-<section><h2>Wirtschaft</h2>
-<h3>Jahrgang 9</h3>
+</ul>
+</details></details>
+<details class="fach" data-id="wirtschaft"><summary><h2>Wirtschaft</h2></summary>
+<details class="jg" data-id="wirtschaft/9"><summary><h3>Jahrgang 9</h3></summary>
 <div class="thema">Arbeit</div><ul>
 <li><a href="wirtschaft/9/arbeit/04_akteursraeume.html">Akteursräume: Wer steht wo bei der 4-Tage-Woche?</a><button type="button" class="qr" data-qr="qr/wirtschaft/9/arbeit/04_akteursraeume.png" onclick="kopiereQR(this)">QR kopieren</button><span class="pw"><small>Passwort</small>C203</span></li><li class="raeume"><small>Raum-Codes</small> Gewerkschaften <b>314</b> · Arbeitgeberverbände <b>527</b> · CDU <b>846</b> · Die Linke <b>962</b></li>
 <li><a href="wirtschaft/9/arbeit/05_talkshow-training.html">Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche</a><button type="button" class="qr" data-qr="qr/wirtschaft/9/arbeit/05_talkshow-training.png" onclick="kopiereQR(this)">QR kopieren</button><span class="pw"><small>Passwort</small>C203</span></li><li class="raeume"><small>Raum-Codes</small> Gewerkschaften <b>314</b> · Arbeitgeberverbände <b>527</b> · CDU <b>846</b> · Die Linke <b>962</b></li>
-</ul></section>
-<section><h2>Testumgebung</h2>
+</ul>
+</details></details>
+<details class="fach" data-id="testumgebung"><summary><h2>Testumgebung</h2></summary>
 <ul>
 <li><a href="testumgebung/akte-walter-kemper.html">Akte Walter Kemper</a><button type="button" class="qr" data-qr="qr/testumgebung/akte-walter-kemper.png" onclick="kopiereQR(this)">QR kopieren</button><span class="pw"><small>Passwort</small> </span></li>
-</ul></section>
-<section><h2>4 Friends</h2>
+</ul></details>
+<details class="fach" data-id="4-friends"><summary><h2>4 Friends</h2></summary>
 <ul>
 <li><a href="4-friends/vermoegensteuer-quellenraeume.html">Quellenräume: Soll die Vermögensteuer wieder eingeführt werden?</a><button type="button" class="qr" data-qr="qr/4-friends/vermoegensteuer-quellenraeume.png" onclick="kopiereQR(this)">QR kopieren</button><span class="pw"><small>Passwort</small>–</span></li>
-</ul></section>
+</ul></details>
 </div>
 <script>
+function speichere(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function lade(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function zeigeModus(){ document.getElementById("modus").textContent =
+  document.documentElement.classList.contains("dunkel") ? "☀️ Hell" : "🌙 Dunkel"; }
+function wechsleModus(){ var d = document.documentElement.classList.toggle("dunkel");
+  speichere("index-modus", d ? "dunkel" : "hell"); zeigeModus(); }
+zeigeModus();
+var offen = {};
+try { offen = JSON.parse(lade("index-offen") || "{}") || {}; } catch(e) { offen = {}; }
+var alle = document.querySelectorAll("details[data-id]");
+alle.forEach(function(d){
+  if (offen[d.dataset.id]) d.open = true;
+  d.addEventListener("toggle", function(){
+    if (d.open) offen[d.dataset.id] = 1; else delete offen[d.dataset.id];
+    speichere("index-offen", JSON.stringify(offen));
+  });
+});
+function alleAuf(auf){ alle.forEach(function(d){ d.open = auf; }); }
 function kopiereQR(btn){
   var url = btn.dataset.qr;
   function melde(t){ btn.textContent = t; btn.classList.add("ok");
