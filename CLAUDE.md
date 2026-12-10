@@ -20,6 +20,16 @@ Beim Bau jeder neuen Seite:
 3. Den Baustein nur in `werkzeuge/lernschutz.js` ändern, nie in den Seiten.
 `build_index.py` warnt bei Seiten ohne Konfiguration.
 
+## Versionsnummern (Pflicht für jede Lernseite, außer `4-friends/`)
+Format X.Y (z. B. 3.1). Der Dateiname bleibt immer gleich (Links und QR-Codes bleiben gültig).
+- Einzige Stelle zum Pflegen: `<meta name="version" content="X.Y">` im `<head>`. Neue Seiten starten mit 1.0 (fehlt der Tag, setzt `build_index.py` 1.0 ein).
+- `build_index.py` (über `werkzeuge/version_einbauen.py`) hängt die Version automatisch an den `<title>` an („ · vX.Y“) und schreibt sie in `<span class="version-nr">` in der Kopfzeile (direkt hinter dem sichtbaren Seitentitel; bei neuen Seiten einbauen). Die Übersicht zeigt sie in der Spalte „Version“.
+- **Bei JEDER Änderung an einer Seite die Version hochzählen:**
+  - Stelle vor dem Punkt (+1, danach .0, z. B. 3.4 → 4.0): neuer Aufbau, also Aufgaben, Phasen, Räume oder Stationen neu/entfernt, Ablauf oder Freischalt-Logik geändert, neue Funktion (z. B. Tracking, Pop-up-Typ).
+  - Stelle nach dem Punkt (+1, z. B. 3.1 → 3.2): Korrekturen, Textänderungen, Wortliste, Design, Bugfixes.
+  - Mehrere Änderungen in einem Durchgang = ein Schritt (die größere Stufe zählt).
+- Änderungen nur an `werkzeuge/` (z. B. `lernschutz.js`) zählen die Seitenversionen nicht hoch.
+
 ## Nach jedem Upload, Verschieben oder Löschen einer HTML-Seite (immer, ohne Nachfrage)
 1. `pip install --break-system-packages qrcode pillow` (falls nötig)
 2. Hat die Seite einen Lehrkraft-Code/Passwort, ihn in `werkzeuge/passwoerter.json` eintragen (Schlüssel = Pfad der Datei). Ohne Eintrag zeigt die Übersicht „–“.

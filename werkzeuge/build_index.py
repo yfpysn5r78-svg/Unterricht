@@ -11,6 +11,9 @@ ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().pare
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lernschutz_einbauen
 lernschutz_einbauen.alle(ROOT)
+# Versionsnummer (Meta-Tag) in <title> und Kopfzeile abgleichen
+import version_einbauen
+VERSION = version_einbauen.alle(ROOT)
 BASE = "https://yfpysn5r78-svg.github.io/Unterricht/"
 FAECHER = [("geschichte", "Geschichte"), ("sozialwissenschaft", "Sozialwissenschaft"), ("wirtschaft", "Wirtschaft"), ("testumgebung", "Testumgebung"), ("4-friends", "4 Friends")]
 IMMER_ZEIGEN = {"4-friends"}  # auch ohne Seiten in der Übersicht anzeigen
@@ -23,6 +26,11 @@ PW = json.loads(PW_DATEI.read_text(encoding="utf-8")) if PW_DATEI.exists() else 
 def pw_html(f: Path) -> str:
     pw = PW.get(f.relative_to(ROOT).as_posix(), "–") or "\u00a0"
     return f'<span class="pw"><small>Passwort</small>{html.escape(pw)}</span>'
+
+
+def version_html(f: Path) -> str:
+    v = VERSION.get(f.relative_to(ROOT).as_posix())
+    return f'<span class="ver"><small>Version</small>{html.escape(v) if v else "–"}</span>'
 
 
 RAUM_DATEI = ROOT / "werkzeuge" / "raumcodes.json"
@@ -40,7 +48,7 @@ def raum_html(f: Path) -> str:
 
 def titel(p: Path) -> str:
     m = re.search(r"<title>(.*?)</title>", p.read_text(encoding="utf-8", errors="ignore"), re.S | re.I)
-    return html.unescape(m.group(1).strip()) if m else p.stem.replace("_", " ").replace("-", " ")
+    return version_einbauen.ohne_suffix(html.unescape(m.group(1).strip())) if m else p.stem.replace("_", " ").replace("-", " ")
 
 
 def thema(name: str) -> str:
@@ -74,7 +82,7 @@ for ordner, fach in FAECHER:
         for f in lose:
             href = urllib.parse.quote(f.relative_to(ROOT).as_posix())
             teile.append(f'<li><a href="{href}">{html.escape(titel(f))}</a>'
-                         f'<button type="button" class="qr" data-qr="{qr_png(f)}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}</li>' + raum_html(f))
+                         f'<button type="button" class="qr" data-qr="{qr_png(f)}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}{version_html(f)}</li>' + raum_html(f))
         teile.append("</ul>")
         jahrgaenge.append("\n".join(teile))
     for jdir in sorted((d for d in fdir.iterdir() if d.is_dir()), key=lambda d: sortkey(d.name)):
@@ -93,7 +101,7 @@ for ordner, fach in FAECHER:
                 href = urllib.parse.quote(f.relative_to(ROOT).as_posix())
                 qr = qr_png(f)
                 teile.append(f'<li><a href="{href}">{html.escape(titel(f))}</a>'
-                             f'<button type="button" class="qr" data-qr="{qr}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}</li>' + raum_html(f))
+                             f'<button type="button" class="qr" data-qr="{qr}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}{version_html(f)}</li>' + raum_html(f))
             teile.append("</ul>")
         teile.append("</details>")
         jahrgaenge.append("\n".join(teile))
@@ -137,11 +145,13 @@ seite = f"""<!DOCTYPE html>
   button.qr{{flex:none;font:inherit;font-size:15px;font-weight:700;padding:0 14px;border:2px solid var(--btnbg);border-radius:10px;background:var(--btnbg);color:var(--btnfg);cursor:pointer;min-width:130px}}
   button.qr.ok{{background:var(--card);color:var(--fg)}}
   .pw{{flex:none;width:150px;display:flex;flex-direction:column;justify-content:center;padding:4px 12px;border:2px dashed var(--strich);border-radius:10px;font-weight:700;font-size:16px;line-height:1.2}}
+  .ver{{flex:none;width:82px;display:flex;flex-direction:column;justify-content:center;padding:4px 10px;border:2px solid var(--strich);border-radius:10px;font-weight:700;font-size:16px;line-height:1.2}}
+  .ver small{{font-size:12px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.03em}}
   li.raeume{{display:block;margin:-2px 0 10px;padding:6px 14px;border:2px dashed var(--strich);border-radius:10px;font-size:16px;color:var(--fg)}}
   li.raeume small{{font-size:12px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.03em;margin-right:4px}}
   .leer{{color:var(--leise);margin:8px 0 2px}}
   .pw small{{font-size:12px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.03em}}
-  @media(max-width:600px){{li{{flex-wrap:wrap}} li a{{flex-basis:100%}} .pw{{flex:1}}}}
+  @media(max-width:600px){{li{{flex-wrap:wrap}} li a{{flex-basis:100%}} .pw{{flex:1}} .ver{{flex:none}}}}
 </style>
 </head>
 <body>
