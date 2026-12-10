@@ -1,1 +1,641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="version" content="1.0">
+<title>Werkbank Quellenanalyse (Prototyp) · v1.0</title>
+<style>
+:root{
+  --holz1:#8a5a33;--holz2:#6f4526;--papier:#fbf6ea;--tinte:#2a2118;--grau:#6b5c4c;--linie:#d6c6a8;
+  --akzent:#9c2f1f;--ok:#1d7a3a;--okbg:rgba(29,122,58,.12);--bad:#b3261e;--badbg:rgba(179,38,30,.1);
+  --font:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--hfont:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.5;color:var(--tinte);min-height:100vh;
+  background:repeating-linear-gradient(92deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px),repeating-linear-gradient(88deg,rgba(0,0,0,.06) 0 1px,transparent 1px 23px),linear-gradient(180deg,var(--holz1),var(--holz2))}
+h1,h2,h3{font-family:var(--hfont);margin:0;line-height:1.2}
+button{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 18px;border-radius:9px;border:2px solid var(--tinte);background:var(--tinte);color:#fff;font-weight:700;cursor:pointer}
+.btn.zweit{background:transparent;color:var(--tinte);border-color:var(--linie)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Kopf */
+.kopf{display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(30,18,8,.55);color:#fff}
+.kopf h1{font-size:21px}
+.version-nr{font-size:12px;opacity:.7;margin-left:6px;font-family:var(--font)}
+.kopf .fach{background:#fff;color:var(--holz2);border-radius:99px;padding:2px 12px;font-weight:700;font-size:14px}
+.kopf .zaehler{margin-left:auto;font-size:15px}
+
+/* Werkbank */
+.bank{display:grid;grid-template-columns:150px 1fr 150px;gap:16px;max-width:1300px;margin:16px auto;padding:0 12px;align-items:start}
+.leiste{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
+.wz{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;border:2px solid rgba(0,0,0,.35);background:linear-gradient(180deg,#f3ead6,#dccba6);box-shadow:0 5px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.3);cursor:pointer;text-align:center;font-weight:700;font-size:14px;min-height:96px;transition:transform .12s}
+.wz .ic{font-size:36px;line-height:1.1}
+.wz:hover{transform:translateY(-2px)}
+.wz.an{outline:4px solid #fff;outline-offset:2px}
+.wz.fertig{background:linear-gradient(180deg,#e4f3e4,#b9dcb9)}
+.wz.fertig::after{content:"✓ erledigt";font-size:12px;color:var(--ok)}
+.wz:disabled{opacity:.5;cursor:not-allowed}
+
+.mitte{display:flex;flex-direction:column;gap:16px}
+.quelle{background:var(--papier);padding:14px 14px 10px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(-.4deg)}
+.buehne{position:relative;overflow:hidden;border:1px solid #000;background:#222;touch-action:none}
+.buehne img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;transition:filter .4s}
+.buehne svg.lay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.legende{font-size:13px;color:var(--grau);margin-top:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lupe{position:absolute;width:170px;height:170px;border-radius:50%;border:6px solid #3a2a1a;box-shadow:0 6px 18px rgba(0,0,0,.6),inset 0 0 20px rgba(0,0,0,.4);pointer-events:none;background-repeat:no-repeat;display:none;transform:translate(-50%,-50%)}
+.marke{position:absolute;transform:translate(-50%,-50%);background:#fff;border:3px solid var(--ok);color:var(--ok);font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.fp{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border:4px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #000;pointer-events:none}
+.hinweis-buehne{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.72);color:#fff;border-radius:8px;padding:4px 10px;font-size:14px;pointer-events:none}
+
+/* Ablage: offenes Werkzeug */
+.ablage{background:var(--papier);border-radius:10px;padding:18px 20px;box-shadow:0 8px 20px rgba(0,0,0,.35);border-top:8px solid var(--akzent)}
+.ablage[hidden]{display:none}
+.ablage h2{font-size:22px;margin-bottom:4px}
+.ablage .auftrag{margin:6px 0 12px}
+.reihe{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.opt{min-height:44px;padding:8px 14px;border:2px solid var(--linie);border-radius:9px;background:#fff;cursor:pointer;text-align:left}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.gew{border-color:var(--tinte);box-shadow:inset 0 0 0 2px var(--tinte)}
+.frage{font-weight:700;margin:12px 0 4px}
+.fb{border-radius:8px;padding:8px 12px;margin-top:8px;font-weight:600}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb.info{background:#f1e8d2}
+.suchliste{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.suchliste li{padding:6px 10px;border:2px dashed var(--linie);border-radius:8px}
+.suchliste li.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+.karte{background:#fff;border:2px solid var(--linie);border-radius:10px;padding:10px 12px}
+.karte h3{font-size:16px;font-family:var(--font);margin-bottom:4px}
+.fakt{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--linie)}
+.fakt .reihe{margin:0;flex-wrap:nowrap}
+.quellnachweis{font-size:12px;color:var(--grau);margin-top:10px}
+
+/* Notizblock */
+.block{background:#fffbe0;background-image:repeating-linear-gradient(transparent 0 31px,#c9d6ea 31px 32px);border-radius:6px;padding:16px 20px 18px 54px;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:rotate(.3deg)}
+.block::before{content:"";position:absolute;left:34px;top:0;bottom:0;border-left:2px solid #e8a0a0}
+.block h2{font-size:21px;line-height:32px}
+.block ol{margin:0;padding-left:18px;line-height:32px}
+.block .leer{color:var(--grau);line-height:32px;margin:0}
+.deutung{margin-top:10px;line-height:1.5}
+.deutung ul{margin:6px 0;padding-left:20px}
+.haken{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:10px 0;cursor:pointer}
+.haken input{width:24px;height:24px;flex:none;margin-top:2px}
+
+/* Pop-up Klassifikation */
+.gate{position:fixed;inset:0;z-index:100;background:rgba(20,12,4,.78);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.gate[hidden]{display:none}
+.gate .box{background:var(--papier);border-radius:14px;max-width:720px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-height:calc(100vh - 32px);overflow:auto}
+.gate .schritt{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--akzent)}
+.gate h2{font-size:25px;margin:4px 0 10px}
+.vorschau{display:flex;gap:16px;align-items:flex-start;margin:0 0 14px}
+.vorschau img{width:210px;border:6px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);flex:none}
+.gattungen{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.gattungen .opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;text-align:center;font-weight:700}
+.gattungen .opt span{font-size:30px}
+.bildlegende{background:#fff;border:2px solid var(--linie);border-radius:10px;padding:10px 14px;font-size:15px;margin:8px 0}
+@media (max-width:900px){
+  .bank{grid-template-columns:1fr 1fr}
+  .mitte{grid-column:1 / -1;order:-1}
+  .leiste{position:static;flex-direction:row;flex-wrap:wrap}
+  .wz{flex:1;min-width:120px}
+  .vorschau{flex-direction:column}
+}
+</style>
+<!-- LERNSCHUTZ:START (automatisch aus werkzeuge/lernschutz.js – nicht hier bearbeiten) -->
+<script id="lernschutz">/* wird von build_index.py eingesetzt */</script>
+<!-- LERNSCHUTZ:ENDE -->
+<!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
+<script id="lernschutz">
+/* Lernschutz – gemeinsamer Baustein für alle Lernseiten im Repository „Unterricht“.
+   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
+   eingesetzt. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
+
+   1. Mindestzeit: Eine Aufgabe kann frühestens MINDESTZEIT ms, nachdem sie auf dem Bildschirm
+      erschienen ist, beantwortet werden. Frühere Antworten werden gesperrt (Pop-up „Nimm dir Zeit“).
+   2. Raten: RATEN_ANZAHL Fehlversuche innerhalb von RATEN_FENSTER ms lösen das Pop-up
+      „Gib dir Mühe“ aus.
+   Zähler werden im Browser gespeichert (localStorage, Schlüssel „lernschutz|<Pfad>“).
+
+   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
+     Lernschutz.einrichten({
+       aktiv: () => true,                // optional: false, solange z. B. ein Startbildschirm offen ist
+       aufgaben: [{
+         id: "t1",                       // Name der Aufgabe
+         bereich: "#t1",                 // Element mit Text + Aufgabe; die Zeit läuft, sobald es sichtbar ist
+         antwort: ".mc button",          // Bedienelemente, die als Antwort zählen (innerhalb von bereich)
+         schluessel: () => "t1-" + n     // optional: wechselt der Inhalt im selben Bereich (Schritte), neuer Schlüssel = neue Zeit
+       }]
+     });
+   Bei jeder falschen Antwort im Seitenskript:  Lernschutz.falsch("t1");
+*/
+(function () {
+  "use strict";
+  if (window.Lernschutz) return;
+
+  var MINDESTZEIT = 20000;
+  var RATEN_ANZAHL = 3;
+  var RATEN_FENSTER = 30000;
+  var GESPERRT = ".tlock,[hidden],[aria-hidden='true'],[inert]";
+
+  var cfg = { aktiv: function () { return true; }, aufgaben: [] };
+  var start = {};          // Schlüssel -> Zeitpunkt, ab dem die Aufgabe sichtbar war
+  var fehler = [];         // Zeitpunkte der letzten Fehlversuche
+  var letzteSperre = 0;
+  var pop = null, popTimer = null;
+  var SPEICHER = "lernschutz|" + location.pathname;
+
+  /* ---------- Speichern ---------- */
+  function lade() {
+    try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; }
+  }
+  function vermerke(art, aufgabe) {
+    var d = lade();
+    d.zuSchnell = d.zuSchnell || 0; d.fehlversuche = d.fehlversuche || 0; d.ratenWarnungen = d.ratenWarnungen || 0;
+    if (art === "zuSchnell") d.zuSchnell++;
+    if (art === "falsch") d.fehlversuche++;
+    if (art === "raten") d.ratenWarnungen++;
+    d.verlauf = (d.verlauf || []).concat([{ t: new Date().toISOString(), art: art, aufgabe: aufgabe }]).slice(-300);
+    try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {}
+    if (window.Lernstand && window.Lernstand.lernschutz) window.Lernstand.lernschutz(art, aufgabe);
+  }
+
+  /* ---------- Sichtbarkeit ---------- */
+  function sichtbar(el) {
+    if (!el || !el.isConnected || el.closest(GESPERRT)) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    var drin = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    return drin >= Math.min(r.height, h) * 0.3 && getComputedStyle(el).visibility !== "hidden";
+  }
+  function schluessel(a, el, i, anzahl) {
+    if (a.schluessel) { try { var k = a.schluessel(el); if (k != null) return a.id + "|" + k; } catch (e) {} }
+    return anzahl > 1 ? a.id + "|" + i : a.id;
+  }
+  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
+  function pruefeSichtbarkeit() {
+    if (!aktiv() || document.hidden) return;
+    var jetzt = Date.now();
+    cfg.aufgaben.forEach(function (a) {
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        var k = schluessel(a, els[i], i, els.length);
+        if (!start[k] && sichtbar(els[i])) start[k] = jetzt;
+      }
+    });
+  }
+
+  /* ---------- Antworten abfangen ---------- */
+  function finde(ziel) {
+    for (var n = 0; n < cfg.aufgaben.length; n++) {
+      var a = cfg.aufgaben[n];
+      var ctl = ziel.closest(a.antwort);
+      if (!ctl) continue;
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].contains(ctl)) return { a: a, k: schluessel(a, els[i], i, els.length) };
+      }
+    }
+    return null;
+  }
+  function abfangen(e) {
+    if (pop && pop.contains(e.target)) return;
+    if (!(e.target instanceof Element) || !aktiv()) return;
+    if (e.type === "keydown" && !(e.key === "Enter" && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
+    var f = finde(e.target);
+    if (!f) return;
+    if (!start[f.k]) start[f.k] = Date.now();
+    var rest = MINDESTZEIT - (Date.now() - start[f.k]);
+    if (rest <= 0) return;
+    e.stopImmediatePropagation();
+    // pointerdown nur stoppen (Wischen/Scrollen bleibt möglich), Pop-up erst beim Loslassen/Klick
+    if (e.type === "pointerdown") return;
+    e.preventDefault();
+    if (Date.now() - letzteSperre > 1500) vermerke("zuSchnell", f.a.id);
+    letzteSperre = Date.now();
+    if (!pop) zeigeZeit(f.k);
+  }
+
+  /* ---------- Pop-up ---------- */
+  function stil() {
+    if (document.getElementById("ls-stil")) return;
+    var s = document.createElement("style");
+    s.id = "ls-stil";
+    s.textContent =
+      "#ls-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      "#ls-pop .ls-box{background:#fff;color:#111;max-width:440px;width:100%;border:3px solid #111;border-radius:14px;padding:22px 22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;animation:ls-in .18s ease-out}" +
+      "#ls-pop.ls-raten .ls-box{border-style:double;border-width:6px}" +
+      "#ls-pop .ls-sym{font-size:44px;line-height:1;margin-bottom:6px}" +
+      "#ls-pop h2{margin:0 0 10px;font-size:24px;font-weight:800;color:#111}" +
+      "#ls-pop p{margin:0 0 10px;font-size:17px;line-height:1.45;color:#111}" +
+      "#ls-pop .ls-hin{font-weight:700;border-top:2px dashed #111;padding-top:10px}" +
+      "#ls-pop .ls-zeit{font-size:15px;color:#444;font-variant-numeric:tabular-nums}" +
+      "#ls-pop button{margin-top:6px;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
+      "#ls-pop button:focus-visible{outline:3px solid #111;outline-offset:3px}" +
+      "@keyframes ls-in{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}";
+    document.head.appendChild(s);
+  }
+  function zeige(html, klasse) {
+    stil();
+    schliessen();
+    pop = document.createElement("div");
+    pop.id = "ls-pop";
+    if (klasse) pop.className = klasse;
+    pop.setAttribute("role", "alertdialog");
+    pop.setAttribute("aria-modal", "true");
+    pop.innerHTML = '<div class="ls-box">' + html + '<button type="button" class="ls-ok">Verstanden</button></div>';
+    document.body.appendChild(pop);
+    var b = pop.querySelector(".ls-ok");
+    b.addEventListener("click", schliessen);
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") schliessen(); });
+    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
+  }
+  function schliessen() {
+    if (popTimer) { clearInterval(popTimer); popTimer = null; }
+    if (pop) { pop.remove(); pop = null; }
+  }
+  function zeigeZeit(k) {
+    zeige('<div class="ls-sym" aria-hidden="true">⏳</div><h2>Nimm dir Zeit!</h2>' +
+      "<p>Lies den Text genau, denk über die Frage nach und entscheide in Ruhe.</p>" +
+      '<p class="ls-zeit"></p>');
+    var z = pop.querySelector(".ls-zeit");
+    var tick = function () {
+      var s = Math.ceil((MINDESTZEIT - (Date.now() - start[k])) / 1000);
+      z.textContent = s > 0 ? "Du kannst in " + s + " Sekunde" + (s === 1 ? "" : "n") + " antworten." : "Du kannst jetzt antworten.";
+      if (s <= 0 && popTimer) { clearInterval(popTimer); popTimer = null; }
+    };
+    tick();
+    popTimer = setInterval(tick, 250);
+  }
+  function zeigeRaten() {
+    zeige('<div class="ls-sym" aria-hidden="true">✋</div><h2>Gib dir Mühe!</h2>' +
+      "<p>Du hast mehrmals kurz hintereinander falsch geantwortet. Raten bringt dich nicht weiter. Lies noch einmal genau nach und überlege, bevor du antwortest.</p>" +
+      '<p class="ls-hin">Deine Fehlversuche werden gespeichert. Deine Lehrkraft wird darüber informiert.</p>', "ls-raten");
+  }
+
+  /* ---------- Schnittstelle ---------- */
+  window.Lernschutz = {
+    einrichten: function (c) {
+      if (c && typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
+      if (c && c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
+      pruefeSichtbarkeit();
+    },
+    falsch: function (id) {
+      var jetzt = Date.now();
+      vermerke("falsch", id || "");
+      fehler = fehler.filter(function (t) { return jetzt - t < RATEN_FENSTER; });
+      fehler.push(jetzt);
+      if (fehler.length >= RATEN_ANZAHL) {
+        fehler = [];
+        vermerke("raten", id || "");
+        setTimeout(zeigeRaten, 350);
+      }
+    },
+    daten: lade
+  };
+
+  ["pointerdown", "pointerup", "click", "keydown", "dragstart"].forEach(function (t) {
+    document.addEventListener(t, abfangen, { capture: true, passive: false });
+  });
+  setInterval(pruefeSichtbarkeit, 250);
+  document.addEventListener("scroll", pruefeSichtbarkeit, { capture: true, passive: true });
+})();
+</script>
+<!-- LERNSCHUTZ:ENDE -->
+</head>
+<body>
+
+<header class="kopf">
+  <span class="fach">Geschichte</span>
+  <h1><span id="kTitel">Werkbank Quellenanalyse</span><span class="version-nr">v1.0</span></h1>
+  <span class="zaehler" id="zaehler"></span>
+</header>
+
+<div class="bank" id="bank" hidden>
+  <nav class="leiste" id="leisteL" aria-label="Werkzeuge links"></nav>
+  <div class="mitte">
+    <div class="quelle">
+      <div class="buehne" id="buehne">
+        <img id="qbild" alt="">
+        <svg class="lay" id="lay" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        <div class="lupe" id="lupe"></div>
+        <div id="marken"></div>
+        <div class="hinweis-buehne" id="bHinweis" hidden></div>
+      </div>
+      <div class="legende"><span id="qTitel"></span><span id="qNachweis"></span></div>
+    </div>
+    <section class="ablage" id="ablage" hidden aria-live="polite"></section>
+    <section class="block" id="block">
+      <h2>📝 Mein Analyseprotokoll</h2>
+      <p class="leer" id="leer">Noch leer. Nimm ein Werkzeug in die Hand – jede Erkenntnis landet hier.</p>
+      <ol id="notizen"></ol>
+      <div class="deutung" id="deutung" hidden></div>
+    </section>
+  </div>
+  <nav class="leiste" id="leisteR" aria-label="Werkzeuge rechts"></nav>
+</div>
+
+<div class="gate" id="gate"><div class="box" id="gateBox"></div></div>
+
+<script>
+/* =====================================================================
+   QUELLE – für eine andere Quelle nur diesen Block austauschen.
+   typ bestimmt den Werkzeugkasten (vorerst: "bild"; "text" folgt).
+   ===================================================================== */
+const Q = {
+  typ: "bild",
+  titel: "Die Proklamierung des Deutschen Kaiserreiches (18. Januar 1871)",
+  bild: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/A_v_Werner_-_Kaiserproklamation_am_18_Januar_1871_%283._Fassung_1885%29.jpg/1280px-A_v_Werner_-_Kaiserproklamation_am_18_Januar_1871_%283._Fassung_1885%29.jpg",
+  nachweis: "Anton von Werner, Friedrichsruher Fassung, 1885 · Wikimedia Commons, gemeinfrei",
+  legende: "<b>Anton von Werner:</b> Die Proklamierung des Deutschen Kaiserreiches am 18. Januar 1871 im Spiegelsaal von Versailles. Öl auf Leinwand, <b>1885</b> („Friedrichsruher Fassung“). Heute: Bismarck-Museum Friedrichsruh.",
+  klassifikation: [
+    { frage: "Was liegt auf deiner Werkbank?", gattung: true, optionen: [
+      ["🖼️", "Bild", 1, "Richtig – eine Bildquelle. Du bekommst die Werkzeuge für Bilder."],
+      ["📜", "Text", 0, "Schau genau hin: Hier gibt es keinen Text zu lesen."],
+      ["🎵", "Lied", 0, "Ein Lied würdest du hören oder als Liedtext lesen."],
+      ["🗺️", "Karte", 0, "Eine Karte zeigt einen Raum von oben, mit Grenzen oder Orten."],
+      ["📊", "Statistik", 0, "Eine Statistik zeigt Zahlen, Tabellen oder Diagramme."],
+      ["🏺", "Gegenstand", 0, "Ein Gegenstand wäre z. B. eine Münze oder ein Orden."] ] },
+    { frage: "Welche Art von Bild ist es?", optionen: [
+      ["🎨", "Gemälde", 1, "Richtig – ein Gemälde, gemalt mit Öl auf Leinwand."],
+      ["📷", "Fotografie", 0, "Fotos gab es 1871 schon – aber achte auf die Pinselstriche und die Farben."],
+      ["✏️", "Karikatur", 0, "Eine Karikatur übertreibt, um zu verspotten. Dieses Bild will feierlich wirken."],
+      ["📢", "Plakat", 0, "Auf einem Plakat stünde meist Text, der zu etwas aufruft."] ] },
+    { frage: "Wann ist das Bild entstanden? Lies die Bildlegende.", legende: true, optionen: [
+      ["📅", "1871 – am Tag des Ereignisses", 0, "Das Ereignis war 1871. Lies in der Bildlegende, wann das Bild gemalt wurde."],
+      ["🕰️", "1885 – 14 Jahre später", 1, "Genau. Das Bild zeigt 1871, entstand aber 1885. Es verrät also vor allem, wie man das Ereignis 1885 sehen sollte."] ] }
+  ],
+  // Bereiche in Prozent des Bildes (x0, y0, x1, y1)
+  ziele: [
+    { id: "kaiser", name: "Kaiser Wilhelm I.", r: [25, 34, 34, 76], info: "Wilhelm I. steht erhöht auf dem Podest, umgeben von Fürsten. Er wird hier zum Deutschen Kaiser ausgerufen." },
+    { id: "bismarck", name: "Otto von Bismarck", r: [53, 45, 65, 90], info: "Bismarck steht in der Mitte des Saals in weißer Uniform – mit dem Blick zum Podest." },
+    { id: "fahnen", name: "Fahnen und Standarten", r: [0, 0, 33, 33], info: "Truppenfahnen aus dem Krieg gegen Frankreich rahmen das Podest." },
+    { id: "saal", name: "Spiegelsaal von Versailles", r: [40, 3, 100, 40], info: "Das Schloss Versailles war ein Symbol der französischen Könige. Ausgerechnet hier, im besiegten Frankreich, wird das Deutsche Reich ausgerufen." }
+  ],
+  fluchtpunkt: { x: 58.5, y: 55, toleranz: 9,
+    linien: [[16, 78], [3, 98], [96, 99], [42, 9], [88, 9], [100, 46]] },
+  werkzeuge: {
+    links: ["steckbrief", "lupe", "aufbau"],
+    rechts: ["licht", "lexikon", "faktencheck"]
+  },
+  steckbrief: [
+    { frage: "Wer hat das Bild gemalt?", optionen: [["Anton von Werner", 1], ["Adolph Menzel", 0], ["Caspar David Friedrich", 0]],
+      fb: "Anton von Werner war am 18. Januar 1871 selbst im Spiegelsaal dabei – als Maler im Hauptquartier." },
+    { frage: "Wer gab diese Fassung in Auftrag – und warum?", optionen: [
+      ["Die preußische Königsfamilie – als Geschenk zu Bismarcks 70. Geburtstag", 1],
+      ["Die Französische Republik – als Erinnerung an die Niederlage", 0],
+      ["Der Reichstag – für den Plenarsaal", 0] ],
+      fb: "Ein Geburtstagsgeschenk für Bismarck: Der Maler hatte einen Grund, den Beschenkten groß herauszustellen." },
+    { frage: "Welches Ereignis zeigt das Bild?", optionen: [
+      ["Die Ausrufung Wilhelms I. zum Deutschen Kaiser am 18. Januar 1871 in Versailles", 1],
+      ["Die Krönung Wilhelms I. zum König von Preußen 1861 in Königsberg", 0],
+      ["Die erste Sitzung des Reichstags 1871 in Berlin", 0] ] }
+  ],
+  licht: { frage: "Schalte auf Schwarz-Weiß. Welche Figur sticht am stärksten hervor?",
+    optionen: [["Bismarck in der Mitte", 1], ["Kaiser Wilhelm I.", 0], ["Die Offiziere rechts", 0]],
+    fb: "Bismarck trägt als Einziger in der Mitte eine helle Uniform. Am 18. Januar 1871 trug er aber einen blauen Waffenrock – der Maler hat ihn umgezogen." },
+  lexikon: {
+    karten: [
+      { t: "Reichsgründung 1871", x: "Nach dem Sieg über Frankreich schlossen sich die deutschen Staaten unter Führung Preußens zum Deutschen Reich zusammen. Verhandelt hatten die Fürsten und Regierungen." },
+      { t: "Der Ort", x: "Die Ausrufung fand im Spiegelsaal des Schlosses Versailles statt – im besetzten Frankreich, während Paris noch belagert wurde." },
+      { t: "Die Teilnehmer", x: "Im Saal standen Fürsten, Generäle und Offiziere. Abgeordnete oder einfache Bürgerinnen und Bürger sind auf dem Bild nicht zu sehen." }
+    ],
+    frage: "Was sagt das über die Reichsgründung aus?",
+    optionen: [["Das Reich wurde „von oben“ gegründet – von Fürsten und Militär.", 1], ["Das Volk hat das Reich in einer Revolution gegründet.", 0], ["Frankreich hat der Gründung zugestimmt.", 0]],
+    fb: "Man spricht von einer Reichsgründung „von oben“." },
+  faktencheck: [
+    ["Bismarck trug am 18. Januar 1871 eine weiße Uniform.", 0, "Er trug einen blauen Waffenrock. Weiß wäre laut Protokoll richtig gewesen – der Maler hat es „korrigiert“."],
+    ["Kriegsminister Albrecht von Roon war bei der Feier dabei.", 0, "Roon war an diesem Tag krank und nicht anwesend. Trotzdem hat Werner ihn 1885 ins Bild gesetzt."],
+    ["Bismarck trug den Orden Pour le Mérite an der Uniform.", 0, "Diesen Orden bekam Bismarck erst 1884 – er passt zur Zeit des Gemäldes, nicht zu 1871."],
+    ["Die Kaiserproklamation fand im Spiegelsaal von Versailles statt.", 1, "Das stimmt."]
+  ],
+  quellenFakten: "Angaben nach: German History in Documents and Images (GHDI), Bildkommentar zur Friedrichsruher Fassung; Deutsches Historisches Museum; bpb (APuZ 2021).",
+  deutung: {
+    auftrag: "<b>Erläutere</b> auf deinem Arbeitsblatt, welche Botschaft das Gemälde über die Reichsgründung vermittelt – und warum es eher eine Quelle für 1885 als für 1871 ist.",
+    satzstarter: ["Im Mittelpunkt des Bildes steht …, weil …", "Der Maler hebt Bismarck hervor, indem er …", "Das Bild zeigt die Reichsgründung als …", "Als Quelle für 1871 ist das Bild nur eingeschränkt brauchbar, weil …"]
+  }
+};
+/* ===================== ENDE QUELLE ===================== */
+</script>
+
+<script>
+const $ = id => document.getElementById(id);
+const mische = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const WZ = {
+  steckbrief: { ic: "🗂️", name: "Karteikarte", titel: "Karteikarte: Wer, wann, für wen?" },
+  lupe: { ic: "🔍", name: "Lupe", titel: "Lupe: Wer und was ist zu sehen?" },
+  aufbau: { ic: "📐", name: "Geodreieck", titel: "Geodreieck: Wie ist das Bild aufgebaut?" },
+  licht: { ic: "💡", name: "Licht & Farbe", titel: "Licht & Farbe: Was sticht hervor?" },
+  lexikon: { ic: "📚", name: "Lexikon", titel: "Lexikon: Was weiß ich über das Ereignis?" },
+  faktencheck: { ic: "⚖️", name: "Faktencheck", titel: "Faktencheck: Bild oder Wirklichkeit?" }
+};
+let fertig = {}, notizen = [], aktiv = null, lupeAn = false, fpSetzen = false;
+const alleWz = () => Q.werkzeuge.links.concat(Q.werkzeuge.rechts);
+
+/* ---------- Klassifikation ---------- */
+let kSchritt = 0;
+function zeigeKlassifikation() {
+  const k = Q.klassifikation[kSchritt], box = $("gateBox");
+  box.innerHTML = '<span class="schritt">Schritt ' + (kSchritt + 1) + " von " + Q.klassifikation.length + ' · Quelle einordnen</span><h2>' + k.frage + "</h2>" +
+    '<div class="vorschau"><img src="' + Q.bild + '" alt="Vorschau der Quelle"><div>' + (k.legende ? '<div class="bildlegende">' + Q.legende + "</div>" : "<p>Schau dir die Quelle zuerst nur an. Du ordnest sie Schritt für Schritt ein – danach bekommst du die passenden Werkzeuge.</p>") + "</div></div>" +
+    '<div class="gattungen" data-ls="k' + kSchritt + '"></div><div class="fb" id="kfb"></div>';
+  const g = box.querySelector(".gattungen");
+  k.optionen.forEach(o => {
+    const b = document.createElement("button");
+    b.className = "opt wb-antwort"; b.type = "button"; b.innerHTML = "<span>" + o[0] + "</span>" + o[1];
+    b.onclick = () => {
+      const fb = $("kfb");
+      if (o[2]) {
+        g.querySelectorAll("button").forEach(x => x.disabled = true); b.classList.add("ok");
+        fb.className = "fb ok"; fb.innerHTML = "✓ " + o[3];
+        const w = document.createElement("button"); w.className = "btn"; w.type = "button"; w.style.marginTop = "12px";
+        const letzter = kSchritt === Q.klassifikation.length - 1;
+        w.textContent = letzter ? "Zur Werkbank →" : "Weiter →";
+        w.onclick = () => { if (letzter) { notiere("Einordnung: Gemälde von Anton von Werner, entstanden 1885 – 14 Jahre nach dem dargestellten Ereignis (1871)."); $("gate").hidden = true; $("bank").hidden = false; } else { kSchritt++; zeigeKlassifikation(); } };
+        fb.after(w);
+      } else { b.classList.add("bad"); fb.className = "fb bad"; fb.innerHTML = "✗ " + o[3]; window.Lernschutz && Lernschutz.falsch("klassifikation"); }
+    };
+    g.appendChild(b);
+  });
+}
+
+/* ---------- Werkbank ---------- */
+function baueLeisten() {
+  [["leisteL", Q.werkzeuge.links], ["leisteR", Q.werkzeuge.rechts]].forEach(([id, liste]) => {
+    $(id).innerHTML = "";
+    liste.forEach(w => {
+      const b = document.createElement("button");
+      b.className = "wz" + (fertig[w] ? " fertig" : "") + (aktiv === w ? " an" : ""); b.type = "button";
+      b.innerHTML = '<span class="ic" aria-hidden="true">' + WZ[w].ic + "</span>" + WZ[w].name;
+      b.onclick = () => oeffne(w);
+      $(id).appendChild(b);
+    });
+  });
+  const n = alleWz().length, d = alleWz().filter(w => fertig[w]).length;
+  $("zaehler").textContent = d + " von " + n + " Werkzeugen benutzt";
+}
+function notiere(t) {
+  notizen.push(t); $("leer").hidden = true;
+  const li = document.createElement("li"); li.textContent = t; $("notizen").appendChild(li);
+}
+function erledigt(w, notiz) {
+  if (fertig[w]) return;
+  fertig[w] = true; if (notiz) notiere(notiz); baueLeisten();
+  if (alleWz().every(x => fertig[x])) zeigeDeutung();
+}
+function reset() {
+  lupeAn = false; fpSetzen = false; $("lupe").style.display = "none"; $("qbild").style.filter = ""; $("lay").innerHTML = ""; $("bHinweis").hidden = true;
+}
+function oeffne(w) {
+  reset(); aktiv = w; baueLeisten();
+  const a = $("ablage"); a.hidden = false; a.dataset.ls = w;
+  a.innerHTML = "<h2>" + WZ[w].ic + " " + WZ[w].titel + '</h2><div id="wzInhalt"></div><div class="fb" id="wfb"></div>';
+  TOOL[w]($("wzInhalt"));
+  if (window.innerWidth < 900 || !["lupe", "aufbau"].includes(w)) a.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+const fb = (art, t) => { const f = $("wfb"); f.className = "fb " + art; f.innerHTML = t; };
+
+/* Mehrere Auswahlfragen nacheinander; ruft fertig() wenn alle richtig */
+function fragen(el, liste, fertigFn) {
+  let rest = liste.length;
+  liste.forEach((q, qi) => {
+    el.insertAdjacentHTML("beforeend", '<p class="frage">' + q.frage + '</p><div class="reihe" id="q' + qi + '"></div><div class="fb" id="qfb' + qi + '"></div>');
+    const r = el.querySelector("#q" + qi), f = el.querySelector("#qfb" + qi);
+    mische(q.optionen).forEach(o => {
+      const b = document.createElement("button"); b.className = "opt wb-antwort"; b.type = "button"; b.textContent = o[0];
+      b.onclick = () => {
+        if (o[1]) { r.querySelectorAll("button").forEach(x => x.disabled = true); b.classList.add("ok"); f.className = "fb ok"; f.textContent = "✓ " + (q.fb || "Richtig."); if (--rest === 0) fertigFn(); }
+        else { b.classList.add("bad"); f.className = "fb bad"; f.textContent = "✗ Das stimmt nicht. Schau noch einmal genau hin."; window.Lernschutz && Lernschutz.falsch(aktiv); }
+      };
+      r.appendChild(b);
+    });
+  });
+}
+
+const TOOL = {
+  steckbrief(el) {
+    el.innerHTML = '<p class="auftrag"><b>Ermittle</b> die Entstehungsbedingungen der Quelle. Die Bildlegende hilft:</p><div class="bildlegende">' + Q.legende + "</div>";
+    fragen(el, Q.steckbrief, () => { fb("ok", "✓ Karteikarte ausgefüllt."); erledigt("steckbrief", "Steckbrief: Maler Anton von Werner (war 1871 selbst dabei). Auftrag der preußischen Königsfamilie als Geschenk zu Bismarcks 70. Geburtstag."); });
+  },
+  lupe(el) {
+    const gef = {};
+    el.innerHTML = '<p class="auftrag"><b>Beschreibe</b>, wer und was zu sehen ist: Fahre mit der Lupe über das Bild und tippe auf diese Dinge:</p><ul class="suchliste">' + Q.ziele.map(z => '<li id="z-' + z.id + '">' + z.name + "</li>").join("") + "</ul>";
+    lupeAn = true; $("bHinweis").hidden = false; $("bHinweis").textContent = "🔍 Lupe aktiv – tippe auf das Gesuchte";
+    lupeKlick = (x, y) => {
+      const z = Q.ziele.find(z => x >= z.r[0] && x <= z.r[2] && y >= z.r[1] && y <= z.r[3]);
+      if (!z) { fb("info", "Hier ist nichts von der Liste. Such weiter."); return; }
+      if (gef[z.id]) { fb("info", z.info); return; }
+      gef[z.id] = true; $("z-" + z.id).classList.add("ok"); $("z-" + z.id).textContent = "✓ " + z.name;
+      marke(z.name, (z.r[0] + z.r[2]) / 2, z.r[1] + 3);
+      fb("ok", "✓ " + z.name + ": " + z.info);
+      if (Q.ziele.every(q => gef[q.id])) { fb("ok", "✓ Alles gefunden. " + z.info); erledigt("lupe", "Lupe: Kaiser auf dem Podest links, Bismarck in Weiß in der Mitte, Fahnen und Offiziere – Ort: Spiegelsaal von Versailles (Frankreich)."); }
+    };
+  },
+  aufbau(el) {
+    el.innerHTML = '<p class="auftrag"><b>Untersuche</b> den Bildaufbau. Wohin laufen die Linien des Raumes und der Menge zusammen? <b>Tippe</b> auf das Bild, um deinen Fluchtpunkt zu setzen.</p><div class="reihe"><button class="btn zweit" type="button" id="raster">Drittel-Raster ein/aus</button></div>';
+    fpSetzen = true; $("bHinweis").hidden = false; $("bHinweis").textContent = "📐 Tippe auf den Fluchtpunkt";
+    let raster = false;
+    $("raster").onclick = () => { raster = !raster; zeichneAufbau(raster, null); };
+    fpKlick = (x, y) => {
+      const F = Q.fluchtpunkt, d = Math.hypot(x - F.x, y - F.y);
+      zeichneAufbau(raster, { x, y });
+      if (d <= F.toleranz) {
+        fpSetzen = false; $("bHinweis").hidden = true;
+        zeichneAufbau(raster, { x, y }, true);
+        fb("ok", "✓ Genau! Die Linien laufen auf <b>Bismarck</b> zu – nicht auf den Kaiser. Der Kaiser steht am Rand auf dem Podest, Bismarck im Zentrum des Raumes. (Hilfslinien vereinfacht)");
+        erledigt("aufbau", "Bildaufbau: Die Fluchtlinien führen zu Bismarck in der Bildmitte, nicht zum Kaiser am linken Rand.");
+      } else { fb("bad", "✗ Noch nicht. Achte auf die Bodenkante, die Fensterreihe und die Blickrichtungen. Wo treffen sie sich?"); window.Lernschutz && Lernschutz.falsch("aufbau"); }
+    };
+  },
+  licht(el) {
+    el.innerHTML = '<p class="auftrag"><b>Untersuche</b> Licht und Farbe mit den Filtern.</p><div class="reihe" id="filter"></div>';
+    const F = [["Original", ""], ["Schwarz-Weiß", "grayscale(1)"], ["Schwarz-Weiß + Kontrast", "grayscale(1) contrast(1.9) brightness(.85)"]];
+    let probiert = false;
+    F.forEach(([n, f]) => { const b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.textContent = n; b.onclick = () => { $("qbild").style.filter = f; if (f) probiert = true; el.querySelectorAll("#filter .opt").forEach(x => x.classList.remove("gew")); b.classList.add("gew"); }; $("filter").appendChild(b); });
+    fragen(el, [Q.licht], () => { fb("ok", "✓ " + (probiert ? "" : "Tipp: Probier ruhig auch den Filter aus. ") + "Erkenntnis notiert."); erledigt("licht", "Licht & Farbe: Bismarcks weiße Uniform macht ihn zum hellsten Punkt. In Wirklichkeit trug er 1871 einen blauen Waffenrock."); });
+  },
+  lexikon(el) {
+    el.innerHTML = '<p class="auftrag"><b>Lies</b> die Lexikon-Karten und <b>ordne</b> das Bild in den historischen Zusammenhang <b>ein</b>.</p><div class="karten">' + Q.lexikon.karten.map(k => '<div class="karte"><h3>' + k.t + "</h3>" + k.x + "</div>").join("") + "</div>";
+    fragen(el, [Q.lexikon], () => { fb("ok", "✓ Eingeordnet."); erledigt("lexikon", "Kontext: Reichsgründung „von oben“ – Fürsten und Militär im Spiegelsaal, keine Abgeordneten oder Bürger. Ort im besiegten Frankreich."); });
+  },
+  faktencheck(el) {
+    el.innerHTML = '<p class="auftrag"><b>Überprüfe</b>: Zeigt das Bild, was am 18. Januar 1871 wirklich war?</p><div id="fakten"></div><p class="quellnachweis">' + Q.quellenFakten + "</p>";
+    let rest = Q.faktencheck.length;
+    Q.faktencheck.forEach((f, i) => {
+      const d = document.createElement("div"); d.className = "fakt";
+      d.innerHTML = "<div>" + f[0] + '<div class="fb" id="ff' + i + '"></div></div><div class="reihe"></div>';
+      [["stimmt", 1], ["stimmt nicht", 0]].forEach(([n, v]) => {
+        const b = document.createElement("button"); b.className = "opt wb-antwort"; b.type = "button"; b.textContent = n;
+        b.onclick = () => {
+          const ff = d.querySelector("#ff" + i);
+          if (v === f[1]) { d.querySelectorAll(".opt").forEach(x => x.disabled = true); b.classList.add("ok"); ff.className = "fb ok"; ff.textContent = "✓ " + f[2]; if (--rest === 0) { fb("ok", "✓ Faktencheck abgeschlossen."); erledigt("faktencheck", "Faktencheck: Weiße Uniform, Roons Anwesenheit und der Orden von 1884 sind nicht 1871, sondern 1885 – der Maler hat die Szene nachträglich verändert."); } }
+          else { b.classList.add("bad"); ff.className = "fb bad"; ff.textContent = "✗ Prüfe das noch einmal."; window.Lernschutz && Lernschutz.falsch("faktencheck"); }
+        };
+        d.querySelector(".reihe").appendChild(b);
+      });
+      el.querySelector("#fakten").appendChild(d);
+    });
+  }
+};
+
+/* ---------- Bühne: Lupe, Marken, Fluchtpunkt ---------- */
+let lupeKlick = null, fpKlick = null;
+const buehne = $("buehne"), img = $("qbild"), lupe = $("lupe");
+function proz(e) { const r = img.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 100, y: (e.clientY - r.top) / r.height * 100, px: e.clientX - r.left, py: e.clientY - r.top, w: r.width, h: r.height }; }
+function zeigeLupe(e) {
+  if (!lupeAn) return;
+  const p = proz(e), Z = 2.6;
+  lupe.style.display = "block"; lupe.style.left = p.px + "px"; lupe.style.top = p.py + "px";
+  lupe.style.backgroundImage = "url('" + Q.bild + "')"; lupe.style.backgroundSize = (p.w * Z) + "px " + (p.h * Z) + "px";
+  lupe.style.backgroundPosition = (85 - p.px * Z) + "px " + (85 - p.py * Z) + "px";
+}
+buehne.addEventListener("pointermove", zeigeLupe);
+buehne.addEventListener("pointerdown", zeigeLupe);
+buehne.addEventListener("pointerleave", () => { lupe.style.display = "none"; });
+buehne.addEventListener("click", e => {
+  const p = proz(e);
+  if (lupeAn && lupeKlick) lupeKlick(p.x, p.y);
+  else if (fpSetzen && fpKlick) fpKlick(p.x, p.y);
+});
+function marke(t, x, y) { const m = document.createElement("div"); m.className = "marke"; m.textContent = "✓ " + t; m.style.left = x + "%"; m.style.top = y + "%"; $("marken").appendChild(m); }
+function zeichneAufbau(raster, punkt, loesung) {
+  let s = "";
+  if (raster) for (const v of [33.3, 66.6]) s += '<line x1="' + v + '" y1="0" x2="' + v + '" y2="100" stroke="#fff" stroke-width=".35" stroke-dasharray="1.5 1"/><line x1="0" y1="' + v + '" x2="100" y2="' + v + '" stroke="#fff" stroke-width=".35" stroke-dasharray="1.5 1"/>';
+  if (loesung) { const F = Q.fluchtpunkt; F.linien.forEach(l => s += '<line x1="' + l[0] + '" y1="' + l[1] + '" x2="' + F.x + '" y2="' + F.y + '" stroke="#ffcf3a" stroke-width=".55"/>'); }
+  $("lay").innerHTML = s;
+  document.querySelectorAll(".fp").forEach(x => x.remove());
+  if (punkt) { const d = document.createElement("div"); d.className = "fp"; d.style.left = punkt.x + "%"; d.style.top = punkt.y + "%"; buehne.appendChild(d); }
+}
+
+/* ---------- Deutung ---------- */
+function zeigeDeutung() {
+  reset(); $("ablage").hidden = true; aktiv = null; baueLeisten();
+  const d = $("deutung"); d.hidden = false; d.dataset.ls = "deutung";
+  d.innerHTML = "<h2>✍️ Deine Deutung</h2><p>" + Q.deutung.auftrag + "</p><b>Satzstarter:</b><ul>" + Q.deutung.satzstarter.map(s => "<li><i>" + s + "</i></li>").join("") + '</ul><label class="haken"><input type="checkbox" class="wb-antwort" id="dHaken"> Ich habe meine Deutung auf dem Arbeitsblatt notiert.</label><div class="fb" id="dfb"></div>';
+  $("dHaken").onchange = () => { if ($("dHaken").checked) { $("dHaken").disabled = true; $("dfb").className = "fb ok"; $("dfb").textContent = "✓ Analyse abgeschlossen. Zeig deiner Lehrkraft dein Protokoll."; } };
+  d.scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---------- Start ---------- */
+img.src = Q.bild; img.alt = Q.titel;
+img.onerror = () => { $("qTitel").textContent = "⚠ Das Bild konnte nicht geladen werden (Internetverbindung?)."; };
+$("qTitel").textContent = Q.titel; $("qNachweis").textContent = Q.nachweis;
+baueLeisten(); zeigeKlassifikation();
+</script>
+<script>
+/* Lernschutz (werkzeuge/lernschutz.js) */
+if (window.Lernschutz) Lernschutz.einrichten({
+  aufgaben: [
+    { id: "klassifikation", bereich: "#gateBox .gattungen", antwort: ".wb-antwort", schluessel: el => el.dataset.ls },
+    { id: "werkzeug", bereich: "#ablage[data-ls]", antwort: ".wb-antwort", schluessel: el => el.dataset.ls },
+    { id: "deutung", bereich: "#deutung[data-ls]", antwort: ".wb-antwort" }
+  ]
+});
+</script>
+</body>
+</html>
