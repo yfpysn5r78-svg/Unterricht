@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="version" content="1.0">
+<title>Baukasten: Musterseite mit allen Aufgabentypen · v1.0</title>
+<style>
+/* =====================================================================
+   GESTALTUNG – Grundwerte. Stilwelten je Bereich kommen aus LU.stile
+   (gleiche Variablennamen) und werden beim Start als CSS eingesetzt.
+   ===================================================================== */
+:root{
+  --bg:#efe6d6; --bgimg:none; --card:#fffdf8; --box:rgba(60,40,20,.06); --box2:rgba(60,40,20,.14);
+  --ink:#2a2118; --muted:#6b5c4c; --line:#d9cbb3;
+  --ok:#1d7a3a; --okbg:rgba(29,122,58,.12); --bad:#b3261e; --badbg:rgba(179,38,30,.10);
+  --accent:#a0522d; --btn:#7a3e1d; --btnink:#fff; --hfont:Georgia,"Times New Roman",serif;
+  --qbg:#fff6d8; --radius:12px; --shadow:0 4px 14px rgba(60,40,20,.14);
+  --font:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html[data-mode=dunkel] body{
+  --bg:#111; --bgimg:none; --card:#1c1c1c; --box:rgba(255,255,255,.07); --box2:rgba(255,255,255,.16);
+  --ink:#f3f3f3; --muted:#bdbdbd; --line:#3a3a3a; --qbg:rgba(255,255,255,.08);
+  --ok:#7fe0a6; --okbg:rgba(127,224,166,.14); --bad:#ff9a8f; --badbg:rgba(255,154,143,.15);
+  --btn:#f3f3f3; --btnink:#111; --accent:#ffcf70; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:18px;line-height:1.5;color:var(--ink);background:var(--bg);background-image:var(--bgimg);min-height:100vh;transition:background .3s}
+body.lu-zu{overflow:hidden}
+h1,h2,h3{font-family:var(--hfont);line-height:1.2;margin:0}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+.lu-btn{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:9px 20px;border-radius:calc(var(--radius) * .8);border:2px solid var(--btn);background:var(--btn);color:var(--btnink);font-weight:700;cursor:pointer}
+.lu-btn.zweit{background:transparent;color:var(--ink);border-color:var(--line)}
+.lu-btn:disabled{opacity:.45;cursor:not-allowed}
+.lu-btn:focus-visible,.lu-opt:focus-visible,.lu-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Kopfzeile ---------- */
+.lu-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--card);border-bottom:2px solid var(--line);box-shadow:var(--shadow)}
+.lu-top[hidden]{display:none}
+.lu-eye{width:30px;height:30px;border:0;background:none;opacity:.35;cursor:pointer;font-size:16px}
+.lu-eye.an{opacity:1}
+.lu-fach{background:var(--accent);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.lu-ttl{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.version-nr{font-size:12px;color:var(--muted);margin-left:6px;font-weight:400}
+.lu-prog{flex:1;min-width:80px}
+.lu-prog .bar{height:10px;border-radius:99px;background:var(--box2);overflow:hidden}
+.lu-prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.lu-prog small{color:var(--muted);font-size:13px}
+.lu-rund{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;font-weight:800}
+.lu-menu{position:absolute;right:12px;top:58px;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px;display:grid;gap:8px;min-width:250px}
+.lu-menu[hidden]{display:none}
+.lu-menu label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.lu-vorschau{font-size:12px;background:var(--bad);color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px}
+
+/* ---------- Seitenrahmen ---------- */
+main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
+.lu-karte{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin:0 0 18px}
+.lu-hero h1{font-size:30px;margin-bottom:6px}
+.lu-hero .leit{font-size:20px;font-weight:700;margin:10px 0 4px}
+.lu-muted{color:var(--muted)}
+.lu-zurueck{margin-bottom:14px}
+
+/* ---------- Flur / Übersicht ---------- */
+.lu-tueren{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.lu-tuer{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.lu-tuer .bild{height:120px;display:flex;align-items:center;justify-content:center;font-size:54px;background:var(--box);border-bottom:2px solid var(--line)}
+.lu-tuer .bild svg,.lu-tuer .bild img{width:100%;height:100%;object-fit:cover;display:block}
+.lu-tuer .in{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lu-tuer .bu{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.lu-tuer h3{font-size:21px}
+.lu-tuer .st{font-size:14px;color:var(--muted)}
+.lu-tuer .lu-btn{margin-top:auto;align-self:flex-start}
+.lu-tuer.zu{opacity:.6}
+.lu-tuer.fertig .st{color:var(--ok);font-weight:700}
+.lu-tuer.pflicht{outline:3px dashed var(--accent);outline-offset:3px}
+.lu-abschl{margin-top:18px}
+
+/* ---------- Bereich ---------- */
+.lu-bkopf{overflow:hidden;padding:0}
+.lu-bkopf .bild{max-height:240px;display:flex;align-items:center;justify-content:center;font-size:70px;background:var(--box);border-bottom:2px solid var(--line);min-height:110px}
+.lu-bkopf .bild svg,.lu-bkopf .bild img{width:100%;max-height:240px;object-fit:cover;display:block}
+.lu-bkopf .in{padding:16px 22px}
+.lu-bkopf .ort{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lu-bkopf h1{font-size:28px;margin:4px 0}
+
+/* ---------- Aufgabenkarte ---------- */
+.lu-task{position:relative}
+.lu-th{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lu-num{flex:none;width:38px;height:38px;border-radius:calc(var(--radius) * .6);background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.lu-th h2{font-size:23px;flex:1}
+.lu-task.done .lu-num::after{content:"✓";position:absolute;margin:-30px 0 0 30px;background:var(--ok);color:#fff;border-radius:50%;width:22px;height:22px;font-size:14px;display:flex;align-items:center;justify-content:center}
+.lu-task.gesperrt{opacity:.62}
+.lu-task.gesperrt .lu-num{background:var(--muted)}
+.lu-sperr{margin:0;color:var(--muted)}
+.lu-task.zu .lu-rest{display:none}
+.lu-auftrag{margin:0 0 12px}
+.lu-material{background:var(--box);border-left:5px solid var(--accent);border-radius:calc(var(--radius) * .5);padding:12px 16px;margin:0 0 14px}
+.lu-material .quelle,.lu-quelle{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+.lu-tipp{margin-top:12px}
+.lu-tipp summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:36px}
+.lu-fb{margin-top:12px;border-radius:calc(var(--radius) * .6);padding:0;font-weight:600}
+.lu-fb:empty{display:none}
+.lu-fb.ok{background:var(--okbg);color:var(--ok);padding:10px 14px}
+.lu-fb.bad{background:var(--badbg);color:var(--bad);padding:10px 14px}
+.lu-fb.info{background:var(--box);padding:10px 14px}
+.lu-fb .lu-btn{margin-top:8px}
+.lu-erledigt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--ok);font-weight:700}
+.wackel{animation:wackel .4s}
+@keyframes wackel{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lu-term{border:0;background:none;padding:0;color:inherit;font:inherit;border-bottom:2px dotted var(--accent);cursor:help}
+#lu-pop{position:absolute;z-index:80;max-width:320px;background:var(--card);border:2px solid var(--accent);border-radius:var(--radius);padding:10px 14px;box-shadow:var(--shadow);font-size:16px}
+#lu-pop[hidden]{display:none}
+
+/* ---------- Auswahl ---------- */
+.lu-q{margin:0 0 16px}
+.lu-q p{margin:0 0 8px;font-weight:700}
+.lu-opts{display:grid;gap:8px}
+.lu-opt{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:calc(var(--radius) * .7);background:var(--qbg);cursor:pointer}
+.lu-opt.gew{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.lu-opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.lu-opt.bad{border-color:var(--bad);background:var(--badbg)}
+.lu-opt:disabled{cursor:default}
+.lu-q .lu-fb{margin-top:8px}
+
+/* ---------- Lückensatz ---------- */
+.lu-satz{margin:0 0 14px;line-height:2.1}
+.lu-gap{display:inline-block;min-width:120px;min-height:38px;padding:2px 12px;border:2px dashed var(--accent);border-radius:8px;background:var(--qbg);cursor:pointer;font-weight:700;line-height:1.6}
+.lu-gap.offen{border-style:solid;box-shadow:0 0 0 3px var(--box2)}
+.lu-gap.ok{border:2px solid var(--ok);background:var(--okbg);color:var(--ok);cursor:default}
+.lu-wahlreihe{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+
+/* ---------- Ziehen & Antippen ---------- */
+.lu-pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:2px dashed var(--line);border-radius:var(--radius);min-height:62px;margin:0 0 14px;background:var(--box)}
+.lu-pool:empty::after{content:"Alles zugeordnet.";color:var(--muted)}
+.lu-chip{touch-action:none;user-select:none;-webkit-user-select:none;padding:9px 14px;min-height:44px;border:2px solid var(--line);border-radius:calc(var(--radius) * .7);background:var(--card);box-shadow:0 2px 0 var(--box2);cursor:grab;text-align:left}
+.lu-chip.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.lu-chip.geist{opacity:.3}
+.lu-chip.fest{cursor:default;border-color:var(--ok);background:var(--okbg);box-shadow:none}
+.lu-chip.zement{border-style:dashed;font-weight:700}
+.lu-chip.zieh{position:fixed;z-index:999;pointer-events:none;box-shadow:var(--shadow);opacity:.95}
+.lu-kats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lu-drop{border:2px solid var(--line);border-radius:var(--radius);background:var(--card);padding:10px;min-height:110px;cursor:pointer}
+.lu-drop h3{font-size:17px;margin:0 0 8px;font-family:var(--font)}
+.lu-drop .in{display:flex;flex-direction:column;gap:6px}
+.lu-drop.hover,.lu-slot.hover{border-color:var(--accent);background:var(--qbg)}
+.lu-paar{display:grid;grid-template-columns:1fr minmax(170px,40%);gap:10px;align-items:center;margin:0 0 8px}
+.lu-slot{min-height:48px;border:2px dashed var(--line);border-radius:calc(var(--radius) * .7);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;cursor:pointer;padding:4px}
+.lu-slot.voll{border-style:solid;border-color:var(--ok);padding:0}
+.lu-slot.voll .lu-chip{width:100%}
+
+/* ---------- Reihenfolge ---------- */
+.lu-reihe{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.lu-reihe li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--line);border-radius:calc(var(--radius) * .7);background:var(--qbg)}
+.lu-reihe li .nr{flex:none;width:28px;height:28px;border-radius:50%;background:var(--box2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.lu-reihe li .tx{flex:1}
+.lu-reihe li .lab{font-size:14px;font-weight:700;color:var(--accent)}
+.lu-reihe li.ok{border-color:var(--ok);background:var(--okbg)}
+.lu-reihe li.bad{border-color:var(--bad);background:var(--badbg)}
+.lu-pfeil{width:44px;height:40px;border:2px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:18px}
+
+/* ---------- Regler ---------- */
+.lu-regler{padding:8px 4px}
+.lu-regler .aussage{font-weight:700;font-size:19px;margin:0 0 12px;padding:12px 16px;background:var(--qbg);border-radius:calc(var(--radius) * .7)}
+.lu-regler input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
+.lu-regler .enden{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:700;color:var(--muted)}
+.lu-regler .wert{text-align:center;font-size:22px;font-weight:800;margin:6px 0}
+.lu-haken{display:flex;align-items:flex-start;gap:10px;margin:12px 0;min-height:44px;cursor:pointer;font-weight:600}
+.lu-haken input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.lu-starter{margin:8px 0 0;padding-left:20px}
+.lu-starter li{margin:0 0 4px;font-style:italic}
+
+/* ---------- Lernkarten ---------- */
+.lu-karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.lu-flip{perspective:900px;min-height:150px;border:0;background:none;padding:0;cursor:pointer;text-align:center}
+.lu-flip .dreh{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.lu-flip.um .dreh{transform:rotateY(180deg)}
+.lu-flip .s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;border:2px solid var(--line);border-radius:var(--radius);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lu-flip .v{background:var(--card);font-weight:800;font-size:19px;font-family:var(--hfont)}
+.lu-flip .h{background:var(--qbg);transform:rotateY(180deg);font-size:16px}
+.lu-flip.gesehen .v::after{content:"✓";position:absolute;top:6px;right:10px;color:var(--ok)}
+
+/* ---------- Hotspots ---------- */
+.lu-hot{position:relative;border-radius:var(--radius);overflow:hidden;border:2px solid var(--line)}
+.lu-hot img,.lu-hot svg{display:block;width:100%;height:auto}
+.lu-pkt{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--accent);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);animation:puls 1.8s infinite}
+.lu-pkt.gesehen{background:var(--ok);animation:none}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,.3)}50%{box-shadow:0 0 0 10px rgba(0,0,0,0)}}
+.lu-hotinfo{margin-top:12px}
+
+/* ---------- Aufdecken ---------- */
+.lu-kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.lu-kachel{min-height:130px;border:2px solid var(--line);border-radius:var(--radius);background:var(--card);padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-align:center}
+.lu-kachel .t{font-weight:700}
+.lu-kachel .w{font-size:32px;font-weight:800;color:var(--accent);font-family:var(--hfont)}
+.lu-kachel .w.zu{color:var(--muted);letter-spacing:.2em}
+.lu-kachel .x{font-size:14px;color:var(--muted)}
+.lu-kachel.auf{background:var(--qbg);cursor:default}
+
+/* ---------- Los / Glücksrad ---------- */
+.lu-rad{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.lu-feld{border:2px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;background:var(--card);font-weight:700;transition:transform .1s}
+.lu-feld .sy{display:block;font-size:34px}
+.lu-feld.licht{background:var(--accent);color:#fff;transform:scale(1.05)}
+.lu-feld.gezogen{border:3px solid var(--ok);background:var(--okbg)}
+.lu-feld.nicht{opacity:.35}
+.lu-aus{border:2px solid var(--line);border-radius:var(--radius);margin:0 0 10px;background:var(--card)}
+.lu-aus summary{padding:12px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.lu-aus .in{padding:0 16px 14px}
+
+/* ---------- Argument bauen ---------- */
+.lu-mauer{display:grid;gap:10px;margin:0 0 14px}
+.lu-zeile{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:10px;align-items:stretch}
+.lu-zeile .rolle{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);align-self:center}
+.lu-zeile .zs{display:flex;gap:8px;flex-wrap:wrap}
+.lu-zeile .lu-slot{flex:1;min-width:150px}
+.lu-zeile .lu-slot.zem{flex:0 0 150px}
+.lu-pools{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.lu-pools h3{font-size:15px;font-family:var(--font);margin:0 0 6px;color:var(--muted)}
+.lu-fertigsatz{font-size:19px;font-weight:600;padding:12px 16px;border-radius:calc(var(--radius) * .7);background:var(--okbg)}
+
+/* ---------- Erwiderung (Gegner) ---------- */
+.lu-gegner{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin:0 0 14px}
+.lu-ballon{font-size:64px;text-align:center;transition:transform .4s,opacity .4s}
+.lu-luft{height:10px;border-radius:99px;background:var(--box2);overflow:hidden;margin-top:6px}
+.lu-luft i{display:block;height:100%;background:var(--bad);transition:width .4s}
+.lu-sprech{position:relative;background:var(--qbg);border:2px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.lu-sprech b{display:block;font-size:14px;color:var(--muted)}
+
+/* ---------- Gates (Zugang, Start, Raum-Code, Hilfe) ---------- */
+.lu-gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,14,8,.72);overflow:auto}
+.lu-gate[hidden]{display:none}
+.lu-gate .box{background:var(--card);color:var(--ink);border-radius:var(--radius);border:2px solid var(--line);max-width:620px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:calc(100vh - 32px);overflow:auto}
+.lu-gate h2{font-size:26px;margin-bottom:10px}
+.lu-gate input[type=text]{font:inherit;font-size:24px;letter-spacing:.15em;text-transform:uppercase;width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:10px;margin:8px 0;background:var(--card);color:var(--ink)}
+.lu-gate .err{color:var(--bad);font-weight:700;min-height:1.5em}
+.lu-gsec{margin:0 0 14px}
+.lu-gsec h3{font-size:18px;margin:0 0 4px;font-family:var(--font)}
+.lu-gsec p{margin:0}
+.lu-gate .zeit{display:inline-block;background:var(--box);border-radius:99px;padding:2px 12px;font-size:15px;margin-bottom:12px}
+.lu-reihe-btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .lu-ttl{max-width:30vw}
+  .lu-paar,.lu-zeile,.lu-pools{grid-template-columns:1fr}
+  .lu-gegner{grid-template-columns:70px 1fr}
+  .lu-ballon{font-size:44px}
+}
+</style>
+<!-- LERNSCHUTZ:START (automatisch aus werkzeuge/lernschutz.js – nicht hier bearbeiten) -->
+<script id="lernschutz">/* wird von build_index.py eingesetzt */</script>
+<!-- LERNSCHUTZ:ENDE -->
+<!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
+<script id="lernschutz">
+/* Lernschutz – gemeinsamer Baustein für alle Lernseiten im Repository „Unterricht“.
+   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
+   eingesetzt. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
+
+   1. Mindestzeit: Eine Aufgabe kann frühestens MINDESTZEIT ms, nachdem sie auf dem Bildschirm
+      erschienen ist, beantwortet werden. Frühere Antworten werden gesperrt (Pop-up „Nimm dir Zeit“).
+   2. Raten: RATEN_ANZAHL Fehlversuche innerhalb von RATEN_FENSTER ms lösen das Pop-up
+      „Gib dir Mühe“ aus.
+   Zähler werden im Browser gespeichert (localStorage, Schlüssel „lernschutz|<Pfad>“).
+
+   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
+     Lernschutz.einrichten({
+       aktiv: () => true,                // optional: false, solange z. B. ein Startbildschirm offen ist
+       aufgaben: [{
+         id: "t1",                       // Name der Aufgabe
+         bereich: "#t1",                 // Element mit Text + Aufgabe; die Zeit läuft, sobald es sichtbar ist
+         antwort: ".mc button",          // Bedienelemente, die als Antwort zählen (innerhalb von bereich)
+         schluessel: () => "t1-" + n     // optional: wechselt der Inhalt im selben Bereich (Schritte), neuer Schlüssel = neue Zeit
+       }]
+     });
+   Bei jeder falschen Antwort im Seitenskript:  Lernschutz.falsch("t1");
+*/
+(function () {
+  "use strict";
+  if (window.Lernschutz) return;
+
+  var MINDESTZEIT = 20000;
+  var RATEN_ANZAHL = 3;
+  var RATEN_FENSTER = 30000;
+  var GESPERRT = ".tlock,[hidden],[aria-hidden='true'],[inert]";
+
+  var cfg = { aktiv: function () { return true; }, aufgaben: [] };
+  var start = {};          // Schlüssel -> Zeitpunkt, ab dem die Aufgabe sichtbar war
+  var fehler = [];         // Zeitpunkte der letzten Fehlversuche
+  var letzteSperre = 0;
+  var pop = null, popTimer = null;
+  var SPEICHER = "lernschutz|" + location.pathname;
+
+  /* ---------- Speichern ---------- */
+  function lade() {
+    try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; }
+  }
+  function vermerke(art, aufgabe) {
+    var d = lade();
+    d.zuSchnell = d.zuSchnell || 0; d.fehlversuche = d.fehlversuche || 0; d.ratenWarnungen = d.ratenWarnungen || 0;
+    if (art === "zuSchnell") d.zuSchnell++;
+    if (art === "falsch") d.fehlversuche++;
+    if (art === "raten") d.ratenWarnungen++;
+    d.verlauf = (d.verlauf || []).concat([{ t: new Date().toISOString(), art: art, aufgabe: aufgabe }]).slice(-300);
+    try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {}
+    if (window.Lernstand && window.Lernstand.lernschutz) window.Lernstand.lernschutz(art, aufgabe);
+  }
+
+  /* ---------- Sichtbarkeit ---------- */
+  function sichtbar(el) {
+    if (!el || !el.isConnected || el.closest(GESPERRT)) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    var drin = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    return drin >= Math.min(r.height, h) * 0.3 && getComputedStyle(el).visibility !== "hidden";
+  }
+  function schluessel(a, el, i, anzahl) {
+    if (a.schluessel) { try { var k = a.schluessel(el); if (k != null) return a.id + "|" + k; } catch (e) {} }
+    return anzahl > 1 ? a.id + "|" + i : a.id;
+  }
+  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
+  function pruefeSichtbarkeit() {
+    if (!aktiv() || document.hidden) return;
+    var jetzt = Date.now();
+    cfg.aufgaben.forEach(function (a) {
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        var k = schluessel(a, els[i], i, els.length);
+        if (!start[k] && sichtbar(els[i])) start[k] = jetzt;
+      }
+    });
+  }
+
+  /* ---------- Antworten abfangen ---------- */
+  function finde(ziel) {
+    for (var n = 0; n < cfg.aufgaben.length; n++) {
+      var a = cfg.aufgaben[n];
+      var ctl = ziel.closest(a.antwort);
+      if (!ctl) continue;
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].contains(ctl)) return { a: a, k: schluessel(a, els[i], i, els.length) };
+      }
+    }
+    return null;
+  }
+  function abfangen(e) {
+    if (pop && pop.contains(e.target)) return;
+    if (!(e.target instanceof Element) || !aktiv()) return;
+    if (e.type === "keydown" && !(e.key === "Enter" && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
+    var f = finde(e.target);
+    if (!f) return;
+    if (!start[f.k]) start[f.k] = Date.now();
+    var rest = MINDESTZEIT - (Date.now() - start[f.k]);
+    if (rest <= 0) return;
+    e.stopImmediatePropagation();
+    // pointerdown nur stoppen (Wischen/Scrollen bleibt möglich), Pop-up erst beim Loslassen/Klick
+    if (e.type === "pointerdown") return;
+    e.preventDefault();
+    if (Date.now() - letzteSperre > 1500) vermerke("zuSchnell", f.a.id);
+    letzteSperre = Date.now();
+    if (!pop) zeigeZeit(f.k);
+  }
+
+  /* ---------- Pop-up ---------- */
+  function stil() {
+    if (document.getElementById("ls-stil")) return;
+    var s = document.createElement("style");
+    s.id = "ls-stil";
+    s.textContent =
+      "#ls-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      "#ls-pop .ls-box{background:#fff;color:#111;max-width:440px;width:100%;border:3px solid #111;border-radius:14px;padding:22px 22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;animation:ls-in .18s ease-out}" +
+      "#ls-pop.ls-raten .ls-box{border-style:double;border-width:6px}" +
+      "#ls-pop .ls-sym{font-size:44px;line-height:1;margin-bottom:6px}" +
+      "#ls-pop h2{margin:0 0 10px;font-size:24px;font-weight:800;color:#111}" +
+      "#ls-pop p{margin:0 0 10px;font-size:17px;line-height:1.45;color:#111}" +
+      "#ls-pop .ls-hin{font-weight:700;border-top:2px dashed #111;padding-top:10px}" +
+      "#ls-pop .ls-zeit{font-size:15px;color:#444;font-variant-numeric:tabular-nums}" +
+      "#ls-pop button{margin-top:6px;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
+      "#ls-pop button:focus-visible{outline:3px solid #111;outline-offset:3px}" +
+      "@keyframes ls-in{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}";
+    document.head.appendChild(s);
+  }
+  function zeige(html, klasse) {
+    stil();
+    schliessen();
+    pop = document.createElement("div");
+    pop.id = "ls-pop";
+    if (klasse) pop.className = klasse;
+    pop.setAttribute("role", "alertdialog");
+    pop.setAttribute("aria-modal", "true");
+    pop.innerHTML = '<div class="ls-box">' + html + '<button type="button" class="ls-ok">Verstanden</button></div>';
+    document.body.appendChild(pop);
+    var b = pop.querySelector(".ls-ok");
+    b.addEventListener("click", schliessen);
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") schliessen(); });
+    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
+  }
+  function schliessen() {
+    if (popTimer) { clearInterval(popTimer); popTimer = null; }
+    if (pop) { pop.remove(); pop = null; }
+  }
+  function zeigeZeit(k) {
+    zeige('<div class="ls-sym" aria-hidden="true">⏳</div><h2>Nimm dir Zeit!</h2>' +
+      "<p>Lies den Text genau, denk über die Frage nach und entscheide in Ruhe.</p>" +
+      '<p class="ls-zeit"></p>');
+    var z = pop.querySelector(".ls-zeit");
+    var tick = function () {
+      var s = Math.ceil((MINDESTZEIT - (Date.now() - start[k])) / 1000);
+      z.textContent = s > 0 ? "Du kannst in " + s + " Sekunde" + (s === 1 ? "" : "n") + " antworten." : "Du kannst jetzt antworten.";
+      if (s <= 0 && popTimer) { clearInterval(popTimer); popTimer = null; }
+    };
+    tick();
+    popTimer = setInterval(tick, 250);
+  }
+  function zeigeRaten() {
+    zeige('<div class="ls-sym" aria-hidden="true">✋</div><h2>Gib dir Mühe!</h2>' +
+      "<p>Du hast mehrmals kurz hintereinander falsch geantwortet. Raten bringt dich nicht weiter. Lies noch einmal genau nach und überlege, bevor du antwortest.</p>" +
+      '<p class="ls-hin">Deine Fehlversuche werden gespeichert. Deine Lehrkraft wird darüber informiert.</p>', "ls-raten");
+  }
+
+  /* ---------- Schnittstelle ---------- */
+  window.Lernschutz = {
+    einrichten: function (c) {
+      if (c && typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
+      if (c && c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
+      pruefeSichtbarkeit();
+    },
+    falsch: function (id) {
+      var jetzt = Date.now();
+      vermerke("falsch", id || "");
+      fehler = fehler.filter(function (t) { return jetzt - t < RATEN_FENSTER; });
+      fehler.push(jetzt);
+      if (fehler.length >= RATEN_ANZAHL) {
+        fehler = [];
+        vermerke("raten", id || "");
+        setTimeout(zeigeRaten, 350);
+      }
+    },
+    daten: lade
+  };
+
+  ["pointerdown", "pointerup", "click", "keydown", "dragstart"].forEach(function (t) {
+    document.addEventListener(t, abfangen, { capture: true, passive: false });
+  });
+  setInterval(pruefeSichtbarkeit, 250);
+  document.addEventListener("scroll", pruefeSichtbarkeit, { capture: true, passive: true });
+})();
+</script>
+<!-- LERNSCHUTZ:ENDE -->
+<!-- LERNSTAND:START (automatisch, nicht bearbeiten) -->
+<script id="lernstand">
+/* Lernstand – gemeinsamer Baustein für das Lernstands-Tracking mit QR-Code.
+   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
+   eingesetzt, die Lernstand.einrichten(...) aufruft. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
+
+   Datenschutz: Es werden KEINE Namen, Geräte- oder Netzdaten erfasst. Gespeichert wird nur im Browser
+   (localStorage, Schlüssel „lernstand|<Pfad>“). Nichts wird gesendet. Am Ende zeigt die Seite ein
+   kurzes Feedback und einen QR-Code mit den Bearbeitungsdaten (Raum, zufällige Kennung, Zeiten,
+   Fehlversuche, gewählte falsche Antworten, Wahlen, Seite verlassen). Die Lehrkraft fotografiert den
+   QR-Code am Gerät der SuS mit ihrem iPad ab (kein Upload).
+   Auswertung: werkzeuge/lernstand_auswerten.py.
+
+   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
+     Lernstand.einrichten({
+       seite: "ak",                                   // Kürzel der Seite (steht im QR-Code)
+       aktiv: () => true,                             // optional: false, solange Start-/Code-Bildschirm offen
+       aufgaben: [{ id: "c3", titel: "Verständnis-Check", bereich: "#c3", antworten: true }],
+       katalog: () => ({ ... })                       // optional: Texte der Aufgaben für die Auswertung
+     });
+   Im Seitenskript:
+     Lernstand.raum("gew")                 Raum/Gruppe setzen (Wechsel = Neubeginn der Daten)
+     Lernstand.falsch("c3", "0", 2)        Aufgabe, Teilaufgabe, gewählte falsche Antwort (Index)
+     Lernstand.richtig("c3", "0")          Teilaufgabe gelöst
+     Lernstand.erledigt("c3")              Aufgabe vollständig gelöst
+     Lernstand.wahl("los", "0-2")          Wahl der SuS (z. B. Glücksrad)
+     Lernstand.lehrer()                    Lehrkraft-Modus (Daten werden markiert)
+     Lernstand.zeigen(element)             Feedback + QR-Code in ein Element schreiben
+     Lernstand.dialog()                    Feedback + QR-Code als Fenster
+     Lernstand.zuruecksetzen()             beim Neustart der Seite
+*/
+(function () {
+  "use strict";
+  if (window.Lernstand) return;
+
+  /* =================================================================
+     QR-Code-Erzeuger (Byte-Modus, Fehlerkorrektur M, Version 1–40)
+     ================================================================= */
+  var QR = (function () {
+    var ECC_M = [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+    var BLK_M = [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+    var FORMAT_M = 0;
+
+    function rawModules(v) {
+      var r = (16 * v + 128) * v + 64;
+      if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+      return r;
+    }
+    function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC_M[v] * BLK_M[v]; }
+    function mul(x, y) {
+      var z = 0;
+      for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; }
+      return z & 0xFF;
+    }
+    function divisor(deg) {
+      var r = []; for (var i = 0; i < deg - 1; i++) r.push(0); r.push(1);
+      var root = 1;
+      for (i = 0; i < deg; i++) {
+        for (var j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; }
+        root = mul(root, 2);
+      }
+      return r;
+    }
+    function remainder(data, div) {
+      var r = div.map(function () { return 0; });
+      data.forEach(function (b) {
+        var f = b ^ r.shift(); r.push(0);
+        div.forEach(function (c, i) { r[i] ^= mul(c, f); });
+      });
+      return r;
+    }
+    function alignPos(v, size) {
+      if (v === 1) return [];
+      var n = Math.floor(v / 7) + 2;
+      var step = Math.floor((v * 8 + n * 3 + 5) / (n * 4 - 4)) * 2;
+      var r = [6];
+      for (var p = size - 7; r.length < n; p -= step) r.splice(1, 0, p);
+      return r;
+    }
+
+    function erzeuge(text, maskeFest) {
+      var bytes = Array.prototype.slice.call(new TextEncoder().encode(text));
+      var v, cap;
+      for (v = 1; v <= 40; v++) {
+        cap = dataCodewords(v) * 8;
+        if (4 + (v <= 9 ? 8 : 16) + bytes.length * 8 <= cap) break;
+      }
+      if (v > 40) throw new Error("Daten zu lang für einen QR-Code");
+      /* Bitfolge */
+      var bits = [];
+      var put = function (val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+      put(4, 4); put(bytes.length, v <= 9 ? 8 : 16);
+      bytes.forEach(function (b) { put(b, 8); });
+      put(0, Math.min(4, cap - bits.length));
+      put(0, (8 - bits.length % 8) % 8);
+      var data = [];
+      for (var i = 0; i < bits.length; i += 8) { var b = 0; for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+      for (var pad = 0xEC; data.length < cap / 8; pad ^= 0xEC ^ 0x11) data.push(pad);
+      /* Fehlerkorrektur + Verschachtelung */
+      var nb = BLK_M[v], el = ECC_M[v], raw = Math.floor(rawModules(v) / 8);
+      var nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(el);
+      var blocks = [], k = 0;
+      for (i = 0; i < nb; i++) {
+        var dat = data.slice(k, k + shortLen - el + (i < nShort ? 0 : 1)); k += dat.length;
+        var ecc = remainder(dat, div);
+        if (i < nShort) dat.push(0);
+        blocks.push(dat.concat(ecc));
+      }
+      var cw = [];
+      for (i = 0; i < blocks[0].length; i++)
+        for (j = 0; j < blocks.length; j++)
+          if (i !== shortLen - el || j >= nShort) cw.push(blocks[j][i]);
+      /* Matrix */
+      var size = v * 4 + 17, M = [], F = [];
+      for (i = 0; i < size; i++) { M.push(new Array(size).fill(false)); F.push(new Array(size).fill(false)); }
+      var set = function (x, y, d) { M[y][x] = d; F[y][x] = true; };
+      for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+      [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (c) {
+        for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+          var d = Math.max(Math.abs(dx), Math.abs(dy)), x = c[0] + dx, y = c[1] + dy;
+          if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4);
+        }
+      });
+      var ap = alignPos(v, size), na = ap.length;
+      for (i = 0; i < na; i++) for (j = 0; j < na; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+        for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++)
+          set(ap[i] + dx2, ap[j] + dy2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1);
+      }
+      var formatBits = function (mask) {
+        var d = (FORMAT_M << 3) | mask, r = d;
+        for (var q = 0; q < 10; q++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+        var fb = ((d << 10) | r) ^ 0x5412, bit = function (n) { return ((fb >>> n) & 1) !== 0; };
+        for (q = 0; q <= 5; q++) set(8, q, bit(q));
+        set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+        for (q = 9; q < 15; q++) set(14 - q, 8, bit(q));
+        for (q = 0; q < 8; q++) set(size - 1 - q, 8, bit(q));
+        for (q = 8; q < 15; q++) set(8, size - 15 + q, bit(q));
+        set(8, size - 8, true);
+      };
+      formatBits(0);
+      if (v >= 7) {
+        var r = v;
+        for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+        var vb = (v << 12) | r;
+        for (i = 0; i < 18; i++) {
+          var bt = ((vb >>> i) & 1) !== 0, a = size - 11 + i % 3, c2 = Math.floor(i / 3);
+          set(a, c2, bt); set(c2, a, bt);
+        }
+      }
+      /* Datenbits einsetzen */
+      var n = 0;
+      for (var right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) {
+          var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+          if (!F[y][x] && n < cw.length * 8) { M[y][x] = ((cw[n >>> 3] >>> (7 - (n & 7))) & 1) !== 0; n++; }
+        }
+      }
+      var maske = function (m) {
+        for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+          var inv;
+          switch (m) {
+            case 0: inv = (x + y) % 2 === 0; break;
+            case 1: inv = y % 2 === 0; break;
+            case 2: inv = x % 3 === 0; break;
+            case 3: inv = (x + y) % 3 === 0; break;
+            case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
+            case 5: inv = x * y % 2 + x * y % 3 === 0; break;
+            case 6: inv = (x * y % 2 + x * y % 3) % 2 === 0; break;
+            default: inv = ((x + y) % 2 + x * y % 3) % 2 === 0;
+          }
+          if (!F[y][x] && inv) M[y][x] = !M[y][x];
+        }
+      };
+      var strafe = function () {
+        var p = 0, dark = 0, y, x, run, prev;
+        for (y = 0; y < size; y++) {
+          run = 0; prev = null;
+          for (x = 0; x < size; x++) { if (M[y][x] === prev) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else { prev = M[y][x]; run = 1; } if (M[y][x]) dark++; }
+        }
+        for (x = 0; x < size; x++) {
+          run = 0; prev = null;
+          for (y = 0; y < size; y++) { if (M[y][x] === prev) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else { prev = M[y][x]; run = 1; } }
+        }
+        for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) {
+          var c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3;
+        }
+        var tot = size * size;
+        p += (Math.ceil(Math.abs(dark * 20 - tot * 10) / tot) - 1) * 10;
+        return p;
+      };
+      var best = maskeFest, bestP = Infinity;
+      if (best == null) {
+        for (var m = 0; m < 8; m++) {
+          maske(m); formatBits(m);
+          var pp = strafe(); if (pp < bestP) { bestP = pp; best = m; }
+          maske(m);
+        }
+      }
+      maske(best); formatBits(best);
+      return { version: v, maske: best, size: size, module: M };
+    }
+    function svg(text) {
+      var q = erzeuge(text), rand = 4, s = q.size + 2 * rand, d = "";
+      for (var y = 0; y < q.size; y++) for (var x = 0; x < q.size; x++)
+        if (q.module[y][x]) d += "M" + (x + rand) + " " + (y + rand) + "h1v1h-1z";
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + " " + s + '" shape-rendering="crispEdges" role="img" aria-label="QR-Code mit deinen Ergebnissen">' +
+        '<rect width="' + s + '" height="' + s + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+    }
+    return { erzeuge: erzeuge, svg: svg };
+  })();
+
+  /* =================================================================
+     Speicher
+     ================================================================= */
+  var SPEICHER = "lernstand|" + location.pathname;
+  var cfg = { seite: "x", aktiv: function () { return true; }, aufgaben: [], katalog: null };
+  var D = null;
+
+  function neu(raum) {
+    var sid = "", z = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    for (var i = 0; i < 4; i++) sid += z[Math.floor(Math.random() * z.length)];
+    return { v: 1, sid: sid, t0: 0, tl: 0, raum: raum || "", lehrer: 0, a: {}, i: {}, w: {}, z: 0, r: 0, h: 0, hs: 0 };
+  }
+  function lade() {
+    if (D) return D;
+    try { D = JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) { D = null; }
+    if (!D || D.v !== 1) D = neu();
+    return D;
+  }
+  function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(D)); } catch (e) {} }
+  function tick() { var d = lade(), t = Date.now(); if (!d.t0) d.t0 = t; d.tl = t; return d; }
+  function aufg(id) { var d = lade(); return d.a[id] || (d.a[id] = {}); }
+  function item(aufgabe, it) {
+    var d = lade(), k = aufgabe + "-" + it;
+    return d.i[k] || (d.i[k] = { f: 0, w: [], s: 0 });
+  }
+  function rein(s) { return String(s == null ? "" : s).replace(/[;,:=|\/_+\s]/g, "-").slice(0, 24); }
+
+  /* =================================================================
+     Sichtbarkeit: Zeit einer Aufgabe läuft ab dem ersten Erscheinen
+     ================================================================= */
+  function sichtbar(el) {
+    if (!el || !el.isConnected || el.closest("[hidden],[inert],[aria-hidden='true']")) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    return Math.min(r.bottom, h) - Math.max(r.top, 0) > Math.min(r.height, h) * 0.2;
+  }
+  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
+  function pruefe() {
+    if (!aktiv() || document.hidden) return;
+    var neuGesehen = false;
+    cfg.aufgaben.forEach(function (a) {
+      if (!a.bereich) return;
+      var x = aufg(a.id);
+      if (!x.g && sichtbar(document.querySelector(a.bereich))) { tick(); x.g = Date.now(); neuGesehen = true; }
+    });
+    if (neuGesehen) sichere();
+  }
+
+  /* =================================================================
+     QR-Inhalt (kompakt, Version „LS1“)
+     LS1;seite;raum;kennung;flags;gesamtSek;aufgaben;teilaufgaben;wahlen;lernschutz
+       aufgaben:      id.sek.fertig        (z. B. c3.184.1)
+       teilaufgaben:  aufgabe/teil±fehler[_falsch_falsch]/teil±fehler…   (+ = gelöst, - = offen)
+       wahlen:        name=wert
+       lernschutz:    z<zu schnell>r<Rate-Warnungen>h<Seite verlassen>s<Sekunden außerhalb>
+     ================================================================= */
+  function sek(x, d) {
+    if (!x || !x.g) return null;
+    return Math.max(0, Math.round(((x.e || d.tl || x.g) - x.g) / 1000));
+  }
+  function code() {
+    var d = lade();
+    var aufgaben = cfg.aufgaben.map(function (a) {
+      var x = d.a[a.id] || {}, s = sek(x, d);
+      return a.id + "." + (s == null ? "-" : s) + "." + (x.e ? 1 : 0);
+    }).join(",");
+    var gruppen = {}, reihe = [];
+    Object.keys(d.i).forEach(function (k) {
+      var a = k.split("-")[0], n = k.slice(a.length + 1), x = d.i[k];
+      if (!gruppen[a]) { gruppen[a] = []; reihe.push(a); }
+      gruppen[a].push(n + (x.s ? "+" : "-") + x.f + (x.w.length ? "_" + x.w.join("_") : ""));
+    });
+    var teile = reihe.map(function (a) { return a + "/" + gruppen[a].join("/"); }).join(",");
+    var wahlen = Object.keys(d.w).map(function (k) { return k + "=" + d.w[k]; }).join(",");
+    var gesamt = d.t0 ? Math.round((d.tl - d.t0) / 1000) : 0;
+    return ["LS1", rein(cfg.seite), rein(d.raum) || "-", d.sid, d.lehrer ? "L" : "S", gesamt,
+      aufgaben, teile, wahlen, "z" + d.z + "r" + d.r + "h" + (d.h || 0) + "s" + Math.round((d.hs || 0) / 1000)].join(";");
+  }
+
+  /* =================================================================
+     Feedback (Ampel je Aufgabe + drei Sätze)
+     ================================================================= */
+  var STUFEN = [
+    { k: "gut", wort: "sicher", pos: 0 },
+    { k: "mittel", wort: "teilweise sicher", pos: 1 },
+    { k: "schwach", wort: "noch üben", pos: 2 }
+  ];
+  function auswertung() {
+    var d = lade();
+    return cfg.aufgaben.filter(function (a) { return a.antworten; }).map(function (a) {
+      var x = d.a[a.id] || {}, teile = 0, fehler = 0, geloest = 0;
+      Object.keys(d.i).forEach(function (k) {
+        if (k.split("-")[0] !== a.id) return;
+        teile++; fehler += d.i[k].f; if (d.i[k].s) geloest++;
+      });
+      var s = sek(x, d), quote = teile ? fehler / teile : 0, stufe = null;
+      if (x.e || geloest) stufe = quote <= 0.2 ? STUFEN[0] : quote <= 0.6 ? STUFEN[1] : STUFEN[2];
+      return { id: a.id, titel: a.titel, fertig: !!x.e, teile: teile, fehler: fehler, quote: quote,
+        sek: s, proTeil: s != null && teile ? s / teile : null, stufe: stufe };
+    });
+  }
+  function zeitText(s) {
+    if (s == null) return "–";
+    var m = Math.floor(s / 60), r = s % 60;
+    return m ? m + " min " + (r < 10 ? "0" : "") + r + " s" : r + " s";
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function saetze(ae) {
+    var fertig = ae.filter(function (x) { return x.fertig; });
+    var out = [];
+    var schnell = fertig.filter(function (x) { return x.proTeil != null; }).sort(function (a, b) { return a.proTeil - b.proTeil; });
+    if (schnell.length >= 2) out.push(["⚡", "Zügig gearbeitet hast du bei <b>" + esc(schnell[0].titel) + "</b>."]);
+    else if (schnell.length === 1) out.push(["⚡", "Für <b>" + esc(schnell[0].titel) + "</b> hast du " + zeitText(schnell[0].sek) + " gebraucht."]);
+    var sicher = fertig.slice().sort(function (a, b) { return a.quote - b.quote; });
+    if (sicher.length && sicher[0].quote <= 0.2) out.push(["🎯", "Besonders sicher warst du bei <b>" + esc(sicher[0].titel) + "</b>" + (sicher[0].fehler ? "." : ": ohne Fehlversuch.")]);
+    else if (sicher.length) out.push(["🎯", "Am sichersten warst du bei <b>" + esc(sicher[0].titel) + "</b>."]);
+    var schwach = ae.filter(function (x) { return x.stufe && x.stufe.k !== "gut"; }).sort(function (a, b) { return b.quote - a.quote; });
+    var offen = ae.filter(function (x) { return !x.fertig; });
+    if (schwach.length) out.push(["🔁", "Wiederhole noch einmal <b>" + esc(schwach[0].titel) + "</b>. Dort hattest du die meisten Fehlversuche."]);
+    else if (offen.length) out.push(["🔁", "Noch nicht beendet: <b>" + offen.map(function (x) { return esc(x.titel); }).join(", ") + "</b>."]);
+    else if (fertig.length) out.push(["🔁", "Du hast in allen Aufgaben sicher gearbeitet."]);
+    return out;
+  }
+  function stil() {
+    if (document.getElementById("lst-stil")) return;
+    var s = document.createElement("style");
+    s.id = "lst-stil";
+    s.textContent =
+      ".lst{background:#fff;color:#111;border:3px solid #111;border-radius:14px;padding:18px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.4;max-width:640px;margin:0 auto;text-align:left}" +
+      ".lst h3{margin:0 0 10px;font-size:20px;color:#111}" +
+      ".lst table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}" +
+      ".lst th,.lst td{border-bottom:1px solid #999;padding:6px 4px;text-align:left;vertical-align:middle;color:#111}" +
+      ".lst th{font-size:13px;text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid #111}" +
+      ".lst .lst-amp{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}" +
+      ".lst .lst-amp i{width:14px;height:14px;border-radius:50%;border:2px solid #111;display:inline-block}" +
+      ".lst .lst-amp i.on.p0{background:#1f9d55}.lst .lst-amp i.on.p1{background:#e0a800}.lst .lst-amp i.on.p2{background:#d33}" +
+      ".lst .lst-amp i.on{box-shadow:inset 0 0 0 1px #fff;border-width:3px}" +
+      ".lst .lst-amp.leer i{border-style:dashed;border-color:#777}" +
+      ".lst .lst-w{font-weight:700}" +
+      ".lst ul{list-style:none;padding:0;margin:0 0 14px}.lst li{display:flex;gap:8px;margin:6px 0;font-size:16px}" +
+      ".lst .lst-qr{border-top:2px dashed #111;padding-top:12px;text-align:center}" +
+      ".lst .lst-qr svg{width:min(78vw,340px);height:auto;display:block;margin:8px auto;border:1px solid #111}" +
+      ".lst .lst-ds{border:2px solid #111;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px}.lst .lst-ds p{margin:4px 0;color:#111}.lst .lst-ds ul{margin:4px 0 6px}.lst .lst-ds li{display:block;margin:3px 0;font-size:15px}" +
+      ".lst .lst-qr p{margin:4px 0;font-size:15px;color:#111}.lst .lst-qr .lst-kl{font-size:13px;color:#444}" +
+      "#lst-pop{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.6);overflow:auto;padding:16px}" +
+      "#lst-pop .lst-zu{display:block;margin:12px auto 0;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}";
+    document.head.appendChild(s);
+  }
+  function html() {
+    var d = lade(), ae = auswertung();
+    var zeilen = ae.map(function (x) {
+      var amp = '<span class="lst-amp' + (x.stufe ? "" : " leer") + '" aria-hidden="true">' + [0, 1, 2].map(function (p) {
+        return '<i class="p' + p + (x.stufe && x.stufe.pos === p ? " on" : "") + '"></i>';
+      }).join("") + "</span>";
+      var wort = x.stufe ? x.stufe.wort : "nicht beendet";
+      return "<tr><td>" + esc(x.titel) + '</td><td>' + amp + '<span class="lst-w">' + wort + "</span></td><td>" + x.fehler +
+        "</td><td>" + zeitText(x.sek) + "</td></tr>";
+    }).join("");
+    var s = saetze(ae).map(function (z) { return '<li><span aria-hidden="true">' + z[0] + "</span><span>" + z[1] + "</span></li>"; }).join("");
+    var raum = cfg.raumName ? cfg.raumName(d.raum) : d.raum;
+    var qr;
+    try { qr = QR.svg(code()); } catch (e) { qr = "<p>Der Code konnte nicht erzeugt werden.</p>"; }
+    return '<div class="lst"><h3>📊 Deine Rückmeldung</h3>' +
+      "<table><thead><tr><th>Aufgabe</th><th>Ampel</th><th>Fehlversuche</th><th>Zeit</th></tr></thead><tbody>" + zeilen + "</tbody></table>" +
+      "<ul>" + s + "</ul>" +
+      '<div class="lst-qr"><p><b>Dein Ergebnis-Code</b></p><p>Lass diese Seite offen. Deine Lehrkraft kommt vorbei und <b>fotografiert den Code ab</b>.</p>' + qr +
+      '<p class="lst-kl">' + (raum ? esc(raum) + " · " : "") + "Kennung " + d.sid + (d.lehrer ? " · Lehrkraft-Modus" : "") + "</p></div>" +
+      '<div class="lst-ds"><p><b>🔒 Was steht in deinem Code?</b></p><ul>' +
+      "<li>✓ in welchem Raum du gearbeitet hast</li>" +
+      "<li>✓ wie lange du für jede Aufgabe gebraucht hast</li>" +
+      "<li>✓ wie viele Versuche du gebraucht hast und welche falschen Antworten du angetippt hast</li>" +
+      "<li>✓ was du ausgewählt hast (z. B. beim Glücksrad)</li>" +
+      "<li>✓ wie oft du die Lernumgebung verlassen hast (z. B. eine andere App geöffnet)</li>" +
+      "<li>✗ <b>kein Name</b>, keine Klasse, keine iPad-Nummer, keine E-Mail-Adresse</li></ul>" +
+      "<p><b>Deine Lehrkraft weiß nicht, wer welches Ergebnis hat.</b> Sie sieht nur, wie viele Versuche und wie viel Zeit in einem Raum oder in der ganzen Klasse gebraucht wurden, zum Beispiel welche Fragen vielen schwergefallen sind. So kann sie den Unterricht besser planen.</p>" +
+      "<p>Die Kennung (z. B. " + d.sid + ") ist zufällig. Sie sorgt nur dafür, dass kein Code doppelt gezählt wird. Deine Daten bleiben auf diesem iPad. Es wird nichts ins Internet gesendet.</p></div></div>";
+  }
+
+  /* =================================================================
+     Katalog für die Auswertung (wird beim Laden als JSON in die Seite geschrieben)
+     ================================================================= */
+  function katalogSchreiben() {
+    if (!cfg.katalog) return;
+    var k;
+    try { k = cfg.katalog(); } catch (e) { return; }
+    var el = document.getElementById("lernstand-katalog");
+    if (!el) { el = document.createElement("script"); el.type = "application/json"; el.id = "lernstand-katalog"; document.body.appendChild(el); }
+    el.textContent = JSON.stringify({ seite: cfg.seite, aufgaben: cfg.aufgaben.map(function (a) { return { id: a.id, titel: a.titel, antworten: !!a.antworten }; }), daten: k });
+  }
+
+  /* =================================================================
+     Schnittstelle
+     ================================================================= */
+  window.Lernstand = {
+    einrichten: function (c) {
+      c = c || {};
+      if (c.seite) cfg.seite = c.seite;
+      if (typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
+      if (c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
+      if (c.katalog) cfg.katalog = c.katalog;
+      if (c.raumName) cfg.raumName = c.raumName;
+      lade();
+      katalogSchreiben();
+      pruefe();
+    },
+    raum: function (r) {
+      var d = lade();
+      r = rein(r);
+      if (d.raum && d.raum !== r && (Object.keys(d.i).length || Object.keys(d.a).length)) {
+        var l = d.lehrer; D = neu(r); D.lehrer = l; d = D;
+      }
+      d.raum = r; tick(); sichere();
+    },
+    lehrer: function () { lade().lehrer = 1; sichere(); },
+    falsch: function (aufgabe, it, wahl) {
+      tick();
+      var x = item(aufgabe, rein(it));
+      if (x.s) return;
+      x.f++;
+      if (wahl != null && x.w.length < 6) x.w.push(rein(wahl));
+      if (!aufg(aufgabe).g) aufg(aufgabe).g = Date.now();
+      sichere();
+    },
+    richtig: function (aufgabe, it) {
+      tick();
+      var x = item(aufgabe, rein(it));
+      x.s = 1;
+      if (!aufg(aufgabe).g) aufg(aufgabe).g = Date.now();
+      sichere();
+    },
+    erledigt: function (aufgabe) {
+      tick();
+      var x = aufg(aufgabe);
+      if (!x.g) x.g = Date.now();
+      if (!x.e) x.e = Date.now();
+      sichere();
+    },
+    wahl: function (name, wert) { tick(); lade().w[rein(name)] = rein(wert); sichere(); },
+    lernschutz: function (art) {
+      var d = lade();
+      if (art === "zuSchnell") d.z++;
+      if (art === "raten") d.r++;
+      sichere();
+    },
+    zeigen: function (el) { if (!el) return; stil(); el.innerHTML = html(); },
+    dialog: function () {
+      stil();
+      var p = document.getElementById("lst-pop");
+      if (p) p.remove();
+      p = document.createElement("div");
+      p.id = "lst-pop"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true");
+      p.innerHTML = html() + '<button type="button" class="lst-zu">Schließen</button>';
+      document.body.appendChild(p);
+      p.querySelector(".lst-zu").addEventListener("click", function () { p.remove(); });
+    },
+    zuruecksetzen: function () { D = neu(); try { localStorage.removeItem(SPEICHER); } catch (e) {} },
+    code: code,
+    daten: lade,
+    qr: QR
+  };
+
+  /* Seite verlassen (App-/Tab-Wechsel, Bildschirm gesperrt): nur Anzahl und Dauer, keine App-Namen */
+  var wegSeit = 0, entladen = false;
+  /* Neuladen/Schließen: „pagehide“ kommt vor „unsichtbar“ und zählt nicht als Verlassen */
+  window.addEventListener("pagehide", function () {
+    entladen = true;
+    if (wegSeit && Date.now() - wegSeit < 1500) { var d = lade(); d.h = Math.max(0, (d.h || 0) - 1); wegSeit = 0; sichere(); }
+  });
+  window.addEventListener("pageshow", function () { entladen = false; });
+  document.addEventListener("visibilitychange", function () {
+    var d = lade();
+    if (entladen || !d.t0 || !aktiv()) return;
+    if (document.hidden) { wegSeit = Date.now(); d.h = (d.h || 0) + 1; sichere(); }
+    else if (wegSeit) { d.hs = (d.hs || 0) + (Date.now() - wegSeit); wegSeit = 0; sichere(); }
+  });
+
+  setInterval(pruefe, 500);
+  document.addEventListener("scroll", pruefe, { capture: true, passive: true });
+})();
+</script>
+<!-- LERNSTAND:ENDE -->
+</head>
+<body class="lu-zu">
+
+<header class="lu-top" id="luTop" hidden>
+  <button class="lu-eye" id="luEye" type="button" aria-label="Lehrkraft: alles freischalten" title="Lehrkraft: alles freischalten">👁️</button>
+  <span class="lu-fach" id="luFach"></span>
+  <span class="lu-ttl"><span id="luTtl"></span><span class="version-nr">v1.0</span></span>
+  <div class="lu-prog"><div class="bar"><i id="luBar"></i></div><small id="luProg"></small></div>
+  <button class="lu-rund" id="luHilfeBtn" type="button" aria-label="Was muss ich machen?">?</button>
+  <div class="lu-setwrap">
+    <button class="lu-rund" id="luGear" type="button" aria-label="Einstellungen">⚙</button>
+    <div class="lu-menu" id="luMenu" hidden>
+      <label><input type="checkbox" id="luDunkel"> Dunkelmodus</label>
+      <button class="lu-btn zweit" id="luCodeBtn" type="button">Ergebnis-Code zeigen</button>
+      <button class="lu-btn zweit" id="luReset" type="button">↺ Alles neu starten</button>
+    </div>
+  </div>
+</header>
+
+<main id="luMain"></main>
+
+<div class="lu-gate" id="gCode" hidden><div class="box">
+  <h2 id="gCodeT">Zugangscode</h2>
+  <p>Gib den Code ein, den deine Lehrkraft dir nennt.</p>
+  <input type="text" id="gCodeIn" autocomplete="off" autocapitalize="characters" aria-label="Zugangscode">
+  <div class="err" id="gCodeErr" aria-live="polite"></div>
+  <button class="lu-btn" id="gCodeBtn" type="button">Los geht’s</button>
+</div></div>
+
+<div class="lu-gate" id="gStart" hidden><div class="box">
+  <h2 id="gStartT"></h2>
+  <span class="zeit" id="gStartZeit"></span>
+  <div id="gStartBody"></div>
+  <label class="lu-haken"><input type="checkbox" id="gStartChk"> <span id="gStartHaken"></span></label>
+  <button class="lu-btn" id="gStartBtn" type="button" disabled>Starten</button>
+</div></div>
+
+<div class="lu-gate" id="gRaum" hidden><div class="box">
+  <h2 id="gRaumT"></h2>
+  <p>Gib euren Raum-Code ein.</p>
+  <input type="text" id="gRaumIn" inputmode="numeric" autocomplete="off" aria-label="Raum-Code">
+  <div class="err" id="gRaumErr" aria-live="polite"></div>
+  <div class="lu-reihe-btn"><button class="lu-btn" id="gRaumBtn" type="button">Eintreten</button><button class="lu-btn zweit" id="gRaumAb" type="button">Abbrechen</button></div>
+</div></div>
+
+<div class="lu-gate" id="gHilfe" hidden><div class="box">
+  <h2>Was muss ich machen?</h2>
+  <div id="gHilfeBody"></div>
+  <button class="lu-btn" id="gHilfeZu" type="button">Verstanden</button>
+</div></div>
+
+<div id="lu-pop" role="tooltip" hidden></div>
+
+<script>
+/* =====================================================================
+   INHALT – nur dieser Block wird für eine neue Seite ersetzt.
+   Felder: references/architektur.md (Seite, Bereiche, Abschluss)
+           references/aufgabentypen.md (Schritte)
+   ===================================================================== */
+const LU = {
+  titel: "Baukasten: Musterseite",
+  fach: "SoWi",
+  kuerzel: "bk",                 // Kürzel für Lernstand (eindeutig je Seite)
+  speicher: "bk_v1",             // Speicher-Schlüssel im Browser (eindeutig je Seite)
+  zugang: { code: "BAU1" },      // Zugangscode ("" = ohne Code)
+  start: {
+    titel: "Bevor du startest",
+    zeit: "ca. 60 Minuten",
+    abschnitte: [
+      { titel: "Worum geht es?", text: "Diese Musterseite zeigt alle Aufgabentypen des Baukastens am Beispiel <b>Wahlen in Deutschland</b>." },
+      { titel: "Was brauchst du?", text: "Dein Arbeitsblatt und einen Stift. Wichtige Ergebnisse hältst du dort fest." },
+      { titel: "Was erwartet dich?", text: "Drei Stationen. Die Aufgaben werden nacheinander freigeschaltet. Nach allen Stationen wartet der Abschluss." }
+    ],
+    haken: "Ich habe alles gelesen und mein Arbeitsblatt liegt bereit."
+  },
+  leitfrage: "Wie funktionieren Wahlen in Deutschland – und ab wann sollte man wählen dürfen?",
+  einleitung: "Bearbeite die Stationen in beliebiger Reihenfolge. Fachwörter mit gepunkteter Linie kannst du antippen.",
+  modus: "frei",                 // "frei" | "los" | "reihe" | "raumcode"
+  bereichWort: "Station",        // Bezeichnung in Texten: "Station", "Raum", "Kapitel" …
+  stile: {},                     // Stilwelten je Bereich, z. B. { A: { "--bg": "#…", "--accent": "#…" } }
+  glossar: {
+    "Wahlrechtsgrundsätze": "Die fünf Regeln für Wahlen aus Artikel 38 des Grundgesetzes: allgemein, unmittelbar, frei, gleich und geheim.",
+    "Wahlkreis": "Gebiet, in dem die Wahlberechtigten mit der Erststimme eine Person wählen.",
+    "Landesliste": "Liste einer Partei mit ihren Kandidierenden in einem Bundesland. Sie wird mit der Zweitstimme gewählt.",
+    "Fünf-Prozent-Hürde": "Eine Partei braucht in der Regel mindestens 5 % der Zweitstimmen, um in den Bundestag einzuziehen."
+  },
+  bereiche: [
+    {
+      key: "A", buchstabe: "A", name: "Wahlgrundsätze", symbol: "🗳️",
+      kurz: "Was macht eine demokratische Wahl aus?",
+      untertitel: "Die fünf Regeln aus dem Grundgesetz",
+      schritte: [
+        { typ: "text", titel: "Die Regeln für Wahlen",
+          auftrag: "<b>Lies</b> den Text.",
+          inhalt: "<p>Das Grundgesetz legt in Artikel 38 fest, wie die Abgeordneten des Bundestages gewählt werden: in <b>allgemeiner, unmittelbarer, freier, gleicher und geheimer</b> Wahl. Man nennt diese Regeln [[Wahlrechtsgrundsätze]].</p><p>Sie sollen sicherstellen, dass alle Wahlberechtigten mitbestimmen können und niemand unter Druck gesetzt wird.</p>",
+          quelle: "Eigener Text nach Art. 38 Abs. 1 GG",
+          bestaetigen: true },
+        { typ: "karten", titel: "Die fünf Grundsätze",
+          auftrag: "<b>Erkläre</b> dir selbst jeden Grundsatz, bevor du die Karte umdrehst. Dreh alle Karten um.",
+          karten: [
+            { vorne: "allgemein", hinten: "Alle Staatsbürgerinnen und Staatsbürger ab dem Wahlalter dürfen wählen." },
+            { vorne: "unmittelbar", hinten: "Die Wählenden bestimmen die Abgeordneten direkt, ohne Zwischenstufe." },
+            { vorne: "frei", hinten: "Niemand darf zu einer bestimmten Wahl gezwungen oder unter Druck gesetzt werden." },
+            { vorne: "gleich", hinten: "Jede Stimme zählt gleich viel." },
+            { vorne: "geheim", hinten: "Niemand darf erfahren, wie jemand gewählt hat." }
+          ] },
+        { typ: "auswahl", titel: "Verständnis-Check",
+          auftrag: "<b>Wähle</b> die richtigen Antworten aus.",
+          fragen: [
+            { frage: "Was bedeutet „geheime Wahl“?", optionen: [
+              ["Niemand darf erfahren, wie jemand gewählt hat.", 1, "Richtig. Deshalb gibt es die Wahlkabine."],
+              ["Die Kandidierenden werden erst am Wahltag bekannt gegeben.", 0, "Nein. Die Kandidierenden stehen vorher fest."],
+              ["Das Wahlergebnis wird nicht veröffentlicht.", 0, "Nein. Das Ergebnis ist öffentlich."] ] },
+            { frage: "Welche Aussagen passen zum Grundsatz „allgemein“? Es sind mehrere richtig.", mehrfach: true, optionen: [
+              ["Alle Staatsbürgerinnen und Staatsbürger ab dem Wahlalter dürfen wählen.", 1],
+              ["Niemand darf wegen Einkommen oder Religion vom Wählen ausgeschlossen werden.", 1],
+              ["Jede Stimme zählt gleich viel.", 0, "Das ist der Grundsatz „gleich“."],
+              ["Alle müssen zur Wahl gehen.", 0, "In Deutschland gibt es keine Wahlpflicht."] ] }
+          ] },
+        { typ: "luecke", titel: "Lückensätze",
+          auftrag: "<b>Ergänze</b> die Lücken. Tippe dazu auf eine Lücke.",
+          saetze: [
+            "Bei einer {{unmittelbaren|indirekten|freiwilligen}} Wahl bestimmen die Wählenden die Abgeordneten direkt.",
+            "Dass jede Stimme gleich viel zählt, beschreibt der Grundsatz der {{gleichen|freien|geheimen}} Wahl."
+          ] }
+      ]
+    },
+    {
+      key: "B", buchstabe: "B", name: "Wahlsystem", symbol: "🧮",
+      kurz: "Erststimme, Zweitstimme und der Wahltag",
+      untertitel: "So wird der Bundestag gewählt",
+      schritte: [
+        { typ: "hotspots", titel: "Der Stimmzettel",
+          auftrag: "<b>Untersuche</b> den Stimmzettel. Tippe alle Punkte an.",
+          svg: "<svg viewBox='0 0 600 360' xmlns='http://www.w3.org/2000/svg' font-family='Arial'><rect width='600' height='360' fill='#fff'/><rect x='10' y='10' width='580' height='340' fill='none' stroke='#333' stroke-width='3'/><text x='300' y='42' font-size='22' text-anchor='middle' font-weight='bold'>Stimmzettel</text><text x='155' y='78' font-size='16' text-anchor='middle'>Erststimme</text><text x='445' y='78' font-size='16' text-anchor='middle' fill='#1f4fa0'>Zweitstimme</text><line x1='300' y1='60' x2='300' y2='340' stroke='#333' stroke-width='2'/><g font-size='15'><rect x='30' y='100' width='250' height='50' fill='#f2f2f2' stroke='#999'/><text x='45' y='130'>Kandidatin A (Partei 1)</text><circle cx='260' cy='125' r='11' fill='none' stroke='#000' stroke-width='2'/><rect x='30' y='160' width='250' height='50' fill='#f2f2f2' stroke='#999'/><text x='45' y='190'>Kandidat B (Partei 2)</text><circle cx='260' cy='185' r='11' fill='none' stroke='#000' stroke-width='2'/><rect x='30' y='220' width='250' height='50' fill='#f2f2f2' stroke='#999'/><text x='45' y='250'>Kandidatin C (Partei 3)</text><circle cx='260' cy='245' r='11' fill='none' stroke='#000' stroke-width='2'/><rect x='320' y='100' width='250' height='50' fill='#e8eefb' stroke='#1f4fa0'/><circle cx='340' cy='125' r='11' fill='none' stroke='#1f4fa0' stroke-width='2'/><text x='360' y='130' fill='#1f4fa0'>Partei 1 – Landesliste</text><rect x='320' y='160' width='250' height='50' fill='#e8eefb' stroke='#1f4fa0'/><circle cx='340' cy='185' r='11' fill='none' stroke='#1f4fa0' stroke-width='2'/><text x='360' y='190' fill='#1f4fa0'>Partei 2 – Landesliste</text><rect x='320' y='220' width='250' height='50' fill='#e8eefb' stroke='#1f4fa0'/><circle cx='340' cy='245' r='11' fill='none' stroke='#1f4fa0' stroke-width='2'/><text x='360' y='250' fill='#1f4fa0'>Partei 3 – Landesliste</text></g><text x='300' y='320' font-size='13' text-anchor='middle' fill='#666'>vereinfachte Darstellung</text></svg>",
+          punkte: [
+            { x: 41, y: 21, titel: "Erststimme", text: "Links steht die Erststimme. Mit ihr wählst du eine Person aus deinem [[Wahlkreis]]." },
+            { x: 90, y: 21, titel: "Zweitstimme", text: "Rechts steht die Zweitstimme. Mit ihr wählst du die [[Landesliste]] einer Partei." },
+            { x: 50, y: 88, titel: "Ein Kreuz je Seite", text: "Auf jeder Seite darfst du genau ein Kreuz machen. Du darfst links und rechts unterschiedliche Parteien wählen." }
+          ] },
+        { typ: "aufdecken", titel: "Ab wann darf man wählen?",
+          auftrag: "<b>Schätze</b> zuerst und decke dann auf.",
+          kacheln: [
+            { titel: "Bundestagswahl", wert: "18", text: "Art. 38 Abs. 2 GG" },
+            { titel: "Europawahl", wert: "16", text: "seit der Europawahl 2024" },
+            { titel: "Kommunalwahl NRW", wert: "16", text: "Gemeinde- und Kreiswahlen" },
+            { titel: "Landtagswahl NRW", wert: "18", text: "Stand 2025" }
+          ] },
+        { typ: "zuordnen", titel: "Erst- oder Zweitstimme?",
+          auftrag: "<b>Ordne</b> die Aussagen zu. Ziehe sie in die richtige Spalte oder tippe erst die Aussage und dann die Spalte an.",
+          kategorien: ["Erststimme", "Zweitstimme"],
+          karten: [
+            ["Mit ihr wird eine Person im Wahlkreis gewählt.", 0],
+            ["Sie steht links auf dem Stimmzettel.", 0],
+            ["Mit ihr wird die Landesliste einer Partei gewählt.", 1],
+            ["Sie ist entscheidend für die Sitzverteilung im Bundestag.", 1, "Für die Verteilung der Sitze auf die Parteien zählen die Zweitstimmen."]
+          ] },
+        { typ: "paare", titel: "Fachwörter",
+          auftrag: "<b>Ordne</b> jedem Fachwort die passende Erklärung zu.",
+          paare: [
+            ["Wahlkreis", "Gebiet, in dem mit der Erststimme eine Person gewählt wird"],
+            ["Fünf-Prozent-Hürde", "Mindestanteil an Zweitstimmen, den eine Partei in der Regel für den Bundestag braucht"],
+            ["Briefwahl", "Stimmabgabe per Post vor dem Wahltag"],
+            ["Wahlbenachrichtigung", "Brief, der Wahltag und Wahllokal mitteilt"]
+          ] },
+        { typ: "reihenfolge", titel: "Der Wahltag",
+          auftrag: "<b>Ordne</b> die Schritte in die richtige Reihenfolge. Benutze die Pfeile und tippe dann auf „Prüfen“.",
+          elemente: [
+            "Die Wahlbenachrichtigung kommt per Post.",
+            "Im Wahllokal Wahlbenachrichtigung und Ausweis zeigen.",
+            "Den Stimmzettel erhalten.",
+            "In der Wahlkabine die Kreuze setzen.",
+            "Den Stimmzettel falten und in die Wahlurne werfen.",
+            "Ab 18 Uhr werden die Stimmen öffentlich ausgezählt."
+          ] },
+        { typ: "regler", titel: "Schätzfrage",
+          auftrag: "<b>Schätze</b> mit dem Regler und tippe auf „Prüfen“.",
+          aussage: "Wie viel Prozent der Zweitstimmen braucht eine Partei in der Regel, um in den Bundestag einzuziehen?",
+          loesung: { wert: 5, toleranz: 0, min: 0, max: 15, schritt: 1, einheit: "%", erklaerung: "Das ist die [[Fünf-Prozent-Hürde]]. Sie soll verhindern, dass sehr viele kleine Parteien im Parlament sitzen." } }
+      ]
+    },
+    {
+      key: "C", buchstabe: "C", name: "Wählen ab 16?", symbol: "💬",
+      kurz: "Argumente prüfen und selbst urteilen",
+      untertitel: "Soll das Wahlalter bei Landtagswahlen sinken?",
+      schritte: [
+        { typ: "los", titel: "Materialien auslosen",
+          auftrag: "<b>Lose</b> zwei Materialien aus und lies beide.",
+          anzahl: 2,
+          optionen: [
+            { titel: "M1 Betroffen", symbol: "⏳", inhalt: "<p>Viele Entscheidungen von heute, etwa zu Schule oder Klimaschutz, wirken noch Jahrzehnte nach. Jugendliche müssen mit ihren Folgen am längsten leben. (Beispieltext)</p>" },
+            { titel: "M2 Reife", symbol: "🧠", inhalt: "<p>Kritiker meinen, dass viele 16-Jährige sich noch kein eigenes politisches Urteil gebildet haben und leichter zu beeinflussen sind. (Beispieltext)</p>" },
+            { titel: "M3 Kommunalwahl", symbol: "🏛️", inhalt: "<p>In NRW dürfen 16-Jährige schon bei Gemeinde- und Kreiswahlen wählen. (Beispieltext)</p>" },
+            { titel: "M4 Europawahl", symbol: "🇪🇺", inhalt: "<p>Bei der Europawahl 2024 durften in Deutschland erstmals 16-Jährige wählen. (Beispieltext)</p>" }
+          ] },
+        { typ: "argument", titel: "Ein Argument bauen",
+          auftrag: "<b>Baue</b> ein vollständiges Argument aus Steinen (Behauptung, Begründung, Beleg) und Zement (Verbindungswörter).",
+          teile: [
+            { rolle: "Behauptung", text: "Das Wahlalter bei Landtagswahlen in NRW sollte auf 16 Jahre gesenkt werden" },
+            { rolle: "Begründung", verbinder: "weil", text: "Jugendliche lange mit den Folgen politischer Entscheidungen leben müssen" },
+            { rolle: "Beleg", verbinder: "Zum Beispiel", text: "betreffen Entscheidungen zur Schulpolitik vor allem Jugendliche" }
+          ],
+          satz: "Das Wahlalter bei Landtagswahlen in NRW sollte auf 16 Jahre gesenkt werden, weil Jugendliche lange mit den Folgen politischer Entscheidungen leben müssen. Zum Beispiel betreffen Entscheidungen zur Schulpolitik vor allem Jugendliche.",
+          ablenker: ["viele Erwachsene gar nicht wählen gehen", "der Landtag in NRW alle fünf Jahre gewählt wird"],
+          verbinderAuswahl: ["weil", "obwohl", "Zum Beispiel", "Trotzdem"] },
+        { typ: "erwiderung", titel: "Gegenargumente kontern",
+          auftrag: "<b>Wähle</b> die beste Erwiderung. Nur ein Treffer lässt die Luft raus.",
+          gegner: [
+            { wer: "Herr Krause (fiktiv)", symbol: "🎈", aussage: "16-Jährige interessieren sich doch gar nicht für Politik.", antworten: [
+              ["Wer wählen darf, hat einen guten Grund, sich mit Politik zu beschäftigen. Bei Kommunalwahlen in NRW klappt das schon.", "treffer", "Treffer! Du gehst auf die Behauptung ein und nennst ein Beispiel."],
+              ["Stimmt, Politik ist ziemlich langweilig.", "eigentor", "Eigentor! Damit stützt du das Argument deines Gegenübers."],
+              ["Erwachsene interessieren sich auch nicht für alles.", "ausweichen", "Ausgewichen! Du lenkst ab, statt auf die Behauptung einzugehen."],
+              ["Sie haben doch keine Ahnung von Jugendlichen!", "angriff", "Persönlicher Angriff! Greife das Argument an, nicht die Person."] ] },
+            { wer: "Frau Yilmaz (fiktiv)", symbol: "🎈", aussage: "Mit 16 darf man nicht einmal allein einen Handyvertrag abschließen.", antworten: [
+              ["Verträge sind sowieso viel zu kompliziert geschrieben.", "ausweichen", "Ausgewichen! Das hat mit dem Wahlrecht nichts zu tun."],
+              ["Wählen ist kein Vertrag: Es geht darum, bei Entscheidungen mitzureden, die einen selbst betreffen.", "treffer", "Treffer! Du zeigst, dass der Vergleich nicht passt."],
+              ["Genau, deshalb sollten alle erst mit 21 wählen.", "eigentor", "Eigentor! Damit argumentierst du gegen deine eigene Position."] ] }
+          ] },
+        { typ: "entscheidung", titel: "Deine Entscheidung im Landtag",
+          auftrag: "<b>Entscheide</b> dich und halte deine Begründung auf dem Blatt fest.",
+          situation: "Du bist eine fiktive Abgeordnete bzw. ein fiktiver Abgeordneter im Landtag NRW. Ein Antrag fordert, das Wahlalter bei Landtagswahlen auf 16 Jahre zu senken.",
+          frage: "Wie stimmst du ab?",
+          optionen: [
+            { text: "Ich stimme zu.", folge: "Du stimmst für den Antrag. Deine Stimme allein entscheidet aber nicht: Der Antrag braucht eine Mehrheit im Landtag." },
+            { text: "Ich stimme dagegen.", folge: "Du stimmst gegen den Antrag. Ob er scheitert, hängt von der Mehrheit im Landtag ab." },
+            { text: "Ich enthalte mich.", folge: "Du enthältst dich. Deine Stimme zählt weder dafür noch dagegen." }
+          ],
+          motive: ["Überzeugung", "Erwartung meiner Wählerschaft", "Linie meiner Partei", "Unsicherheit"],
+          notieren: "Ich habe meine Begründung auf dem Blatt notiert.",
+          hintergrund: "<p>Das Wahlalter ist je nach Wahl unterschiedlich geregelt. Für Landtagswahlen entscheidet jedes Bundesland selbst.</p>" },
+        { typ: "schreiben", titel: "Auf dem Blatt",
+          auftrag: "<b>Beurteile</b> auf deinem Arbeitsblatt, ob das Wahlalter bei Landtagswahlen in NRW auf 16 Jahre gesenkt werden sollte.",
+          satzstarter: ["Ich halte eine Senkung für …, weil …", "Ein wichtiges Gegenargument ist, dass …", "Insgesamt komme ich zu dem Urteil, dass …"],
+          haken: "Ich habe mein Urteil auf dem Blatt notiert." }
+      ]
+    }
+  ],
+  abschluss: {
+    titel: "Abschluss",
+    text: "Du hast alle Stationen geschafft. Zeig im Abschluss, was du gelernt hast.",
+    nach: 3,                     // so viele Bereiche müssen fertig sein
+    schritte: [
+      { typ: "auswahl", titel: "Fachwissen-Check", auftrag: "<b>Wähle</b> jeweils die richtige Antwort.",
+        fragen: [
+          { frage: "Womit wird die Landesliste einer Partei gewählt?", optionen: [["mit der Zweitstimme", 1], ["mit der Erststimme", 0], ["mit beiden Stimmen", 0]] },
+          { frage: "Ab welchem Alter darf man in NRW bei Kommunalwahlen wählen?", optionen: [["ab 16", 1], ["ab 18", 0], ["ab 14", 0]] }
+        ] },
+      { typ: "regler", titel: "Deine Position",
+        auftrag: "<b>Positioniere</b> dich und begründe auf dem Blatt.",
+        aussage: "Das Wahlalter bei Landtagswahlen in NRW sollte auf 16 Jahre gesenkt werden.",
+        links: "stimme gar nicht zu", rechts: "stimme voll zu",
+        stufen: ["gar nicht", "eher nicht", "teils, teils", "eher ja", "voll und ganz"],
+        satzstarter: ["Ich positioniere mich bei …, weil …"],
+        haken: "Ich habe meine Position auf dem Blatt begründet." }
+    ]
+  }
+};
+/* ===================== ENDE INHALT ===================== */
+</script>
+
+<script>
+/* =====================================================================
+   ENGINE – nicht für einzelne Seiten ändern. Verbesserungen hier
+   gelten für alle künftigen Seiten (dann im Skill aktualisieren).
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const mische = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = s => String(s == null ? "" : s).replace(/\[\[([^\]]+)\]\]/g, (m, t) => '<button type="button" class="lu-term" data-g="' + t.replace(/"/g, "&quot;") + '">' + t + '</button>');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const LS = { falsch: id => window.Lernschutz && Lernschutz.falsch(id) };
+const ST = { // Lernstand (optional)
+  falsch: (id, t, w) => window.Lernstand && Lernstand.falsch(id, String(t), w),
+  richtig: (id, t) => window.Lernstand && Lernstand.richtig(id, String(t)),
+  erledigt: id => window.Lernstand && Lernstand.erledigt(id),
+  wahl: (n, w) => window.Lernstand && Lernstand.wahl(n, String(w))
+};
+const BW = LU.bereichWort || "Station";
+const RAUM = LU.modus === "raumcode";
+const SPEICHER = "lu|" + (LU.speicher || location.pathname);
+
+/* ---------- Zustand ---------- */
+let S;
+function neu() { return { code: !(LU.zugang && LU.zugang.code), start: !LU.start, ansicht: "flur", offen: {}, done: {}, wahl: {}, los: {} }; }
+function lade() { try { S = Object.assign(neu(), JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) { S = neu(); } }
+function sichere() { try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch (e) {} }
+let LEHRER = false;
+const sitzung = {}; // in dieser Sitzung erledigte Schritte (bleiben aufgeklappt)
+
+/* ---------- Bereiche & Schritte ---------- */
+const AB = "_abschluss";
+const bereich = k => k === AB ? Object.assign({ key: AB, name: LU.abschluss.titel || "Abschluss", schritte: [] }, LU.abschluss) : LU.bereiche.find(b => b.key === k);
+const schritte = k => (bereich(k) || { schritte: [] }).schritte;
+const tid = (k, i) => k === AB ? "f" + (i + 1) : (RAUM ? "s" + (i + 1) : k + "-s" + (i + 1));
+const istDone = (k, i) => !!S.done[k + "|" + i];
+const bFertig = k => schritte(k).every((_, i) => istDone(k, i));
+const offenSchritt = (k, i) => LEHRER || i === 0 || bereich(k).freischalten === "alle" || istDone(k, i - 1);
+const fertigeBereiche = () => LU.bereiche.filter(b => bFertig(b.key)).length;
+const abschlussNach = () => LU.abschluss ? (LU.abschluss.nach != null ? LU.abschluss.nach : (RAUM ? 1 : LU.bereiche.length)) : 0;
+const abschlussOffen = () => !!LU.abschluss && (LEHRER || fertigeBereiche() >= abschlussNach());
+function bereichOffen(b, i) {
+  if (LEHRER) return true;
+  if (LU.modus === "reihe") return i === 0 || bFertig(LU.bereiche[i - 1].key);
+  if (LU.modus === "los") return !!S.los._pflicht && (b.key === S.los._pflicht || bFertig(S.los._pflicht));
+  return true;
+}
+const ANTWORT_TYPEN = ["auswahl", "luecke", "zuordnen", "paare", "reihenfolge", "regler", "argument", "erwiderung", "entscheidung", "schreiben"];
+
+/* ---------- Stile ---------- */
+(function () {
+  const css = Object.entries(LU.stile || {}).map(([k, v]) => 'body[data-stil="' + k + '"]{' + Object.entries(v).map(([p, w]) => p + ":" + w).join(";") + "}").join("\n");
+  if (css) { const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); }
+})();
+
+/* ---------- Fortschritt ---------- */
+function fortschritt() {
+  let keys = RAUM ? (S.raum ? [S.raum] : []) : LU.bereiche.map(b => b.key);
+  if (LU.abschluss) keys = keys.concat([AB]);
+  let n = 0, d = 0;
+  keys.forEach(k => schritte(k).forEach((_, i) => { n++; if (istDone(k, i)) d++; }));
+  $("luBar").style.width = (n ? Math.round(d / n * 100) : 0) + "%";
+  $("luProg").textContent = d + " von " + n + " Aufgaben geschafft";
+}
+
+/* ---------- Ansichten ---------- */
+function zeige(ansicht) { S.ansicht = ansicht; sichere(); render(); window.scrollTo(0, 0); }
+function render() {
+  const m = $("luMain");
+  const einBereich = LU.bereiche.length === 1 && !RAUM && !LU.abschluss;
+  if (einBereich) S.ansicht = "b:" + LU.bereiche[0].key;
+  document.body.dataset.stil = S.ansicht.startsWith("b:") ? S.ansicht.slice(2) : (S.ansicht === "abschluss" ? "abschluss" : "flur");
+  if (S.ansicht === "abschluss" && abschlussOffen()) renderBereich(m, AB);
+  else if (S.ansicht.startsWith("b:") && bereich(S.ansicht.slice(2)) && (LEHRER || !RAUM || S.offen[S.ansicht.slice(2)])) renderBereich(m, S.ansicht.slice(2), einBereich);
+  else { S.ansicht = "flur"; renderFlur(m); }
+  fortschritt();
+}
+
+function renderFlur(m) {
+  m.innerHTML = "";
+  const hero = document.createElement("section");
+  hero.className = "lu-karte lu-hero";
+  hero.innerHTML = "<h1>" + fmt(LU.titel) + "</h1>" + (LU.leitfrage ? '<p class="leit">' + fmt(LU.leitfrage) + "</p>" : "") + (LU.einleitung ? '<p class="lu-muted">' + fmt(LU.einleitung) + "</p>" : "");
+  m.appendChild(hero);
+  if (LU.modus === "los" && !S.los._pflicht && !LEHRER) {
+    const k = document.createElement("section");
+    k.className = "lu-karte";
+    k.innerHTML = "<h2>Deine Pflicht-" + BW + "</h2><p>Zieh ein Los. Die gezogene " + BW + " bearbeitest du zuerst, danach wählst du frei.</p>";
+    const b = document.createElement("button");
+    b.className = "lu-btn"; b.type = "button"; b.textContent = "🎲 Los ziehen";
+    b.onclick = () => { const z = LU.bereiche[Math.floor(Math.random() * LU.bereiche.length)].key; S.los._pflicht = z; ST.wahl("pflicht", z); sichere(); render(); };
+    k.appendChild(b); m.appendChild(k);
+  }
+  const g = document.createElement("div");
+  g.className = "lu-tueren";
+  LU.bereiche.forEach((b, i) => {
+    const n = b.schritte.length, d = b.schritte.filter((_, j) => istDone(b.key, j)).length;
+    const offen = bereichOffen(b, i), fertig = d === n;
+    const t = document.createElement("article");
+    t.className = "lu-tuer" + (offen ? "" : " zu") + (fertig ? " fertig" : "") + (S.los._pflicht === b.key ? " pflicht" : "");
+    const bild = b.svg ? b.svg : (b.bild ? '<img src="' + b.bild + '" alt="">' : '<span aria-hidden="true">' + (b.symbol || "📘") + "</span>");
+    let st = fertig ? "✓ geschafft" : (d ? d + " von " + n + " Aufgaben" : n + " Aufgaben");
+    if (S.los._pflicht === b.key) st = "Pflicht · " + st;
+    let knopf = fertig ? "Ansehen" : (d ? "Weiter" : "Öffnen");
+    if (RAUM && !S.offen[b.key] && !LEHRER) knopf = "Raum-Code eingeben";
+    if (!offen) knopf = LU.modus === "reihe" ? "🔒 erst vorherige " + BW : "🔒 erst Pflicht-" + BW;
+    t.innerHTML = '<div class="bild">' + bild + '</div><div class="in"><span class="bu">' + BW + " " + esc(b.buchstabe || i + 1) + "</span><h3>" + fmt(b.name) + "</h3><p class=\"lu-muted\" style=\"margin:0\">" + fmt(b.kurz || "") + '</p><span class="st">' + st + "</span></div>";
+    const btn = document.createElement("button");
+    btn.className = "lu-btn"; btn.type = "button"; btn.textContent = knopf; btn.disabled = !offen;
+    btn.onclick = () => betrete(b);
+    t.querySelector(".in").appendChild(btn);
+    g.appendChild(t);
+  });
+  m.appendChild(g);
+  if (LU.abschluss) {
+    const a = document.createElement("section");
+    const offen = abschlussOffen();
+    a.className = "lu-karte lu-abschl";
+    a.innerHTML = "<h2>🏁 " + fmt(LU.abschluss.titel || "Abschluss") + "</h2><p>" + (offen ? fmt(LU.abschluss.text || "") : "🔒 Noch gesperrt: " + Math.min(fertigeBereiche(), abschlussNach()) + " von " + abschlussNach() + " geschafft.") + "</p>";
+    const b = document.createElement("button");
+    b.className = "lu-btn"; b.type = "button"; b.textContent = bFertig(AB) ? "Ansehen" : "Zum Abschluss"; b.disabled = !offen;
+    b.onclick = () => zeige("abschluss");
+    a.appendChild(b); m.appendChild(a);
+  }
+}
+
+function betrete(b) {
+  if (RAUM && !S.offen[b.key] && !LEHRER) {
+    $("gRaumT").textContent = BW + " " + (b.buchstabe || "") + " · " + b.name;
+    $("gRaumIn").value = ""; $("gRaumErr").textContent = "";
+    $("gRaum").hidden = false; $("gRaum").dataset.k = b.key;
+    setTimeout(() => $("gRaumIn").focus(), 50);
+    return;
+  }
+  if (RAUM) { S.raum = b.key; window.Lernstand && Lernstand.raum(b.key); }
+  zeige("b:" + b.key);
+}
+
+function renderBereich(m, k, ohneZurueck) {
+  const b = bereich(k);
+  m.innerHTML = "";
+  if (!ohneZurueck) {
+    const z = document.createElement("button");
+    z.className = "lu-btn zweit lu-zurueck"; z.type = "button";
+    z.textContent = "← zurück zur Übersicht";
+    z.onclick = () => zeige("flur");
+    m.appendChild(z);
+  }
+  const kopf = document.createElement("section");
+  kopf.className = "lu-karte lu-bkopf";
+  const bild = b.svg ? b.svg : (b.bild ? '<img src="' + b.bild + '" alt="">' : (b.symbol ? '<span aria-hidden="true">' + b.symbol + "</span>" : ""));
+  kopf.innerHTML = (bild ? '<div class="bild">' + bild + "</div>" : "") + '<div class="in"><span class="ort">' + (k === AB ? "Abschluss" : BW + " " + esc(b.buchstabe || "")) + "</span><h1>" + fmt(k === AB ? b.titel || "Abschluss" : b.name) + "</h1>" + (b.untertitel ? '<p class="lu-muted" style="margin:0">' + fmt(b.untertitel) + "</p>" : "") + (b.text && k === AB ? "<p>" + fmt(b.text) + "</p>" : "") + "</div>";
+  m.appendChild(kopf);
+  b.schritte.forEach((s, i) => m.appendChild(karte(k, i)));
+  const ende = document.createElement("section");
+  ende.id = "luEnde";
+  m.appendChild(ende);
+  endeAnzeigen(k);
+}
+
+function endeAnzeigen(k) {
+  const e = $("luEnde"); if (!e) return;
+  const letzter = LU.abschluss ? k === AB : (RAUM || LU.bereiche.every(b => bFertig(b.key)));
+  if (!bFertig(k)) { e.className = ""; e.innerHTML = ""; return; }
+  e.className = "lu-karte";
+  if (letzter) {
+    e.innerHTML = "<h2>🎉 Geschafft!</h2><p>Du hast alle Aufgaben gelöst. Zeig deiner Lehrkraft jetzt diesen Bildschirm.</p><div id=\"luQR\"></div>";
+    window.Lernstand && Lernstand.zeigen($("luQR"));
+  } else {
+    e.innerHTML = "<h2>✓ " + BW + " geschafft</h2><p>" + (LU.abschluss && abschlussOffen() ? "Der Abschluss ist jetzt frei." : "Weiter geht es in der Übersicht.") + "</p>";
+    const b = document.createElement("button");
+    b.className = "lu-btn"; b.type = "button"; b.textContent = "Zur Übersicht";
+    b.onclick = () => zeige("flur");
+    e.appendChild(b);
+  }
+}
+
+/* ---------- Aufgabenkarte ---------- */
+function karte(k, i) {
+  const s = schritte(k)[i], id = tid(k, i);
+  const c = document.createElement("section");
+  c.className = "lu-karte lu-task";
+  c.id = "lu-" + id;
+  if (!offenSchritt(k, i)) {
+    c.classList.add("gesperrt");
+    c.innerHTML = '<div class="lu-th"><span class="lu-num">' + (i + 1) + "</span><h2>" + fmt(s.titel || "") + '</h2></div><p class="lu-sperr">🔒 Wird frei, sobald du Aufgabe ' + i + " gelöst hast.</p>";
+    return c;
+  }
+  if (ANTWORT_TYPEN.includes(s.typ)) c.dataset.ls = k + "|" + id;
+  c.innerHTML = '<div class="lu-th"><span class="lu-num">' + (i + 1) + "</span><h2>" + fmt(s.titel || "") + "</h2></div>" +
+    '<div class="lu-rest">' + (s.auftrag ? '<p class="lu-auftrag">' + fmt(s.auftrag) + "</p>" : "") +
+    (s.material ? '<div class="lu-material">' + fmt(s.material) + (s.materialQuelle ? '<span class="quelle">' + fmt(s.materialQuelle) + "</span>" : "") + "</div>" : "") +
+    '<div class="lu-body"></div>' + (s.tipp ? '<details class="lu-tipp"><summary>💡 Tipp</summary>' + fmt(s.tipp) + "</details>" : "") +
+    '<div class="lu-fb" aria-live="polite"></div></div>';
+  const ctx = {
+    k, i, id, s, karte: c, body: c.querySelector(".lu-body"),
+    fb: (art, html) => { const f = c.querySelector(".lu-rest > .lu-fb"); f.className = "lu-fb " + (art || ""); f.innerHTML = fmt(html || ""); },
+    falsch: (teil, wahl) => { LS.falsch(id); ST.falsch(id, teil == null ? "0" : teil, wahl); },
+    richtig: teil => ST.richtig(id, teil == null ? "0" : teil),
+    wackel: el => { el.classList.remove("wackel"); void el.offsetWidth; el.classList.add("wackel"); },
+    fertig: () => erledigt(k, i)
+  };
+  if (istDone(k, i) && !sitzung[k + "|" + i]) {
+    c.classList.add("done", "zu");
+    const r = document.createElement("div");
+    r.className = "lu-erledigt";
+    const w = S.wahl[k + "|" + i];
+    r.innerHTML = "✓ Erledigt" + (w ? ' <span class="lu-muted" style="font-weight:400">– ' + esc(w) + "</span>" : "");
+    const b = document.createElement("button");
+    b.className = "lu-btn zweit"; b.type = "button"; b.textContent = "Nochmal ansehen";
+    b.onclick = () => { r.remove(); c.classList.remove("zu"); TYP[s.typ].bau(ctx); };
+    r.appendChild(b);
+    c.insertBefore(r, c.querySelector(".lu-rest"));
+    return c;
+  }
+  if (istDone(k, i)) c.classList.add("done");
+  (TYP[s.typ] || TYP.text).bau(ctx);
+  return c;
+}
+
+function erledigt(k, i) {
+  const schonDone = istDone(k, i);
+  S.done[k + "|" + i] = true; sitzung[k + "|" + i] = true; sichere();
+  if (!schonDone) ST.erledigt(tid(k, i));
+  const c = $("lu-" + tid(k, i));
+  if (c) c.classList.add("done");
+  const n = schritte(k).length;
+  if (i + 1 < n) {
+    const alt = $("lu-" + tid(k, i + 1));
+    if (alt && alt.classList.contains("gesperrt")) {
+      const neuK = karte(k, i + 1);
+      alt.replaceWith(neuK);
+      const f = c && c.querySelector(".lu-rest > .lu-fb");
+      if (f) {
+        const b = document.createElement("button");
+        b.className = "lu-btn"; b.type = "button"; b.textContent = "Weiter zu Aufgabe " + (i + 2) + " ↓";
+        b.onclick = () => neuK.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (!f.className.includes("ok")) { f.className = "lu-fb ok"; f.innerHTML = "✓ Geschafft!"; }
+        f.appendChild(document.createElement("br")); f.appendChild(b);
+      }
+    }
+  }
+  endeAnzeigen(k);
+  fortschritt();
+}
+
+/* ---------- Ziehen & Antippen (für zuordnen, paare, argument) ---------- */
+function ziehbar(chip, scope, ablegen) {
+  let sx, sy, klon = null, bewegt = false, ueber = null;
+  chip.addEventListener("pointerdown", e => { if (chip.classList.contains("fest")) return; e.preventDefault(); try { chip.setPointerCapture(e.pointerId); } catch (x) {} sx = e.clientX; sy = e.clientY; bewegt = false; });
+  chip.addEventListener("pointermove", e => {
+    if (sx === undefined || chip.classList.contains("fest")) return;
+    if (!bewegt && Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
+    if (!bewegt) { bewegt = true; const r = chip.getBoundingClientRect(); klon = chip.cloneNode(true); klon.classList.add("zieh"); klon.classList.remove("sel"); klon.style.width = r.width + "px"; klon.dataset.ox = sx - r.left; klon.dataset.oy = sy - r.top; document.body.appendChild(klon); chip.classList.add("geist"); }
+    klon.style.left = (e.clientX - klon.dataset.ox) + "px"; klon.style.top = (e.clientY - klon.dataset.oy) + "px";
+    const t = document.elementFromPoint(e.clientX, e.clientY), z = t && t.closest(".lu-drop,.lu-slot");
+    const gut = z && scope.contains(z) && !z.classList.contains("voll");
+    if (ueber && ueber !== z) ueber.classList.remove("hover");
+    if (gut) { z.classList.add("hover"); ueber = z; } else ueber = null;
+  });
+  const ende = () => {
+    if (sx === undefined) return;
+    if (bewegt) { klon.remove(); klon = null; chip.classList.remove("geist"); if (ueber) { ueber.classList.remove("hover"); ablegen(chip, ueber); } ueber = null; }
+    else { if (scope._sel === chip) { chip.classList.remove("sel"); scope._sel = null; } else { if (scope._sel) scope._sel.classList.remove("sel"); scope._sel = chip; chip.classList.add("sel"); } }
+    sx = undefined;
+  };
+  chip.addEventListener("pointerup", ende);
+  chip.addEventListener("pointercancel", () => { if (klon) { klon.remove(); klon = null; } chip.classList.remove("geist"); sx = undefined; });
+  chip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (scope._sel) scope._sel.classList.remove("sel"); scope._sel = chip; chip.classList.add("sel"); } });
+}
+function zielKlick(scope, ablegen) {
+  scope.addEventListener("click", e => {
+    const z = e.target.closest(".lu-drop,.lu-slot");
+    if (!z || !scope.contains(z) || !scope._sel || z.classList.contains("voll")) return;
+    const c = scope._sel; ablegen(c, z);
+  });
+}
+function chip(text, cls) { const c = document.createElement("div"); c.className = "lu-chip lu-antwort" + (cls ? " " + cls : ""); c.tabIndex = 0; c.setAttribute("role", "button"); c.innerHTML = fmt(text); return c; }
+function fest(c, scope) { c.classList.remove("sel", "lu-antwort"); c.classList.add("fest"); c.tabIndex = -1; if (scope._sel === c) scope._sel = null; }
+
+/* =====================================================================
+   AUFGABENTYPEN – jeder Typ baut sich aus seinen Daten (ctx.s) auf.
+   ctx.fertig() schaltet weiter, ctx.falsch() meldet Fehlversuche.
+   ===================================================================== */
+const TYP = {};
+
+/* text – Darstellung, Quelle, Info */
+TYP.text = { bau(x) {
+  const s = x.s;
+  x.body.innerHTML = '<div class="lu-material">' + fmt(s.inhalt || "") + (s.quelle ? '<span class="quelle">' + fmt(s.quelle) + "</span>" : "") + "</div>";
+  if (s.bestaetigen) {
+    const b = document.createElement("button");
+    b.className = "lu-btn"; b.type = "button"; b.textContent = s.bestaetigen === true ? "Gelesen ✓" : s.bestaetigen;
+    b.onclick = () => { b.disabled = true; x.fb("ok", "✓ Gut gemacht."); x.fertig(); };
+    x.body.appendChild(b);
+  } else if (!istDone(x.k, x.i)) setTimeout(x.fertig, 0);
+} };
+
+/* auswahl – Multiple Choice (einfach oder mehrfach) */
+TYP.auswahl = { bau(x) {
+  const fr = x.s.fragen || [x.s]; let geloest = 0;
+  fr.forEach((q, qi) => {
+    const d = document.createElement("div"); d.className = "lu-q";
+    d.innerHTML = "<p>" + (fr.length > 1 ? (qi + 1) + ". " : "") + fmt(q.frage) + '</p><div class="lu-opts"></div><div class="lu-fb" aria-live="polite"></div>';
+    const box = d.querySelector(".lu-opts"), fb = d.querySelector(".lu-fb");
+    const sag = (a, h) => { fb.className = "lu-fb " + a; fb.innerHTML = fmt(h); };
+    const opts = (q.mischen === false ? q.optionen.map((o, j) => [o, j]) : mische(q.optionen.map((o, j) => [o, j])));
+    const btns = [];
+    const loesen = () => { btns.forEach(b => b.disabled = true); x.richtig(qi); if (++geloest === fr.length) x.fertig(); };
+    opts.forEach(([o, j]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "lu-opt lu-antwort"; b.innerHTML = fmt(o[0]); b.dataset.j = j; btns.push(b);
+      b.onclick = () => {
+        if (q.mehrfach) { b.classList.toggle("gew"); return; }
+        if (o[1]) { b.classList.add("ok"); sag("ok", "✓ " + (o[2] || "Richtig!")); loesen(); }
+        else { b.classList.add("bad"); x.wackel(b); sag("bad", "✗ " + (o[2] || "Das stimmt nicht. Lies noch einmal nach.")); x.falsch(qi, j); }
+      };
+      box.appendChild(b);
+    });
+    if (q.mehrfach) {
+      const p = document.createElement("button");
+      p.type = "button"; p.className = "lu-btn lu-antwort"; p.textContent = "Prüfen"; p.style.marginTop = "8px";
+      p.onclick = () => {
+        let fehl = 0, falschGew = null;
+        btns.forEach(b => { const r = !!q.optionen[b.dataset.j][1], g = b.classList.contains("gew"); b.classList.remove("bad"); if (r !== g) { fehl++; if (g && falschGew == null) falschGew = +b.dataset.j; } });
+        if (!fehl) { btns.forEach(b => { if (b.classList.contains("gew")) b.classList.add("ok"); }); p.disabled = true; sag("ok", "✓ " + (q.ok || "Alles richtig!")); loesen(); }
+        else {
+          const hin = falschGew != null && q.optionen[falschGew][2] ? " " + q.optionen[falschGew][2] : "";
+          sag("bad", "✗ Noch nicht ganz: " + fehl + " Antwort" + (fehl > 1 ? "en stimmen" : " stimmt") + " noch nicht." + hin); x.wackel(p); x.falsch(qi, falschGew == null ? -1 : falschGew);
+        }
+      };
+      d.appendChild(p); d.appendChild(fb);
+    }
+    x.body.appendChild(d);
+  });
+} };
+
+/* luecke – Lückensätze, erste Option = richtig */
+TYP.luecke = { bau(x) {
+  let gesamt = 0, geloest = 0;
+  (x.s.saetze || []).forEach((satz, si) => {
+    const p = document.createElement("p"); p.className = "lu-satz";
+    const reihe = document.createElement("div"); reihe.className = "lu-wahlreihe";
+    const teile = satz.split(/\{\{([^}]+)\}\}/);
+    teile.forEach((t, ti) => {
+      if (ti % 2 === 0) { p.insertAdjacentHTML("beforeend", fmt(t)); return; }
+      const opts = t.split("|"), richtig = opts[0], nr = gesamt++;
+      const g = document.createElement("button"); g.type = "button"; g.className = "lu-gap"; g.textContent = "…";
+      g.onclick = () => {
+        if (g.classList.contains("ok")) return;
+        p.querySelectorAll(".lu-gap").forEach(z => z.classList.remove("offen")); g.classList.add("offen");
+        reihe.innerHTML = "";
+        mische(opts).forEach(o => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "lu-opt lu-antwort"; b.textContent = o;
+          b.onclick = () => {
+            if (o === richtig) { g.textContent = o; g.classList.remove("offen"); g.classList.add("ok"); reihe.innerHTML = ""; x.fb("ok", "✓ Richtig!"); x.richtig(nr); if (++geloest === gesamt) { x.fb("ok", "✓ Alle Lücken sind richtig gefüllt."); x.fertig(); } }
+            else { b.classList.add("bad"); x.wackel(b); x.fb("bad", "✗ „" + o + "“ passt hier nicht."); x.falsch(nr, opts.indexOf(o)); }
+          };
+          reihe.appendChild(b);
+        });
+      };
+      p.appendChild(g);
+    });
+    x.body.appendChild(p); x.body.appendChild(reihe);
+  });
+} };
+
+/* zuordnen – Karten in Kategorien */
+TYP.zuordnen = { bau(x) {
+  const s = x.s, pool = document.createElement("div"), kats = document.createElement("div");
+  pool.className = "lu-pool"; kats.className = "lu-kats";
+  s.kategorien.forEach((name, ki) => { const d = document.createElement("div"); d.className = "lu-drop lu-antwort"; d.dataset.k = ki; d.innerHTML = "<h3>" + fmt(name) + '</h3><div class="in"></div>'; kats.appendChild(d); });
+  const ablegen = (c, z) => {
+    const kar = s.karten[c.dataset.j];
+    if (+z.dataset.k === kar[1]) { fest(c, x.body); z.querySelector(".in").appendChild(c); x.richtig(c.dataset.j); x.fb("ok", "✓ Passt!" + (pool.children.length ? " Noch " + pool.children.length + "." : "")); if (!pool.children.length) { x.fb("ok", "✓ Alles richtig zugeordnet."); x.fertig(); } }
+    else { x.wackel(z); x.fb("bad", "✗ " + (kar[2] || "„" + c.textContent + "“ gehört nicht zu „" + s.kategorien[z.dataset.k] + "“.")); x.falsch(c.dataset.j, +z.dataset.k); }
+  };
+  mische(s.karten.map((kk, j) => [kk, j])).forEach(([kk, j]) => { const c = chip(kk[0]); c.dataset.j = j; ziehbar(c, x.body, ablegen); pool.appendChild(c); });
+  x.body.appendChild(pool); x.body.appendChild(kats); zielKlick(x.body, ablegen);
+} };
+
+/* paare – Begriff zu Erklärung */
+TYP.paare = { bau(x) {
+  const s = x.s, pool = document.createElement("div"), liste = document.createElement("div");
+  pool.className = "lu-pool";
+  s.paare.forEach((p, j) => { const r = document.createElement("div"); r.className = "lu-paar"; r.innerHTML = "<div>" + fmt(p[1]) + '</div><div class="lu-slot lu-antwort" data-j="' + j + '">hier ablegen</div>'; liste.appendChild(r); });
+  const ablegen = (c, z) => {
+    if (z.dataset.j === c.dataset.j) { fest(c, x.body); z.textContent = ""; z.appendChild(c); z.classList.add("voll"); z.classList.remove("lu-antwort"); x.richtig(c.dataset.j); x.fb("ok", "✓ Passt!" + (pool.children.length ? " Noch " + pool.children.length + "." : "")); if (!pool.children.length) { x.fb("ok", "✓ Alle Fachwörter sitzen."); x.fertig(); } }
+    else { x.wackel(z); x.fb("bad", "✗ „" + c.textContent + "“ passt hier nicht. Lies die Erklärung noch einmal."); x.falsch(z.dataset.j, +c.dataset.j); }
+  };
+  mische(s.paare.map((p, j) => [p, j])).forEach(([p, j]) => { const c = chip(p[0]); c.dataset.j = j; ziehbar(c, x.body, ablegen); pool.appendChild(c); });
+  x.body.appendChild(pool); x.body.appendChild(liste); zielKlick(x.body, ablegen);
+} };
+
+/* reihenfolge – Elemente ordnen (mit Pfeilen), optional Beschriftungen nach dem Lösen */
+TYP.reihenfolge = { bau(x) {
+  const s = x.s, n = s.elemente.length, ul = document.createElement("ol");
+  ul.className = "lu-reihe";
+  let ord; do { ord = mische([...Array(n).keys()]); } while (n > 1 && ord.every((v, j) => v === j));
+  const zeichne = () => {
+    ul.innerHTML = "";
+    ord.forEach((e, pos) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="nr">' + (pos + 1) + '</span><span class="tx">' + fmt(s.elemente[e]) + "</span>";
+      [["▲", -1], ["▼", 1]].forEach(([sym, d]) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "lu-pfeil"; b.textContent = sym; b.setAttribute("aria-label", d < 0 ? "nach oben" : "nach unten");
+        b.disabled = (pos + d < 0 || pos + d >= n);
+        b.onclick = () => { [ord[pos], ord[pos + d]] = [ord[pos + d], ord[pos]]; zeichne(); };
+        li.appendChild(b);
+      });
+      ul.appendChild(li);
+    });
+  };
+  zeichne();
+  const p = document.createElement("button"); p.type = "button"; p.className = "lu-btn lu-antwort"; p.textContent = "Prüfen";
+  p.onclick = () => {
+    let r = 0; [...ul.children].forEach((li, pos) => { const ok = ord[pos] === pos; li.classList.toggle("ok", ok); li.classList.toggle("bad", !ok); if (ok) r++; });
+    if (r === n) {
+      [...ul.children].forEach((li, pos) => { li.querySelectorAll(".lu-pfeil").forEach(b => b.remove()); if (s.beschriftung) li.insertAdjacentHTML("beforeend", '<span class="lab">' + fmt(s.beschriftung[pos]) + "</span>"); });
+      p.remove(); x.fb("ok", "✓ " + (s.ok || "Die Reihenfolge stimmt!")); x.fertig();
+    } else { x.wackel(ul); x.fb("bad", "✗ " + r + " von " + n + " stehen schon richtig. Verschiebe die rot markierten."); x.falsch(0, n - r); }
+  };
+  x.body.appendChild(ul); x.body.appendChild(p);
+} };
+
+/* regler – Positionslinie (ohne richtige Antwort) oder Schätzfrage (mit loesung) */
+TYP.regler = { bau(x) {
+  const s = x.s, L = s.loesung, d = document.createElement("div");
+  d.className = "lu-regler";
+  const min = L ? L.min : 0, max = L ? L.max : (s.stufen ? s.stufen.length - 1 : 10), sch = L ? (L.schritt || 1) : 1;
+  const start = L ? (L.start != null ? L.start : Math.round((min + max) / 2 / sch) * sch) : Math.round(max / 2);
+  d.innerHTML = '<p class="aussage">' + fmt(s.aussage) + '</p><div class="wert" aria-live="polite"></div><input type="range" min="' + min + '" max="' + max + '" step="' + sch + '" value="' + start + '" aria-label="Regler"><div class="enden"><span>' + fmt(L ? min + (L.einheit || "") : s.links || "") + "</span><span>" + fmt(L ? max + (L.einheit || "") : s.rechts || "") + "</span></div>";
+  const r = d.querySelector("input"), w = d.querySelector(".wert");
+  let bewegt = false;
+  const zeig = () => { w.textContent = L ? r.value + " " + (L.einheit || "") : (s.stufen ? s.stufen[r.value] : r.value); };
+  r.addEventListener("input", () => { bewegt = true; zeig(); if (haken) haken.disabled = false; });
+  zeig(); x.body.appendChild(d);
+  let haken = null;
+  if (L) {
+    const p = document.createElement("button"); p.type = "button"; p.className = "lu-btn lu-antwort"; p.textContent = "Prüfen";
+    p.onclick = () => {
+      const v = +r.value, t = L.toleranz || 0;
+      if (Math.abs(v - L.wert) <= t) { r.disabled = true; p.remove(); x.fb("ok", "✓ Richtig: " + L.wert + " " + (L.einheit || "") + ". " + (L.erklaerung || "")); x.fertig(); }
+      else { x.wackel(d); x.fb("bad", "✗ " + (v > L.wert ? "Zu hoch." : "Zu niedrig.") + " Versuch es noch einmal."); x.falsch(0, v); }
+    };
+    x.body.appendChild(p);
+  } else {
+    if (s.satzstarter) x.body.insertAdjacentHTML("beforeend", '<ul class="lu-starter">' + s.satzstarter.map(t => "<li>" + fmt(t) + "</li>").join("") + "</ul>");
+    const l = document.createElement("label"); l.className = "lu-haken";
+    l.innerHTML = '<input type="checkbox" class="lu-antwort" disabled> <span>' + fmt(s.haken || "Ich habe meine Position auf dem Blatt begründet.") + "</span>";
+    haken = l.querySelector("input");
+    haken.onchange = () => { if (!haken.checked) return; r.disabled = true; haken.disabled = true; const st = s.stufen ? s.stufen[r.value] : r.value; S.wahl[x.k + "|" + x.i] = String(st); sichere(); ST.wahl(x.id, r.value); x.fb("ok", "✓ Deine Position: " + st); x.fertig(); };
+    x.body.appendChild(l);
+  }
+} };
+
+/* karten – Lernkarten zum Umdrehen */
+TYP.karten = { bau(x) {
+  const g = document.createElement("div"); g.className = "lu-karten";
+  const ges = new Set(); const n = x.s.karten.length;
+  x.s.karten.forEach((k, j) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "lu-flip";
+    b.innerHTML = '<div class="dreh"><div class="s v">' + fmt(k.vorne) + '</div><div class="s h">' + fmt(k.hinten) + "</div></div>";
+    b.onclick = e => { if (e.target.closest(".lu-term")) return; b.classList.toggle("um"); b.classList.add("gesehen"); ges.add(j); x.fb("info", ges.size + " von " + n + " Karten angesehen."); if (ges.size === n && !istDone(x.k, x.i)) { x.fb("ok", "✓ Alle Karten angesehen."); x.fertig(); } };
+    g.appendChild(b);
+  });
+  x.body.appendChild(g);
+} };
+
+/* hotspots – Bild mit Punkten zum Antippen */
+TYP.hotspots = { bau(x) {
+  const s = x.s, h = document.createElement("div"), info = document.createElement("div");
+  h.className = "lu-hot"; info.className = "lu-material lu-hotinfo"; info.innerHTML = "Tippe auf einen Punkt.";
+  h.innerHTML = s.svg ? s.svg : '<img src="' + s.bild + '" alt="' + esc(s.alt || "") + '">';
+  const ges = new Set();
+  s.punkte.forEach((p, j) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "lu-pkt"; b.textContent = j + 1;
+    b.style.left = p.x + "%"; b.style.top = p.y + "%"; b.setAttribute("aria-label", p.titel);
+    b.onclick = () => { b.classList.add("gesehen"); ges.add(j); info.innerHTML = "<b>" + (j + 1) + ". " + fmt(p.titel) + "</b><br>" + fmt(p.text); if (ges.size === s.punkte.length && !istDone(x.k, x.i)) { x.fb("ok", "✓ Alle Punkte untersucht."); x.fertig(); } };
+    h.appendChild(b);
+  });
+  x.body.appendChild(h); x.body.appendChild(info);
+  if (s.bildnachweis) x.body.insertAdjacentHTML("beforeend", '<span class="lu-quelle">' + fmt(s.bildnachweis) + "</span>");
+} };
+
+/* aufdecken – Kacheln mit verdecktem Wert */
+TYP.aufdecken = { bau(x) {
+  const g = document.createElement("div"); g.className = "lu-kacheln"; const ges = new Set();
+  x.s.kacheln.forEach((k, j) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "lu-kachel";
+    b.innerHTML = '<span class="t">' + fmt(k.titel) + '</span><span class="w zu">???</span><span class="x">antippen</span>';
+    b.onclick = () => { if (b.classList.contains("auf")) return; b.classList.add("auf"); b.querySelector(".w").className = "w"; b.querySelector(".w").innerHTML = fmt(k.wert); b.querySelector(".x").innerHTML = fmt(k.text || ""); ges.add(j); if (ges.size === x.s.kacheln.length && !istDone(x.k, x.i)) { x.fb("ok", "✓ Alles aufgedeckt." + (x.s.fazit ? " " + x.s.fazit : "")); x.fertig(); } };
+    g.appendChild(b);
+  });
+  x.body.appendChild(g);
+} };
+
+/* los – Glücksrad: zieht „anzahl“ Optionen, gezogene Inhalte werden geöffnet */
+TYP.los = { bau(x) {
+  const s = x.s, n = s.anzahl || 1, key = x.k + "|" + x.i;
+  const rad = document.createElement("div"); rad.className = "lu-rad";
+  const felder = s.optionen.map(o => { const f = document.createElement("div"); f.className = "lu-feld"; f.innerHTML = '<span class="sy">' + (o.symbol || "🎲") + "</span>" + fmt(o.titel); rad.appendChild(f); return f; });
+  const inh = document.createElement("div");
+  x.body.appendChild(rad);
+  const zeigInhalt = gez => {
+    felder.forEach((f, j) => f.classList.add(gez.includes(j) ? "gezogen" : "nicht"));
+    inh.innerHTML = ""; const auf = new Set();
+    gez.forEach(j => {
+      const d = document.createElement("details"); d.className = "lu-aus";
+      d.innerHTML = "<summary>" + (s.optionen[j].symbol || "") + " " + fmt(s.optionen[j].titel) + '</summary><div class="in">' + fmt(s.optionen[j].inhalt) + "</div>";
+      d.addEventListener("toggle", () => { if (d.open) { auf.add(j); if (auf.size === gez.length && !istDone(x.k, x.i)) { x.fb("ok", "✓ Alle gezogenen Materialien geöffnet."); x.fertig(); } } });
+      inh.appendChild(d);
+    });
+    x.fb("info", "Gezogen: " + gez.map(j => s.optionen[j].titel).join(", ") + ". Öffne die Materialien.");
+  };
+  if (S.los[key]) { zeigInhalt(S.los[key]); x.body.appendChild(inh); return; }
+  const b = document.createElement("button"); b.type = "button"; b.className = "lu-btn"; b.textContent = "🎲 Auslosen";
+  b.onclick = () => {
+    b.disabled = true;
+    const gez = mische([...felder.keys()]).slice(0, n).sort((a, c) => a - c);
+    let t = 0, st = 0, letzt = -1; const d = []; for (let v = 55; t < 2200; v *= 1.12) { d.push(v); t += v; }
+    const tick = () => {
+      felder.forEach(f => f.classList.remove("licht"));
+      let j; do { j = Math.floor(Math.random() * felder.length); } while (j === letzt && felder.length > 1); letzt = j; felder[j].classList.add("licht");
+      if (st < d.length) setTimeout(tick, d[st++]);
+      else setTimeout(() => { felder.forEach(f => f.classList.remove("licht")); S.los[key] = gez; sichere(); ST.wahl(x.id, gez.join("-")); b.remove(); zeigInhalt(gez); }, 250);
+    };
+    tick();
+  };
+  x.body.appendChild(b); x.body.appendChild(inh);
+} };
+
+/* argument – Steine (Behauptung, Begründung, Beleg) und Zement (Verbinder) */
+TYP.argument = { bau(x) {
+  const s = x.s, mauer = document.createElement("div"); mauer.className = "lu-mauer";
+  let offen = 0;
+  s.teile.forEach((t, j) => {
+    const z = document.createElement("div"); z.className = "lu-zeile";
+    z.innerHTML = '<span class="rolle">' + esc(t.rolle) + '</span><div class="zs">' + (t.verbinder ? '<div class="lu-slot zem lu-antwort" data-art="zem" data-j="' + j + '">Zement</div>' : "") + '<div class="lu-slot lu-antwort" data-art="stein" data-j="' + j + '">' + esc(t.rolle) + " ablegen</div></div>";
+    offen += t.verbinder ? 2 : 1; mauer.appendChild(z);
+  });
+  const pools = document.createElement("div"); pools.className = "lu-pools";
+  pools.innerHTML = '<div><h3>Steine</h3><div class="lu-pool p-st"></div></div><div><h3>Zement</h3><div class="lu-pool p-ze"></div></div>';
+  const pSt = pools.querySelector(".p-st"), pZe = pools.querySelector(".p-ze");
+  const ablegen = (c, z) => {
+    const j = +z.dataset.j, t = s.teile[j], istZem = c.classList.contains("zement");
+    if ((z.dataset.art === "zem") !== istZem) { x.wackel(z); x.fb("bad", istZem ? "✗ Zement gehört in die gestrichelten Fugen, nicht auf den Platz für Steine." : "✗ In die Fuge gehört Zement – ein Verbindungswort."); x.falsch(j, -1); return; }
+    const richtig = istZem ? c.dataset.v === t.verbinder : c.dataset.t === String(j);
+    if (richtig) {
+      let neu = c;
+      if (istZem) { neu = chip(c.dataset.v, "zement"); c.classList.remove("sel"); x.body._sel = null; }
+      fest(neu, x.body); z.textContent = ""; z.appendChild(neu); z.classList.add("voll"); z.classList.remove("lu-antwort"); x.richtig(j + (istZem ? "z" : ""));
+      if (--offen === 0) { pools.remove(); x.body.insertAdjacentHTML("beforeend", '<p class="lu-fertigsatz">' + fmt(s.satz || s.teile.map(q => (q.verbinder ? q.verbinder + " " : "") + q.text).join(" ")) + "</p>"); x.fb("ok", "✓ Die Argumentationsmauer steht!"); x.fertig(); }
+      else x.fb("ok", "✓ Passt!");
+    } else {
+      x.wackel(z);
+      let h;
+      if (istZem) h = "„" + c.dataset.v + "“ verbindet hier nicht richtig. Welches Wort leitet eine " + t.rolle + " ein?";
+      else if (c.dataset.t === "x") h = "Dieser Stein gehört nicht zu diesem Argument.";
+      else h = "Das ist keine " + t.rolle + ", sondern die " + s.teile[+c.dataset.t].rolle + ".";
+      x.fb("bad", "✗ " + h); x.falsch(j, istZem ? c.dataset.v : c.dataset.t);
+    }
+  };
+  mische(s.teile.map((t, j) => [t.text, String(j)]).concat((s.ablenker || []).map(a => [a, "x"]))).forEach(([tx, j]) => { const c = chip(tx); c.dataset.t = j; ziehbar(c, x.body, ablegen); pSt.appendChild(c); });
+  const vb = s.verbinderAuswahl || [...new Set(s.teile.filter(t => t.verbinder).map(t => t.verbinder))];
+  mische(vb).forEach(v => { const c = chip(v, "zement"); c.dataset.v = v; ziehbar(c, x.body, ablegen); pZe.appendChild(c); });
+  x.body.appendChild(mauer); x.body.appendChild(pools); zielKlick(x.body, ablegen);
+} };
+
+/* erwiderung – Gegner-Training: beste Erwiderung wählen */
+TYP.erwiderung = { bau(x) {
+  const s = x.s, ART = { treffer: "Treffer!", eigentor: "Eigentor!", ausweichen: "Ausgewichen!", angriff: "Persönlicher Angriff!" };
+  let g = 0; const wrap = document.createElement("div"); x.body.appendChild(wrap);
+  const runde = () => {
+    const q = s.gegner[g];
+    wrap.innerHTML = '<div class="lu-gegner"><div><div class="lu-ballon">' + (q.symbol || "🎈") + '</div><div class="lu-luft"><i style="width:100%"></i></div></div><div class="lu-sprech"><b>' + fmt(q.wer || "Gegenüber") + " sagt:</b>„" + fmt(q.aussage) + '“</div></div><p style="font-weight:700;margin:0 0 8px">Gegner ' + (g + 1) + " von " + s.gegner.length + ': Deine Antwort?</p><div class="lu-opts"></div>';
+    const box = wrap.querySelector(".lu-opts"), ball = wrap.querySelector(".lu-ballon"), luft = wrap.querySelector(".lu-luft i");
+    mische(q.antworten.map((a, j) => [a, j])).forEach(([a, j]) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "lu-opt lu-antwort"; b.innerHTML = fmt(a[0]);
+      b.onclick = () => {
+        if (a[1] === "treffer") {
+          box.querySelectorAll("button").forEach(z => z.disabled = true); b.classList.add("ok");
+          luft.style.width = "0"; ball.style.transform = "scale(.3)"; ball.style.opacity = ".2";
+          x.richtig(g); x.fb("ok", "💥 " + (a[2] || ART.treffer));
+          if (++g < s.gegner.length) { const w = document.createElement("button"); w.type = "button"; w.className = "lu-btn"; w.textContent = "Nächster Gegner →"; w.onclick = () => { x.fb("", ""); runde(); }; wrap.appendChild(w); }
+          else { x.fb("ok", "💥 Alle Gegner sind platt. Stark argumentiert!"); x.fertig(); }
+        } else { b.classList.add("bad"); x.wackel(b); x.fb("bad", "✗ " + (a[2] || ART[a[1]] || "Das überzeugt nicht.")); x.falsch(g, j); }
+      };
+      box.appendChild(b);
+    });
+  };
+  runde();
+} };
+
+/* entscheidung – Option wählen, optional Motiv + Notiz, danach Folge und Hintergrund */
+TYP.entscheidung = { bau(x) {
+  const s = x.s; let wahl = null, motiv = null;
+  const d = document.createElement("div");
+  d.innerHTML = '<div class="lu-material">' + fmt(s.situation) + '</div><p style="font-weight:700">' + fmt(s.frage || "Wie entscheidest du dich?") + '</p><div class="lu-opts o1"></div>' + (s.motive ? '<p style="font-weight:700;margin-top:14px">Warum? Wähle dein wichtigstes Motiv.</p><div class="lu-opts o2"></div>' : "") + '<div class="nt"></div>';
+  x.body.appendChild(d);
+  const o1 = d.querySelector(".o1"), o2 = d.querySelector(".o2"), nt = d.querySelector(".nt");
+  const knopf = document.createElement("button"); knopf.type = "button"; knopf.className = "lu-btn lu-antwort"; knopf.textContent = "Entscheidung festhalten"; knopf.disabled = true;
+  let haken = null;
+  if (s.notieren) { const l = document.createElement("label"); l.className = "lu-haken"; l.innerHTML = '<input type="checkbox"> <span>' + fmt(s.notieren) + "</span>"; haken = l.querySelector("input"); nt.appendChild(l); haken.onchange = pruef; }
+  nt.appendChild(knopf);
+  function pruef() { knopf.disabled = !(wahl != null && (!s.motive || motiv != null) && (!haken || haken.checked)); }
+  const waehlbar = (box, liste, setze) => liste.forEach((t, j) => { const b = document.createElement("button"); b.type = "button"; b.className = "lu-opt lu-antwort"; b.innerHTML = fmt(typeof t === "string" ? t : t.text); b.onclick = () => { box.querySelectorAll(".lu-opt").forEach(z => z.classList.remove("gew")); b.classList.add("gew"); setze(j); pruef(); }; box.appendChild(b); });
+  waehlbar(o1, s.optionen, j => wahl = j);
+  if (s.motive) waehlbar(o2, s.motive, j => motiv = j);
+  knopf.onclick = () => {
+    d.querySelectorAll("button,input").forEach(z => z.disabled = true);
+    const o = s.optionen[wahl];
+    S.wahl[x.k + "|" + x.i] = o.text.replace(/<[^>]+>/g, "") + (motiv != null ? " (" + s.motive[motiv] + ")" : ""); sichere();
+    ST.wahl(x.id, wahl + (motiv != null ? "-" + motiv : ""));
+    d.insertAdjacentHTML("beforeend", '<div class="lu-material" style="margin-top:14px"><b>Folge:</b> ' + fmt(o.folge || "") + "</div>" + (s.hintergrund ? '<div class="lu-material"><b>Hintergrund:</b> ' + fmt(s.hintergrund) + "</div>" : ""));
+    x.fb("ok", "✓ Entscheidung festgehalten."); x.fertig();
+  };
+} };
+
+/* schreiben – Schreibauftrag fürs Blatt mit Satzstartern und Häkchen */
+TYP.schreiben = { bau(x) {
+  const s = x.s;
+  if (s.satzstarter) x.body.insertAdjacentHTML("beforeend", '<div class="lu-material"><b>Satzstarter</b><ul class="lu-starter">' + s.satzstarter.map(t => "<li>" + fmt(t) + "</li>").join("") + "</ul></div>");
+  const l = document.createElement("label"); l.className = "lu-haken";
+  l.innerHTML = '<input type="checkbox" class="lu-antwort"> <span>' + fmt(s.haken || "Ich habe das auf meinem Blatt notiert.") + "</span>";
+  const h = l.querySelector("input");
+  h.onchange = () => { if (h.checked) { h.disabled = true; x.fb("ok", "✓ Gut so."); x.fertig(); } };
+  x.body.appendChild(l);
+} };
+
+/* =====================================================================
+   KOPFZEILE, GATES, GLOSSAR, START
+   ===================================================================== */
+function hilfeHTML() {
+  return (LU.start ? LU.start.abschnitte.map(a => '<div class="lu-gsec"><h3>' + fmt(a.titel) + "</h3><p>" + fmt(a.text) + "</p></div>").join("") : "") +
+    '<div class="lu-gsec"><h3>So funktioniert’s</h3><p>Die Aufgaben werden nacheinander frei. Bei Ziehaufgaben kannst du ziehen oder erst die Karte und dann das Ziel antippen. Fachwörter mit gepunkteter Linie kannst du antippen.</p></div>';
+}
+function gatesPruefen() {
+  $("gCode").hidden = S.code; $("gStart").hidden = !S.code || S.start;
+  const frei = S.code && S.start;
+  $("luTop").hidden = !frei; document.body.classList.toggle("lu-zu", !frei);
+  if (!S.code) setTimeout(() => $("gCodeIn").focus(), 50);
+}
+function init() {
+  lade();
+  document.documentElement.lang = "de";
+  $("luFach").textContent = LU.fach || ""; $("luTtl").textContent = LU.titel || "";
+  if (LU.zugang && LU.zugang.code) $("gCodeT").textContent = LU.titel;
+  if (LU.start) {
+    $("gStartT").textContent = LU.start.titel || "Bevor du startest";
+    $("gStartZeit").textContent = LU.start.zeit ? "⏱ " + LU.start.zeit : ""; $("gStartZeit").hidden = !LU.start.zeit;
+    $("gStartBody").innerHTML = LU.start.abschnitte.map(a => '<div class="lu-gsec"><h3>' + fmt(a.titel) + "</h3><p>" + fmt(a.text) + "</p></div>").join("");
+    $("gStartHaken").innerHTML = fmt(LU.start.haken || "Ich habe alles gelesen.");
+  }
+  const pruefCode = () => {
+    if ($("gCodeIn").value.trim().toUpperCase() === String(LU.zugang.code).toUpperCase()) { S.code = true; sichere(); gatesPruefen(); }
+    else { $("gCodeErr").textContent = "✗ Der Code stimmt nicht. Versuch es noch einmal."; $("gCodeIn").select(); }
+  };
+  $("gCodeBtn").onclick = pruefCode; $("gCodeIn").onkeydown = e => { if (e.key === "Enter") pruefCode(); };
+  $("gStartChk").onchange = () => $("gStartBtn").disabled = !$("gStartChk").checked;
+  $("gStartBtn").onclick = () => { S.start = true; sichere(); gatesPruefen(); };
+  const pruefRaum = () => {
+    const k = $("gRaum").dataset.k, b = bereich(k);
+    if ($("gRaumIn").value.trim() === String(b.code)) { $("gRaum").hidden = true; S.offen[k] = true; betrete(b); }
+    else { $("gRaumErr").textContent = "✗ Falscher Raum-Code."; $("gRaumIn").select(); }
+  };
+  $("gRaumBtn").onclick = pruefRaum; $("gRaumIn").onkeydown = e => { if (e.key === "Enter") pruefRaum(); };
+  $("gRaumAb").onclick = () => $("gRaum").hidden = true;
+  $("gHilfeBody").innerHTML = hilfeHTML();
+  $("luHilfeBtn").onclick = () => $("gHilfe").hidden = false; $("gHilfeZu").onclick = () => $("gHilfe").hidden = true;
+  $("luGear").onclick = e => { e.stopPropagation(); $("luMenu").hidden = !$("luMenu").hidden; };
+  document.addEventListener("click", e => { if (!$("luMenu").hidden && !e.target.closest(".lu-setwrap")) $("luMenu").hidden = true; });
+  let modus = null; try { modus = localStorage.getItem("lu-modus"); } catch (e) {}
+  if (modus === "dunkel") { document.documentElement.dataset.mode = "dunkel"; $("luDunkel").checked = true; }
+  $("luDunkel").onchange = () => { const m = $("luDunkel").checked ? "dunkel" : "hell"; if (m === "dunkel") document.documentElement.dataset.mode = "dunkel"; else delete document.documentElement.dataset.mode; try { localStorage.setItem("lu-modus", m); } catch (e) {} };
+  $("luCodeBtn").onclick = () => { $("luMenu").hidden = true; window.Lernstand && Lernstand.dialog(); };
+  const rb = $("luReset");
+  rb.onclick = () => { if (rb.dataset.c) { try { localStorage.removeItem(SPEICHER); } catch (e) {} window.Lernstand && Lernstand.zuruecksetzen(); location.reload(); } else { rb.dataset.c = 1; rb.textContent = "Wirklich? Nochmal tippen"; setTimeout(() => { delete rb.dataset.c; rb.textContent = "↺ Alles neu starten"; }, 3000); } };
+  $("luEye").onclick = () => {
+    if (LEHRER) return; LEHRER = true; $("luEye").classList.add("an"); window.Lernstand && Lernstand.lehrer();
+    $("luTtl").insertAdjacentHTML("afterend", '<span class="lu-vorschau">Alles frei</span>');
+    S.code = true; S.start = true; gatesPruefen(); render();
+  };
+  // Glossar
+  const pop = $("lu-pop");
+  document.addEventListener("click", e => {
+    const t = e.target.closest(".lu-term");
+    if (!t) { if (!e.target.closest("#lu-pop")) pop.hidden = true; return; }
+    e.preventDefault(); e.stopPropagation();
+    const erkl = (LU.glossar || {})[t.dataset.g];
+    pop.innerHTML = "<b>" + esc(t.dataset.g) + "</b><br>" + (erkl ? fmt(erkl) : "Keine Erklärung hinterlegt.");
+    pop.hidden = false;
+    const r = t.getBoundingClientRect();
+    pop.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 330)) + "px";
+    pop.style.top = (window.scrollY + r.bottom + 8) + "px";
+  }, true);
+  gatesPruefen(); render();
+}
+init();
+</script>
+
+<script>
+/* Lernstand (werkzeuge/lernstand.js) und Lernschutz (werkzeuge/lernschutz.js) – aus LU erzeugt, nicht ändern */
+const LU_OFFEN = () => S.code && S.start && $("gRaum").hidden && $("gHilfe").hidden;
+if (window.Lernstand) Lernstand.einrichten({
+  seite: LU.kuerzel,
+  aktiv: LU_OFFEN,
+  raumName: k => { const b = bereich(k); return b ? BW + " " + (b.buchstabe || "") + " · " + b.name : k; },
+  aufgaben: (() => {
+    const a = [], gesehen = {};
+    const add = (k, s, i) => { const id = tid(k, i); if (gesehen[id]) return; gesehen[id] = 1; a.push({ id, titel: s.titel || s.typ, bereich: "#lu-" + id, antworten: ANTWORT_TYPEN.includes(s.typ) }); };
+    LU.bereiche.forEach(b => b.schritte.forEach((s, i) => add(b.key, s, i)));
+    if (LU.abschluss) LU.abschluss.schritte.forEach((s, i) => add(AB, s, i));
+    return a;
+  })(),
+  katalog: () => { const o = {}; LU.bereiche.concat(LU.abschluss ? [Object.assign({ key: AB, name: "Abschluss" }, LU.abschluss)] : []).forEach(b => { o[b.key] = { name: b.name, schritte: b.schritte.map((s, i) => ({ id: tid(b.key, i), typ: s.typ, titel: s.titel })) }; }); return o; }
+});
+if (window.Lernschutz) Lernschutz.einrichten({
+  aktiv: LU_OFFEN,
+  aufgaben: [{ id: "aufgabe", bereich: ".lu-task[data-ls]", antwort: ".lu-antwort", schluessel: el => el.dataset.ls }]
+});
+</script>
+</body>
+</html>
