@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.0">
+<meta name="version" content="2.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v1.0</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v2.0</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Recap, Aufbau einer Argumentation, Forderungen, Argumente bauen, Sprechtraining, Gegner-Training mit aufblasbaren Gegnern.">
 <style>
 
@@ -366,7 +366,7 @@
   .mc.done button:not(.right){opacity:.4}
 
   /* Bausteine (Erklärung) */
-  .bricks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+  .bricks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
   .brick{position:relative;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--box)}
   .brick[data-b=beg]{border-style:dashed}.brick[data-b=bel]{border-style:dotted}.brick[data-b=sch]{border-style:double;border-width:5px}
   .brick .bi{font-size:28px;line-height:1}
@@ -494,7 +494,7 @@
   .rolepic figcaption{font-size:14px;font-weight:700;margin-top:6px;color:var(--muted)}
   .rolepic.karate{width:250px}
   mark.zem{background:repeating-linear-gradient(135deg,#b0b0b0 0 3px,#c8c8c8 3px 6px);color:#111;border-radius:5px;padding:0 5px;font-weight:700}
-  .zemrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 10px}
+  .zemrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 10px}
   .zc{border:2px dashed var(--muted);border-radius:12px;padding:8px 12px;background:var(--box)}
   .zc b{display:block;margin-bottom:2px}.zc span{font-size:15px}
   /* Mauer */
@@ -1394,7 +1394,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v1.0</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -1601,14 +1601,12 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
  ],
  ex:{beh:"Die Beschäftigten in Deutschland arbeiten schon heute zu viel.",
      beg:"viele regelmäßig Überstunden machen und das auf Kosten ihrer Gesundheit und ihrer Freizeit geht",
-     bel:"2022 leisteten die Beschäftigten 1,3 Milliarden Überstunden. 702 Millionen davon waren unbezahlt (ver.di).",
-     sch:"brauchen wir kürzere Arbeitszeiten statt immer mehr Überstunden."},
+     bel:"2022 leisteten die Beschäftigten 1,3 Milliarden Überstunden. 702 Millionen davon waren unbezahlt (ver.di).",},
  ford:[
   {f:"Weniger arbeiten, damit die Beschäftigten gesund bleiben",
    beh:"Die 4-Tage-Woche schützt die Gesundheit der Beschäftigten.",
    beg:"lange Arbeitswochen erschöpfen und ein zusätzlicher freier Tag mehr Zeit zur Erholung gibt",
    bel:"Im britischen Pilotprojekt zeigten 71 von 100 Beschäftigten weniger Anzeichen von Burnout. Der Krankenstand sank um rund zwei Drittel.",
-   sch:"fordern wir die 4-Tage-Woche, damit die Beschäftigten gesund bleiben.",
    kat:["ges"], kfb:"Es geht um Erholung, Burnout und Krankheit, also um die Gesundheit.",
    dis:[["Wer weniger arbeitet, muss auch weniger verdienen.","Das sagen die Arbeitgeberverbände, also eure Gegenseite."],
         ["Ich finde, dass Arbeit oft sehr anstrengend ist.","Das ist nur eine Meinung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1616,7 +1614,6 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
    beh:"Die 4-Tage-Woche darf nicht zu weniger Lohn führen.",
    beg:"die meisten Beschäftigten ihr ganzes Einkommen zum Leben brauchen und sich sonst nur Besserverdienende weniger Arbeit leisten könnten",
    bel:"73 von 100 Vollzeitbeschäftigten wünschen sich eine 4-Tage-Woche, aber nur bei gleichem Lohn. Nur 8 von 100 würden weniger Lohn in Kauf nehmen (WSI 2022).",
-   sch:"fordern wir: 4-Tage-Woche ja, aber nur mit vollem Lohnausgleich.",
    kat:["kos"], kfb:"Es geht darum, was die 4-Tage-Woche die Beschäftigten kosten würde: 20 % weniger Lohn kann sich kaum jemand leisten.",
    dis:[["Die Unternehmen sollen selbst entscheiden, wie viel Lohn sie zahlen.","Das passt zur Gegenseite. Ihr wollt gemeinsame Regeln im Tarifvertrag."],
         ["Geld ist nicht alles im Leben.","Das schwächt eure eigene Forderung. Ihr wollt ja gerade den vollen Lohn."]]},
@@ -1624,7 +1621,6 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
    beh:"Die Beschäftigten wollen selbst mehr über ihre Zeit bestimmen.",
    beg:"viele Menschen neben der Arbeit Zeit für Familie, Freunde und Hobbys haben wollen",
    bel:"72 von 100 Beschäftigten wollen höchstens acht Stunden am Tag arbeiten. 43 von 100 arbeiten aber schon heute regelmäßig länger (DGB-Index 2025).",
-   sch:"fordern wir die 4-Tage-Woche, damit die Beschäftigten mehr Zeit für ihr Leben haben.",
    kat:["sel"], kfb:"Es geht darum, dass die Beschäftigten selbst über ihre Zeit bestimmen wollen.",
    dis:[["Wer will, kann seine 40 Stunden auf vier Tage verteilen.","Das schlägt die CDU vor. Dann wären die Arbeitstage noch länger als acht Stunden."],
         ["Freizeit macht einfach mehr Spaß.","Das ist nur eine Meinung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1632,7 +1628,6 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
    beh:"Ausgeruhte Beschäftigte schaffen in vier Tagen genauso viel wie vorher in fünf.",
    beg:"erholte Beschäftigte konzentrierter arbeiten, weniger Fehler machen und seltener krank sind",
    bel:"Im britischen Pilotprojekt behielten 54 von 61 Unternehmen die 4-Tage-Woche auch ein Jahr nach dem Test bei.",
-   sch:"fordern wir die 4-Tage-Woche: Sie nützt Beschäftigten und Unternehmen.",
    kat:["pro"], kfb:"Es geht darum, wie viel in einer Arbeitsstunde geschafft wird, also um die Produktivität.",
    dis:[["Für die gleiche Leistung müsste jede Stunde 25 % produktiver werden.","Das rechnet das IW vor. Es ist ein Argument der Gegenseite."],
         ["Bestimmt arbeiten alle viel schneller, wenn sie mehr frei haben.","Das ist nur eine Vermutung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1640,7 +1635,6 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
    beh:"Mit der 4-Tage-Woche würden mehr Frauen in Vollzeit arbeiten.",
    beg:"eine Vollzeit mit 32 Stunden für viele Frauen mit Familie leichter zu schaffen ist als eine Vollzeit mit 40 Stunden",
    bel:"Jörg Hofmann (IG Metall): „Würden nur zehn Prozent der Frauen in Teilzeit auf die Vier-Tage-Vollzeit gehen, würde das Arbeitsvolumen stärker steigen als durch die […] Fachkräfteeinwanderung von 400.000 Menschen pro Jahr.“", bz:1,
-   sch:"fordern wir die 4-Tage-Woche. Sie hilft auch gegen den Fachkräftemangel.",
    kat:["kos","sel"], kfb:"Mehr Arbeitsstunden helfen gegen den Fachkräftemangel und stärken die Wirtschaft. Gleichzeitig können Frauen freier über ihre Arbeitszeit entscheiden.",
    dis:[["Frauen sollen sich eben entscheiden: Beruf oder Familie.","Das passt nicht zu euch. Ihr wollt, dass Beruf und Familie zusammenpassen."],
         ["Bei einem Fachkräftemangel darf man die Arbeitszeit nicht verkürzen.","Das sagen CDU und Arbeitgeberverbände, also eure Gegenseite."]]}
@@ -1684,14 +1678,12 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
  ],
  ex:{beh:"Eine 4-Tage-Woche ist schon heute möglich, wenn die Stundenzahl gleich bleibt.",
      beg:"die Arbeitszeit auch auf vier lange Tage verteilt werden kann, ohne dass Arbeit liegen bleibt",
-     bel:"Der Arbeitgeberverband Chemie (agvChemie): „Tatsache ist, dass ein 4-Tage-Modell in Vollzeit (40 h/Woche) bereits heute gesetzlich möglich ist.“", bz:1,
-     sch:"braucht es keine neue Regel, die allen weniger Arbeitszeit vorschreibt."},
+     bel:"Der Arbeitgeberverband Chemie (agvChemie): „Tatsache ist, dass ein 4-Tage-Modell in Vollzeit (40 h/Woche) bereits heute gesetzlich möglich ist.“", bz:1,},
  ford:[
   {f:"Kein voller Lohn für weniger Arbeit",
    beh:"Die 4-Tage-Woche bei vollem Lohn ist für die Unternehmen zu teuer.",
    beg:"Unternehmen beim gleichen Lohn für weniger Stunden mehr für jede Arbeitsstunde zahlen: Bei 32 statt 40 Stunden steigt der Stundenlohn um 25 %",
    bel:"Eine Arbeitsstunde kostet die Arbeitgeber in Deutschland schon heute 39,50 €. Das sind 30 % mehr als im Durchschnitt der EU-Länder (BDA).",
-   sch:"fordern wir: Wer weniger arbeitet, muss auch weniger verdienen.",
    kat:["kos"], kfb:"Es geht um die Arbeitskosten der Unternehmen.",
    dis:[["Ein freier Tag mehr gibt den Beschäftigten Zeit zur Erholung.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
         ["Das wird bestimmt sehr teuer.","Das ist nur eine Vermutung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1699,7 +1691,6 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
    beh:"Solange Fachkräfte fehlen, darf die Arbeitszeit nicht sinken.",
    beg:"Arbeit liegen bleibt, wenn alle einen Tag weniger arbeiten, und es keine zusätzlichen Fachkräfte gibt, die sie übernehmen könnten",
    bel:"Schon heute gibt es 2 Millionen offene Stellen. Jedes Jahr braucht Deutschland 400.000 zusätzliche Arbeitskräfte (BDA).",
-   sch:"fordern wir: keine Verkürzung der Arbeitszeit, solange Fachkräfte fehlen.",
    kat:["kos","pro"], kfb:"Fehlende Arbeitskräfte schaden den Unternehmen im Wettbewerb und es wird insgesamt weniger geschafft.",
    dis:[["Mit 32 Stunden würden mehr Frauen in Vollzeit arbeiten.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
         ["Es gibt einfach zu wenige Leute, das weiß doch jeder.","„Das weiß doch jeder“ ist kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1707,7 +1698,6 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
    beh:"In vier Tagen schafft man nicht so viel wie in fünf.",
    beg:"für die gleiche Leistung jede Arbeitsstunde viel produktiver werden müsste und das unrealistisch ist",
    bel:"Nötig wären 25 % mehr Produktivität pro Stunde. Tatsächlich stieg die Produktivität zuletzt nur um 0,8 % pro Jahr (IW 2023).",
-   sch:"fordern wir: keine 4-Tage-Woche, bei der weniger geschafft wird.",
    kat:["pro"], kfb:"Es geht darum, wie viel in einer Arbeitsstunde geschafft wird, also um die Produktivität.",
    dis:[["Im britischen Test behielten 54 von 61 Firmen die 4-Tage-Woche bei.","Das ist ein Beleg der Gegenseite. Er stützt die 4-Tage-Woche."],
         ["Wer weniger arbeitet, ist doch faul.","Das ist ein Vorurteil, kein Beleg. So verliert ihr in der Talkshow die Zuschauer."]]},
@@ -1715,7 +1705,6 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
    beh:"Eine 4-Tage-Woche für alle passt nicht zu jeder Branche.",
    beg:"die Arbeitsabläufe im Krankenhaus, im Handel oder in der Chemie-Industrie ganz unterschiedlich sind und ein Modell für alle dort nicht funktioniert",
    bel:"Der Arbeitgeberverband Chemie (agvChemie): „Eine generelle Forderung nach der 4-Tage-Woche lässt die Vielfalt der Branchen und die betrieblichen Erfordernisse im Wettbewerb unberücksichtigt.“", bz:1,
-   sch:"fordern wir: Jeder Betrieb soll selbst entscheiden, ob eine 4-Tage-Woche passt.",
    kat:["sel"], kfb:"Es geht darum, dass die Betriebe selbst bestimmen sollen.",
    dis:[["Die 4-Tage-Woche bei vollem Lohn soll möglichst bald für alle gelten.","Das fordert die Linke, also eure Gegenseite."],
         ["Jede Firma ist eben anders.","Das ist zu ungenau. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1723,7 +1712,6 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
    beh:"Die 4-Tage-Woche kann die Beschäftigten stärker belasten.",
    beg:"der Druck an jedem Arbeitstag steigt, wenn die gleiche Arbeit in vier statt fünf Tagen erledigt werden muss",
    bel:"Das Institut für angewandte Arbeitswissenschaft (ifaa): Das Modell 100 – 80 – 100 „kann […] zu mehr Stress und zusätzlicher Belastung im Beruf und Privatleben führen.“", bz:1,
-   sch:"fordern wir: keine 4-Tage-Woche, die die Beschäftigten unter Druck setzt.",
    kat:["ges"], kfb:"Es geht um Stress und Belastung, also um die Gesundheit.",
    dis:[["71 von 100 Beschäftigten zeigten weniger Anzeichen von Burnout.","Das ist ein Beleg der Gegenseite. Er stützt die 4-Tage-Woche."],
         ["Stress gehört zur Arbeit eben dazu.","Das schwächt euer Argument. Ihr wollt ja gerade vor zusätzlichem Stress warnen."]]}
@@ -1767,14 +1755,12 @@ cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die P
  ],
  ex:{beh:"Wohlstand gibt es nur, wenn wir produktiv sind.",
      beg:"mit dem Geld aus der Arbeit auch Renten, Krankenkassen und Pflege bezahlt werden",
-     bel:"CDU-Generalsekretär Carsten Linnemann: „Unser Wohlstand, unsere sozialen Sicherungssysteme, aber auch die Funktionsfähigkeit unseres Landes beruhen darauf, dass wir produktiv sind.“", bz:1,
-     sch:"dürfen wir die Arbeitszeit nicht für alle kürzen."},
+     bel:"CDU-Generalsekretär Carsten Linnemann: „Unser Wohlstand, unsere sozialen Sicherungssysteme, aber auch die Funktionsfähigkeit unseres Landes beruhen darauf, dass wir produktiv sind.“", bz:1,},
  ford:[
   {f:"Mehr arbeiten statt weniger",
    beh:"Deutschland muss wieder mehr arbeiten, damit der Wohlstand erhalten bleibt.",
    beg:"Löhne, Renten und Krankenversicherung aus der Arbeit bezahlt werden und dieses Geld fehlt, wenn weniger gearbeitet wird",
    bel:"Bundeskanzler Friedrich Merz (CDU): „Wir müssen in diesem Land wieder mehr und vor allem effizienter arbeiten. Mit Vier-Tage-Woche und Work-Life-Balance werden wir den Wohlstand dieses Landes nicht erhalten können.“", bz:1,
-   sch:"fordern wir: keine Verkürzung der Arbeitszeit.",
    kat:["kos"], kfb:"Es geht um Wohlstand und Geld für Renten und Krankenkassen, also um die Wirtschaft.",
    dis:[["Wer erholt ist, arbeitet konzentrierter.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
         ["Früher haben die Leute auch mehr gearbeitet.","Das ist kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1782,7 +1768,6 @@ cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die P
    beh:"Wenn alle 20 % weniger arbeiten, fehlen Lehrkräfte, Ärzte und Pflegekräfte.",
    beg:"schon heute viele Stellen unbesetzt sind und bald viele Babyboomer in Rente gehen",
    bel:"Rund zwei Millionen Arbeitsplätze sind in Deutschland unbesetzt (Wirtschaftsrat der CDU).",
-   sch:"fordern wir: keine 4-Tage-Woche mit weniger Stunden.",
    kat:["kos","pro"], kfb:"Fehlende Arbeitskräfte schaden der Wirtschaft und es wird insgesamt weniger geschafft.",
    dis:[["300.000 Pflegekräfte würden in ihren Beruf zurückkehren.","Das ist ein Beleg der Linken. Er stützt die 4-Tage-Woche."],
         ["Bald arbeitet ja niemand mehr.","Das ist übertrieben und kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1790,7 +1775,6 @@ cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die P
    beh:"Die Betriebe brauchen mehr Freiraum, um die Arbeitszeit an ihre Aufträge anzupassen.",
    beg:"starre Grenzen für jeden einzelnen Arbeitstag die Betriebe ausbremsen und ihre Produktivität senken",
    bel:"CDU-Generalsekretär Carsten Linnemann: „Die Produktivität gilt es zu stärken – über Anreize wie die Aktivrente oder eine Verbesserung der Rahmenbedingungen wie die Flexibilisierung der Wochenarbeitszeit.“", bz:1,
-   sch:"fordern wir eine feste Wochenarbeitszeit statt einer begrenzten Tagesarbeitszeit, damit die Betriebe flexibel planen können.",
    kat:["pro","kos"], kfb:"Es geht darum, dass die Betriebe produktiver und wettbewerbsfähiger werden.",
    dis:[["Alle sollen nur noch 32 Stunden arbeiten.","Das fordern Gewerkschaften und Linke, also eure Gegenseite."],
         ["Flexibel klingt einfach moderner.","Das ist nur eine Meinung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1798,7 +1782,6 @@ cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die P
    beh:"Eine Pflicht zur 4-Tage-Woche nimmt den Menschen ihre Freiheit.",
    beg:"nicht alle weniger arbeiten wollen und manche lieber mehr verdienen oder an fünf Tagen arbeiten möchten",
    bel:"Der Ökonom Marcel Fratzscher (DIW): Eine Pflicht zur Vier-Tage-Woche „könnte von vielen Menschen als unzulässiger Zwang und Einschränkung ihrer Freiheit empfunden werden“.", bz:1,
-   sch:"fordern wir: keine 4-Tage-Woche als Pflicht für alle.",
    kat:["sel"], kfb:"Es geht um Freiheit, also um Selbstbestimmung.",
    dis:[["Die 4-Tage-Woche soll möglichst bald für alle gelten.","Das fordert die Linke, also eure Gegenseite."],
         ["Pflichten mag niemand.","Das ist zu allgemein. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1806,7 +1789,6 @@ cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die P
    beh:"Weniger Arbeitszeit bei vollem Lohn schadet der Wettbewerbsfähigkeit.",
    beg:"deutsche Unternehmen mit Firmen aus anderen Ländern mithalten müssen und Aufträge verlieren, wenn Arbeit teurer wird",
    bel:"Hermann Gröhe (CDU): „In Zeiten von Fachkräftemangel die Arbeitszeit zu verkürzen und die Arbeit zu verteuern, würde der Wettbewerbsfähigkeit einen Bärendienst erweisen.“", bz:1,
-   sch:"fordern wir: kein voller Lohnausgleich bei weniger Arbeitszeit.",
    kat:["kos"], kfb:"Es geht um Arbeitskosten und Wettbewerb.",
    dis:[["Die meisten Beschäftigten brauchen ihr ganzes Einkommen zum Leben.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
         ["Andere Länder sind sowieso billiger.","Das ist zu ungenau. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]}
@@ -1850,14 +1832,12 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
  ],
  ex:{beh:"Wer weniger arbeiten will, darf dafür nicht bestraft werden.",
      beg:"heute viele Menschen wegen Stress in Teilzeit gehen und dadurch Lohn und später Rente verlieren",
-     bel:"Ates Gürpinar (Die Linke): „Millionen ziehen die Reißleine und gehen in Teilzeit. Sie müssen dafür erhebliche Lohneinbußen und geringere Renten in Kauf nehmen.“", bz:1,
-     sch:"fordern wir die 4-Tage-Woche mit vollem Lohnausgleich."},
+     bel:"Ates Gürpinar (Die Linke): „Millionen ziehen die Reißleine und gehen in Teilzeit. Sie müssen dafür erhebliche Lohneinbußen und geringere Renten in Kauf nehmen.“", bz:1,},
  ford:[
   {f:"Die 4-Tage-Woche gegen Stress und Burnout",
    beh:"Die 4-Tage-Woche schützt die Beschäftigten vor Stress.",
    beg:"viele Menschen durch den Stress auf der Arbeit krank werden und ein freier Tag mehr Zeit zur Erholung gibt",
    bel:"Im britischen Pilotprojekt waren 39 von 100 Beschäftigten weniger gestresst. 71 von 100 zeigten weniger Anzeichen von Burnout.",
-   sch:"fordern wir die 4-Tage-Woche, damit Arbeit nicht krank macht.",
    kat:["ges"], kfb:"Es geht um Stress und Burnout, also um die Gesundheit.",
    dis:[["Die 4-Tage-Woche kann zu mehr Stress führen.","Das sagt das ifaa, ein Institut der Arbeitgeber. Es ist ein Argument der Gegenseite."],
         ["Stress ist einfach schlimm.","Das ist nur eine Meinung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1865,7 +1845,6 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
    beh:"Mit der 4-Tage-Woche passen Beruf und Familie besser zusammen.",
    beg:"viele Frauen in Teilzeit arbeiten, um Kinder zu betreuen oder Angehörige zu pflegen, und dadurch weniger verdienen und später weniger Rente bekommen",
    bel:"75 % der Teilzeitbeschäftigten in NRW sind Frauen. Der Hauptgrund ist die Betreuung von Kindern oder pflegebedürftigen Angehörigen (WDR 2026).",
-   sch:"fordern wir die 4-Tage-Woche, damit niemand wegen der Familie auf Lohn verzichten muss.",
    kat:["sel"], kfb:"Es geht darum, dass Menschen selbst über ihre Zeit für Familie und Beruf bestimmen können.",
    dis:[["Ein Vater kann vier Tage je zehn Stunden arbeiten und freitags frei haben.","Das schlägt die CDU vor, also eure Gegenseite."],
         ["Familie ist das Wichtigste im Leben.","Das ist nur eine Meinung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1873,7 +1852,6 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
    beh:"Mit der 4-Tage-Woche kehren Pflegekräfte in ihren Beruf zurück.",
    beg:"viele Pflegekräfte ihren Beruf erschöpft verlassen haben und bessere Arbeitszeiten den Beruf wieder attraktiv machen",
    bel:"Laut einer Studie der Hans-Böckler-Stiftung stünden 300.000 zusätzliche Vollzeit-Pflegekräfte zur Verfügung, wenn sich die Arbeitsbedingungen in der Pflege deutlich verbessern.",
-   sch:"fordern wir die 4-Tage-Woche, damit Krankenhäuser und Pflegeheime wieder genug Personal haben.",
    kat:["kos","ges"], kfb:"Es geht um den Fachkräftemangel und um die Erschöpfung der Pflegekräfte.",
    dis:[["Schon heute gibt es 2 Millionen offene Stellen.","Das ist ein Beleg der Gegenseite gegen die 4-Tage-Woche."],
         ["Pflegekräfte haben einen sehr wichtigen Beruf.","Das stimmt, ist aber kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1881,7 +1859,6 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
    beh:"Auch die Firmen profitieren von der 4-Tage-Woche.",
    beg:"ausgeruhte Beschäftigte seltener krank sind und seltener kündigen und das den Firmen Kosten spart",
    bel:"Im britischen Pilotprojekt ging die Zahl der Kündigungen um 57 % zurück. 54 von 61 Unternehmen behielten die 4-Tage-Woche bei.",
-   sch:"fordern wir die 4-Tage-Woche: Sie nützt Beschäftigten und Unternehmen.",
    kat:["pro","kos"], kfb:"Es geht darum, dass Firmen besser arbeiten und Kosten sparen.",
    dis:[["Für die gleiche Leistung müsste jede Stunde 25 % produktiver werden.","Das rechnet das IW vor. Es ist ein Argument der Gegenseite."],
         ["Firmen verdienen sowieso genug.","Das ist eine Behauptung ohne Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -1889,7 +1866,6 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
    beh:"Die 4-Tage-Woche muss für alle Beschäftigten gelten, mit vollem Lohn.",
    beg:"sich ohne vollen Lohn nur Menschen mit hohem Einkommen weniger Arbeit leisten könnten und das ungerecht wäre",
    bel:"Sefika Minte (Die Linke NRW): „Eine große Mehrheit der Beschäftigten, genauer gesagt 76 Prozent, spricht sich für eine Vier-Tage-Woche aus. 62,7 Prozent von ihnen fordern dies jedoch nur bei vollem Lohnausgleich.“", bz:1,
-   sch:"fordern wir: 4-Tage-Woche bei vollem Lohn, zeitnah und flächendeckend.",
    kat:["sel"], kfb:"Es geht darum, dass alle die Wahl haben, weniger zu arbeiten, nicht nur Reiche.",
    dis:[["Jeder Betrieb soll selbst entscheiden, ob er eine 4-Tage-Woche einführt.","Das fordern die Arbeitgeberverbände, also eure Gegenseite."],
         ["Das wollen doch sowieso alle.","„Alle“ ist übertrieben und kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]}
@@ -1920,8 +1896,7 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
 const BAU = [
   {b:"beh", i:"📣", n:"Behauptung",      q:"Was wollen wir sagen?",            t:"Die These, die ihr vertretet. Sie ist kurz und klar.",                              s:"„Wir sind der Meinung, dass …“"},
   {b:"beg", i:"💡", n:"Begründung",      q:"Warum ist das so?",         t:"Erklärt, warum die Behauptung stimmt.",                                            s:"„…, weil …“ / „Denn …“"},
-  {b:"bel", i:"📊", n:"Beleg",           q:"Woher wissen wir das?",     t:"Stützt die Begründung mit einer Zahl, einer Studie oder einem Zitat.",           s:"„Das zeigt …“ / „Laut …“"},
-  {b:"sch", i:"🎯", n:"Schlussfolgerung", q:"Was folgt daraus?",        t:"Zieht das Fazit und nennt eure Forderung. Damit bleibt ihr dem Publikum im Kopf.", s:"„Deshalb fordern wir …“"}
+  {b:"bel", i:"📊", n:"Beleg",           q:"Woher wissen wir das?",     t:"Stützt die Begründung mit einer Zahl, einer Studie oder einem Zitat.",           s:"„Das zeigt …“ / „Laut …“"}
 ];
 const BN = {}; BAU.forEach(x=>BN[x.b]=x);
 const KAT = {ges:"🩺 Gesundheit", pro:"⚙️ Produktivität", sel:"🗝️ Selbstbestimmung", kos:"💶 Kosten / Wettbewerb"};
@@ -1935,7 +1910,7 @@ const WORDS = [
   {s:"Es gibt zu wenige ausgebildete Arbeitskräfte für die offenen Stellen.",c:"Fachkräftemangel"},
   {s:"Zeitlich begrenzter Test, mit dem man etwas Neues ausprobiert",c:"Pilotprojekt"}
 ];
-const GL_INTRO = [["Konjunktion","Bindewort wie „weil“ oder „deshalb“, das Sätze verbindet"],["Argumentation","Aufbau aus Behauptung, Begründung, Beleg und Schlussfolgerung, mit dem man andere überzeugt"],["Argument","Gründe, mit denen man andere von seiner Meinung überzeugen will"],["überzeugen","erreichen, dass andere einem zustimmen"],["These","eine Aussage, die man in einer Diskussion vertritt"],["Studie","wissenschaftliche Untersuchung"],["Zitat","wörtlich wiedergegebene Aussage einer Person"],["Fazit","Ergebnis, Zusammenfassung am Schluss"]];
+const GL_INTRO = [["Konjunktion","Bindewort wie „weil“ oder „deshalb“, das Sätze verbindet"],["Argumentation","Aufbau aus Behauptung, Begründung und Beleg, mit dem man andere überzeugt"],["Argument","Gründe, mit denen man andere von seiner Meinung überzeugen will"],["überzeugen","erreichen, dass andere einem zustimmen"],["These","eine Aussage, die man in einer Diskussion vertritt"],["Studie","wissenschaftliche Untersuchung"],["Zitat","wörtlich wiedergegebene Aussage einer Person"],["Fazit","Ergebnis, Zusammenfassung am Schluss"]];
 const GL_GEG = [["Gegenargument","Argument der Gegenseite gegen die eigene Position"],["Erwiderung","Antwort, mit der man ein Gegenargument entkräftet"],["widerlegen","zeigen, dass ein Argument nicht stimmt oder nicht überzeugt"],["Eigentor","Man schadet ungewollt der eigenen Seite."]];
 const ORDER = ["gew","ag","cdu","lin"];
 
@@ -1987,28 +1962,29 @@ $("roomCancel").addEventListener("click",()=>{$("gateRoom").hidden=true;});
    ===================================================================== */
 let S=null;
 /* ---------- Zement (Konjunktionen, nach der Argumentationssonne von M. Kuckuck) ---------- */
-const SEQ=["beh","j1","beg","j2","bel","j3","sch"];
+const SEQ=["beh","j1","beg","j2","bel"];
 const JN={j1:{n:"Grund einleiten",need:"einen Grund einleitet (z. B. „weil“, „da“)",has:"leitet einen Grund ein"},
           j2:{n:"Beleg einleiten",need:"einen Beleg einleitet (z. B. „Das zeigt zum Beispiel:“)",has:"leitet einen Beleg ein"},
           j2z:{n:"Aussage einleiten",need:"die Aussage einer Person oder Organisation einleitet",has:"leitet die Aussage einer Person oder Organisation ein"},
           j3:{n:"Folgerung einleiten",need:"eine Folgerung einleitet (z. B. „Deshalb“, „Folglich“)",has:"leitet eine Folgerung ein"}};
-const ZEM_OK={j1:[["weil",","],["da",","]], j2:[["Das zeigt zum Beispiel:","."],["Ein Beleg dafür ist:","."]], j2z:[["Das sagt zum Beispiel auch","."]], j3:[["Deshalb","."],["Folglich","."]]};
+const ZEM_OK={j1:[["weil",","],["da",","]], j2:[["Das zeigt zum Beispiel:","."],["Ein Beleg dafür ist:","."]], j2z:[["Das sagt zum Beispiel auch","."]]};
 /* Beleg-Zement hängt vom Beleg ab: Zahl/Studie (j2) oder Aussage einer Person/Organisation (bz → j2z) */
 function needJ(f,k){return k==="j2"&&f&&f.bz?"j2z":k;}
 function belZem(f){return f.bz?"Das sagt zum Beispiel auch":"Das zeigt zum Beispiel:";}
 function belAfter(w,txt){return ZEM_OK.j2z.some(z=>z[0]===w)?txt.replace(/^(Der|Die|Das) /,m=>m.toLowerCase()):txt;}
-const ZEM_X=[["obwohl",",","„obwohl“ leitet einen Gegensatz ein. Du willst aber einen Grund, einen Beleg oder eine Folge anschließen."],
+const ZEM_X=[["obwohl",",","„obwohl“ leitet einen Gegensatz ein. Du willst aber einen Grund oder einen Beleg anschließen."],
              ["trotzdem",".","„trotzdem“ drückt einen Gegensatz aus. Damit widersprichst du dir selbst."],
-             ["falls",",","„falls“ leitet eine Bedingung ein, keinen Grund und keine Folge."]];
+             ["falls",",","„falls“ leitet eine Bedingung ein, keinen Grund und keinen Beleg."]];
 const ZTYP={};Object.keys(ZEM_OK).forEach(j=>ZEM_OK[j].forEach(z=>ZTYP[z[0]]=z[1]));ZEM_X.forEach(z=>ZTYP[z[0]]=z[1]);
 const ZDEF={j1:"weil",j2:"Das zeigt zum Beispiel:",j3:"Deshalb"};
-function stoneTxt(b,txt){return (b==="beg"||b==="sch")?"… "+txt:txt;}
+function stoneTxt(b,txt){return b==="beg"?"… "+txt:txt;}
 /* fertigen Text aus Steinen und Zement zusammensetzen */
 function argText(f,z,html){
   const m=w=>html?'<mark class="zem">'+w+'</mark>':w;
   const cut=s=>s.replace(/[.\s]+$/,"");
   let o=cut(f.beh);
-  [["j1","beg"],["j2","bel"],["j3","sch"]].forEach(([j,b])=>{const w=z[j];o+=(ZTYP[w]===","?", ":/[.!?]“$/.test(o)?" ":". ")+m(w)+" "+(b==="sch"?f[b]:b==="bel"?belAfter(w,cut(f[b])):cut(f[b]));});
+  [["j1","beg"],["j2","bel"]].forEach(([j,b])=>{const w=z[j];o+=(ZTYP[w]===","?", ":/[.!?]“$/.test(o)?" ":". ")+m(w)+" "+(b==="bel"?belAfter(w,cut(f[b])):cut(f[b]));});
+  if(!/[.!?]“?$/.test(o))o+=".";
   return o;
 }
 function sprechHTML(f,z,kat){return '<div class="sprech"><div class="st">🎤 '+f.f+(kat?' <span class="kb">'+KAT[kat]+'</span>':'')+'</div><p>'+argText(f,z,true)+'</p></div>';}
@@ -2104,9 +2080,9 @@ function enterRoom(k){
   /* c2 Erklärtext: Steine und Zement */
   h+='<div class="card locked-card" id="c2"><span class="phase">Phase I · Wie überzeuge ich?</span><div class="task-title"><div class="num">i</div><h2>🧱 Steine und 🪣 Zement</h2></div>'
     +'<div class="introgrid"><div class="text"><p>Das Publikum an den Fernsehern kann man vor allem dann gut überzeugen, wenn man eine <b>vollständige</b> <dfn>Argumentation</dfn> hat. Eine Argumentation baust du wie eine Mauer:</p>'
-    +'<p>🧱 <b>Die Steine</b> sind die vier Bausteine eines Arguments: Behauptung, Begründung, Beleg und Schlussfolgerung.<br>🪣 <b>Der Zement</b> sind <dfn>Konjunktionen</dfn> und Satzanfänge wie „weil“, „Das zeigt zum Beispiel:“ oder „Deshalb“. Er hält die Steine zusammen.<br>Du nimmst <b>immer abwechselnd</b> einen Stein und Zement.</p></div>'+glHTML(GL_INTRO)+'</div>'
+    +'<p>🧱 <b>Die Steine</b> sind die drei Bausteine eines Arguments: Behauptung, Begründung und Beleg.<br>🪣 <b>Der Zement</b> sind <dfn>Konjunktionen</dfn> und Satzanfänge wie „weil“, „Das zeigt zum Beispiel:“ oder „Das sagt zum Beispiel auch“. Er hält die Steine zusammen.<br>Du nimmst <b>immer abwechselnd</b> einen Stein und Zement.</p></div>'+glHTML(GL_INTRO)+'</div>'
     +'<div class="bricks">'+BAU.map(x=>'<div class="brick" data-b="'+x.b+'"><div class="bi">🧱</div><div class="bn">'+x.n+'</div><div class="bq">'+x.q+'</div><div class="bt">'+x.t+'</div></div>').join("")+'</div>'
-    +'<div class="zemrow"><div class="zc"><b>🪣 Grund einleiten</b><span>weil · da · denn · Ein Grund dafür ist, dass …</span></div><div class="zc"><b>🪣 Beleg einleiten</b><span>Zahl oder Studie: Das zeigt zum Beispiel: · Ein Beleg dafür ist:<br>Aussage einer Person: Das sagt zum Beispiel auch …</span></div><div class="zc"><b>🪣 Folgerung einleiten</b><span>Deshalb · Folglich · Daraus folgt, dass …</span></div></div>'
+    +'<div class="zemrow"><div class="zc"><b>🪣 Grund einleiten</b><span>weil · da · denn · Ein Grund dafür ist, dass …</span></div><div class="zc"><b>🪣 Beleg einleiten</b><span>Zahl oder Studie: Das zeigt zum Beispiel: · Ein Beleg dafür ist:<br>Aussage einer Person: Das sagt zum Beispiel auch …</span></div></div>'
     +'<div class="tipline"><b>Vorsicht, falscher Zement:</b> „obwohl“, „trotzdem“ und „dennoch“ drücken einen Gegensatz aus, „falls“ und „wenn“ eine Bedingung. Damit hält dein Argument nicht. Und: Eine Meinung ist <b>kein Beleg</b>. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat.</div></div>';
 
   /* c3 Bauen üben */
@@ -2145,15 +2121,15 @@ function enterRoom(k){
     +'<div class="introgrid"><div class="text"><p><b>Jetzt wird trainiert!</b> Nutzt die <b>drei Argumente, die ihr gerade gebaut habt</b>, und trainiert sie in eurer Gruppe, bis sie sitzen. In der Talkshow entscheidet nicht nur, <b>was</b> ihr sagt, sondern auch, <b>wie</b> ihr es sagt.</p>'
     +'<div class="pt tipshead">💡 Darauf kommt es an <small class="muted">(Tippe die Karten an, um sie umzudrehen.)</small></div><div class="tips">'
     +'<button type="button" class="tipc flip"><span class="tf"><span class="ti">🎯</span><b>Auf den Punkt</b><small>👆 Antippen</small></span><span class="tb">Starte mit deiner Behauptung. Kurze Sätze überzeugen mehr als lange.</span></button>'
-    +'<button type="button" class="tipc flip"><span class="tf"><span class="ti">🪣</span><b>Zement benutzen</b><small>👆 Antippen</small></span><span class="tb">Verbinde deine Sätze hörbar: „weil …“, „Das zeigt zum Beispiel: …“, „Deshalb …“</span></button>'
+    +'<button type="button" class="tipc flip"><span class="tf"><span class="ti">🪣</span><b>Zement benutzen</b><small>👆 Antippen</small></span><span class="tb">Verbinde deine Sätze hörbar: „weil …“, „Das zeigt zum Beispiel: …“, „Das sagt zum Beispiel auch …“</span></button>'
     +'<button type="button" class="tipc flip"><span class="tf"><span class="ti">📊</span><b>Beleg nennen</b><small>👆 Antippen</small></span><span class="tb">Eine Zahl oder ein Zitat macht dich glaubwürdig.</span></button>'
     +'<button type="button" class="tipc flip"><span class="tf"><span class="ti">👀</span><b>Zum Publikum sprechen</b><small>👆 Antippen</small></span><span class="tb">Schau die Zuschauer an, nicht nur deinen Gegner oder dein iPad.</span></button>'
     +'<button type="button" class="tipc flip"><span class="tf"><span class="ti">🔊</span><b>Laut und langsam</b><small>👆 Antippen</small></span><span class="tb">Sprich deutlich. Mach nach deinem Beleg eine kurze Pause.</span></button>'
-    +'<button type="button" class="tipc flip"><span class="tf"><span class="ti">🏁</span><b>Stark enden</b><small>👆 Antippen</small></span><span class="tb">Schließe mit deiner Forderung: „Deshalb fordern wir …“</span></button></div>'
+    +'<button type="button" class="tipc flip"><span class="tf"><span class="ti">🏁</span><b>Stark enden</b><small>👆 Antippen</small></span><span class="tb">Greife am Schluss deine Behauptung noch einmal auf. So bleibt sie dem Publikum im Kopf.</span></button></div>'
     +'</div><figure class="rolepic karate"><img src="'+IMG_KA[k]+'" alt="'+r.name+' im Trainingsanzug"><figcaption>Training für die Talkshow</figcaption></figure></div>'
     +'<div class="myargs"><div class="pt">🎤 Eure drei Argumente</div><div id="myArgs"></div></div>'
     +'<div class="roles"><div class="role"><h3>🎤 Sprecher/in</h3><ul><li><span class="op">Stelle</span> deiner Gruppe eines eurer drei Argumente überzeugend <span class="op">dar</span> (höchstens 45 Sekunden).</li><li>Schau dabei nur kurz auf dein iPad.</li></ul></div>'
-    +'<div class="role listen"><h3>👂 Zuhörer/innen</h3><ul><li>Achtet auf: Behauptung klar? Zement hörbar? Beleg genannt? Blick zum Publikum? Starke Schlussfolgerung?</li><li><span class="op">Nennt</span> danach eine Stärke und einen Tipp:<br><i>„Überzeugt hat mich, dass …“</i><br><i>„Noch überzeugender wird es, wenn du …“</i></li></ul></div></div>'
+    +'<div class="role listen"><h3>👂 Zuhörer/innen</h3><ul><li>Achtet auf: Behauptung klar? Zement hörbar? Beleg genannt? Blick zum Publikum? Behauptung am Ende noch einmal aufgegriffen?</li><li><span class="op">Nennt</span> danach eine Stärke und einen Tipp:<br><i>„Überzeugt hat mich, dass …“</i><br><i>„Noch überzeugender wird es, wenn du …“</i></li></ul></div></div>'
     +'<div class="noipad">🔁 Wechselt reihum, bis jede und jeder jedes der drei Argumente einmal vorgetragen hat. Beim Zuhören liegen die iPads zur Seite.</div>'
     +'<label class="gcheck"><input type="checkbox" id="sprechChk"> In unserer Gruppe hat jede und jeder unsere Argumente vorgetragen.</label></div>';
 
@@ -2184,7 +2160,7 @@ function enterRoom(k){
   h+='<div class="card fcard bpage locked-card" id="fA"><span class="phase">Kapitel 2 · Argumente-Check</span><div class="task-title"><div class="num">2</div><h2>Was fehlt hier?</h2><span class="done-badge">✓ erledigt</span></div>'
     +'<p>Jede Zeile ist ein 🧱 <b>Baustein</b> eines Arguments, verbunden mit 🪣 Zement. Bei diesen Argumenten fehlt jeweils ein Baustein.</p><p class="instr"><span class="op">Benenne</span> jeweils den Baustein, der fehlt.</p>';
   missDef.forEach(([fi,gap],j)=>{const f=r.ford[fi];
-    const line=b=>b==="beh"?f.beh:(b==="beg"?'<mark class="zem">weil</mark> '+f.beg:b==="bel"?'<mark class="zem">'+belZem(f)+'</mark> '+belAfter(belZem(f),f.bel):'<mark class="zem">Deshalb</mark> '+f.sch);
+    const line=b=>b==="beh"?f.beh:(b==="beg"?'<mark class="zem">weil</mark> '+f.beg:b==="bel"?'<mark class="zem">'+belZem(f)+'</mark> '+belAfter(belZem(f),f.bel):'');
     h+='<div class="miss" data-j="'+j+'" data-gap="'+gap+'"><div class="ml">'+BAU.map(x=>x.b===gap?'<div class="ms gap">🧱 ❓ Hier fehlt ein Baustein.</div>':'<div class="ms">🧱 '+line(x.b)+'</div>').join("")+'</div>'
       +'<div class="opts">'+BAU.map(x=>'<button type="button" data-b="'+x.b+'">🧱 '+x.n+'</button>').join("")+'</div><div class="fb"></div></div>';});
   h+='</div>';
@@ -2223,7 +2199,7 @@ function bindRoom(){
   });
   bindMC("#c1 .mc",S.recap,"c1");bindMC("#fB .mc",S.fmc,"fB");
   /* Phase I: erste Mauer */
-  makeBuild($("ordBuild"),{f:r.ex,dis:[],zem:[["weil","j1"],["Das zeigt zum Beispiel:","j2"],["Das sagt zum Beispiel auch","j2z"],["Deshalb","j3"]].concat([ZEM_X[0],ZEM_X[1]].map(z=>[z[0],"x",z[2]])),lsid:"c3",
+  makeBuild($("ordBuild"),{f:r.ex,dis:[],zem:[["weil","j1"],["Das zeigt zum Beispiel:","j2"],["Das sagt zum Beispiel auch","j2z"]].concat([ZEM_X[0],ZEM_X[1]].map(z=>[z[0],"x",z[2]])),lsid:"c3",
     onDone:z=>{S.ord=true;$("ordDone").innerHTML='<div class="fb show ok">✓ Die Mauer steht! So klingt das fertige Argument:</div><div class="sprech"><p>'+argText(r.ex,z,true)+'</p></div>';update();}});
   /* Was fehlt? (finaler Check) */
   document.querySelectorAll("#fA .miss").forEach(m=>m.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
@@ -2276,7 +2252,7 @@ function renderBuild(n){
     +'<div class="bhost"></div><div class="sprechbox"></div>';
   $("builds").appendChild(d);
   const zem=[];Object.keys(ZEM_OK).forEach(j=>ZEM_OK[j].forEach(z=>zem.push([z[0],j])));ZEM_X.forEach(z=>zem.push([z[0],"x",z[2]]));
-  makeBuild(d.querySelector(".bhost"),{f,dis:f.dis.concat([[r.ford[oi].bel,"Das ist ein Beleg, aber er gehört zu einer anderen Forderung: „"+r.ford[oi].f+"“."]]),zem,lsid:"c7",lsoff:n*7,title:f.f,
+  makeBuild(d.querySelector(".bhost"),{f,dis:f.dis.concat([[r.ford[oi].bel,"Das ist ein Beleg, aber er gehört zu einer anderen Forderung: „"+r.ford[oi].f+"“."]]),zem,lsid:"c7",lsoff:n*5,title:f.f,
     onDone:z=>{S.z[fi]=z;fbShow(d.querySelector(".bhost > .fb"),true,"Die Mauer steht! Euer Argument ist vollständig.");d.classList.add("done");
       d.querySelector(".sprechbox").innerHTML=sprechHTML(f,z)
         +(n<2?'<div class="stepnote">⬇ Weiter mit Mauer '+(n+2)+'.</div>':'<div class="stepnote">🧱 Alle drei Mauern stehen! Weiter mit dem Sprechtraining.</div>');
