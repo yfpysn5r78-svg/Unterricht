@@ -586,7 +586,7 @@
     <div class="lockico">🚪</div>
     <h2 id="grT">Raum-Code</h2>
     <p id="grTxt"></p>
-    <input type="text" id="roomIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" aria-label="Raum-Code">
+    <input type="text" id="roomIn" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" maxlength="3" aria-label="Raum-Code (3 Ziffern)">
     <button class="gbtn" id="roomBtn" type="button">Eintreten</button>
     <button class="gbtn ghost" id="roomCancel" type="button">Abbrechen</button>
     <div class="gerr" id="roomErr"></div>
@@ -639,10 +639,10 @@
    ===================================================================== */
 const CODE = "C203";                       /* Passcode der Lernumgebung */
 const ROOM_CODES = {                       /* Raum-Codes je Gruppe */
-  gew: "GEW",
-  ag:  "AGV",
-  cdu: "CDU",
-  lin: "LINKE"
+  gew: "314",
+  ag:  "527",
+  cdu: "846",
+  lin: "962"
 };
 
 /* =====================================================================

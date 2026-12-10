@@ -25,6 +25,19 @@ def pw_html(f: Path) -> str:
     return f'<span class="pw"><small>Passwort</small>{html.escape(pw)}</span>'
 
 
+RAUM_DATEI = ROOT / "werkzeuge" / "raumcodes.json"
+RAUM = json.loads(RAUM_DATEI.read_text(encoding="utf-8")) if RAUM_DATEI.exists() else {}
+
+
+def raum_html(f: Path) -> str:
+    """Zusatzzeile mit Raum-Codes (z. B. Akteursräume), falls in raumcodes.json eingetragen."""
+    codes = RAUM.get(f.relative_to(ROOT).as_posix())
+    if not codes:
+        return ""
+    teile = " · ".join(f'{html.escape(n)} <b>{html.escape(c)}</b>' for n, c in codes.items())
+    return f'<li class="raeume"><small>Raum-Codes</small> {teile}</li>'
+
+
 def titel(p: Path) -> str:
     m = re.search(r"<title>(.*?)</title>", p.read_text(encoding="utf-8", errors="ignore"), re.S | re.I)
     return html.unescape(m.group(1).strip()) if m else p.stem.replace("_", " ").replace("-", " ")
@@ -61,7 +74,7 @@ for ordner, fach in FAECHER:
         for f in lose:
             href = urllib.parse.quote(f.relative_to(ROOT).as_posix())
             teile.append(f'<li><a href="{href}">{html.escape(titel(f))}</a>'
-                         f'<button type="button" class="qr" data-qr="{qr_png(f)}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}</li>')
+                         f'<button type="button" class="qr" data-qr="{qr_png(f)}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}</li>' + raum_html(f))
         teile.append("</ul>")
         jahrgaenge.append("\n".join(teile))
     for jdir in sorted((d for d in fdir.iterdir() if d.is_dir()), key=lambda d: sortkey(d.name)):
@@ -79,7 +92,7 @@ for ordner, fach in FAECHER:
                 href = urllib.parse.quote(f.relative_to(ROOT).as_posix())
                 qr = qr_png(f)
                 teile.append(f'<li><a href="{href}">{html.escape(titel(f))}</a>'
-                             f'<button type="button" class="qr" data-qr="{qr}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}</li>')
+                             f'<button type="button" class="qr" data-qr="{qr}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}</li>' + raum_html(f))
             teile.append("</ul>")
         jahrgaenge.append("\n".join(teile))
     if not jahrgaenge and ordner in IMMER_ZEIGEN:
@@ -109,6 +122,8 @@ seite = f"""<!DOCTYPE html>
   button.qr{{flex:none;font:inherit;font-size:15px;font-weight:700;padding:0 14px;border:2px solid #1f2933;border-radius:10px;background:#1f2933;color:#fff;cursor:pointer;min-width:130px}}
   button.qr.ok{{background:#fff;color:#1f2933}}
   .pw{{flex:none;width:150px;display:flex;flex-direction:column;justify-content:center;padding:4px 12px;border:2px dashed #9aa5b1;border-radius:10px;font-weight:700;font-size:16px;line-height:1.2}}
+  li.raeume{{display:block;margin:-2px 0 10px;padding:6px 14px;border:2px dashed #9aa5b1;border-radius:10px;font-size:16px;color:#1f2933}}
+  li.raeume small{{font-size:12px;font-weight:600;color:#52606d;text-transform:uppercase;letter-spacing:.03em;margin-right:4px}}
   .leer{{color:#52606d;margin:8px 0 2px}}
   .pw small{{font-size:12px;font-weight:600;color:#52606d;text-transform:uppercase;letter-spacing:.03em}}
   @media(max-width:600px){{li{{flex-wrap:wrap}} li a{{flex-basis:100%}} .pw{{flex:1}}}}
