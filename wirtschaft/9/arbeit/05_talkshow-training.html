@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="3.0">
+<meta name="version" content="4.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v3.0</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v4.0</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Recap, Aufbau einer Argumentation, Forderungen, Argumente bauen, Sprechtraining, Gegner-Training mit aufblasbaren Gegnern.">
 <style>
 
@@ -688,6 +688,35 @@
   .zopt.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through;opacity:.75}
   #gsMC button{flex:1 1 100%}
   @media (max-width:820px){.pslots{grid-template-columns:1fr 1fr}.zgrid{grid-template-columns:1fr}.pchip{width:110px}}
+  /* ===== v4.0: E-Mail-Terminal ===== */
+  .mailterm{border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}
+  .mtbar{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;font-weight:800;border-bottom:2px solid var(--ink);background:var(--box2,var(--box))}
+  .mtbar .mtme{font-weight:600;opacity:.8}
+  .mtwrap{display:grid;grid-template-columns:240px minmax(0,1fr)}
+  .inbox{list-style:none;margin:0;padding:0;border-right:2px solid var(--line)}
+  .mitem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px;cursor:pointer}
+  .mitem .mdot{font-size:14px;line-height:1.5;color:var(--accent);width:18px;flex:none}
+  .mitem .mtx{display:flex;flex-direction:column;gap:2px}
+  .mitem .mfrom{font-size:15px}.mitem .msub{font-size:14px}.mitem small{font-size:12px;color:var(--muted)}
+  .mitem.cur{background:var(--qbg);box-shadow:inset 5px 0 0 var(--accent)}
+  .mitem.sent .mdot{color:var(--ok)}
+  .mitem.lk{opacity:.5;cursor:default}
+  .mpane{padding:14px 16px;min-width:0}
+  .mhead{border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:8px;font-size:15px;line-height:1.5}
+  .mhead small{color:var(--muted)}
+  .mbody p{margin:6px 0}
+  .mquote{margin:10px 0;padding:10px 14px;border-left:6px solid var(--ink);background:var(--box);font-style:italic;font-size:17px;line-height:1.45;border-radius:0 8px 8px 0}
+  .mquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--muted)}
+  .mreply{margin-top:12px;border:2px dashed var(--ink);border-radius:10px;padding:10px 12px}
+  .mrh{font-weight:800;margin-bottom:4px}
+  .mrtext{font-size:17px;line-height:1.9;margin:4px 0 10px}
+  .mrtext .gapfill{min-width:110px}
+  .mgq{margin:8px 0}.mgl{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mgq .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .mopt{font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--box);color:var(--ink);text-align:left;flex:1 1 200px;cursor:pointer}
+  .mopt.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
+  .msent{display:inline-block;margin-top:4px;font-weight:800;color:var(--ok);border:2px solid var(--ok);border-radius:20px;padding:4px 14px}
+  @media (max-width:900px){.mtwrap{grid-template-columns:1fr}.inbox{border-right:0;border-bottom:2px solid var(--line)}}
 
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
@@ -1439,7 +1468,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v3.0</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v4.0</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -1957,6 +1986,69 @@ const PFEIL_FB = {gew:"Die Gewerkschaften vertreten direkt die Arbeitnehmerinnen
  lin:"Die Linke steht auf der Seite der Beschäftigten und arbeitet oft mit Gewerkschaften zusammen. Sie ist aber eine Partei.",
  cdu:"Die CDU will Arbeitnehmer und Arbeitgeber ansprechen, neigt aber meistens eher zur Seite der Arbeitgeber.",
  ag:"Die Arbeitgeberverbände vertreten direkt die Unternehmen."};
+/* E-Mail-Terminal (Aufgabe 1): fiktive Absender, echte Zitate mit Quelle. Antwort mit Lücken {0},{1}; Bausteine [Text, richtig, Rückmeldung] */
+const MAILS = {
+ gew:[
+  {von:"Sandra Köhler",rolle:"Tarifabteilung",betreff:"Tipp für die Talkshow",
+   hallo:"Hallo! Super, dass du uns in der Talkshow vertrittst. Denk an das, was Nadine Boguslawski aus dem Vorstand der IG Metall sagt:",
+   zitat:"Der Acht-Stunden-Tag ist wertvoll und wichtig für den Schutz der Gesundheit. […] Statt Arbeit ohne Ende brauchen die Beschäftigten mehr Flexibilität, um Arbeit und Leben miteinander besser vereinbaren zu können.",
+   wer:"Nadine Boguslawski, Tarif-Vorständin der IG Metall",quelle:"IG Metall: „Zu faul? Die Realität in den Betrieben“",gruss:"Viel Erfolg! Sandra",
+   antwort:"Danke für den Tipp! Ich habe verstanden: Lange Arbeitstage sind ein Problem, weil {0} Außerdem soll man Arbeit und {1} besser miteinander vereinbaren können.",
+   gaps:[[["sie der Gesundheit schaden.",1,"Richtig. Der Acht-Stunden-Tag dient dem Schutz der Gesundheit."],["die Unternehmen dann mehr Lohn zahlen müssen.",0,"Nein. Im Zitat geht es nicht um Kosten, sondern um den Schutz der Gesundheit."],["die Beschäftigten dann zu viel verdienen.",0,"Nein. Schau noch einmal: Wofür ist der Acht-Stunden-Tag laut Zitat wichtig?"]],
+         [["Privatleben",1,"Richtig. Gemeint ist „Arbeit und Leben“, also Beruf, Familie und Freizeit."],["Überstunden",0,"Nein. Die IG Metall will gerade keine „Arbeit ohne Ende“."],["Lohn",0,"Nein. Im Zitat steht: „Arbeit und Leben“ besser vereinbaren."]]]},
+  {von:"Murat Demir",rolle:"Betriebsrat in einem Stahlwerk",betreff:"Denk an die Schichtarbeiter!",
+   hallo:"Hi! Ich arbeite selbst im Schichtdienst. Jörg Hofmann, damals Vorsitzender der IG Metall, hat es gut auf den Punkt gebracht:",
+   zitat:"Zuallererst brauchen wir die Viertagewoche für Berufe, in denen kein Homeoffice möglich ist. […] Wer mal früh, mal spät, mal nachts arbeiten muss, für den sind drei Tage Wochenende sehr entlastend.",
+   wer:"Jörg Hofmann, damals Vorsitzender der IG Metall",quelle:"DER SPIEGEL, 30.04.2023",gruss:"Bring das in der Talkshow rüber! Murat",
+   antwort:"Mach ich! Die 4-Tage-Woche brauchen vor allem Menschen, die {0} Für sie wären drei freie Tage am Wochenende {1}",
+   gaps:[[["im Schichtdienst arbeiten und nicht ins Homeoffice können.",1,"Richtig. Hofmann nennt Berufe ohne Homeoffice und mit wechselnden Schichten."],["oft im Homeoffice arbeiten.",0,"Nein. Hofmann spricht von Berufen, in denen kein Homeoffice möglich ist."],["nur halbtags arbeiten.",0,"Nein. Hofmann spricht von Menschen, die mal früh, mal spät, mal nachts arbeiten."]],
+         [["eine große Entlastung.",1,"Richtig. Hofmann sagt: „sehr entlastend“."],["zu teuer.",0,"Nein. Um Kosten geht es im Zitat nicht."],["eine zusätzliche Belastung.",0,"Nein. Hofmann sagt das Gegenteil."]]]}],
+ ag:[
+  {von:"Katrin Albers",rolle:"Geschäftsstelle des Arbeitgeberverbands",betreff:"Unsere Linie für die Talkshow",
+   hallo:"Hallo! Schön, dass du für uns in die Talkshow gehst. Steffen Kampeter, Hauptgeschäftsführer der Bundesvereinigung der Deutschen Arbeitgeberverbände (BDA), hat unsere Position klar gemacht:",
+   zitat:"Deutlich weniger Arbeit bei vollem Lohnausgleich – wirtschaftlich ist das eine Milchmädchenrechnung.",
+   wer:"Steffen Kampeter, Hauptgeschäftsführer der BDA",quelle:"DER SPIEGEL, 30.04.2023",gruss:"Eine Milchmädchenrechnung ist übrigens eine Rechnung, die nicht aufgeht. Viele Grüße, Katrin",
+   antwort:"Danke! Ich habe verstanden: Weniger arbeiten bei vollem Lohn {0} Denn die Unternehmen müssten dann {1}",
+   gaps:[[["geht wirtschaftlich nicht auf.",1,"Richtig. Genau das meint „Milchmädchenrechnung“."],["ist für die Unternehmen ein gutes Geschäft.",0,"Nein. Kampeter hält die Rechnung für falsch."],["kostet die Unternehmen nichts.",0,"Nein. Eine Milchmädchenrechnung ist eine Rechnung, die nicht aufgeht."]],
+         [["für weniger Arbeit den gleichen Lohn zahlen.",1,"Richtig. Das bedeutet „voller Lohnausgleich“."],["weniger Lohn zahlen.",0,"Nein. Beim vollen Lohnausgleich bleibt der Lohn gleich."],["mehr Arbeitsstunden bezahlen.",0,"Nein. Es geht um „deutlich weniger Arbeit“."]]]},
+  {von:"Jan Becker",rolle:"Personalchef in einem Mitgliedsunternehmen",betreff:"Wir sind nicht gegen alles!",
+   hallo:"Moin! Damit du in der Talkshow nicht als Neinsager dastehst: Kampeter hat auch gesagt, was für uns in Ordnung wäre:",
+   zitat:"Wenn es möglich ist, 39 Stunden in der Woche auf vier Tage zu verteilen – auch gut. Wir plädieren sehr für eine Flexibilisierung des Arbeitszeitrechts.",
+   wer:"Steffen Kampeter, Hauptgeschäftsführer der BDA",quelle:"DER SPIEGEL, 30.04.2023",gruss:"Viel Erfolg! Jan",
+   antwort:"Guter Hinweis! Eine 4-Tage-Woche ist für uns in Ordnung, wenn {0} Außerdem wollen wir {1}",
+   gaps:[[["die Zahl der Arbeitsstunden gleich bleibt.",1,"Richtig. 39 Stunden sollen auf vier Tage verteilt werden."],["alle nur noch 32 Stunden arbeiten.",0,"Nein. Kampeter spricht von 39 Stunden in der Woche."],["der Staat sie für alle vorschreibt.",0,"Nein. Kampeter will mehr Flexibilität, keine Vorschrift für alle."]],
+         [["flexiblere Regeln für die Arbeitszeit.",1,"Richtig. Das meint „Flexibilisierung des Arbeitszeitrechts“."],["einen festen Acht-Stunden-Tag für alle.",0,"Nein. Ein fester Acht-Stunden-Tag wäre das Gegenteil von Flexibilisierung."],["kürzere Arbeitszeiten bei vollem Lohn.",0,"Nein. Das lehnt Kampeter ab."]]]}],
+ cdu:[
+  {von:"Lena Hoffmann",rolle:"CDU-Bundesgeschäftsstelle",betreff:"Unsere Botschaft",
+   hallo:"Hallo! Toll, dass du die CDU in der Talkshow vertrittst. Unsere Botschaft hat Friedrich Merz so formuliert:",
+   zitat:"Wir müssen in diesem Land wieder mehr und vor allem effizienter arbeiten. Mit Vier-Tage-Woche und Work-Life-Balance werden wir den Wohlstand dieses Landes nicht erhalten können.",
+   wer:"Friedrich Merz, Bundeskanzler und CDU-Vorsitzender",quelle:"bpb: „Deine tägliche Dosis Politik“, 19.05.2025",gruss:"Viel Erfolg! Lena",
+   antwort:"Danke! Ich habe verstanden: Wir müssen {0} Nur so können wir {1}",
+   gaps:[[["mehr und effizienter arbeiten.",1,"Richtig. So sagt es Merz."],["weniger arbeiten und mehr Freizeit haben.",0,"Nein. Merz sagt, mit Vier-Tage-Woche und Work-Life-Balance geht es nicht."],["vor allem auf unsere Work-Life-Balance achten.",0,"Nein. Merz hält die Work-Life-Balance hier für das falsche Ziel."]],
+         [["den Wohlstand in Deutschland erhalten.",1,"Richtig. Darum geht es Merz."],["allen eine 4-Tage-Woche ermöglichen.",0,"Nein. Merz lehnt die Vier-Tage-Woche ab."],["die Löhne für alle senken.",0,"Nein. Von Löhnen spricht Merz hier nicht."]]]},
+  {von:"Tobias Krämer",rolle:"CDU-Ortsverband, Handwerksmeister",betreff:"Denk an die Betriebe!",
+   hallo:"Hallo! Ich habe einen Handwerksbetrieb und finde kaum Fachkräfte. Hermann Gröhe (CDU) hat es so gesagt:",
+   zitat:"In Zeiten von Fachkräftemangel die Arbeitszeit zu verkürzen und die Arbeit zu verteuern, würde der Wettbewerbsfähigkeit einen Bärendienst erweisen.",
+   wer:"Hermann Gröhe, damals stellvertretender Vorsitzender der CDU/CSU-Fraktion im Bundestag",quelle:"Süddeutsche Zeitung, 30.04.2023",gruss:"„Einen Bärendienst erweisen“ heißt übrigens: schaden. Gruß, Tobias",
+   antwort:"Mach ich! Wenn alle kürzer arbeiten, fehlen den Betrieben noch mehr {0} Und wenn Arbeit teurer wird, können deutsche Unternehmen {1}",
+   gaps:[[["Fachkräfte.",1,"Richtig. Gröhe spricht vom Fachkräftemangel."],["Kunden.",0,"Nein. Gröhe spricht von Fachkräften, nicht von Kunden."],["Maschinen.",0,"Nein. Es geht um fehlende Arbeitskräfte."]],
+         [["schlechter mit Unternehmen aus anderen Ländern mithalten.",1,"Richtig. Das meint „Wettbewerbsfähigkeit“."],["mehr Gewinn machen.",0,"Nein. Teurere Arbeit bedeutet höhere Kosten."],["besser mit dem Ausland konkurrieren.",0,"Nein. Gröhe sagt, das schadet der Wettbewerbsfähigkeit."]]]}],
+ lin:[
+  {von:"Aylin Yıldız",rolle:"Landesgeschäftsstelle Die Linke",betreff:"Was uns wichtig ist",
+   hallo:"Hallo! Klasse, dass du uns in der Talkshow vertrittst. Sefika Minte aus dem Landesvorstand der Linken NRW sagt dazu:",
+   zitat:"Eine große Mehrheit der Beschäftigten, genauer gesagt 76 Prozent, spricht sich für eine Vier-Tage-Woche aus. […] Die Linke setzt sich für eine Vier-Tage-Woche ohne Einkommensverluste ein, die den Bedürfnissen der Beschäftigten entspricht.",
+   wer:"Sefika Minte, arbeitsmarktpolitische Sprecherin der Linken NRW",quelle:"Die Linke NRW, 16.10.2024",gruss:"Solidarische Grüße! Aylin",
+   antwort:"Danke! Ich habe verstanden: Die meisten Beschäftigten {0} Wir fordern sie {1}",
+   gaps:[[["sind für eine 4-Tage-Woche.",1,"Richtig. 76 Prozent sind dafür."],["sind gegen eine 4-Tage-Woche.",0,"Nein. 76 Prozent sprechen sich dafür aus."],["wollen länger arbeiten.",0,"Nein. Die Mehrheit will eine Vier-Tage-Woche."]],
+         [["so, dass die Beschäftigten nicht weniger verdienen.",1,"Richtig. „Ohne Einkommensverluste“ heißt: Der Lohn bleibt gleich."],["mit 20 Prozent weniger Lohn.",0,"Nein. Minte sagt „ohne Einkommensverluste“."],["nur für Beschäftigte, die auf Lohn verzichten.",0,"Nein. Die Beschäftigten sollen kein Geld verlieren."]]]},
+  {von:"Paul Neumann",rolle:"Kreisverband Die Linke, Altenpfleger",betreff:"Denk an die Familien!",
+   hallo:"Hi! Ich arbeite in der Pflege und habe zwei Kinder. Sefika Minte hat noch etwas Wichtiges gesagt:",
+   zitat:"Eine Vier-Tage-Woche bietet zudem eine deutlich bessere Vereinbarkeit von Erwerbsarbeit, Care-Arbeit und ehrenamtlichem Engagement. Insbesondere die Nachfrage nach Teilzeitarbeit, die vor allem Frauen in ihrer beruflichen Entwicklung behindert […], könnte dadurch sinken.",
+   wer:"Sefika Minte, arbeitsmarktpolitische Sprecherin der Linken NRW",quelle:"Die Linke NRW, 16.10.2024",gruss:"Care-Arbeit heißt übrigens: sich um Kinder oder Angehörige kümmern. Viele Grüße, Paul",
+   antwort:"Guter Punkt! Mit einer 4-Tage-Woche lassen sich Beruf und {0} Dann müssten vor allem {1}",
+   gaps:[[["die Sorge um Kinder und Angehörige besser vereinbaren.",1,"Richtig. Das ist mit Care-Arbeit gemeint."],["ein zweiter Job besser vereinbaren.",0,"Nein. Minte spricht von Care-Arbeit und Ehrenamt."],["Überstunden besser vereinbaren.",0,"Nein. Es geht um Zeit für Familie, Pflege und Ehrenamt."]],
+         [["Frauen seltener in Teilzeit arbeiten.",1,"Richtig. Die Nachfrage nach Teilzeit könnte sinken."],["Männer mehr Überstunden machen.",0,"Nein. Davon spricht Minte nicht."],["Frauen häufiger in Teilzeit arbeiten.",0,"Nein. Minte sagt, die Teilzeit könnte sinken."]]]}]
+};
 
 
 /* Bausteine eines Arguments + Urteilskategorien + Fachwörter */
@@ -2123,7 +2215,7 @@ const FMC=[
   ["Der Test dauerte zu lange.",0,"Nein. Kritisiert wird, wer teilgenommen hat und was gemessen wurde."]]}
 ];
 
-const PAGES=[{t:"Unsere Position",ids:["cP","c1","cG","c5","c6"]},{t:"Argumente bauen",ids:["c3","c7"]},{t:"Überzeugend auftreten",ids:["c8","ck"]},{t:"Gegner-Training",ids:["c9"]}];
+const PAGES=[{t:"Unsere Position",ids:["cM","cP","c1","cG","c5","c6"]},{t:"Argumente bauen",ids:["c3","c7"]},{t:"Überzeugend auftreten",ids:["c8","ck"]},{t:"Gegner-Training",ids:["c9"]}];
 function pageDone(i){return PAGES[i].ids.every(id=>$(id)&&$(id).classList.contains("solved"));}
 function pageOpen(i){return i===0||teacher||pageDone(i-1);}
 function pageGo(i){
@@ -2144,10 +2236,38 @@ function pageNav(){
     if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;const bt=f.querySelector(".pnext");if(bt)bt.addEventListener("click",()=>pageGo(+bt.dataset.i));}
   });
 }
+/* ---------- Aufgabe 1: E-Mail-Terminal ---------- */
+function mailInbox(){
+  const M=MAILS[S.k];
+  $("mInbox").innerHTML=M.map((m,i)=>{const lk=i>0&&!S.mail.sent[i-1]&&!teacher;
+    return '<li><button type="button" class="mitem'+(i===S.mail.cur?' cur':'')+(S.mail.sent[i]?' sent':'')+(lk?' lk':'')+'" data-i="'+i+'"'+(lk?' disabled':'')+'><span class="mdot">'+(S.mail.sent[i]?'✓':lk?'🔒':'●')+'</span><span class="mtx"><b class="mfrom">'+m.von+'</b><span class="msub">'+m.betreff+'</span><small>'+(S.mail.sent[i]?'beantwortet':lk?'kommt, wenn du Mail 1 beantwortet hast':'neu')+'</small></span></button></li>';}).join("");
+  $("mInbox").querySelectorAll(".mitem").forEach(b=>b.addEventListener("click",()=>mailOpen(+b.dataset.i)));
+}
+function mailOpen(i){
+  const m=MAILS[S.k][i],F=S.mail.fill[i],sent=S.mail.sent[i];S.mail.cur=i;
+  const rtext=m.antwort.replace(/\{(\d)\}/g,(x,g)=>{const j=F[+g];return '<span class="gapfill mgap'+(j!==null?' ok':'')+'" data-g="'+g+'">'+(j!==null?m.gaps[g][j][0]:'Lücke '+(+g+1))+'</span>';});
+  let h='<div class="mhead"><div><b>Von:</b> '+m.von+' <small>('+m.rolle+', fiktiv)</small></div><div><b>Betreff:</b> '+m.betreff+'</div></div>'
+    +'<div class="mbody"><p>'+m.hallo+'</p><blockquote class="mquote">„'+m.zitat+'“<cite>'+m.wer+' · Quelle: '+m.quelle+'</cite></blockquote><p>'+m.gruss+'</p></div>'
+    +'<div class="mreply"><div class="mrh">↩️ Deine Antwort an '+m.von.split(" ")[0]+'</div><p class="mrtext">'+rtext+'</p>';
+  if(!sent){
+    h+=m.gaps.map((G,g)=>F[g]!==null?'':'<div class="mgq" data-g="'+g+'"><div class="mgl">Baustein für Lücke '+(g+1)+':</div><div class="opts">'+shuffle(G.map((o,j)=>[o[0],o[1],o[2],j])).map(o=>'<button type="button" class="mopt" data-g="'+g+'" data-j="'+o[3]+'" data-ok="'+o[1]+'">'+o[0]+'</button>').join("")+'</div></div>').join("")
+      +'<div class="fb" id="mFb"></div><button class="gbtn inline" id="mSend" type="button"'+(F.every(x=>x!==null)?'':' disabled')+'>📤 Antwort senden</button>';
+  }else h+='<div class="msent">✓ Gesendet</div>'+(i===0&&MAILS[S.k][1]?'<div class="stepnote">📩 Im Posteingang wartet eine neue Mail.</div>':'');
+  h+='</div>';
+  $("mPane").innerHTML=h;mailInbox();
+  $("mPane").querySelectorAll(".mopt").forEach(b=>b.addEventListener("click",()=>{
+    if(S.mail.sent[i]||b.classList.contains("wrong"))return;const g=+b.dataset.g,j=+b.dataset.j,o=m.gaps[g][j],fb=$("mFb");
+    if(b.dataset.ok==="1"){F[g]=j;const sp=$("mPane").querySelector('.mgap[data-g="'+g+'"]');sp.textContent=o[0];sp.classList.add("ok");
+      $("mPane").querySelector('.mgq[data-g="'+g+'"]').remove();fbShow(fb,true,o[2]);lsR("cM",i*2+g);
+      $("mSend").disabled=!F.every(x=>x!==null);update();}
+    else{b.classList.add("wrong");fbShow(fb,false,o[2]);fail("cM");lsF("cM",i*2+g,j);}
+  }));
+  if($("mSend"))$("mSend").addEventListener("click",()=>{if(!F.every(x=>x!==null))return;S.mail.sent[i]=true;mailOpen(i);update();});
+}
 function enterRoom(k){
   const r=ROOMS[k];
   window.Lernstand&&Lernstand.raum(k);
-  S={k, page:0, tpage:0, pPlaced:new Set(), gs:false, ziele:new Set(), recap:new Set(), ord:false, miss:new Set(), picks:[], pickDone:false, agree:false, chosen:[], chosenDone:false, built:[], z:{}, kat:{}, sprech:false,
+  S={k, page:0, tpage:0, mail:{cur:0, fill:[[null,null],[null,null]], sent:[false,false]}, pPlaced:new Set(), gs:false, ziele:new Set(), recap:new Set(), ord:false, miss:new Set(), picks:[], pickDone:false, agree:false, chosen:[], chosenDone:false, built:[], z:{}, kat:{}, sprech:false,
      geg:null, fmc:new Set(), words:false, inFinal:false};
   document.body.dataset.room=k;
   $("tbTitle").textContent="Raum "+r.letter+" · "+r.name;
@@ -2162,8 +2282,14 @@ function enterRoom(k){
 
   /* ---------- Seite 1: Unsere Position ---------- */
   h+='<section class="tpage" id="tp0">';
+  /* cM E-Mail-Terminal */
+  h+='<div class="card" id="cM"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">1</div><h2>📧 Post für dich!</h2><span class="done-badge">✓ erledigt</span></div>'
+    +AB('<p class="instr">Du vertrittst '+W+' in der Talkshow. Zwei Leute aus deiner Organisation haben dir dazu geschrieben. <span class="op">Beschreibe</span> in deinen Antworten, was '+W+(r.pl?' wollen':' will')+': Tippe für jede Lücke den passenden Baustein an und sende die Antwort ab.</p>')
+    +IB('<p>Die Absender der Mails sind ausgedacht (fiktiv). Die <b>Zitate</b> in den Mails sind aber <b>echt</b>: Sie stammen von Personen, die '+W+' vertreten. Die Quelle steht jeweils unter dem Zitat.</p>')
+    +MB('<div class="mailterm"><div class="mtbar"><span>📥 Posteingang</span><span class="mtme">An: dich</span></div><div class="mtwrap"><ul class="inbox" id="mInbox"></ul><div class="mpane" id="mPane"></div></div></div>','📧 Material: Dein Postfach')
+    +'</div>';
   /* cP Pfeil */
-  h+='<div class="card" id="cP"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">1</div><h2>Wer steht wo?</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="cP"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">2</div><h2>Wer steht wo?</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr"><span class="op">Ordne</span> die vier Organisationen auf dem Pfeil zwischen den Interessen der Arbeitnehmer und der Arbeitgeber <span class="op">ein</span>. Tippe erst ein Bild an und dann den passenden Platz auf dem Pfeil.</p>')
     +IB('<p>Ihr vertretet in der Talkshow die Rolle '+rname(k)+'. Insgesamt sitzen dort vier Organisationen. Sie vertreten unterschiedlich stark die Interessen der <b>Arbeitnehmer</b> (Beschäftigte) oder der <b>Arbeitgeber</b> (Unternehmen).</p>')
     +MB('<div class="ppool" id="pPool">'+shuffle(ORDER).map(o=>'<button type="button" class="pchip" data-o="'+o+'"><img src="'+IMG_TS[o]+'" alt="'+ROOMS[o].name+' (KI-generiert)"><span>'+ROOMS[o].name+'</span></button>').join("")+'</div>'
@@ -2171,7 +2297,7 @@ function enterRoom(k){
       +'<div class="parrow"><span>Arbeitnehmer&shy;interessen</span><span>Arbeitgeber&shy;interessen</span></div><div class="fb" id="pFb"></div>','🧩 Material: Die vier Organisationen')
     +'</div>';
   /* c1 Wisst ihr noch? */
-  h+='<div class="card locked-card" id="c1"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">2</div><h2>Wisst ihr noch?</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c1"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">3</div><h2>Wisst ihr noch?</h2><span class="done-badge">✓ erledigt</span></div>'
     +'<figure class="rolepic floatpic"><img src="'+IMG_TS[k]+'" alt="'+r.name+' in der Talkshow (KI-generiert)"><figcaption>Das seid ihr in der Talkshow</figcaption></figure>'
     +AB('<p class="instr"><span class="op">Beschreibe</span> die Position '+rname(k)+' aus der letzten Stunde, indem du die richtigen Antworten antippst.</p>');
   r.recap.forEach((q,i)=>{
@@ -2181,23 +2307,23 @@ function enterRoom(k){
   h+='<div class="clearfix"></div></div>';
   /* cG Was wollen wir? */
   const P=POS[k];
-  h+='<div class="card locked-card" id="cG"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">3</div><h2>Was ist unser Grundsatz? Was wollen wir?</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="cG"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">4</div><h2>Was ist unser Grundsatz? Was wollen wir?</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr"><span class="op">Nenne</span> den Grundsatz '+rname(k)+' und ihre Ziele. Tippe zuerst den passenden Grundsatz an. Tippe dann alle drei Ziele '+rname(k)+' an.</p>')
     +IB('<p>Am 11.12. habt ihr eure Rolle auf der Rollenkarte festgehalten. Wer in der Talkshow überzeugen will, muss genau wissen: Wo stehen wir, und was wollen wir erreichen?</p>')
     +'<div class="mc" id="gsMC"><div class="q">a) Unser Grundsatz lautet:</div><div class="opts">'+shuffle(ORDER.map(o=>[POS[o].gs,o===k?1:0,o])).map(o=>'<button type="button" data-ok="'+o[1]+'" data-org="'+o[2]+'">„'+o[0]+'“</button>').join("")+'</div><div class="fb"></div></div>'
     +'<div class="q gq">b) Das wollen wir erreichen (3 Ziele):</div><div class="zgrid" id="zPick">'+shuffle(P.ziele.map((z,i)=>({t:z,ok:1,i})).concat(P.dis.map((d,i)=>({t:d[0],ok:0,fb:d[1],i:3+i})))).map(z=>'<button type="button" class="zopt" data-ok="'+z.ok+'" data-i="'+z.i+'"'+(z.fb?' data-fb="'+esc(z.fb)+'"':'')+'>'+z.t+'</button>').join("")+'</div><div class="fb" id="zFb"></div></div>';
   /* c5 Forderungen wählen */
   const fopts=shuffle(r.ford.map((f,i)=>({i,t:f.f})).concat([{i:-1,t:r.fx[0]}]));
-  h+='<div class="card locked-card" id="c5"><span class="phase">Seite 1 · Unsere Forderungen</span><div class="task-title"><div class="num">4</div><h2>Was fordern wir in der Talkshow?</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c5"><span class="phase">Seite 1 · Unsere Forderungen</span><div class="task-title"><div class="num">5</div><h2>Was fordern wir in der Talkshow?</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr"><span class="op">Nenne</span> die drei Forderungen '+rname(k)+', die du für die wichtigsten hältst. Tippe sie an. Achtung: Eine Forderung passt nicht '+r.zu+'.</p>')
     +IB('<p>In der Talkshow '+(r.pl?'stellen ':'stellt ')+W+' <b>Forderungen</b>. Eine Forderung ist ein Ziel, das '+W+(r.pl?' erreichen wollen.':' erreichen will.')+' Eure Forderungen sind das, womit ihr das Publikum überzeugen wollt.</p>')
     +'<div class="fgrid" id="fPick">'+fopts.map(o=>'<button type="button" class="fopt" data-i="'+o.i+'"><span class="fc"></span><span>'+o.t+'</span></button>').join("")+'</div>'
     +'<div class="fcount" id="fCount"></div><div class="fb" id="fFb"></div><button class="gbtn inline" id="fLock" type="button" disabled>✓ Auswahl festlegen</button></div>';
   /* c6 Einigung in der Gruppe */
-  h+='<div class="card locked-card" id="c6"><span class="phase">Seite 1 · Gruppengespräch</span><div class="task-title"><div class="num">5</div><h2>Einigt euch auf eure Top 3</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c6"><span class="phase">Seite 1 · Gruppengespräch</span><div class="task-title"><div class="num">6</div><h2>Einigt euch auf eure Top 3</h2><span class="done-badge">✓ erledigt</span></div>'
     +'<div class="ipadoff"><span class="big">📵</span><div><b>Legt jetzt eure iPads weg!</b><br>Diese Aufgabe macht ihr ohne iPad in eurer Gruppe.</div></div>'
     +AB('<p><span class="op">Diskutiert</span> in eurer Gruppe, welche Forderungen die wichtigsten sind. Legt als Gruppe fest, was eure <b>Top 3 Forderungen</b> für die Diskussion nach den Ferien sein sollen: Wovon wollt ihr die Zuschauer am TV überzeugen?</p><p>📝 Notiert eure Top 3 Forderungen auf dem <b>A3-Blatt</b> auf eurem Tisch.</p>')
-    +MB('<p>Deine Auswahl aus Aufgabe 4:</p><ol class="mylist" id="myPicks"></ol>','📄 Material: Deine Auswahl')
+    +MB('<p>Deine Auswahl aus Aufgabe 5:</p><ol class="mylist" id="myPicks"></ol>','📄 Material: Deine Auswahl')
     +IB('<ul class="starters"><li>Ich habe „…“ gewählt, weil diese Forderung für '+W+' besonders wichtig ist.</li><li>Ich finde „…“ wichtiger als „…“, weil …</li><li>Mit „…“ können wir die Zuschauer am besten überzeugen, weil …</li></ul>','💬 Satzanfänge für euer Gespräch')
     +'<label class="gcheck"><input type="checkbox" id="agreeChk"> Wir haben unsere Top 3 Forderungen festgelegt und auf dem A3-Blatt notiert.</label></div>';
   h+='<div class="pfoot" id="pf0"></div></section>';
@@ -2205,7 +2331,7 @@ function enterRoom(k){
   /* ---------- Seite 2: Argumente bauen ---------- */
   h+='<section class="tpage" id="tp1" hidden>';
   /* c3 Steine und Zement + erste Mauer */
-  h+='<div class="card locked-card" id="c3"><span class="phase">Seite 2 · Wie überzeuge ich?</span><div class="task-title"><div class="num">6</div><h2>🧱 Steine und 🪣 Zement: Erste Mauer bauen</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c3"><span class="phase">Seite 2 · Wie überzeuge ich?</span><div class="task-title"><div class="num">7</div><h2>🧱 Steine und 🪣 Zement: Erste Mauer bauen</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr"><span class="op">Ordne</span> die Steine und den Zement eines Arguments '+rname(k)+' in der richtigen Reihenfolge <span class="op">ein</span>. Tippe immer abwechselnd einen 🧱 Stein und 🪣 Zement an.</p>')
     +IB('<div class="introgrid"><div class="text"><p>Das Publikum an den Fernsehern kann man vor allem dann gut überzeugen, wenn man eine <b>vollständige</b> <dfn>Argumentation</dfn> hat. Eine Argumentation baust du wie eine Mauer:</p>'
     +'<p>🧱 <b>Die Steine</b> sind die drei Bausteine eines Arguments: Behauptung, Begründung und Beleg.<br>🪣 <b>Der Zement</b> sind <dfn>Konjunktionen</dfn> und Satzanfänge wie „weil“, „Das zeigt zum Beispiel:“ oder „Das sagt zum Beispiel auch“. Er hält die Steine zusammen.<br>Du nimmst <b>immer abwechselnd</b> einen Stein und Zement.</p></div>'+glHTML(GL_INTRO)+'</div>'
@@ -2214,7 +2340,7 @@ function enterRoom(k){
     +'<div class="tipline"><b>Vorsicht, falscher Zement:</b> „obwohl“, „trotzdem“ und „dennoch“ drücken einen Gegensatz aus, „falls“ und „wenn“ eine Bedingung. Damit hält dein Argument nicht. Und: Eine Meinung ist <b>kein Beleg</b>. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat.</div>'    )
     +MB('<div id="ordBuild"></div>','🧩 Material: Steine und Zement')+'<div id="ordDone"></div></div>';
   /* c7 Argumente bauen */
-  h+='<div class="card locked-card" id="c7"><span class="phase">Seite 2 · Argumente bauen</span><div class="task-title"><div class="num">7</div><h2>Eure Argumentationsmauern</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c7"><span class="phase">Seite 2 · Argumente bauen</span><div class="task-title"><div class="num">8</div><h2>Eure Argumentationsmauern</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr">Tippe zuerst eure <b>Top 3 Forderungen</b> vom A3-Blatt an. <span class="op">Begründe</span> danach jede Forderung mit einem vollständigen Argument: Baue dafür zu jeder Forderung eine eigene Mauer.</p>')
     +IB('<div class="introgrid"><div class="text"><p>Eine starke Argumentation ist wie eine stabile Mauer: Für jede Forderung baut ihr eine eigene Mauer aus 🧱 Steinen und 🪣 Zement. Ein Stein ohne Zement hält nicht.</p>'
       +'<div class="pt">🏗️ Eure drei Baustellen</div><ol class="sunleg" id="sunLeg"></ol></div>'
@@ -2225,7 +2351,7 @@ function enterRoom(k){
 
   /* ---------- Seite 3: Überzeugend auftreten ---------- */
   h+='<section class="tpage" id="tp2" hidden>';
-  h+='<div class="card locked-card" id="c8"><span class="phase">Seite 3 · Sprechtraining</span><div class="task-title"><div class="num">8</div><h2>Trainingszeit: Überzeugend sprechen</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c8"><span class="phase">Seite 3 · Sprechtraining</span><div class="task-title"><div class="num">9</div><h2>Trainingszeit: Überzeugend sprechen</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p><span class="op">Stellt</span> euch in der Gruppe eure drei Argumente gegenseitig überzeugend <span class="op">dar</span>. Wechselt die Rollen reihum.</p>'
     +'<div class="roles"><div class="role"><h3>🎤 Sprecher/in</h3><ul><li><span class="op">Stelle</span> deiner Gruppe eines eurer drei Argumente überzeugend <span class="op">dar</span> (höchstens 45 Sekunden).</li><li>Schau dabei nur kurz auf dein iPad.</li></ul></div>'
     +'<div class="role listen"><h3>👂 Zuhörer/innen</h3><ul><li>Achtet auf: Behauptung klar? Zement hörbar? Beleg genannt? Blick zum Publikum? Behauptung am Ende noch einmal aufgegriffen?</li><li><span class="op">Nennt</span> danach eine Stärke und einen Tipp:<br><i>„Überzeugt hat mich, dass …“</i><br><i>„Noch überzeugender wird es, wenn du …“</i></li></ul></div></div>'
@@ -2243,10 +2369,10 @@ function enterRoom(k){
     +MB('<div id="myArgs"></div>','🎤 Material: Eure drei Argumente')
     +'<label class="gcheck"><input type="checkbox" id="sprechChk"> In unserer Gruppe hat jede und jeder unsere Argumente vorgetragen.</label></div>';
   /* ck Urteilskategorien */
-  h+='<div class="card locked-card" id="ck"><span class="phase">Seite 3 · Urteilskategorien</span><div class="task-title"><div class="num">9</div><h2>Worum geht es in euren Argumenten?</h2><span class="done-badge">✓ erledigt</span></div>'
-    +AB('<p><span class="op">Ordnet</span> eure drei Argumente den Urteilskategorien <span class="op">zu</span>. Die Aufgabe öffnet sich in einem eigenen Fenster.</p><button class="gbtn inline" id="ckOpen" type="button">📋 Aufgabe 9 öffnen</button>')+'</div>';
+  h+='<div class="card locked-card" id="ck"><span class="phase">Seite 3 · Urteilskategorien</span><div class="task-title"><div class="num">10</div><h2>Worum geht es in euren Argumenten?</h2><span class="done-badge">✓ erledigt</span></div>'
+    +AB('<p><span class="op">Ordnet</span> eure drei Argumente den Urteilskategorien <span class="op">zu</span>. Die Aufgabe öffnet sich in einem eigenen Fenster.</p><button class="gbtn inline" id="ckOpen" type="button">📋 Aufgabe 10 öffnen</button>')+'</div>';
   h+='<div class="gate" id="katModal" hidden><div class="gbox katbox2" role="dialog" aria-labelledby="kmT"><button class="kmx" id="katX" type="button" aria-label="Schließen">✕</button>'
-    +'<span class="phase">Aufgabe 9 · Urteilskategorien</span><h2 id="kmT">Worum geht es in euren Argumenten?</h2>'
+    +'<span class="phase">Aufgabe 10 · Urteilskategorien</span><h2 id="kmT">Worum geht es in euren Argumenten?</h2>'
     +AB('<p class="instr"><span class="op">Ordne</span> jedes eurer drei Argumente in eine Urteilskategorie <span class="op">ein</span>. Tippe auf eine Überschrift, um das Argument aufzuklappen.</p>')
     +IB('<p><b>Warum ist das wichtig?</b> In der Talkshow wird die 4-Tage-Woche aus verschiedenen Blickwinkeln beurteilt: <b>Gesundheit</b>, <b>Produktivität</b>, <b>Selbstbestimmung</b> oder <b>Kosten und Wettbewerb</b>. Das sind die <b>Urteilskategorien</b>. Wenn ihr wisst, zu welcher Kategorie eure Argumente gehören, seht ihr, ob ihr verschiedene Bereiche abdeckt. Außerdem antwortet die Gegenseite oft aus einem anderen Blickwinkel, zum Beispiel mit den Kosten. Wer die Kategorien kennt, erkennt das und kann gezielt antworten.</p>')
     +MB('<div id="katList"><p class="muted">Hier erscheinen eure drei Argumente, sobald alle Mauern stehen.</p></div>','🎤 Material: Eure drei Argumente')
@@ -2255,7 +2381,7 @@ function enterRoom(k){
 
   /* ---------- Seite 4: Gegner-Training ---------- */
   h+='<section class="tpage" id="tp3" hidden>';
-  h+='<div class="card locked-card" id="c9"><span class="phase">Seite 4 · Gegner-Training</span><div class="task-title"><div class="num">10</div><h2>Lasst die Luft raus!</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c9"><span class="phase">Seite 4 · Gegner-Training</span><div class="task-title"><div class="num">11</div><h2>Lasst die Luft raus!</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr"><span class="op">Widerlege</span> die Gegenargumente. Tippe die Erwiderung an, die auf das Gegenargument eingeht und es mit einem Grund oder Beleg entkräftet.</p>')
     +IB('<div class="introgrid"><div class="text"><p>In der Talkshow wird die Gegenseite Argumente haben, '+(k==="ag"||k==="cdu"?"warum die 4-Tage-Woche eingeführt werden sollte":"warum die 4-Tage-Woche ein Problem ist")+'. Hier kannst du gegen aufblasbare Gegner trainieren, was du ihnen entgegnen kannst. Jede richtige <dfn>Erwiderung</dfn> lässt Luft raus. Bei einer schwachen Antwort pumpt sich dein Gegner wieder auf.</p></div>'+glHTML(GL_GEG)+'</div>')
     +'<div id="gArena"></div></div>';
@@ -2298,7 +2424,8 @@ function bindRoom(){
   $("katDone").addEventListener("click",()=>{$("katModal").hidden=true;update();setTimeout(()=>$("pf2").scrollIntoView({behavior:"smooth",block:"center"}),100);});
   document.querySelectorAll("#bnav button").forEach(b=>b.addEventListener("click",()=>bookGo(+b.dataset.i)));
   document.querySelectorAll("#pnav button").forEach(b=>b.addEventListener("click",()=>pageGo(+b.dataset.i)));
-  /* Aufgabe 1: Wer steht wo? (Pfeil) */
+  mailOpen(0);
+  /* Aufgabe 2: Wer steht wo? (Pfeil) */
   let pSel=null;const pFb=$("pFb");
   document.querySelectorAll("#pPool .pchip").forEach(c=>c.addEventListener("click",()=>{
     if(c.classList.contains("placed"))return;
@@ -2311,7 +2438,7 @@ function bindRoom(){
     else{sl.classList.remove("shake");void sl.offsetWidth;sl.classList.add("shake");setTimeout(()=>sl.classList.remove("shake"),450);
       fbShow(pFb,false,"Noch nicht. Überlege: Wen vertreten "+(o==="cdu"?"die CDU":o==="lin"?"die Linke":"die "+ROOMS[o].name)+" vor allem? Und wer steht noch stärker auf einer Seite?");fail("cP");lsF("cP",i,ORDER.indexOf(o));}
   }));
-  /* Aufgabe 3: Grundsatz und Ziele */
+  /* Aufgabe 4: Grundsatz und Ziele */
   document.querySelectorAll("#gsMC button").forEach(b=>b.addEventListener("click",()=>{
     if(S.gs||b.classList.contains("wrong"))return;const fb=$("gsMC").querySelector(".fb");
     if(b.dataset.ok==="1"){b.classList.add("right");S.gs=true;$("gsMC").classList.add("done");fbShow(fb,true,"Richtig. Das ist euer Grundsatz.");lsR("cG",0);update();}
@@ -2548,13 +2675,13 @@ function leaveRoom(){
 function update(){
   if(!S)return;
   const gDone=S.geg?S.geg.opps.reduce((a,o)=>a+(AIR-S.geg.air[o]),0):0;
-  const n=S.pPlaced.size+(S.gs?1:0)+S.ziele.size+S.recap.size+(S.ord?1:0)+(S.pickDone?1:0)+(S.agree?1:0)+(S.chosenDone?1:0)+S.built.length+(S.sprech?1:0)+Object.keys(S.kat).length+gDone+S.miss.size+S.fmc.size+(S.words?1:0);
-  const total=4+4+3+1+1+1+1+3+1+3+4+2+3+1;
+  const n=S.mail.fill.flat().filter(x=>x!==null).length+S.pPlaced.size+(S.gs?1:0)+S.ziele.size+S.recap.size+(S.ord?1:0)+(S.pickDone?1:0)+(S.agree?1:0)+(S.chosenDone?1:0)+S.built.length+(S.sprech?1:0)+Object.keys(S.kat).length+gDone+S.miss.size+S.fmc.size+(S.words?1:0);
+  const total=4+4+4+3+1+1+1+1+3+1+3+4+2+3+1;
   $("bar").style.width=(n/total*100)+"%";$("barTxt").textContent=(S.inFinal?"Finaler Check · ":"")+n+" von "+total+" Schritten geschafft";
-  const done={cP:S.pPlaced.size===4,cG:S.gs&&S.ziele.size===3,c1:S.recap.size===3,c3:S.ord,c5:S.pickDone,c6:S.agree,c7:S.built.length===3,c8:S.sprech,ck:Object.keys(S.kat).length===3,c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
+  const done={cM:S.mail.sent.every(x=>x),cP:S.pPlaced.size===4,cG:S.gs&&S.ziele.size===3,c1:S.recap.size===3,c3:S.ord,c5:S.pickDone,c6:S.agree,c7:S.built.length===3,c8:S.sprech,ck:Object.keys(S.kat).length===3,c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
   Object.keys(done).forEach(id=>$(id).classList.toggle("solved",done[id]));
   if(window.Lernstand){Object.keys(done).forEach(id=>{if(done[id])Lernstand.erledigt(id);});if(done.fC&&$("lsBox")&&!$("lsBox").innerHTML)Lernstand.zeigen($("lsBox"));}
-  const chain=[["cP",["c1"]],["c1",["cG"]],["cG",["c5"]],["c5",["c6"]],["c6",["c3"]],["c3",["c7"]],["c7",["c8"]],["c8",["ck"]],["ck",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
+  const chain=[["cM",["cP"]],["cP",["c1"]],["c1",["cG"]],["cG",["c5"]],["c5",["c6"]],["c6",["c3"]],["c3",["c7"]],["c7",["c8"]],["c8",["ck"]],["ck",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
   chain.forEach(([a,bs])=>{if(done[a]||teacher)bs.forEach(b=>$(b).classList.remove("locked-card"));});
   if(!$("c9").classList.contains("locked-card"))startGegner();
   if(S.tpage===undefined)S.tpage=0;
@@ -2566,7 +2693,7 @@ function update(){
     else t.classList.add("hide");
   };
   const pg=PAGES[S.tpage].ids;
-  tease($("teaser"),[["c1","Aufgabe 2","alle vier Organisationen richtig auf dem Pfeil eingeordnet"],["cG","Aufgabe 3","alle Fragen in Aufgabe 2 richtig beantwortet"],["c5","Aufgabe 4","den Grundsatz und alle drei Ziele gefunden"],["c6","Aufgabe 5","deine drei Forderungen festgelegt"],["c7","Aufgabe 7","die erste Mauer gebaut"],["ck","Aufgabe 9","das Sprechtraining abgeschlossen und das Häkchen gesetzt"]].filter(x=>pg.includes(x[0])),pg);
+  tease($("teaser"),[["cP","Aufgabe 2","beide Mails beantwortet"],["c1","Aufgabe 3","alle vier Organisationen richtig auf dem Pfeil eingeordnet"],["cG","Aufgabe 4","alle Fragen in Aufgabe 3 richtig beantwortet"],["c5","Aufgabe 5","den Grundsatz und alle drei Ziele gefunden"],["c6","Aufgabe 6","deine drei Forderungen festgelegt"],["c7","Aufgabe 8","die erste Mauer gebaut"],["ck","Aufgabe 10","das Sprechtraining abgeschlossen und das Häkchen gesetzt"]].filter(x=>pg.includes(x[0])),pg);
   pageNav();
   bookNav();
 }
@@ -2574,7 +2701,7 @@ function unlockAll(){
   document.querySelectorAll("#room .locked-card").forEach(c=>c.classList.remove("locked-card"));
   ["teaser"].forEach(id=>{if($(id))$(id).classList.add("hide");});
   if($("final"))$("final").hidden=false;
-  startGegner();pageNav();
+  startGegner();pageNav();if($("mInbox"))mailInbox();
 }
 
 /* =====================================================================
@@ -2629,6 +2756,7 @@ if(window.Lernstand)Lernstand.einrichten({
   aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("gateFinal").hidden,
   raumName:k=>ROOMS[k]?"Raum "+ROOMS[k].letter+" · "+ROOMS[k].name:k,
   aufgaben:[
+    {id:"cM",titel:"Post für dich (Mails)",bereich:"#cM",antworten:true},
     {id:"cP",titel:"Wer steht wo?",bereich:"#cP",antworten:true},
     {id:"c1",titel:"Wisst ihr noch?",bereich:"#c1",antworten:true},
     {id:"cG",titel:"Grundsatz und Ziele",bereich:"#cG",antworten:true},
@@ -2648,6 +2776,7 @@ if(window.Lernstand)Lernstand.einrichten({
     const SCHRITT=SEQ.map(k=>k[0]==="j"?"Zement: "+JN[k].n:"Stein: "+BN[k].n);
     const o={};ORDER.forEach(k=>{const r=ROOMS[k];o[k]={name:r.name,buchstabe:r.letter,
       forderungen:r.ford.map(f=>f.f),
+      cM:[0,1].flatMap(i=>[0,1].map(g=>({text:"Mail "+(i+1)+" ("+MAILS[k][i].von+") · Lücke "+(g+1),optionen:MAILS[k][i].gaps[g].map(o=>o[0])}))),
       cP:PFEIL.map((x,i)=>({text:"Pfeil · Platz "+(i+1)+(i===0?" (Arbeitnehmerseite)":i===3?" (Arbeitgeberseite)":""),optionen:ORDER.map(q=>ROOMS[q].name)})),
       cG:[{text:"Unser Grundsatz",optionen:ORDER.map(q=>POS[q].gs)},{text:"Unsere drei Ziele",optionen:POS[k].ziele.concat(POS[k].dis.map(d=>d[0]))}],
       c1:r.recap.map(q=>({text:q.q.replace("____","…"),optionen:q.o.map(x=>x[0])})),
@@ -2664,6 +2793,7 @@ if(window.Lernstand)Lernstand.einrichten({
 if(window.Lernschutz)Lernschutz.einrichten({
   aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("questBox").hidden&&$("gateFinal").hidden,
   aufgaben:[
+    {id:"cM",bereich:"#cM",antwort:".mopt",schluessel:()=>"cM-"+(S?S.k+"-"+S.mail.cur:"")},
     {id:"cP",bereich:"#cP",antwort:".pchip,.pslot",schluessel:()=>"cP-"+(S?S.k:"")},
     {id:"c1",bereich:"#c1",antwort:".mc button",schluessel:()=>"c1-"+(S?S.k:"")},
     {id:"cG",bereich:"#cG",antwort:"#gsMC button,.zopt",schluessel:()=>"cG-"+(S?S.k:"")},
