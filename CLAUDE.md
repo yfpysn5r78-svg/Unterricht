@@ -20,6 +20,8 @@ Beim Bau jeder neuen Seite:
 3. Den Baustein nur in `werkzeuge/lernschutz.js` ändern, nie in den Seiten.
 `build_index.py` warnt bei Seiten ohne Konfiguration.
 
+Ausnahme: Werkzeuge ohne Aufgaben im Sinne des Lernschutzes (z. B. `werkstatt/werkbank-quellenanalyse.html`) tragen `<meta name="lernschutz" content="aus">` im `<head>`. Dann setzt `build_index.py` keinen Lernschutz ein und warnt nicht. Nur auf ausdrücklichen Wunsch des Nutzers verwenden.
+
 ## Versionsnummern (Pflicht für jede Lernseite, außer `4-friends/`)
 Format X.Y (z. B. 3.1). Der Dateiname bleibt immer gleich (Links und QR-Codes bleiben gültig).
 - Einzige Stelle zum Pflegen: `<meta name="version" content="X.Y">` im `<head>`. Neue Seiten starten mit 1.0 (fehlt der Tag, setzt `build_index.py` 1.0 ein).

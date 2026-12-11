@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="1.0">
-<title>Werkbank Quellenanalyse (Prototyp) · v1.0</title>
+<meta name="version" content="1.1">
+<meta name="lernschutz" content="aus">
+<title>Werkbank Quellenanalyse (Prototyp) · v1.1</title>
 <style>
 :root{
   --holz1:#8a5a33;--holz2:#6f4526;--papier:#fbf6ea;--tinte:#2a2118;--grau:#6b5c4c;--linie:#d6c6a8;
@@ -47,6 +48,11 @@ button{font:inherit;color:inherit}
 .lupe{position:absolute;width:170px;height:170px;border-radius:50%;border:6px solid #3a2a1a;box-shadow:0 6px 18px rgba(0,0,0,.6),inset 0 0 20px rgba(0,0,0,.4);pointer-events:none;background-repeat:no-repeat;display:none;transform:translate(-50%,-50%)}
 .marke{position:absolute;transform:translate(-50%,-50%);background:#fff;border:3px solid var(--ok);color:var(--ok);font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .fp{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);border:4px solid #ffcf3a;border-radius:50%;box-shadow:0 0 0 3px #000;pointer-events:none}
+.nadel{position:absolute;transform:translate(-50%,-100%);font-size:30px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.nadel b{position:absolute;left:58%;top:-6px;background:#fff;color:#000;border:2px solid #000;border-radius:99px;font-size:12px;padding:0 6px;font-family:var(--font)}
+.nadelzeile{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;margin:0 0 10px}
+.nadelzeile textarea{font:inherit;width:100%;min-height:64px;padding:8px;border:2px solid var(--linie);border-radius:8px;resize:vertical}
+.nadelzeile .nr{font-weight:800;font-size:18px;padding-top:6px}
 .hinweis-buehne{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.72);color:#fff;border-radius:8px;padding:4px 10px;font-size:14px;pointer-events:none}
 
 /* Ablage: offenes Werkzeug */
@@ -106,213 +112,12 @@ button{font:inherit;color:inherit}
   .vorschau{flex-direction:column}
 }
 </style>
-<!-- LERNSCHUTZ:START (automatisch aus werkzeuge/lernschutz.js – nicht hier bearbeiten) -->
-<script id="lernschutz">/* wird von build_index.py eingesetzt */</script>
-<!-- LERNSCHUTZ:ENDE -->
-<!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
-<script id="lernschutz">
-/* Lernschutz – gemeinsamer Baustein für alle Lernseiten im Repository „Unterricht“.
-   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
-   eingesetzt. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
-
-   1. Mindestzeit: Eine Aufgabe kann frühestens MINDESTZEIT ms, nachdem sie auf dem Bildschirm
-      erschienen ist, beantwortet werden. Frühere Antworten werden gesperrt (Pop-up „Nimm dir Zeit“).
-   2. Raten: RATEN_ANZAHL Fehlversuche innerhalb von RATEN_FENSTER ms lösen das Pop-up
-      „Gib dir Mühe“ aus.
-   Zähler werden im Browser gespeichert (localStorage, Schlüssel „lernschutz|<Pfad>“).
-
-   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
-     Lernschutz.einrichten({
-       aktiv: () => true,                // optional: false, solange z. B. ein Startbildschirm offen ist
-       aufgaben: [{
-         id: "t1",                       // Name der Aufgabe
-         bereich: "#t1",                 // Element mit Text + Aufgabe; die Zeit läuft, sobald es sichtbar ist
-         antwort: ".mc button",          // Bedienelemente, die als Antwort zählen (innerhalb von bereich)
-         schluessel: () => "t1-" + n     // optional: wechselt der Inhalt im selben Bereich (Schritte), neuer Schlüssel = neue Zeit
-       }]
-     });
-   Bei jeder falschen Antwort im Seitenskript:  Lernschutz.falsch("t1");
-*/
-(function () {
-  "use strict";
-  if (window.Lernschutz) return;
-
-  var MINDESTZEIT = 20000;
-  var RATEN_ANZAHL = 3;
-  var RATEN_FENSTER = 30000;
-  var GESPERRT = ".tlock,[hidden],[aria-hidden='true'],[inert]";
-
-  var cfg = { aktiv: function () { return true; }, aufgaben: [] };
-  var start = {};          // Schlüssel -> Zeitpunkt, ab dem die Aufgabe sichtbar war
-  var fehler = [];         // Zeitpunkte der letzten Fehlversuche
-  var letzteSperre = 0;
-  var pop = null, popTimer = null;
-  var SPEICHER = "lernschutz|" + location.pathname;
-
-  /* ---------- Speichern ---------- */
-  function lade() {
-    try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; }
-  }
-  function vermerke(art, aufgabe) {
-    var d = lade();
-    d.zuSchnell = d.zuSchnell || 0; d.fehlversuche = d.fehlversuche || 0; d.ratenWarnungen = d.ratenWarnungen || 0;
-    if (art === "zuSchnell") d.zuSchnell++;
-    if (art === "falsch") d.fehlversuche++;
-    if (art === "raten") d.ratenWarnungen++;
-    d.verlauf = (d.verlauf || []).concat([{ t: new Date().toISOString(), art: art, aufgabe: aufgabe }]).slice(-300);
-    try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {}
-    if (window.Lernstand && window.Lernstand.lernschutz) window.Lernstand.lernschutz(art, aufgabe);
-  }
-
-  /* ---------- Sichtbarkeit ---------- */
-  function sichtbar(el) {
-    if (!el || !el.isConnected || el.closest(GESPERRT)) return false;
-    var r = el.getBoundingClientRect();
-    if (!r.width || !r.height) return false;
-    var h = window.innerHeight || document.documentElement.clientHeight;
-    var drin = Math.min(r.bottom, h) - Math.max(r.top, 0);
-    return drin >= Math.min(r.height, h) * 0.3 && getComputedStyle(el).visibility !== "hidden";
-  }
-  function schluessel(a, el, i, anzahl) {
-    if (a.schluessel) { try { var k = a.schluessel(el); if (k != null) return a.id + "|" + k; } catch (e) {} }
-    return anzahl > 1 ? a.id + "|" + i : a.id;
-  }
-  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
-  function pruefeSichtbarkeit() {
-    if (!aktiv() || document.hidden) return;
-    var jetzt = Date.now();
-    cfg.aufgaben.forEach(function (a) {
-      var els = document.querySelectorAll(a.bereich);
-      for (var i = 0; i < els.length; i++) {
-        var k = schluessel(a, els[i], i, els.length);
-        if (!start[k] && sichtbar(els[i])) start[k] = jetzt;
-      }
-    });
-  }
-
-  /* ---------- Antworten abfangen ---------- */
-  function finde(ziel) {
-    for (var n = 0; n < cfg.aufgaben.length; n++) {
-      var a = cfg.aufgaben[n];
-      var ctl = ziel.closest(a.antwort);
-      if (!ctl) continue;
-      var els = document.querySelectorAll(a.bereich);
-      for (var i = 0; i < els.length; i++) {
-        if (els[i].contains(ctl)) return { a: a, k: schluessel(a, els[i], i, els.length) };
-      }
-    }
-    return null;
-  }
-  function abfangen(e) {
-    if (pop && pop.contains(e.target)) return;
-    if (!(e.target instanceof Element) || !aktiv()) return;
-    if (e.type === "keydown" && !(e.key === "Enter" && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
-    var f = finde(e.target);
-    if (!f) return;
-    if (!start[f.k]) start[f.k] = Date.now();
-    var rest = MINDESTZEIT - (Date.now() - start[f.k]);
-    if (rest <= 0) return;
-    e.stopImmediatePropagation();
-    // pointerdown nur stoppen (Wischen/Scrollen bleibt möglich), Pop-up erst beim Loslassen/Klick
-    if (e.type === "pointerdown") return;
-    e.preventDefault();
-    if (Date.now() - letzteSperre > 1500) vermerke("zuSchnell", f.a.id);
-    letzteSperre = Date.now();
-    if (!pop) zeigeZeit(f.k);
-  }
-
-  /* ---------- Pop-up ---------- */
-  function stil() {
-    if (document.getElementById("ls-stil")) return;
-    var s = document.createElement("style");
-    s.id = "ls-stil";
-    s.textContent =
-      "#ls-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
-      "#ls-pop .ls-box{background:#fff;color:#111;max-width:440px;width:100%;border:3px solid #111;border-radius:14px;padding:22px 22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;animation:ls-in .18s ease-out}" +
-      "#ls-pop.ls-raten .ls-box{border-style:double;border-width:6px}" +
-      "#ls-pop .ls-sym{font-size:44px;line-height:1;margin-bottom:6px}" +
-      "#ls-pop h2{margin:0 0 10px;font-size:24px;font-weight:800;color:#111}" +
-      "#ls-pop p{margin:0 0 10px;font-size:17px;line-height:1.45;color:#111}" +
-      "#ls-pop .ls-hin{font-weight:700;border-top:2px dashed #111;padding-top:10px}" +
-      "#ls-pop .ls-zeit{font-size:15px;color:#444;font-variant-numeric:tabular-nums}" +
-      "#ls-pop button{margin-top:6px;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
-      "#ls-pop button:focus-visible{outline:3px solid #111;outline-offset:3px}" +
-      "@keyframes ls-in{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}";
-    document.head.appendChild(s);
-  }
-  function zeige(html, klasse) {
-    stil();
-    schliessen();
-    pop = document.createElement("div");
-    pop.id = "ls-pop";
-    if (klasse) pop.className = klasse;
-    pop.setAttribute("role", "alertdialog");
-    pop.setAttribute("aria-modal", "true");
-    pop.innerHTML = '<div class="ls-box">' + html + '<button type="button" class="ls-ok">Verstanden</button></div>';
-    document.body.appendChild(pop);
-    var b = pop.querySelector(".ls-ok");
-    b.addEventListener("click", schliessen);
-    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") schliessen(); });
-    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
-  }
-  function schliessen() {
-    if (popTimer) { clearInterval(popTimer); popTimer = null; }
-    if (pop) { pop.remove(); pop = null; }
-  }
-  function zeigeZeit(k) {
-    zeige('<div class="ls-sym" aria-hidden="true">⏳</div><h2>Nimm dir Zeit!</h2>' +
-      "<p>Lies den Text genau, denk über die Frage nach und entscheide in Ruhe.</p>" +
-      '<p class="ls-zeit"></p>');
-    var z = pop.querySelector(".ls-zeit");
-    var tick = function () {
-      var s = Math.ceil((MINDESTZEIT - (Date.now() - start[k])) / 1000);
-      z.textContent = s > 0 ? "Du kannst in " + s + " Sekunde" + (s === 1 ? "" : "n") + " antworten." : "Du kannst jetzt antworten.";
-      if (s <= 0 && popTimer) { clearInterval(popTimer); popTimer = null; }
-    };
-    tick();
-    popTimer = setInterval(tick, 250);
-  }
-  function zeigeRaten() {
-    zeige('<div class="ls-sym" aria-hidden="true">✋</div><h2>Gib dir Mühe!</h2>' +
-      "<p>Du hast mehrmals kurz hintereinander falsch geantwortet. Raten bringt dich nicht weiter. Lies noch einmal genau nach und überlege, bevor du antwortest.</p>" +
-      '<p class="ls-hin">Deine Fehlversuche werden gespeichert. Deine Lehrkraft wird darüber informiert.</p>', "ls-raten");
-  }
-
-  /* ---------- Schnittstelle ---------- */
-  window.Lernschutz = {
-    einrichten: function (c) {
-      if (c && typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
-      if (c && c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
-      pruefeSichtbarkeit();
-    },
-    falsch: function (id) {
-      var jetzt = Date.now();
-      vermerke("falsch", id || "");
-      fehler = fehler.filter(function (t) { return jetzt - t < RATEN_FENSTER; });
-      fehler.push(jetzt);
-      if (fehler.length >= RATEN_ANZAHL) {
-        fehler = [];
-        vermerke("raten", id || "");
-        setTimeout(zeigeRaten, 350);
-      }
-    },
-    daten: lade
-  };
-
-  ["pointerdown", "pointerup", "click", "keydown", "dragstart"].forEach(function (t) {
-    document.addEventListener(t, abfangen, { capture: true, passive: false });
-  });
-  setInterval(pruefeSichtbarkeit, 250);
-  document.addEventListener("scroll", pruefeSichtbarkeit, { capture: true, passive: true });
-})();
-</script>
-<!-- LERNSCHUTZ:ENDE -->
 </head>
 <body>
 
 <header class="kopf">
   <span class="fach">Geschichte</span>
-  <h1><span id="kTitel">Werkbank Quellenanalyse</span><span class="version-nr">v1.0</span></h1>
+  <h1><span id="kTitel">Werkbank Quellenanalyse</span><span class="version-nr">v1.1</span></h1>
   <span class="zaehler" id="zaehler"></span>
 </header>
 
@@ -324,7 +129,7 @@ button{font:inherit;color:inherit}
         <img id="qbild" alt="">
         <svg class="lay" id="lay" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
         <div class="lupe" id="lupe"></div>
-        <div id="marken"></div>
+        <div id="marken"></div><div id="nadeln"></div>
         <div class="hinweis-buehne" id="bHinweis" hidden></div>
       </div>
       <div class="legende"><span id="qTitel"></span><span id="qNachweis"></span></div>
@@ -334,6 +139,7 @@ button{font:inherit;color:inherit}
       <h2>📝 Mein Analyseprotokoll</h2>
       <p class="leer" id="leer">Noch leer. Nimm ein Werkzeug in die Hand – jede Erkenntnis landet hier.</p>
       <ol id="notizen"></ol>
+      <div id="nadelBlock" hidden><h2>📌 Meine Stecknadeln</h2><ol id="nadelNotizen"></ol></div>
       <div class="deutung" id="deutung" hidden></div>
     </section>
   </div>
@@ -380,7 +186,7 @@ const Q = {
   fluchtpunkt: { x: 58.5, y: 55, toleranz: 9,
     linien: [[16, 78], [3, 98], [96, 99], [42, 9], [88, 9], [100, 46]] },
   werkzeuge: {
-    links: ["steckbrief", "lupe", "aufbau"],
+    links: ["nadel", "steckbrief", "lupe", "aufbau"],
     rechts: ["licht", "lexikon", "faktencheck"]
   },
   steckbrief: [
@@ -427,6 +233,7 @@ const Q = {
 const $ = id => document.getElementById(id);
 const mische = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 const WZ = {
+  nadel: { ic: "📌", name: "Stecknadel", titel: "Stecknadel: Eigene Notizen ans Bild heften", frei: true },
   steckbrief: { ic: "🗂️", name: "Karteikarte", titel: "Karteikarte: Wer, wann, für wen?" },
   lupe: { ic: "🔍", name: "Lupe", titel: "Lupe: Wer und was ist zu sehen?" },
   aufbau: { ic: "📐", name: "Geodreieck", titel: "Geodreieck: Wie ist das Bild aufgebaut?" },
@@ -435,7 +242,17 @@ const WZ = {
   faktencheck: { ic: "⚖️", name: "Faktencheck", titel: "Faktencheck: Bild oder Wirklichkeit?" }
 };
 let fertig = {}, notizen = [], aktiv = null, lupeAn = false, fpSetzen = false;
-const alleWz = () => Q.werkzeuge.links.concat(Q.werkzeuge.rechts);
+const alleWz = () => Q.werkzeuge.links.concat(Q.werkzeuge.rechts).filter(w => !WZ[w].frei);
+const NKEY = "wb-nadeln|" + Q.titel;
+let nadeln = []; try { nadeln = JSON.parse(localStorage.getItem(NKEY) || "[]"); } catch (e) {}
+let nadelAn = false;
+const sichereNadeln = () => { try { localStorage.setItem(NKEY, JSON.stringify(nadeln)); } catch (e) {} };
+function zeigeNadeln() {
+  $("nadeln").innerHTML = nadeln.map((n, i) => '<div class="nadel" style="left:' + n.x + "%;top:" + n.y + '%">📌<b>' + (i + 1) + "</b></div>").join("");
+  $("nadelBlock").hidden = !nadeln.length; if (nadeln.length) $("leer").hidden = true;
+  $("nadelNotizen").innerHTML = "";
+  nadeln.forEach(n => { const li = document.createElement("li"); li.textContent = n.text || "(noch keine Notiz)"; $("nadelNotizen").appendChild(li); });
+}
 
 /* ---------- Klassifikation ---------- */
 let kSchritt = 0;
@@ -489,14 +306,14 @@ function erledigt(w, notiz) {
   if (alleWz().every(x => fertig[x])) zeigeDeutung();
 }
 function reset() {
-  lupeAn = false; fpSetzen = false; $("lupe").style.display = "none"; $("qbild").style.filter = ""; $("lay").innerHTML = ""; $("bHinweis").hidden = true;
+  lupeAn = false; fpSetzen = false; nadelAn = false; $("lupe").style.display = "none"; $("qbild").style.filter = ""; $("lay").innerHTML = ""; $("bHinweis").hidden = true;
 }
 function oeffne(w) {
   reset(); aktiv = w; baueLeisten();
   const a = $("ablage"); a.hidden = false; a.dataset.ls = w;
   a.innerHTML = "<h2>" + WZ[w].ic + " " + WZ[w].titel + '</h2><div id="wzInhalt"></div><div class="fb" id="wfb"></div>';
   TOOL[w]($("wzInhalt"));
-  if (window.innerWidth < 900 || !["lupe", "aufbau"].includes(w)) a.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (window.innerWidth < 900 || !["lupe", "aufbau", "nadel"].includes(w)) a.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 const fb = (art, t) => { const f = $("wfb"); f.className = "fb " + art; f.innerHTML = t; };
 
@@ -518,6 +335,22 @@ function fragen(el, liste, fertigFn) {
 }
 
 const TOOL = {
+  nadel(el) {
+    nadelAn = true; $("bHinweis").hidden = false; $("bHinweis").textContent = "📌 Tippe auf eine Stelle im Bild";
+    const liste = () => {
+      el.innerHTML = '<p class="auftrag">Steck eine Nadel an jede Stelle, zu der du etwas sagen möchtest: eine Beobachtung, eine Frage, eine Vermutung. Deine Notizen landen im Analyseprotokoll.</p>' + (nadeln.length ? "" : '<p class="quellnachweis">Noch keine Nadel gesetzt.</p>');
+      nadeln.forEach((n, i) => {
+        const z = document.createElement("div"); z.className = "nadelzeile";
+        z.innerHTML = '<span class="nr">📌 ' + (i + 1) + '</span><textarea aria-label="Notiz zu Nadel ' + (i + 1) + '" placeholder="Was fällt dir hier auf?"></textarea><button class="btn zweit" type="button" aria-label="Nadel ' + (i + 1) + ' entfernen">✕</button>';
+        const ta = z.querySelector("textarea"); ta.value = n.text || "";
+        ta.oninput = () => { n.text = ta.value; sichereNadeln(); zeigeNadeln(); };
+        z.querySelector("button").onclick = () => { nadeln.splice(i, 1); sichereNadeln(); zeigeNadeln(); liste(); };
+        el.appendChild(z);
+      });
+    };
+    nadelKlick = (x, y) => { nadeln.push({ x: +x.toFixed(1), y: +y.toFixed(1), text: "" }); sichereNadeln(); zeigeNadeln(); liste(); const t = el.querySelectorAll("textarea"); t[t.length - 1].focus({ preventScroll: true }); };
+    liste();
+  },
   steckbrief(el) {
     el.innerHTML = '<p class="auftrag"><b>Ermittle</b> die Entstehungsbedingungen der Quelle. Die Bildlegende hilft:</p><div class="bildlegende">' + Q.legende + "</div>";
     fragen(el, Q.steckbrief, () => { fb("ok", "✓ Karteikarte ausgefüllt."); erledigt("steckbrief", "Steckbrief: Maler Anton von Werner (war 1871 selbst dabei). Auftrag der preußischen Königsfamilie als Geschenk zu Bismarcks 70. Geburtstag."); });
@@ -584,7 +417,7 @@ const TOOL = {
 };
 
 /* ---------- Bühne: Lupe, Marken, Fluchtpunkt ---------- */
-let lupeKlick = null, fpKlick = null;
+let lupeKlick = null, fpKlick = null, nadelKlick = null;
 const buehne = $("buehne"), img = $("qbild"), lupe = $("lupe");
 function proz(e) { const r = img.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 100, y: (e.clientY - r.top) / r.height * 100, px: e.clientX - r.left, py: e.clientY - r.top, w: r.width, h: r.height }; }
 function zeigeLupe(e) {
@@ -601,6 +434,7 @@ buehne.addEventListener("click", e => {
   const p = proz(e);
   if (lupeAn && lupeKlick) lupeKlick(p.x, p.y);
   else if (fpSetzen && fpKlick) fpKlick(p.x, p.y);
+  else if (nadelAn && nadelKlick && p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100) nadelKlick(p.x, p.y);
 });
 function marke(t, x, y) { const m = document.createElement("div"); m.className = "marke"; m.textContent = "✓ " + t; m.style.left = x + "%"; m.style.top = y + "%"; $("marken").appendChild(m); }
 function zeichneAufbau(raster, punkt, loesung) {
@@ -625,17 +459,7 @@ function zeigeDeutung() {
 img.src = Q.bild; img.alt = Q.titel;
 img.onerror = () => { $("qTitel").textContent = "⚠ Das Bild konnte nicht geladen werden (Internetverbindung?)."; };
 $("qTitel").textContent = Q.titel; $("qNachweis").textContent = Q.nachweis;
-baueLeisten(); zeigeKlassifikation();
-</script>
-<script>
-/* Lernschutz (werkzeuge/lernschutz.js) */
-if (window.Lernschutz) Lernschutz.einrichten({
-  aufgaben: [
-    { id: "klassifikation", bereich: "#gateBox .gattungen", antwort: ".wb-antwort", schluessel: el => el.dataset.ls },
-    { id: "werkzeug", bereich: "#ablage[data-ls]", antwort: ".wb-antwort", schluessel: el => el.dataset.ls },
-    { id: "deutung", bereich: "#deutung[data-ls]", antwort: ".wb-antwort" }
-  ]
-});
+baueLeisten(); zeigeNadeln(); zeigeKlassifikation();
 </script>
 </body>
 </html>

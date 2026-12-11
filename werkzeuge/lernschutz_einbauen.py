@@ -12,6 +12,9 @@ LS_START, LS_ENDE = "<!-- LERNSTAND:START (automatisch, nicht bearbeiten) -->", 
 LS_RE = re.compile(re.escape(LS_START) + r".*?" + re.escape(LS_ENDE), re.S)
 
 
+AUS_RE = re.compile(r'<meta\s+name="lernschutz"\s+content="aus"\s*/?>', re.I)
+
+
 def alle(root: Path) -> list[str]:
     js = (root / "werkzeuge" / "lernschutz.js").read_text(encoding="utf-8")
     block = f'{START}\n<script id="lernschutz">\n{js}</script>\n{ENDE}'
@@ -23,6 +26,11 @@ def alle(root: Path) -> list[str]:
         if rel.parts[0] in (".git", "qr", "werkzeuge", "4-friends") or rel.as_posix() == "index.html":
             continue
         txt = f.read_text(encoding="utf-8")
+        if AUS_RE.search(txt):  # <meta name="lernschutz" content="aus">: Werkzeug ohne Aufgaben
+            neu = LS_RE.sub("", BLOCK_RE.sub("", txt)) if "Lernstand.einrichten(" not in txt else BLOCK_RE.sub("", txt)
+            if neu != txt:
+                f.write_text(neu, encoding="utf-8")
+            continue
         if BLOCK_RE.search(txt):
             neu = BLOCK_RE.sub(lambda _: block, txt, count=1)
         else:
