@@ -5,7 +5,7 @@
    1. Mindestzeit: Eine Aufgabe kann frühestens MINDESTZEIT ms, nachdem sie auf dem Bildschirm
       erschienen ist, beantwortet werden. Frühere Antworten werden gesperrt (Pop-up „Nimm dir Zeit“).
    2. Raten: RATEN_ANZAHL Fehlversuche innerhalb von RATEN_FENSTER ms lösen das Pop-up
-      „Gib dir Mühe“ aus.
+      „Hängst du fest?“ aus.
    Zähler werden im Browser gespeichert (localStorage, Schlüssel „lernschutz|<Pfad>“).
 
    Einbindung in einer Seite (am Ende, nach dem Seitenskript):
@@ -24,7 +24,7 @@
   "use strict";
   if (window.Lernschutz) return;
 
-  var MINDESTZEIT = 20000;
+  var MINDESTZEIT = 12000;
   var RATEN_ANZAHL = 3;
   var RATEN_FENSTER = 30000;
   var GESPERRT = ".tlock,[hidden],[aria-hidden='true'],[inert]";
@@ -160,9 +160,9 @@
     popTimer = setInterval(tick, 250);
   }
   function zeigeRaten() {
-    zeige('<div class="ls-sym" aria-hidden="true">✋</div><h2>Gib dir Mühe!</h2>' +
-      "<p>Du hast mehrmals kurz hintereinander falsch geantwortet. Raten bringt dich nicht weiter. Lies noch einmal genau nach und überlege, bevor du antwortest.</p>" +
-      '<p class="ls-hin">Deine Fehlversuche werden gespeichert. Deine Lehrkraft wird darüber informiert.</p>', "ls-raten");
+    zeige('<div class="ls-sym" aria-hidden="true">🤔</div><h2>Hängst du fest?</h2>' +
+      "<p>Mehrere Versuche hintereinander waren nicht richtig. Lies noch einmal nach.</p>" +
+      '<p class="ls-hin">Wenn du nicht weiterkommst, frag deine Lehrkraft.</p>', "ls-raten");
   }
 
   /* ---------- Schnittstelle ---------- */

@@ -11,8 +11,8 @@ https://yfpysn5r78-svg.github.io/Unterricht/
 
 ## Lernschutz (Pflicht für jede Lernseite, außer `4-friends/`)
 Jede Lernseite (nicht in `4-friends/`, dort bleibt fremdes Material unverändert) nutzt `werkzeuge/lernschutz.js` (setzt `build_index.py` automatisch vor `</head>` ein):
-- Eine Aufgabe kann erst 20 Sekunden, nachdem sie sichtbar wurde, beantwortet werden; sonst Sperre + Pop-up „Nimm dir Zeit!“.
-- 3 Fehlversuche innerhalb von 30 Sekunden → Pop-up „Gib dir Mühe!“ mit Hinweis, dass Fehlversuche gespeichert werden und die Lehrkraft informiert wird (Zähler nur im Browser; keine echte Übermittlung).
+- Eine Aufgabe kann erst 12 Sekunden, nachdem sie sichtbar wurde, beantwortet werden; sonst Sperre + Pop-up „Nimm dir Zeit!“.
+- 3 Fehlversuche innerhalb von 30 Sekunden → Pop-up „Hängst du fest?“ (noch einmal nachlesen, sonst Lehrkraft fragen). Zähler nur im Browser, keine Übermittlung.
 
 Beim Bau jeder neuen Seite:
 1. Am Ende ein Skript mit `Lernschutz.einrichten({aufgaben:[{id, bereich, antwort, schluessel?}], aktiv?})` ergänzen – für jede Aufgabe mit Antwort (Auswahl, Zuordnen, Sortieren, Eingabe). `bereich` = Element mit Text und Aufgabe, `antwort` = Bedienelemente, die als Antwort zählen. Bei Schritt-Ansichten im selben Container `schluessel` setzen. `aktiv` liefert `false`, solange Start-/Code-Bildschirm oder Modal offen ist.
