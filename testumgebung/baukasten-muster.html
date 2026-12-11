@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="1.0">
-<title>Baukasten: Musterseite mit allen Aufgabentypen · v1.0</title>
+<meta name="version" content="2.0">
+<title>Baukasten: Musterseite mit allen Aufgabentypen · v2.0</title>
 <style>
 /* =====================================================================
    GESTALTUNG – Grundwerte. Stilwelten je Bereich kommen aus LU.stile
@@ -124,6 +124,24 @@ main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
 .lu-opt.bad{border-color:var(--bad);background:var(--badbg)}
 .lu-opt:disabled{cursor:default}
 .lu-q .lu-fb{margin-top:8px}
+
+/* ---------- Zwei-Regler ---------- */
+.lu-zr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 14px}
+.lu-zr .rg{background:var(--qbg);border:2px solid var(--line);border-radius:var(--radius);padding:12px 14px;text-align:center}
+.lu-zr .rg h3{font-size:16px;font-family:var(--font);margin:0 0 6px}
+.lu-zr input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
+.lu-zr .enden{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
+.lu-zr .zahl{font-size:24px;font-weight:800;font-family:var(--hfont)}
+.lu-zr .grenze{font-size:13px;color:var(--bad);font-weight:700;min-height:1.3em}
+.lu-knopf{width:150px;height:150px;margin:4px auto;touch-action:none;cursor:grab;border-radius:50%;outline-offset:4px}
+.lu-knopf:focus-visible{outline:3px solid var(--accent)}
+.lu-knopf svg{width:100%;height:100%;display:block}
+.lu-zrsatz{font-size:19px;font-weight:600;padding:14px 18px;border-radius:var(--radius);background:var(--card);border:2px dashed var(--accent);margin:0 0 12px}
+.lu-zrsatz em{font-style:normal;background:var(--qbg);border-bottom:3px solid var(--accent);padding:0 4px}
+.lu-zrfrei{margin-top:10px}
+.lu-zrfrei .lu-material{margin-bottom:8px}
+.lu-zrzaehl{font-size:14px;color:var(--muted);font-weight:700}
+@media (max-width:640px){.lu-zr{grid-template-columns:1fr}}
 
 /* ---------- Lückensatz ---------- */
 .lu-satz{margin:0 0 14px;line-height:2.1}
@@ -952,7 +970,7 @@ main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
 <header class="lu-top" id="luTop" hidden>
   <button class="lu-eye" id="luEye" type="button" aria-label="Lehrkraft: alles freischalten" title="Lehrkraft: alles freischalten">👁️</button>
   <span class="lu-fach" id="luFach"></span>
-  <span class="lu-ttl"><span id="luTtl"></span><span class="version-nr">v1.0</span></span>
+  <span class="lu-ttl"><span id="luTtl"></span><span class="version-nr">v2.0</span></span>
   <div class="lu-prog"><div class="bar"><i id="luBar"></i></div><small id="luProg"></small></div>
   <button class="lu-rund" id="luHilfeBtn" type="button" aria-label="Was muss ich machen?">?</button>
   <div class="lu-setwrap">
@@ -1017,7 +1035,7 @@ const LU = {
     abschnitte: [
       { titel: "Worum geht es?", text: "Diese Musterseite zeigt alle Aufgabentypen des Baukastens am Beispiel <b>Wahlen in Deutschland</b>." },
       { titel: "Was brauchst du?", text: "Dein Arbeitsblatt und einen Stift. Wichtige Ergebnisse hältst du dort fest." },
-      { titel: "Was erwartet dich?", text: "Drei Stationen. Die Aufgaben werden nacheinander freigeschaltet. Nach allen Stationen wartet der Abschluss." }
+      { titel: "Was erwartet dich?", text: "Vier Stationen. Die Aufgaben werden nacheinander freigeschaltet. Nach allen Stationen wartet der Abschluss." }
     ],
     haken: "Ich habe alles gelesen und mein Arbeitsblatt liegt bereit."
   },
@@ -1181,11 +1199,59 @@ const LU = {
           satzstarter: ["Ich halte eine Senkung für …, weil …", "Ein wichtiges Gegenargument ist, dass …", "Insgesamt komme ich zu dem Urteil, dass …"],
           haken: "Ich habe mein Urteil auf dem Blatt notiert." }
       ]
+    },
+    {
+      key: "D", buchstabe: "D", name: "Urteile gewichten", symbol: "🎚️",
+      kurz: "Zwei-Regler-Aufgaben am Beispiel Weimar",
+      untertitel: "Woran scheiterte die Weimarer Republik?",
+      schritte: [
+        { typ: "zweiregler", titel: "Ein Sachurteil justieren",
+          auftrag: "<b>Beurteile</b>, welches Gewicht der Versailler Vertrag für das Scheitern der Weimarer Republik hatte. Verschiebe beide Regler, bis der Satz ein tragfähiges Urteil ist, und tippe auf „Prüfen“.",
+          darstellung: "regler",
+          regler: [
+            { name: "Gewicht des Versailler Vertrags", links: "gering", rechts: "sehr groß", start: 85 },
+            { name: "Gewicht innerer Faktoren", links: "gering", rechts: "sehr groß", start: 15 }
+          ],
+          satz: {
+            vorlage: "Der Versailler Vertrag war {a} für das Scheitern der Weimarer Republik; {b}.",
+            a: [[0, 20, "praktisch bedeutungslos"], [21, 45, "ein Faktor unter mehreren"], [46, 70, "eine wesentliche Ursache"], [71, 100, "die Hauptursache"]],
+            b: [[0, 20, "innere Ursachen spielten kaum eine Rolle"], [21, 50, "daneben wirkten einige innere Schwächen"], [51, 100, "entscheidend war aber das Zusammenwirken innerer Faktoren wie Verfassungsmängel, Parteienzersplitterung und Weltwirtschaftskrise"]]
+          },
+          zonen: [
+            { a: [71, 100], b: [51, 100], art: "warnung", text: "Beide Regler fast auf Anschlag: Wenn alles die Hauptursache ist, ist nichts mehr die Hauptursache. Gewichte!" },
+            { a: [71, 100], b: [0, 50], art: "warnung", text: "Monokausal: So argumentierten die Gegner der Republik. Aber: Die Reparationen waren 1932 auf der Konferenz von Lausanne praktisch beendet – die Republik scheiterte trotzdem." },
+            { a: [0, 20], b: [0, 100], art: "warnung", text: "Unterschätzt: Der Vertrag belastete die Republik von Anfang an – Kriegsschuldartikel 231, Gebietsverluste und die Hetze gegen den „Diktatfrieden“." },
+            { a: [21, 70], b: [0, 20], art: "warnung", text: "Hier fehlen die inneren Ursachen: Notverordnungen nach Art. 48, Präsidialkabinette ab 1930, Stimmengewinne von NSDAP und KPD." },
+            { a: [21, 70], b: [51, 100], art: "ziel", titel: "Tragfähiges Urteil", text: "Der Vertrag belastete die Republik schwer, erklärt ihr Scheitern aber nur im Zusammenwirken mit inneren Faktoren.",
+              freischalten: "<b>Fachbegriff: multikausal</b> – ein Ereignis hat mehrere Ursachen, die zusammenwirken. Historische Urteile gewichten diese Ursachen, statt nur eine zu nennen." }
+          ],
+          sonst: "Lies den Satz genau: Trifft er schon dein Urteil? Verschiebe weiter.",
+          ziel: "zone" },
+        { typ: "zweiregler", titel: "Ursachen am Mischpult",
+          auftrag: "<b>Erkunde</b> mit den Drehknöpfen, wie sich das Bild ändert, wenn du die Ursachen unterschiedlich gewichtest. Ihr habt zusammen höchstens 100 Punkte. Finde mindestens drei verschiedene Einstellungen.",
+          darstellung: "knopf",
+          regler: [
+            { name: "Weltwirtschaftskrise", links: "0", rechts: "100", start: 50 },
+            { name: "Republikfeinde in Eliten und Parteien", links: "0", rechts: "100", start: 50 }
+          ],
+          kopplung: { summe: 100 },
+          zonen: [
+            { a: [70, 100], b: [0, 30], art: "info", titel: "Krise im Vordergrund", text: "Ab 1929 stieg die Arbeitslosigkeit auf über sechs Millionen (1932). Not allein erklärt aber nicht, warum gerade die NSDAP davon profitierte.",
+              freischalten: "<b>Merke:</b> Die Weltwirtschaftskrise verschärfte alle Probleme der Republik – sie war Brandbeschleuniger." },
+            { a: [0, 30], b: [70, 100], art: "info", titel: "Akteure im Vordergrund", text: "Hindenburg, Papen und konservative Eliten holten Hitler im Januar 1933 ins Amt. Ohne die Krise hätten sie aber kaum Massen hinter sich gehabt.",
+              freischalten: "<b>Merke:</b> Am Ende entschieden Personen – Reichspräsident Hindenburg ernannte Hitler am 30. Januar 1933 zum Reichskanzler." },
+            { a: [35, 65], b: [35, 65], art: "info", titel: "Zusammenwirken", text: "Strukturen (Krise) und Akteure (Republikfeinde) verstärken sich gegenseitig: Die Krise trieb Wähler zu den Radikalen, die Eliten nutzten die Lage.",
+              freischalten: "<b>Fachbegriffe:</b> Strukturen = langfristige Bedingungen; Akteure = handelnde Personen und Gruppen." },
+            { a: [0, 20], b: [0, 20], art: "warnung", text: "Kaum Gewicht verteilt: Welche Ursachen bleiben dann noch? Nutze deine Punkte." }
+          ],
+          sonst: "Dreh weiter – zu dieser Einstellung gibt es noch nichts zu entdecken.",
+          ziel: { erkunden: 3 } }
+      ]
     }
   ],
   abschluss: {
     titel: "Abschluss",
-    text: "Du hast alle Stationen geschafft. Zeig im Abschluss, was du gelernt hast.",
+    text: "Du hast drei Stationen geschafft. Zeig im Abschluss, was du gelernt hast.",
     nach: 3,                     // so viele Bereiche müssen fertig sein
     schritte: [
       { typ: "auswahl", titel: "Fachwissen-Check", auftrag: "<b>Wähle</b> jeweils die richtige Antwort.",
@@ -1251,7 +1317,7 @@ function bereichOffen(b, i) {
   if (LU.modus === "los") return !!S.los._pflicht && (b.key === S.los._pflicht || bFertig(S.los._pflicht));
   return true;
 }
-const ANTWORT_TYPEN = ["auswahl", "luecke", "zuordnen", "paare", "reihenfolge", "regler", "argument", "erwiderung", "entscheidung", "schreiben"];
+const ANTWORT_TYPEN = ["auswahl", "luecke", "zuordnen", "paare", "reihenfolge", "regler", "zweiregler", "argument", "erwiderung", "entscheidung", "schreiben"];
 
 /* ---------- Stile ---------- */
 (function () {
@@ -1821,6 +1887,104 @@ TYP.entscheidung = { bau(x) {
     d.insertAdjacentHTML("beforeend", '<div class="lu-material" style="margin-top:14px"><b>Folge:</b> ' + fmt(o.folge || "") + "</div>" + (s.hintergrund ? '<div class="lu-material"><b>Hintergrund:</b> ' + fmt(s.hintergrund) + "</div>" : ""));
     x.fb("ok", "✓ Entscheidung festgehalten."); x.fertig();
   };
+} };
+
+/* zweiregler – zwei Schieberegler oder Drehknöpfe; Satz-Morphing, Zonen-Feedback, Freischalten.
+   ziel: "zone" (Prüfen in Zielzone) | { erkunden: n } (n Zonen finden) | "position" (Häkchen) */
+TYP.zweiregler = { bau(x) {
+  const s = x.s, R = s.regler, key = x.k + "|" + x.i;
+  const ziel = s.ziel || "zone", min = R.map(r => r.min != null ? r.min : 0), max = R.map(r => r.max != null ? r.max : 100), sch = R.map(r => r.schritt || 1);
+  const v = R.map((r, j) => r.start != null ? r.start : Math.round((min[j] + max[j]) / 2));
+  const kopp = s.kopplung && s.kopplung.summe;
+  if (kopp && v[0] + v[1] > kopp) v[1] = Math.max(min[1], kopp - v[0]);
+  const besucht = new Set(), frei = new Set();
+  let bewegt = false;
+  const wrap = document.createElement("div"); wrap.className = "lu-zr";
+  const satzEl = document.createElement("div"); satzEl.className = "lu-zrsatz"; satzEl.setAttribute("aria-live", "polite");
+  const freiEl = document.createElement("div"); freiEl.className = "lu-zrfrei";
+  const zaehl = document.createElement("p"); zaehl.className = "lu-zrzaehl";
+  const anzeigen = [], grenzen = [], setzer = [];
+  const band = (liste, w) => (liste.find(b => w >= b[0] && w <= b[1]) || ["", "", "…"])[2];
+  const zone = () => (s.zonen || []).find(z => (!z.a || (v[0] >= z.a[0] && v[0] <= z.a[1])) && (!z.b || (v[1] >= z.b[0] && v[1] <= z.b[1])));
+  const zeigSatz = () => { if (s.satz) satzEl.innerHTML = fmt(s.satz.vorlage.replace("{a}", "<em>" + band(s.satz.a, v[0]) + "</em>").replace("{b}", "<em>" + band(s.satz.b, v[1]) + "</em>")); };
+  const stufe = (j) => R[j].stufen ? R[j].stufen[Math.min(R[j].stufen.length - 1, Math.floor((v[j] - min[j]) / (max[j] - min[j] + 1e-9) * R[j].stufen.length))] : v[j];
+  function setze(j, w) {
+    w = Math.round(Math.max(min[j], Math.min(max[j], w)) / sch[j]) * sch[j];
+    grenzen[j].textContent = "";
+    if (kopp && w + v[1 - j] > kopp) { w = kopp - v[1 - j]; grenzen[j].textContent = "Mehr geht nicht – zusammen höchstens " + kopp + "."; }
+    if (w === v[j]) return;
+    v[j] = w; bewegt = true; setzer[j](); zeigSatz(); if (haken) haken.disabled = false;
+  }
+  const knopfSVG = (j) => {
+    const a = -135 + (v[j] - min[j]) / (max[j] - min[j]) * 270, r = a * Math.PI / 180;
+    const bog = (a0, a1, rad) => { const p = t => [60 + rad * Math.sin(t * Math.PI / 180), 60 - rad * Math.cos(t * Math.PI / 180)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return "M" + x0 + " " + y0 + "A" + rad + " " + rad + " 0 " + (a1 - a0 > 180 ? 1 : 0) + " 1 " + x1 + " " + y1; };
+    let ticks = ""; for (let t = 0; t <= 10; t++) { const ta = (-135 + t * 27) * Math.PI / 180; ticks += '<line x1="' + (60 + 50 * Math.sin(ta)) + '" y1="' + (60 - 50 * Math.cos(ta)) + '" x2="' + (60 + 56 * Math.sin(ta)) + '" y2="' + (60 - 56 * Math.cos(ta)) + '" stroke="currentColor" stroke-width="' + (t % 5 ? 1.5 : 3) + '"/>'; }
+    return '<svg viewBox="0 0 120 120" aria-hidden="true" style="color:var(--muted)">' + ticks + '<path d="' + bog(-135, 135, 44) + '" fill="none" stroke="var(--box2)" stroke-width="8" stroke-linecap="round"/>' + (a > -134 ? '<path d="' + bog(-135, a, 44) + '" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round"/>' : "") + '<circle cx="60" cy="60" r="34" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><circle cx="60" cy="60" r="28" fill="var(--box)"/><line x1="60" y1="60" x2="' + (60 + 26 * Math.sin(r)) + '" y2="' + (60 - 26 * Math.cos(r)) + '" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/></svg>';
+  };
+  R.forEach((r, j) => {
+    const g = document.createElement("div"); g.className = "rg";
+    g.innerHTML = "<h3>" + fmt(r.name) + "</h3>";
+    const zahl = document.createElement("div"); zahl.className = "zahl"; anzeigen[j] = zahl;
+    if (s.darstellung === "knopf") {
+      const k = document.createElement("div"); k.className = "lu-knopf lu-antwort"; k.tabIndex = 0; k.setAttribute("role", "slider");
+      k.setAttribute("aria-label", r.name.replace(/<[^>]+>/g, "")); k.setAttribute("aria-valuemin", min[j]); k.setAttribute("aria-valuemax", max[j]);
+      setzer[j] = () => { k.innerHTML = knopfSVG(j); k.setAttribute("aria-valuenow", v[j]); zahl.textContent = stufe(j); };
+      const winkel = e => { const b = k.getBoundingClientRect(); let a = Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)) * 180 / Math.PI; a = Math.max(-135, Math.min(135, a)); return min[j] + (a + 135) / 270 * (max[j] - min[j]); };
+      let zieht = false;
+      k.addEventListener("pointerdown", e => { zieht = true; try { k.setPointerCapture(e.pointerId); } catch (z) {} setze(j, winkel(e)); e.preventDefault(); });
+      k.addEventListener("pointermove", e => { if (zieht) setze(j, winkel(e)); });
+      const los = () => { if (zieht) { zieht = false; auswerten(); } };
+      k.addEventListener("pointerup", los); k.addEventListener("pointercancel", los);
+      k.addEventListener("keydown", e => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); setze(j, v[j] + d * sch[j] * (Math.abs(d) > 1 ? 1 : 5) / 5 * 5); auswerten(); } });
+      g.appendChild(k);
+    } else {
+      const inp = document.createElement("input"); inp.type = "range"; inp.className = "lu-antwort"; inp.min = min[j]; inp.max = max[j]; inp.step = sch[j];
+      inp.setAttribute("aria-label", r.name.replace(/<[^>]+>/g, ""));
+      setzer[j] = () => { inp.value = v[j]; zahl.textContent = stufe(j); };
+      inp.addEventListener("input", () => { setze(j, +inp.value); inp.value = v[j]; });
+      inp.addEventListener("change", auswerten);
+      g.appendChild(inp);
+    }
+    g.insertAdjacentHTML("beforeend", '<div class="enden"><span>' + fmt(r.links || min[j]) + "</span><span>" + fmt(r.rechts || max[j]) + "</span></div>");
+    g.insertBefore(zahl, g.children[1]);
+    const gr = document.createElement("div"); gr.className = "grenze"; grenzen[j] = gr; g.appendChild(gr);
+    wrap.appendChild(g);
+  });
+  R.forEach((_, j) => setzer[j]());
+  x.body.appendChild(wrap); if (s.satz) { x.body.appendChild(satzEl); zeigSatz(); }
+  if (typeof ziel === "object") x.body.appendChild(zaehl);
+  x.body.appendChild(freiEl);
+  const zeigFrei = (z) => { const id = s.zonen.indexOf(z); if (!z.freischalten || frei.has(id)) return; frei.add(id); freiEl.insertAdjacentHTML("beforeend", '<div class="lu-material">🔓 ' + fmt(z.freischalten) + "</div>"); };
+  function auswerten() {
+    if (!bewegt) return;
+    const z = zone();
+    if (ziel === "zone") { x.fb(z && z.art === "warnung" ? "bad" : "info", z ? (z.art === "ziel" ? "Tippe auf „Prüfen“." : fmt(z.text)) : fmt(s.sonst || "Verschiebe weiter.")); return; }
+    if (typeof ziel === "object") {
+      if (z && z.art !== "warnung") { const id = s.zonen.indexOf(z); const neu = !besucht.has(id); besucht.add(id); zeigFrei(z); x.fb("ok", (neu ? "🔎 Entdeckt: " : "") + "<b>" + fmt(z.titel || "") + "</b> " + fmt(z.text)); if (neu) x.richtig(id); }
+      else if (z) x.fb("bad", fmt(z.text)); else x.fb("info", fmt(s.sonst || "Dreh weiter."));
+      zaehl.textContent = besucht.size + " von " + ziel.erkunden + " Einstellungen entdeckt";
+      if (besucht.size >= ziel.erkunden && !istDone(x.k, x.i)) { x.fb("ok", "✓ Du hast " + besucht.size + " Einstellungen entdeckt. " + (z ? "<b>" + fmt(z.titel || "") + "</b> " + fmt(z.text) : "")); x.fertig(); }
+      return;
+    }
+    x.fb(z ? (z.art === "warnung" ? "bad" : "info") : "info", z ? fmt(z.text) : "");
+  }
+  let haken = null;
+  if (ziel === "zone") {
+    const p = document.createElement("button"); p.type = "button"; p.className = "lu-btn lu-antwort"; p.textContent = "Prüfen";
+    p.onclick = () => {
+      const z = zone();
+      if (z && z.art === "ziel") { x.body.querySelectorAll("input,.lu-knopf").forEach(e => { e.disabled = true; e.style.pointerEvents = "none"; e.tabIndex = -1; }); p.remove(); zeigFrei(z); S.wahl[key] = v.join(" / "); sichere(); ST.wahl(x.id, v.join("-")); x.fb("ok", "✓ <b>" + fmt(z.titel || "Passt!") + "</b> " + fmt(z.text)); x.fertig(); }
+      else { x.wackel(wrap); x.fb("bad", "✗ " + fmt(z ? z.text : (s.sonst || "Das ist noch kein tragfähiges Urteil."))); x.falsch(z ? s.zonen.indexOf(z) : -1, v.join("-")); }
+    };
+    x.body.insertBefore(p, freiEl);
+  } else if (ziel === "position") {
+    if (s.satzstarter) x.body.insertAdjacentHTML("beforeend", '<ul class="lu-starter">' + s.satzstarter.map(t => "<li>" + fmt(t) + "</li>").join("") + "</ul>");
+    const l = document.createElement("label"); l.className = "lu-haken";
+    l.innerHTML = '<input type="checkbox" class="lu-antwort" disabled> <span>' + fmt(s.haken || "Ich habe meine Einstellung auf dem Blatt begründet.") + "</span>";
+    haken = l.querySelector("input");
+    haken.onchange = () => { if (!haken.checked) return; haken.disabled = true; x.body.querySelectorAll("input[type=range],.lu-knopf").forEach(e => { e.disabled = true; e.style.pointerEvents = "none"; }); S.wahl[key] = R.map((r, j) => r.name.replace(/<[^>]+>/g, "") + ": " + stufe(j)).join(", "); sichere(); ST.wahl(x.id, v.join("-")); const z = zone(); if (z) zeigFrei(z); x.fb("ok", "✓ Festgehalten." + (z ? " " + fmt(z.text) : "")); x.fertig(); };
+    x.body.appendChild(l);
+  }
 } };
 
 /* schreiben – Schreibauftrag fürs Blatt mit Satzstartern und Häkchen */
