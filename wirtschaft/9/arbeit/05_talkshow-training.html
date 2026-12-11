@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="4.0">
+<meta name="version" content="5.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v4.0</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v5.0</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Recap, Aufbau einer Argumentation, Forderungen, Argumente bauen, Sprechtraining, Gegner-Training mit aufblasbaren Gegnern.">
 <style>
 
@@ -717,6 +717,26 @@
   .mopt.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
   .msent{display:inline-block;margin-top:4px;font-weight:800;color:var(--ok);border:2px solid var(--ok);border-radius:20px;padding:4px 14px}
   @media (max-width:900px){.mtwrap{grid-template-columns:1fr}.inbox{border-right:0;border-bottom:2px solid var(--line)}}
+  /* ===== v5.0: Lücken zum Antippen, Kärtchen-Aufgabe, 5 Seiten ===== */
+  .pnav{grid-template-columns:repeat(5,minmax(0,1fr))}
+  button.mgap{font:inherit;font-weight:700;cursor:pointer;background:var(--box);border:0;border-bottom:3px dashed var(--accent);border-radius:6px 6px 0 0;color:var(--ink);padding:0 8px}
+  button.mgap.act{background:var(--qbg);outline:3px solid var(--accent)}
+  .mgap.ok{font-weight:700}
+  .mhint{font-size:14px;color:var(--muted);margin:0 0 6px}
+  .gpic{max-width:150px}
+  .kcard.placed{pointer-events:none}
+  .kpool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .kcard{font:inherit;font-size:15px;line-height:1.35;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:2px 3px 0 var(--line)}
+  .kcard.sel{outline:4px solid var(--accent);transform:translateY(-2px)}
+  .kcard.wrong{border-style:dashed;border-color:var(--bad);background:var(--badbg);text-decoration:line-through;opacity:.6;cursor:default}
+  .kcard.placed{border-color:var(--ok);background:var(--okbg);cursor:default;box-shadow:none;width:100%}
+  .kzones{display:grid;grid-template-columns:1fr 1.6fr;gap:12px}
+  .kzone{border:3px dashed var(--ink);border-radius:12px;padding:10px;min-height:120px;cursor:pointer;background:var(--box)}
+  .kzone[data-y="z"]{border-style:double;border-width:5px}
+  .kzh{font-weight:800;margin-bottom:8px}.kzh small{font-weight:400;color:var(--muted)}
+  .kin{display:flex;flex-direction:column;gap:6px}
+  .kzone.shake{animation:shake .4s;border-color:var(--bad)}
+  @media (max-width:820px){.kpool,.kzones{grid-template-columns:1fr}.pnav{grid-template-columns:1fr 1fr}}
 
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
@@ -1468,7 +1488,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v4.0</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v5.0</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -1997,7 +2017,7 @@ const MAILS = {
    gaps:[[["sie der Gesundheit schaden.",1,"Richtig. Der Acht-Stunden-Tag dient dem Schutz der Gesundheit."],["die Unternehmen dann mehr Lohn zahlen müssen.",0,"Nein. Im Zitat geht es nicht um Kosten, sondern um den Schutz der Gesundheit."],["die Beschäftigten dann zu viel verdienen.",0,"Nein. Schau noch einmal: Wofür ist der Acht-Stunden-Tag laut Zitat wichtig?"]],
          [["Privatleben",1,"Richtig. Gemeint ist „Arbeit und Leben“, also Beruf, Familie und Freizeit."],["Überstunden",0,"Nein. Die IG Metall will gerade keine „Arbeit ohne Ende“."],["Lohn",0,"Nein. Im Zitat steht: „Arbeit und Leben“ besser vereinbaren."]]]},
   {von:"Murat Demir",rolle:"Betriebsrat in einem Stahlwerk",betreff:"Denk an die Schichtarbeiter!",
-   hallo:"Hi! Ich arbeite selbst im Schichtdienst. Jörg Hofmann, damals Vorsitzender der IG Metall, hat es gut auf den Punkt gebracht:",
+   hallo:"Hi! Ich bin Murat und arbeite in einem Stahlwerk. Der Hochofen dort läuft Tag und Nacht, deshalb arbeiten wir in Schichten: Eine Woche fange ich um 6 Uhr morgens an, in der nächsten Woche arbeite ich bis 22 Uhr und dann eine Woche lang nachts. Mein Körper kommt kaum zur Ruhe, und für meine Kinder habe ich oft keine Zeit. Von zu Hause aus kann ich natürlich nicht arbeiten. Jörg Hofmann, damals Vorsitzender der IG Metall, hat es gut auf den Punkt gebracht:",
    zitat:"Zuallererst brauchen wir die Viertagewoche für Berufe, in denen kein Homeoffice möglich ist. […] Wer mal früh, mal spät, mal nachts arbeiten muss, für den sind drei Tage Wochenende sehr entlastend.",
    wer:"Jörg Hofmann, damals Vorsitzender der IG Metall",quelle:"DER SPIEGEL, 30.04.2023",gruss:"Bring das in der Talkshow rüber! Murat",
    antwort:"Mach ich! Die 4-Tage-Woche brauchen vor allem Menschen, die {0} Für sie wären drei freie Tage am Wochenende {1}",
@@ -2215,7 +2235,7 @@ const FMC=[
   ["Der Test dauerte zu lange.",0,"Nein. Kritisiert wird, wer teilgenommen hat und was gemessen wurde."]]}
 ];
 
-const PAGES=[{t:"Unsere Position",ids:["cM","cP","c1","cG","c5","c6"]},{t:"Argumente bauen",ids:["c3","c7"]},{t:"Überzeugend auftreten",ids:["c8","ck"]},{t:"Gegner-Training",ids:["c9"]}];
+const PAGES=[{t:"Unsere Position",ids:["cM","cG"]},{t:"Unsere Forderungen",ids:["c5","c6"]},{t:"Argumente bauen",ids:["c3","c7"]},{t:"Überzeugend auftreten",ids:["c8","ck"]},{t:"Gegner-Training",ids:["c9"]}];
 function pageDone(i){return PAGES[i].ids.every(id=>$(id)&&$(id).classList.contains("solved"));}
 function pageOpen(i){return i===0||teacher||pageDone(i-1);}
 function pageGo(i){
@@ -2230,7 +2250,7 @@ function pageNav(){
   PAGES.forEach((p,j)=>{const f=$("pf"+j);if(!f)return;const dn=pageDone(j)||teacher;let h="";
     if(j<PAGES.length-1){
       if(!dn)h='<div class="pfhint">🔒 Seite '+(j+2)+' öffnet sich, sobald du alle Aufgaben auf dieser Seite gelöst hast.</div>';
-      else{if(j===0)h='<div class="stopbox"><span class="big">⏸</span><div><b>STOPP – Besprechung im Plenum</b><br>Wartet, bis eure Lehrkraft mit allen Gruppen eure Top 3 Forderungen bespricht. Klickt erst danach weiter.</div></div>';
+      else{if(j===1)h='<div class="stopbox"><span class="big">⏸</span><div><b>STOPP – Besprechung im Plenum</b><br>Wartet, bis eure Lehrkraft mit allen Gruppen eure Top 3 Forderungen bespricht. Klickt erst danach weiter.</div></div>';
         h+='<button type="button" class="gbtn inline pnext" data-i="'+(j+1)+'">Weiter zu Seite '+(j+2)+': '+PAGES[j+1].t+' ›</button>';}
     }
     if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;const bt=f.querySelector(".pnext");if(bt)bt.addEventListener("click",()=>pageGo(+bt.dataset.i));}
@@ -2245,19 +2265,24 @@ function mailInbox(){
 }
 function mailOpen(i){
   const m=MAILS[S.k][i],F=S.mail.fill[i],sent=S.mail.sent[i];S.mail.cur=i;
-  const rtext=m.antwort.replace(/\{(\d)\}/g,(x,g)=>{const j=F[+g];return '<span class="gapfill mgap'+(j!==null?' ok':'')+'" data-g="'+g+'">'+(j!==null?m.gaps[g][j][0]:'Lücke '+(+g+1))+'</span>';});
+  const rtext=m.antwort.replace(/\{(\d)\}/g,(x,g)=>{const j=F[+g];return j!==null?'<span class="gapfill mgap ok" data-g="'+g+'">'+m.gaps[g][j][0]+'</span>':'<button type="button" class="gapfill mgap" data-g="'+g+'">Lücke '+(+g+1)+' 👆</button>';});
   let h='<div class="mhead"><div><b>Von:</b> '+m.von+' <small>('+m.rolle+', fiktiv)</small></div><div><b>Betreff:</b> '+m.betreff+'</div></div>'
     +'<div class="mbody"><p>'+m.hallo+'</p><blockquote class="mquote">„'+m.zitat+'“<cite>'+m.wer+' · Quelle: '+m.quelle+'</cite></blockquote><p>'+m.gruss+'</p></div>'
     +'<div class="mreply"><div class="mrh">↩️ Deine Antwort an '+m.von.split(" ")[0]+'</div><p class="mrtext">'+rtext+'</p>';
   if(!sent){
-    h+=m.gaps.map((G,g)=>F[g]!==null?'':'<div class="mgq" data-g="'+g+'"><div class="mgl">Baustein für Lücke '+(g+1)+':</div><div class="opts">'+shuffle(G.map((o,j)=>[o[0],o[1],o[2],j])).map(o=>'<button type="button" class="mopt" data-g="'+g+'" data-j="'+o[3]+'" data-ok="'+o[1]+'">'+o[0]+'</button>').join("")+'</div></div>').join("")
+    h+='<p class="mhint">👆 Tippe auf eine Lücke, um die Bausteine dafür zu sehen.</p>'+m.gaps.map((G,g)=>F[g]!==null?'':'<div class="mgq" data-g="'+g+'" hidden><div class="mgl">Baustein für Lücke '+(g+1)+':</div><div class="opts">'+shuffle(G.map((o,j)=>[o[0],o[1],o[2],j])).map(o=>'<button type="button" class="mopt" data-g="'+g+'" data-j="'+o[3]+'" data-ok="'+o[1]+'">'+o[0]+'</button>').join("")+'</div></div>').join("")
       +'<div class="fb" id="mFb"></div><button class="gbtn inline" id="mSend" type="button"'+(F.every(x=>x!==null)?'':' disabled')+'>📤 Antwort senden</button>';
   }else h+='<div class="msent">✓ Gesendet</div>'+(i===0&&MAILS[S.k][1]?'<div class="stepnote">📩 Im Posteingang wartet eine neue Mail.</div>':'');
   h+='</div>';
   $("mPane").innerHTML=h;mailInbox();
+  $("mPane").querySelectorAll("button.mgap").forEach(gb=>gb.addEventListener("click",()=>{
+    if(gb.classList.contains("ok"))return;const g=gb.dataset.g;
+    $("mPane").querySelectorAll("button.mgap").forEach(x=>x.classList.toggle("act",x===gb));
+    $("mPane").querySelectorAll(".mgq").forEach(q=>q.hidden=q.dataset.g!==g);
+  }));
   $("mPane").querySelectorAll(".mopt").forEach(b=>b.addEventListener("click",()=>{
     if(S.mail.sent[i]||b.classList.contains("wrong"))return;const g=+b.dataset.g,j=+b.dataset.j,o=m.gaps[g][j],fb=$("mFb");
-    if(b.dataset.ok==="1"){F[g]=j;const sp=$("mPane").querySelector('.mgap[data-g="'+g+'"]');sp.textContent=o[0];sp.classList.add("ok");
+    if(b.dataset.ok==="1"){F[g]=j;const sp=$("mPane").querySelector('.mgap[data-g="'+g+'"]');sp.textContent=o[0];sp.classList.add("ok");sp.classList.remove("act");sp.disabled=true;
       $("mPane").querySelector('.mgq[data-g="'+g+'"]').remove();fbShow(fb,true,o[2]);lsR("cM",i*2+g);
       $("mSend").disabled=!F.every(x=>x!==null);update();}
     else{b.classList.add("wrong");fbShow(fb,false,o[2]);fail("cM");lsF("cM",i*2+g,j);}
@@ -2267,7 +2292,7 @@ function mailOpen(i){
 function enterRoom(k){
   const r=ROOMS[k];
   window.Lernstand&&Lernstand.raum(k);
-  S={k, page:0, tpage:0, mail:{cur:0, fill:[[null,null],[null,null]], sent:[false,false]}, pPlaced:new Set(), gs:false, ziele:new Set(), recap:new Set(), ord:false, miss:new Set(), picks:[], pickDone:false, agree:false, chosen:[], chosenDone:false, built:[], z:{}, kat:{}, sprech:false,
+  S={k, page:0, tpage:0, mail:{cur:0, fill:[[null,null],[null,null]], sent:[false,false]}, gs:false, ziele:new Set(), ord:false, miss:new Set(), picks:[], pickDone:false, agree:false, chosen:[], chosenDone:false, built:[], z:{}, kat:{}, sprech:false,
      geg:null, fmc:new Set(), words:false, inFinal:false};
   document.body.dataset.room=k;
   $("tbTitle").textContent="Raum "+r.letter+" · "+r.name;
@@ -2288,50 +2313,36 @@ function enterRoom(k){
     +IB('<p>Die Absender der Mails sind ausgedacht (fiktiv). Die <b>Zitate</b> in den Mails sind aber <b>echt</b>: Sie stammen von Personen, die '+W+' vertreten. Die Quelle steht jeweils unter dem Zitat.</p>')
     +MB('<div class="mailterm"><div class="mtbar"><span>📥 Posteingang</span><span class="mtme">An: dich</span></div><div class="mtwrap"><ul class="inbox" id="mInbox"></ul><div class="mpane" id="mPane"></div></div></div>','📧 Material: Dein Postfach')
     +'</div>';
-  /* cP Pfeil */
-  h+='<div class="card locked-card" id="cP"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">2</div><h2>Wer steht wo?</h2><span class="done-badge">✓ erledigt</span></div>'
-    +AB('<p class="instr"><span class="op">Ordne</span> die vier Organisationen auf dem Pfeil zwischen den Interessen der Arbeitnehmer und der Arbeitgeber <span class="op">ein</span>. Tippe erst ein Bild an und dann den passenden Platz auf dem Pfeil.</p>')
-    +IB('<p>Ihr vertretet in der Talkshow die Rolle '+rname(k)+'. Insgesamt sitzen dort vier Organisationen. Sie vertreten unterschiedlich stark die Interessen der <b>Arbeitnehmer</b> (Beschäftigte) oder der <b>Arbeitgeber</b> (Unternehmen).</p>')
-    +MB('<div class="ppool" id="pPool">'+shuffle(ORDER).map(o=>'<button type="button" class="pchip" data-o="'+o+'"><img src="'+IMG_TS[o]+'" alt="'+ROOMS[o].name+' (KI-generiert)"><span>'+ROOMS[o].name+'</span></button>').join("")+'</div>'
-      +'<div class="pslots">'+PFEIL.map((o,i)=>'<div class="pslot" data-i="'+i+'"><span class="pq">Platz '+(i+1)+'</span></div>').join("")+'</div>'
-      +'<div class="parrow"><span>Arbeitnehmer&shy;interessen</span><span>Arbeitgeber&shy;interessen</span></div><div class="fb" id="pFb"></div>','🧩 Material: Die vier Organisationen')
+  /* cG Wofür stehen wir? (Recap + Grundsatz/Ziele) */
+  const P=POS[k],opp={gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k];
+  const gcards=[{t:P.gs,y:"gs",i:0}].concat(P.ziele.map((z,n)=>({t:z,y:"z",i:1+n})),[{t:POS[opp].gs,y:"x",fb:"Das ist der Grundsatz "+rname(opp)+".",i:4}],P.dis.map((d,n)=>({t:d[0],y:"x",fb:d[1],i:5+n})));
+  h+='<div class="card locked-card" id="cG"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">2</div><h2>Wofür stehen wir?</h2><span class="done-badge">✓ erledigt</span></div>'
+    +IB('<div class="introgrid"><div class="text"><p>Bevor ihr mit der genauen Vorbereitung auf die Talkshow startet, überlegt ihr noch einmal selbst: Welche Position '+(r.pl?'haben ':'hat ')+W+'? Wofür '+(r.pl?'stehen sie':'steht sie')+', und was '+(r.pl?'wollen sie':'will sie')+' erreichen?</p><p>Am 11.12. habt ihr dazu eure Rollenkarte ausgefüllt.</p></div><figure class="rolepic gpic"><img src="'+IMG_TS[k]+'" alt="'+r.name+' in der Talkshow (KI-generiert)"><figcaption>Das seid ihr in der Talkshow</figcaption></figure></div>')
+    +AB('<p class="instr"><span class="op">Ordne</span> die Kärtchen richtig <span class="op">ein</span>: Was ist der Grundsatz '+rname(k)+', und was '+(r.pl?'wollen ':'will ')+W+' erreichen? Tippe erst ein Kärtchen an und dann den passenden Kasten. Achtung: Einige Kärtchen passen nicht '+r.zu+'.</p>')
+    +MB('<div class="kpool" id="kPool">'+shuffle(gcards).map(c=>'<button type="button" class="kcard" data-i="'+c.i+'" data-y="'+c.y+'"'+(c.fb?' data-fb="'+esc(c.fb)+'"':'')+'>'+(c.y==="z"||(c.y==="x"&&c.i>4)?c.t:'„'+c.t+'“')+'</button>').join("")+'</div>'
+      +'<div class="kzones"><div class="kzone" data-y="gs"><div class="kzh">🧭 Unser Grundsatz <small>(1 Kärtchen)</small></div><div class="kin"></div></div><div class="kzone" data-y="z"><div class="kzh">🎯 Das wollen wir erreichen <small>(3 Kärtchen)</small></div><div class="kin"></div></div></div><div class="fb" id="kFb"></div>','🃏 Material: Kärtchen')
     +'</div>';
-  /* c1 Wisst ihr noch? */
-  h+='<div class="card locked-card" id="c1"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">3</div><h2>Wisst ihr noch?</h2><span class="done-badge">✓ erledigt</span></div>'
-    +'<figure class="rolepic floatpic"><img src="'+IMG_TS[k]+'" alt="'+r.name+' in der Talkshow (KI-generiert)"><figcaption>Das seid ihr in der Talkshow</figcaption></figure>'
-    +AB('<p class="instr"><span class="op">Beschreibe</span> die Position '+rname(k)+' aus der letzten Stunde, indem du die richtigen Antworten antippst.</p>');
-  r.recap.forEach((q,i)=>{
-    if(q.t==="gap"){const p=q.q.split("____");h+='<div class="mc" data-i="'+i+'" data-t="gap"><div class="gapline"><span class="qn">'+(i+1)+'. </span>'+p[0]+'<span class="gapfill">?</span>'+p[1]+'</div><div class="opts">'+shuffle(withIdx(q.o)).map(o=>'<button type="button" data-ok="'+o[1]+'" data-o="'+o[3]+'" data-w="'+esc(o[0])+'" data-fb="'+esc(o[2])+'">'+o[0]+'</button>').join("")+'</div><div class="fb"></div></div>';}
-    else h+='<div class="mc" data-i="'+i+'" data-t="'+q.t+'"><div class="q">'+(i+1)+'. '+q.q+'</div><div class="opts">'+shuffle(withIdx(q.o)).map(o=>'<button type="button" data-ok="'+o[1]+'" data-o="'+o[3]+'" data-fb="'+esc(o[2])+'">'+o[0]+'</button>').join("")+'</div><div class="fb"></div></div>';
-  });
-  h+='<div class="clearfix"></div></div>';
-  /* cG Was wollen wir? */
-  const P=POS[k];
-  h+='<div class="card locked-card" id="cG"><span class="phase">Seite 1 · Unsere Position</span><div class="task-title"><div class="num">4</div><h2>Was ist unser Grundsatz? Was wollen wir?</h2><span class="done-badge">✓ erledigt</span></div>'
-    +AB('<p class="instr"><span class="op">Nenne</span> den Grundsatz '+rname(k)+' und ihre Ziele. Tippe zuerst den passenden Grundsatz an. Tippe dann alle drei Ziele '+rname(k)+' an.</p>')
-    +IB('<p>Am 11.12. habt ihr eure Rolle auf der Rollenkarte festgehalten. Wer in der Talkshow überzeugen will, muss genau wissen: Wo stehen wir, und was wollen wir erreichen?</p>')
-    +'<div class="mc" id="gsMC"><div class="q">a) Unser Grundsatz lautet:</div><div class="opts">'+shuffle(ORDER.map(o=>[POS[o].gs,o===k?1:0,o])).map(o=>'<button type="button" data-ok="'+o[1]+'" data-org="'+o[2]+'">„'+o[0]+'“</button>').join("")+'</div><div class="fb"></div></div>'
-    +'<div class="q gq">b) Das wollen wir erreichen (3 Ziele):</div><div class="zgrid" id="zPick">'+shuffle(P.ziele.map((z,i)=>({t:z,ok:1,i})).concat(P.dis.map((d,i)=>({t:d[0],ok:0,fb:d[1],i:3+i})))).map(z=>'<button type="button" class="zopt" data-ok="'+z.ok+'" data-i="'+z.i+'"'+(z.fb?' data-fb="'+esc(z.fb)+'"':'')+'>'+z.t+'</button>').join("")+'</div><div class="fb" id="zFb"></div></div>';
+  h+='<div class="pfoot" id="pf0"></div></section>';
+  h+='<section class="tpage" id="tp1" hidden>';
   /* c5 Forderungen wählen */
   const fopts=shuffle(r.ford.map((f,i)=>({i,t:f.f})).concat([{i:-1,t:r.fx[0]}]));
-  h+='<div class="card locked-card" id="c5"><span class="phase">Seite 1 · Unsere Forderungen</span><div class="task-title"><div class="num">5</div><h2>Was fordern wir in der Talkshow?</h2><span class="done-badge">✓ erledigt</span></div>'
-    +AB('<p class="instr"><span class="op">Nenne</span> die drei Forderungen '+rname(k)+', die du für die wichtigsten hältst. Tippe sie an. Achtung: Eine Forderung passt nicht '+r.zu+'.</p>')
-    +IB('<p>In der Talkshow '+(r.pl?'stellen ':'stellt ')+W+' <b>Forderungen</b>. Eine Forderung ist ein Ziel, das '+W+(r.pl?' erreichen wollen.':' erreichen will.')+' Eure Forderungen sind das, womit ihr das Publikum überzeugen wollt.</p>')
+  h+='<div class="card locked-card" id="c5"><span class="phase">Seite 2 · Unsere Forderungen</span><div class="task-title"><div class="num">3</div><h2>Was fordern wir in der Talkshow?</h2><span class="done-badge">✓ erledigt</span></div>'
+    +AB('<p class="instr"><span class="op">Nenne</span> drei Forderungen '+rname(k)+', die du für besonders wichtig hältst. Denke dabei daran: Was möchten deine Mitglieder von dir? Tippe die Forderungen an. Achtung: Eine Forderung passt nicht '+r.zu+'.</p>')
     +'<div class="fgrid" id="fPick">'+fopts.map(o=>'<button type="button" class="fopt" data-i="'+o.i+'"><span class="fc"></span><span>'+o.t+'</span></button>').join("")+'</div>'
     +'<div class="fcount" id="fCount"></div><div class="fb" id="fFb"></div><button class="gbtn inline" id="fLock" type="button" disabled>✓ Auswahl festlegen</button></div>';
   /* c6 Einigung in der Gruppe */
-  h+='<div class="card locked-card" id="c6"><span class="phase">Seite 1 · Gruppengespräch</span><div class="task-title"><div class="num">6</div><h2>Einigt euch auf eure Top 3</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c6"><span class="phase">Seite 2 · Gruppengespräch</span><div class="task-title"><div class="num">4</div><h2>Einigt euch auf eure Top 3</h2><span class="done-badge">✓ erledigt</span></div>'
     +'<div class="ipadoff"><span class="big">📵</span><div><b>Legt jetzt eure iPads weg!</b><br>Diese Aufgabe macht ihr ohne iPad in eurer Gruppe.</div></div>'
     +AB('<p><span class="op">Diskutiert</span> in eurer Gruppe, welche Forderungen die wichtigsten sind. Legt als Gruppe fest, was eure <b>Top 3 Forderungen</b> für die Diskussion nach den Ferien sein sollen: Wovon wollt ihr die Zuschauer am TV überzeugen?</p><p>📝 Notiert eure Top 3 Forderungen auf dem <b>A3-Blatt</b> auf eurem Tisch.</p>')
-    +MB('<p>Deine Auswahl aus Aufgabe 5:</p><ol class="mylist" id="myPicks"></ol>','📄 Material: Deine Auswahl')
+    +MB('<p>Deine Auswahl aus Aufgabe 3:</p><ol class="mylist" id="myPicks"></ol>','📄 Material: Deine Auswahl')
     +IB('<ul class="starters"><li>Ich habe „…“ gewählt, weil diese Forderung für '+W+' besonders wichtig ist.</li><li>Ich finde „…“ wichtiger als „…“, weil …</li><li>Mit „…“ können wir die Zuschauer am besten überzeugen, weil …</li></ul>','💬 Satzanfänge für euer Gespräch')
     +'<label class="gcheck"><input type="checkbox" id="agreeChk"> Wir haben unsere Top 3 Forderungen festgelegt und auf dem A3-Blatt notiert.</label></div>';
-  h+='<div class="pfoot" id="pf0"></div></section>';
+  h+='<div class="pfoot" id="pf1"></div></section>';
 
-  /* ---------- Seite 2: Argumente bauen ---------- */
-  h+='<section class="tpage" id="tp1" hidden>';
+  /* ---------- Seite 3: Argumente bauen ---------- */
+  h+='<section class="tpage" id="tp2" hidden>';
   /* c3 Steine und Zement + erste Mauer */
-  h+='<div class="card locked-card" id="c3"><span class="phase">Seite 2 · Wie überzeuge ich?</span><div class="task-title"><div class="num">7</div><h2>🧱 Steine und 🪣 Zement: Erste Mauer bauen</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c3"><span class="phase">Seite 3 · Wie überzeuge ich?</span><div class="task-title"><div class="num">5</div><h2>🧱 Steine und 🪣 Zement: Erste Mauer bauen</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr"><span class="op">Ordne</span> die Steine und den Zement eines Arguments '+rname(k)+' in der richtigen Reihenfolge <span class="op">ein</span>. Tippe immer abwechselnd einen 🧱 Stein und 🪣 Zement an.</p>')
     +IB('<div class="introgrid"><div class="text"><p>Das Publikum an den Fernsehern kann man vor allem dann gut überzeugen, wenn man eine <b>vollständige</b> <dfn>Argumentation</dfn> hat. Eine Argumentation baust du wie eine Mauer:</p>'
     +'<p>🧱 <b>Die Steine</b> sind die drei Bausteine eines Arguments: Behauptung, Begründung und Beleg.<br>🪣 <b>Der Zement</b> sind <dfn>Konjunktionen</dfn> und Satzanfänge wie „weil“, „Das zeigt zum Beispiel:“ oder „Das sagt zum Beispiel auch“. Er hält die Steine zusammen.<br>Du nimmst <b>immer abwechselnd</b> einen Stein und Zement.</p></div>'+glHTML(GL_INTRO)+'</div>'
@@ -2340,18 +2351,18 @@ function enterRoom(k){
     +'<div class="tipline"><b>Vorsicht, falscher Zement:</b> „obwohl“, „trotzdem“ und „dennoch“ drücken einen Gegensatz aus, „falls“ und „wenn“ eine Bedingung. Damit hält dein Argument nicht. Und: Eine Meinung ist <b>kein Beleg</b>. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat.</div>'    )
     +MB('<div id="ordBuild"></div>','🧩 Material: Steine und Zement')+'<div id="ordDone"></div></div>';
   /* c7 Argumente bauen */
-  h+='<div class="card locked-card" id="c7"><span class="phase">Seite 2 · Argumente bauen</span><div class="task-title"><div class="num">8</div><h2>Eure Argumentationsmauern</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c7"><span class="phase">Seite 3 · Argumente bauen</span><div class="task-title"><div class="num">6</div><h2>Eure Argumentationsmauern</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr">Tippe zuerst eure <b>Top 3 Forderungen</b> vom A3-Blatt an. <span class="op">Begründe</span> danach jede Forderung mit einem vollständigen Argument: Baue dafür zu jeder Forderung eine eigene Mauer.</p>')
     +IB('<div class="introgrid"><div class="text"><p>Eine starke Argumentation ist wie eine stabile Mauer: Für jede Forderung baut ihr eine eigene Mauer aus 🧱 Steinen und 🪣 Zement. Ein Stein ohne Zement hält nicht.</p>'
       +'<div class="pt">🏗️ Eure drei Baustellen</div><ol class="sunleg" id="sunLeg"></ol></div>'
       +'<figure class="rolepic mauerpic"><img src="'+IMG_MAUER+'" alt="Baustelle: Eine starke Argumentation ist wie eine stabile Mauer (KI-generiert)"></figure></div>')
     +'<div class="fgrid" id="cPick">'+r.ford.map((f,i)=>'<button type="button" class="fopt" data-i="'+i+'"><span class="fc"></span><span>'+f.f+'</span></button>').join("")+'</div>'
     +'<button class="gbtn inline" id="cLock" type="button" disabled>✓ Diese drei Forderungen bauen wir</button><div id="builds"></div></div>';
-  h+='<div class="pfoot" id="pf1"></div></section>';
+  h+='<div class="pfoot" id="pf2"></div></section>';
 
-  /* ---------- Seite 3: Überzeugend auftreten ---------- */
-  h+='<section class="tpage" id="tp2" hidden>';
-  h+='<div class="card locked-card" id="c8"><span class="phase">Seite 3 · Sprechtraining</span><div class="task-title"><div class="num">9</div><h2>Trainingszeit: Überzeugend sprechen</h2><span class="done-badge">✓ erledigt</span></div>'
+  /* ---------- Seite 4: Überzeugend auftreten ---------- */
+  h+='<section class="tpage" id="tp3" hidden>';
+  h+='<div class="card locked-card" id="c8"><span class="phase">Seite 4 · Sprechtraining</span><div class="task-title"><div class="num">7</div><h2>Trainingszeit: Überzeugend sprechen</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p><span class="op">Stellt</span> euch in der Gruppe eure drei Argumente gegenseitig überzeugend <span class="op">dar</span>. Wechselt die Rollen reihum.</p>'
     +'<div class="roles"><div class="role"><h3>🎤 Sprecher/in</h3><ul><li><span class="op">Stelle</span> deiner Gruppe eines eurer drei Argumente überzeugend <span class="op">dar</span> (höchstens 45 Sekunden).</li><li>Schau dabei nur kurz auf dein iPad.</li></ul></div>'
     +'<div class="role listen"><h3>👂 Zuhörer/innen</h3><ul><li>Achtet auf: Behauptung klar? Zement hörbar? Beleg genannt? Blick zum Publikum? Behauptung am Ende noch einmal aufgegriffen?</li><li><span class="op">Nennt</span> danach eine Stärke und einen Tipp:<br><i>„Überzeugt hat mich, dass …“</i><br><i>„Noch überzeugender wird es, wenn du …“</i></li></ul></div></div>'
@@ -2369,23 +2380,23 @@ function enterRoom(k){
     +MB('<div id="myArgs"></div>','🎤 Material: Eure drei Argumente')
     +'<label class="gcheck"><input type="checkbox" id="sprechChk"> In unserer Gruppe hat jede und jeder unsere Argumente vorgetragen.</label></div>';
   /* ck Urteilskategorien */
-  h+='<div class="card locked-card" id="ck"><span class="phase">Seite 3 · Urteilskategorien</span><div class="task-title"><div class="num">10</div><h2>Worum geht es in euren Argumenten?</h2><span class="done-badge">✓ erledigt</span></div>'
-    +AB('<p><span class="op">Ordnet</span> eure drei Argumente den Urteilskategorien <span class="op">zu</span>. Die Aufgabe öffnet sich in einem eigenen Fenster.</p><button class="gbtn inline" id="ckOpen" type="button">📋 Aufgabe 10 öffnen</button>')+'</div>';
+  h+='<div class="card locked-card" id="ck"><span class="phase">Seite 4 · Urteilskategorien</span><div class="task-title"><div class="num">8</div><h2>Worum geht es in euren Argumenten?</h2><span class="done-badge">✓ erledigt</span></div>'
+    +AB('<p><span class="op">Ordnet</span> eure drei Argumente den Urteilskategorien <span class="op">zu</span>. Die Aufgabe öffnet sich in einem eigenen Fenster.</p><button class="gbtn inline" id="ckOpen" type="button">📋 Aufgabe 8 öffnen</button>')+'</div>';
   h+='<div class="gate" id="katModal" hidden><div class="gbox katbox2" role="dialog" aria-labelledby="kmT"><button class="kmx" id="katX" type="button" aria-label="Schließen">✕</button>'
-    +'<span class="phase">Aufgabe 10 · Urteilskategorien</span><h2 id="kmT">Worum geht es in euren Argumenten?</h2>'
+    +'<span class="phase">Aufgabe 8 · Urteilskategorien</span><h2 id="kmT">Worum geht es in euren Argumenten?</h2>'
     +AB('<p class="instr"><span class="op">Ordne</span> jedes eurer drei Argumente in eine Urteilskategorie <span class="op">ein</span>. Tippe auf eine Überschrift, um das Argument aufzuklappen.</p>')
     +IB('<p><b>Warum ist das wichtig?</b> In der Talkshow wird die 4-Tage-Woche aus verschiedenen Blickwinkeln beurteilt: <b>Gesundheit</b>, <b>Produktivität</b>, <b>Selbstbestimmung</b> oder <b>Kosten und Wettbewerb</b>. Das sind die <b>Urteilskategorien</b>. Wenn ihr wisst, zu welcher Kategorie eure Argumente gehören, seht ihr, ob ihr verschiedene Bereiche abdeckt. Außerdem antwortet die Gegenseite oft aus einem anderen Blickwinkel, zum Beispiel mit den Kosten. Wer die Kategorien kennt, erkennt das und kann gezielt antworten.</p>')
     +MB('<div id="katList"><p class="muted">Hier erscheinen eure drei Argumente, sobald alle Mauern stehen.</p></div>','🎤 Material: Eure drei Argumente')
     +'<button class="gbtn" id="katDone" type="button" disabled>✓ Fertig</button></div></div>';
-  h+='<div class="pfoot" id="pf2"></div></section>';
+  h+='<div class="pfoot" id="pf3"></div></section>';
 
-  /* ---------- Seite 4: Gegner-Training ---------- */
-  h+='<section class="tpage" id="tp3" hidden>';
-  h+='<div class="card locked-card" id="c9"><span class="phase">Seite 4 · Gegner-Training</span><div class="task-title"><div class="num">11</div><h2>Lasst die Luft raus!</h2><span class="done-badge">✓ erledigt</span></div>'
+  /* ---------- Seite 5: Gegner-Training ---------- */
+  h+='<section class="tpage" id="tp4" hidden>';
+  h+='<div class="card locked-card" id="c9"><span class="phase">Seite 5 · Gegner-Training</span><div class="task-title"><div class="num">9</div><h2>Lasst die Luft raus!</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr"><span class="op">Widerlege</span> die Gegenargumente. Tippe die Erwiderung an, die auf das Gegenargument eingeht und es mit einem Grund oder Beleg entkräftet.</p>')
     +IB('<div class="introgrid"><div class="text"><p>In der Talkshow wird die Gegenseite Argumente haben, '+(k==="ag"||k==="cdu"?"warum die 4-Tage-Woche eingeführt werden sollte":"warum die 4-Tage-Woche ein Problem ist")+'. Hier kannst du gegen aufblasbare Gegner trainieren, was du ihnen entgegnen kannst. Jede richtige <dfn>Erwiderung</dfn> lässt Luft raus. Bei einer schwachen Antwort pumpt sich dein Gegner wieder auf.</p></div>'+glHTML(GL_GEG)+'</div>')
     +'<div id="gArena"></div></div>';
-  h+='<div class="pfoot" id="pf3"></div></section>';
+  h+='<div class="pfoot" id="pf4"></div></section>';
   h+='<div class="card teaser" id="teaser"></div></div>';
 
 
@@ -2421,34 +2432,25 @@ function bindRoom(){
   $("ckOpen").addEventListener("click",openKat);
   document.querySelectorAll(".tipc.flip").forEach(c=>c.addEventListener("click",()=>c.classList.toggle("on")));
   $("katX").addEventListener("click",()=>{$("katModal").hidden=true;});
-  $("katDone").addEventListener("click",()=>{$("katModal").hidden=true;update();setTimeout(()=>$("pf2").scrollIntoView({behavior:"smooth",block:"center"}),100);});
+  $("katDone").addEventListener("click",()=>{$("katModal").hidden=true;update();setTimeout(()=>$("pf3").scrollIntoView({behavior:"smooth",block:"center"}),100);});
   document.querySelectorAll("#bnav button").forEach(b=>b.addEventListener("click",()=>bookGo(+b.dataset.i)));
   document.querySelectorAll("#pnav button").forEach(b=>b.addEventListener("click",()=>pageGo(+b.dataset.i)));
   mailOpen(0);
-  /* Aufgabe 2: Wer steht wo? (Pfeil) */
-  let pSel=null;const pFb=$("pFb");
-  document.querySelectorAll("#pPool .pchip").forEach(c=>c.addEventListener("click",()=>{
-    if(c.classList.contains("placed"))return;
-    if(pSel)pSel.classList.remove("sel");if(pSel===c){pSel=null;return;}pSel=c;c.classList.add("sel");}));
-  document.querySelectorAll("#cP .pslot").forEach(sl=>sl.addEventListener("click",()=>{
-    if(!pSel||sl.classList.contains("filled"))return;const i=+sl.dataset.i,o=pSel.dataset.o;
-    if(PFEIL[i]===o){sl.classList.add("filled");sl.innerHTML='<img src="'+IMG_TS[o]+'" alt="'+ROOMS[o].name+' (KI-generiert)"><span>'+ROOMS[o].name+'</span>';
-      pSel.classList.remove("sel");pSel.classList.add("placed");pSel=null;S.pPlaced.add(i);lsR("cP",i);
-      fbShow(pFb,true,PFEIL_FB[o]+(S.pPlaced.size===4?" Alle vier Organisationen stehen richtig!":""));update();}
-    else{sl.classList.remove("shake");void sl.offsetWidth;sl.classList.add("shake");setTimeout(()=>sl.classList.remove("shake"),450);
-      fbShow(pFb,false,"Noch nicht. Überlege: Wen vertreten "+(o==="cdu"?"die CDU":o==="lin"?"die Linke":"die "+ROOMS[o].name)+" vor allem? Und wer steht noch stärker auf einer Seite?");fail("cP");lsF("cP",i,ORDER.indexOf(o));}
-  }));
-  /* Aufgabe 4: Grundsatz und Ziele */
-  document.querySelectorAll("#gsMC button").forEach(b=>b.addEventListener("click",()=>{
-    if(S.gs||b.classList.contains("wrong"))return;const fb=$("gsMC").querySelector(".fb");
-    if(b.dataset.ok==="1"){b.classList.add("right");S.gs=true;$("gsMC").classList.add("done");fbShow(fb,true,"Richtig. Das ist euer Grundsatz.");lsR("cG",0);update();}
-    else{b.classList.add("wrong");const o=b.dataset.org;fbShow(fb,false,"Nein. Das ist der Grundsatz "+rname(o)+".");fail("cG");lsF("cG",0,ORDER.indexOf(o));}
-  }));
-  document.querySelectorAll("#zPick .zopt").forEach(b=>b.addEventListener("click",()=>{
-    if(b.classList.contains("right")||b.classList.contains("wrong")||S.ziele.size===3)return;const fb=$("zFb");
-    if(b.dataset.ok==="1"){b.classList.add("right");S.ziele.add(+b.dataset.i);
-      fbShow(fb,true,S.ziele.size===3?"Stark! Ihr kennt alle drei Ziele.":"Richtig. Noch "+(3-S.ziele.size)+".");if(S.ziele.size===3)lsR("cG",1);update();}
-    else{b.classList.add("wrong");fbShow(fb,false,"Nein. "+b.dataset.fb);fail("cG");lsF("cG",1,+b.dataset.i);}
+  /* Aufgabe 2: Kärtchen einordnen */
+  let kSel=null;const kFb=$("kFb");
+  document.querySelectorAll("#kPool .kcard").forEach(c=>c.addEventListener("click",()=>{
+    if(c.classList.contains("placed")||c.classList.contains("wrong"))return;
+    if(kSel)kSel.classList.remove("sel");if(kSel===c){kSel=null;return;}kSel=c;c.classList.add("sel");}));
+  document.querySelectorAll("#cG .kzone").forEach(z=>z.addEventListener("click",()=>{
+    if(!kSel)return;const c=kSel,y=c.dataset.y,zy=z.dataset.y,i=+c.dataset.i,part=zy==="gs"?0:1+S.ziele.size;
+    if((zy==="gs"&&S.gs)||(zy==="z"&&S.ziele.size>=3)){fbShow(kFb,false,"Dieser Kasten ist schon voll.");return;}
+    if(y===zy){c.classList.remove("sel");c.classList.add("placed");z.querySelector(".kin").appendChild(c);kSel=null;
+      if(y==="gs")S.gs=true;else S.ziele.add(i);lsR("cG",y==="gs"?0:i);
+      const all=S.gs&&S.ziele.size===3;fbShow(kFb,true,all?"Stark! Ihr wisst, wofür ihr steht und was ihr erreichen wollt.":(y==="gs"?"Richtig. Das ist euer Grundsatz.":"Richtig. Das wollt ihr erreichen."));update();}
+    else{z.classList.remove("shake");void z.offsetWidth;z.classList.add("shake");setTimeout(()=>z.classList.remove("shake"),450);
+      if(y==="x"){c.classList.remove("sel");c.classList.add("wrong");c.disabled=true;kSel=null;fbShow(kFb,false,"Passt nicht zu euch. "+c.dataset.fb);}
+      else fbShow(kFb,false,y==="gs"?"Das ist euer Grundsatz, also eure Grundüberzeugung. Leg ihn in den anderen Kasten.":"Das ist ein Ziel, das ihr erreichen wollt, kein Grundsatz. Leg es in den anderen Kasten.");
+      fail("cG");lsF("cG",part,i);}
   }));
   $("bPrev").addEventListener("click",()=>bookGo(S.page-1));$("bNext").addEventListener("click",()=>bookGo(S.page+1));
   /* Aufwärmen + Sachfragen */
@@ -2463,7 +2465,7 @@ function bindRoom(){
       else{b.classList.add("wrong");fbShow(fb,false,b.dataset.fb);fail(lsid);lsF(lsid,i,b.dataset.o);}
     }));
   });
-  bindMC("#c1 .mc",S.recap,"c1");bindMC("#fB .mc",S.fmc,"fB");
+  bindMC("#fB .mc",S.fmc,"fB");
   /* Phase I: erste Mauer */
   makeBuild($("ordBuild"),{f:r.ex,dis:[],zem:[["weil","j1"],["Das zeigt zum Beispiel:","j2"],["Das sagt zum Beispiel auch","j2z"]].concat([ZEM_X[0],ZEM_X[1]].map(z=>[z[0],"x",z[2]])),lsid:"c3",
     onDone:z=>{S.ord=true;$("ordDone").innerHTML='<div class="fb show ok">✓ Die Mauer steht! So klingt das fertige Argument:</div><div class="sprech"><p>'+argText(r.ex,z,true)+'</p></div>';update();}});
@@ -2521,7 +2523,7 @@ function renderBuild(n){
   makeBuild(d.querySelector(".bhost"),{f,dis:f.dis.concat([[r.ford[oi].bel,"Das ist ein Beleg, aber er gehört zu einer anderen Forderung: „"+r.ford[oi].f+"“."]]),zem,lsid:"c7",lsoff:n*5,title:f.f,
     onDone:z=>{S.z[fi]=z;fbShow(d.querySelector(".bhost > .fb"),true,"Die Mauer steht! Euer Argument ist vollständig.");d.classList.add("done");
       d.querySelector(".sprechbox").innerHTML=sprechHTML(f,z)
-        +(n<2?'<div class="stepnote">⬇ Weiter mit Mauer '+(n+2)+'.</div>':'<div class="stepnote">🧱 Alle drei Mauern stehen! Unten geht es weiter zu Seite 3 mit dem Sprechtraining.</div>');
+        +(n<2?'<div class="stepnote">⬇ Weiter mit Mauer '+(n+2)+'.</div>':'<div class="stepnote">🧱 Alle drei Mauern stehen! Unten geht es weiter zu Seite 4 mit dem Sprechtraining.</div>');
       S.built.push(fi);
       const li=document.querySelectorAll("#sunLeg li")[n];if(li)li.classList.add("ok");
       $("myArgs").innerHTML=S.built.map(i=>sprechHTML(r.ford[i],S.z[i])).join("");
@@ -2675,13 +2677,13 @@ function leaveRoom(){
 function update(){
   if(!S)return;
   const gDone=S.geg?S.geg.opps.reduce((a,o)=>a+(AIR-S.geg.air[o]),0):0;
-  const n=S.mail.fill.flat().filter(x=>x!==null).length+S.pPlaced.size+(S.gs?1:0)+S.ziele.size+S.recap.size+(S.ord?1:0)+(S.pickDone?1:0)+(S.agree?1:0)+(S.chosenDone?1:0)+S.built.length+(S.sprech?1:0)+Object.keys(S.kat).length+gDone+S.miss.size+S.fmc.size+(S.words?1:0);
-  const total=4+4+4+3+1+1+1+1+3+1+3+4+2+3+1;
+  const n=S.mail.fill.flat().filter(x=>x!==null).length+(S.gs?1:0)+S.ziele.size+(S.ord?1:0)+(S.pickDone?1:0)+(S.agree?1:0)+(S.chosenDone?1:0)+S.built.length+(S.sprech?1:0)+Object.keys(S.kat).length+gDone+S.miss.size+S.fmc.size+(S.words?1:0);
+  const total=4+4+1+1+1+1+3+1+3+4+2+3+1;
   $("bar").style.width=(n/total*100)+"%";$("barTxt").textContent=(S.inFinal?"Finaler Check · ":"")+n+" von "+total+" Schritten geschafft";
-  const done={cM:S.mail.sent.every(x=>x),cP:S.pPlaced.size===4,cG:S.gs&&S.ziele.size===3,c1:S.recap.size===3,c3:S.ord,c5:S.pickDone,c6:S.agree,c7:S.built.length===3,c8:S.sprech,ck:Object.keys(S.kat).length===3,c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
+  const done={cM:S.mail.sent.every(x=>x),cG:S.gs&&S.ziele.size===3,c3:S.ord,c5:S.pickDone,c6:S.agree,c7:S.built.length===3,c8:S.sprech,ck:Object.keys(S.kat).length===3,c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
   Object.keys(done).forEach(id=>$(id).classList.toggle("solved",done[id]));
   if(window.Lernstand){Object.keys(done).forEach(id=>{if(done[id])Lernstand.erledigt(id);});if(done.fC&&$("lsBox")&&!$("lsBox").innerHTML)Lernstand.zeigen($("lsBox"));}
-  const chain=[["cM",["cP"]],["cP",["c1"]],["c1",["cG"]],["cG",["c5"]],["c5",["c6"]],["c6",["c3"]],["c3",["c7"]],["c7",["c8"]],["c8",["ck"]],["ck",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
+  const chain=[["cM",["cG"]],["cG",["c5"]],["c5",["c6"]],["c6",["c3"]],["c3",["c7"]],["c7",["c8"]],["c8",["ck"]],["ck",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
   chain.forEach(([a,bs])=>{if(done[a]||teacher)bs.forEach(b=>$(b).classList.remove("locked-card"));});
   if(!$("c9").classList.contains("locked-card"))startGegner();
   if(S.tpage===undefined)S.tpage=0;
@@ -2693,7 +2695,7 @@ function update(){
     else t.classList.add("hide");
   };
   const pg=PAGES[S.tpage].ids;
-  tease($("teaser"),[["cP","Aufgabe 2","beide Mails beantwortet"],["c1","Aufgabe 3","alle vier Organisationen richtig auf dem Pfeil eingeordnet"],["cG","Aufgabe 4","alle Fragen in Aufgabe 3 richtig beantwortet"],["c5","Aufgabe 5","den Grundsatz und alle drei Ziele gefunden"],["c6","Aufgabe 6","deine drei Forderungen festgelegt"],["c7","Aufgabe 8","die erste Mauer gebaut"],["ck","Aufgabe 10","das Sprechtraining abgeschlossen und das Häkchen gesetzt"]].filter(x=>pg.includes(x[0])),pg);
+  tease($("teaser"),[["cG","Aufgabe 2","beide Mails beantwortet"],["c6","Aufgabe 4","deine drei Forderungen festgelegt"],["c7","Aufgabe 6","die erste Mauer gebaut"],["ck","Aufgabe 8","das Sprechtraining abgeschlossen und das Häkchen gesetzt"]].filter(x=>pg.includes(x[0])),pg);
   pageNav();
   bookNav();
 }
@@ -2757,9 +2759,7 @@ if(window.Lernstand)Lernstand.einrichten({
   raumName:k=>ROOMS[k]?"Raum "+ROOMS[k].letter+" · "+ROOMS[k].name:k,
   aufgaben:[
     {id:"cM",titel:"Post für dich (Mails)",bereich:"#cM",antworten:true},
-    {id:"cP",titel:"Wer steht wo?",bereich:"#cP",antworten:true},
-    {id:"c1",titel:"Wisst ihr noch?",bereich:"#c1",antworten:true},
-    {id:"cG",titel:"Grundsatz und Ziele",bereich:"#cG",antworten:true},
+    {id:"cG",titel:"Wofür stehen wir? (Grundsatz und Ziele)",bereich:"#cG",antworten:true},
     {id:"c3",titel:"Erste Mauer bauen",bereich:"#c3",antworten:true},
     {id:"c5",titel:"Forderungen wählen",bereich:"#c5",antworten:true},
     {id:"c6",titel:"Einigung in der Gruppe",bereich:"#c6"},
@@ -2777,9 +2777,7 @@ if(window.Lernstand)Lernstand.einrichten({
     const o={};ORDER.forEach(k=>{const r=ROOMS[k];o[k]={name:r.name,buchstabe:r.letter,
       forderungen:r.ford.map(f=>f.f),
       cM:[0,1].flatMap(i=>[0,1].map(g=>({text:"Mail "+(i+1)+" ("+MAILS[k][i].von+") · Lücke "+(g+1),optionen:MAILS[k][i].gaps[g].map(o=>o[0])}))),
-      cP:PFEIL.map((x,i)=>({text:"Pfeil · Platz "+(i+1)+(i===0?" (Arbeitnehmerseite)":i===3?" (Arbeitgeberseite)":""),optionen:ORDER.map(q=>ROOMS[q].name)})),
-      cG:[{text:"Unser Grundsatz",optionen:ORDER.map(q=>POS[q].gs)},{text:"Unsere drei Ziele",optionen:POS[k].ziele.concat(POS[k].dis.map(d=>d[0]))}],
-      c1:r.recap.map(q=>({text:q.q.replace("____","…"),optionen:q.o.map(x=>x[0])})),
+      cG:[{text:"Kasten „Unser Grundsatz“"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 1"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 2"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 3"}].map(x=>Object.assign(x,{optionen:[POS[k].gs].concat(POS[k].ziele,[POS[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].gs],POS[k].dis.map(d=>d[0]))})),
       c3:SCHRITT.map(s=>({text:"Erste Mauer · "+s,optionen:TEIL})),
       c5:[{text:"Unpassende Forderung: "+r.fx[0]}],
       c7:[0,1,2].flatMap(n=>SCHRITT.map(s=>({text:"Mauer "+(n+1)+" · "+s,optionen:TEIL}))),
@@ -2794,9 +2792,7 @@ if(window.Lernschutz)Lernschutz.einrichten({
   aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("questBox").hidden&&$("gateFinal").hidden,
   aufgaben:[
     {id:"cM",bereich:"#cM",antwort:".mopt",schluessel:()=>"cM-"+(S?S.k+"-"+S.mail.cur:"")},
-    {id:"cP",bereich:"#cP",antwort:".pchip,.pslot",schluessel:()=>"cP-"+(S?S.k:"")},
-    {id:"c1",bereich:"#c1",antwort:".mc button",schluessel:()=>"c1-"+(S?S.k:"")},
-    {id:"cG",bereich:"#cG",antwort:"#gsMC button,.zopt",schluessel:()=>"cG-"+(S?S.k:"")},
+    {id:"cG",bereich:"#cG",antwort:".kcard,.kzone",schluessel:()=>"cG-"+(S?S.k:"")},
     {id:"c3",bereich:"#c3",antwort:".chip",schluessel:()=>"c3-"+(S?S.k:"")},
     {id:"c5",bereich:"#c5",antwort:".fopt",schluessel:()=>"c5-"+(S?S.k:"")},
     {id:"c7",bereich:"#c7",antwort:".chip",schluessel:()=>"c7-"+(S?S.k:"")},
