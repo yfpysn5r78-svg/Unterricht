@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="12.1">
+<meta name="version" content="13.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v12.1</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v13.0</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -1589,7 +1589,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v12.1</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v13.0</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -2464,7 +2464,7 @@ function enterRoom(k){
     +'<p>Die drei Bausteine sind wichtig, damit ihr Menschen von eurer Position <dfn>überzeugen</dfn> könnt. Das ist euer Ziel in der Talkshow.</p>'
     +'<p>Besonders gut werden eure Argumente, wenn ihr die drei Bausteine sprachlich miteinander verbindet. Dafür braucht ihr 🔗 <b>Verbindungswörter</b>: „weil“ leitet die Begründung ein. „Das zeigt zum Beispiel:“ leitet eine Zahl oder Studie ein, „Das sagt zum Beispiel auch“ das Zitat einer Person.</p></div>'+glHTML(GL_INTRO)+'</div>')
     +'<button type="button" class="sopen topen">✓ Info gelesen: Aufgabe öffnen</button><div class="tbody" hidden>'
-    +AB('<p class="instr"><span class="op">Ordne</span> die Bausteine aus den drei Stapeln in drei vollständige Argumente '+rname(k)+' <span class="op">ein</span>. Beginne jedes Argument mit einer 📣 Behauptung, wähle dann in der 🔗 Leiste das passende Verbindungswort. <span class="op">Begründe</span> zum Schluss, warum das Argument eure Forderung stützt. Vorsicht: Nicht alle Bausteine passen zu euch.</p><p class="ahint">Die erste Zeile ist ein Beispiel.</p>')
+    +AB('<p class="instr"><span class="op">Ordne</span> die Bausteine aus den drei Stapeln in drei vollständige Argumente '+rname(k)+' <span class="op">ein</span>. Lege zuerst die drei Bausteine eines Arguments, beginnend mit der 📣 Behauptung. Wähle dann in den 🔗 Leisten die passenden Verbindungswörter. <span class="op">Begründe</span> zum Schluss, warum das Argument eure Forderung stützt. Vorsicht: Nicht alle Bausteine passen zu euch.</p><p class="ahint">Die erste Zeile ist ein Beispiel.</p>')
     +MB('<div id="aBuild"></div>','🧩 Material: Bausteine')+'</div></div>';
   h+='<div class="pfoot" id="pf1"></div></section>';
 
@@ -2727,7 +2727,7 @@ function leaveRoom(){
   $("tbTitle").textContent="Talkshow-Training: 4-Tage-Woche";$("bar").style.width="0";$("barTxt").textContent="Wähle den Raum deiner Gruppe";window.scrollTo(0,0);
 }
 /* ---------- Aufgabe 4: Argumente bauen (3 Stapel, Verbindungswort-Leisten, Forderung rechts) ---------- */
-const ASTEP=["beh","c1","beg","c2","bel","why"];
+const ASTEP=["beh","beg","bel","c1","c2","why"];
 const ASN={beh:"📣 Behauptung",beg:"💡 Begründung",bel:"📊 Beleg"};
 const OPP={gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"};
 function c1Opts(){return [["weil",1,"„weil“ leitet die Begründung ein."],["obwohl",0,"„obwohl“ leitet einen Gegensatz ein. Du willst aber einen Grund anschließen."],["falls",0,"„falls“ leitet eine Bedingung ein, keinen Grund."]];}
@@ -2789,7 +2789,7 @@ function initArgs(){
       menu.hidden=!menu.hidden;});
   });
   function showWhy(rw){
-    const n=S.ar.row,wb=rw.querySelector(".awhy"),oth=A.why.filter((x,i)=>i!==n)[0],xx=A.whyX[n%2];
+    const n=A.rows.indexOf(S.ar.fi),wb=rw.querySelector(".awhy"),oth=A.why.filter((x,i)=>i!==n)[S.ar.row%2],xx=A.whyX[S.ar.row%2];
     const opts=[[A.why[n],1,"Richtig. Genau so führt das Argument zu eurer Forderung."],[oth,0,"Das stimmt zwar für eure Forderung, passt aber zu einem anderen Argument."],[xx,0,"Das passt nicht zu eurer Forderung. Schau noch einmal rechts in den Kasten."]];
     wb.hidden=false;
     wb.innerHTML='<div class="awq"><b>Dieses Argument stützt unsere Forderung, weil …</b></div><div class="opts">'+shuffle(opts.map((x,i)=>x.concat(i))).map(x=>'<button type="button" data-ok="'+x[1]+'" data-o="'+x[3]+'" data-fb="'+esc(x[2])+'">… '+x[0]+'</button>').join("")+'</div>';
@@ -2896,7 +2896,7 @@ if(window.Lernstand)Lernstand.einrichten({
     const o={};ORDER.forEach(k=>{const r=ROOMS[k];o[k]={name:r.name,buchstabe:r.letter,
       forderungen:r.ford.map(f=>f.f),
       cS:[1,2,3].map(n=>({text:"Überzeugung "+n,optionen:SCHEMA[k].ue.concat(SCHEMA[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].ue.slice(0,2))})).concat([{text:"Forderung für die Talkshow",optionen:[SCHEMA[k].ford].concat({gew:["ag","cdu"],ag:["gew","lin"],cdu:["lin","gew"],lin:["cdu","ag"]}[k].map(o=>SCHEMA[o].ford))}]),
-      cA:ARG[k].rows.flatMap((fi,n)=>["Behauptung","Verbindungswort (Begründung)","Begründung","Verbindungswort (Beleg)","Beleg","Stützt die Forderung, weil …"].map(t=>({text:"Argument "+(n+1)+" („"+r.ford[fi].f+"“) · "+t,optionen:["Baustein: Behauptung","Baustein: Begründung","Baustein: Beleg","Baustein der Gegenseite","Baustein eines anderen Arguments","„obwohl“","„falls“","falsches Beleg-Verbindungswort","„Trotzdem gilt:“","Grund eines anderen Arguments","Grund passt nicht zur Forderung"]}))),
+      cA:ARG[k].rows.flatMap((fi,n)=>["Behauptung","Begründung","Beleg","Verbindungswort (Begründung)","Verbindungswort (Beleg)","Stützt die Forderung, weil …"].map(t=>({text:"Argument "+(n+1)+" („"+r.ford[fi].f+"“) · "+t,optionen:["Baustein: Behauptung","Baustein: Begründung","Baustein: Beleg","Baustein der Gegenseite","Baustein eines anderen Arguments","„obwohl“","„falls“","falsches Beleg-Verbindungswort","„Trotzdem gilt:“","Grund eines anderen Arguments","Grund passt nicht zur Forderung"]}))),
       c9:r.geg.map(g=>({text:g[1],optionen:g[2].map(x=>x[0])})),
       fA:[0,1].map(j=>({text:"Was fehlt? Argument zu „"+r.ford[j].f+"“",optionen:BAU.map(x=>x.n)})),
       fB:FMC.map(q=>({text:q.q,optionen:q.o.map(x=>x[0])})),
