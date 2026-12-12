@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="10.0">
+<meta name="version" content="11.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v10.0</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v11.0</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -828,6 +828,17 @@
   .spbox p{font-size:18px;line-height:1.45}
   @media (max-width:900px){.sgrid{grid-template-columns:1fr}}
 
+  /* ===== v11.0: Aufgabe 1 aufklappen + Schritte ===== */
+  .sopen{display:block;margin:12px auto;font:inherit;font-weight:800;font-size:17px;padding:12px 22px;border-radius:12px;border:3px solid var(--ink);background:var(--btn);color:var(--btnink);cursor:pointer}
+  .ssteps{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .ssteps li{border:2px dashed var(--line);border-radius:10px;padding:8px 10px 8px 38px;position:relative;opacity:.5}
+  .ssteps li::before{content:"○";position:absolute;left:12px;top:8px;font-weight:900}
+  .ssteps li.cur{opacity:1;border:3px solid var(--accent)}
+  .ssteps li.cur::before{content:"▶";color:var(--accent)}
+  .ssteps li.done{opacity:.75;border-style:solid}
+  .ssteps li.done::before{content:"✓";color:var(--ok)}
+  .sopen[hidden]{display:none}
+
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
 <script id="lernschutz">
@@ -1566,16 +1577,6 @@
   </div>
 </div>
 
-<!-- ===== Aufgabe 1: Schritt-Pop-ups ===== -->
-<div class="gate" id="sPop" hidden>
-  <div class="gbox spbox" role="dialog" aria-labelledby="spT">
-    <div class="spstep" id="spStep"></div>
-    <h2 id="spT"></h2>
-    <p id="spTxt"></p>
-    <button class="gbtn" id="spBtn" type="button">Los geht's</button>
-  </div>
-</div>
-
 <!-- ===== Übergang zum finalen Check ===== -->
 <div class="gate" id="gateFinal" hidden>
   <div class="gbox" role="dialog" aria-labelledby="gfT">
@@ -1588,7 +1589,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v10.0</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v11.0</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -1776,7 +1777,7 @@ lin:`<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" ar
    ===================================================================== */
 const ROOMS = {
 /* ---------------------------------------------------------- A GEWERKSCHAFTEN */
-gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer der Gewerkschaft", short:"Die Vertretung der Beschäftigten",
+gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer der Gewerkschaft", short:"Die Vertretung der Arbeitnehmer",
  h1:"Trainingscamp der Gewerkschaften", sub:"Position: PRO 4-Tage-Woche bei vollem Lohnausgleich", zu:"zu den Gewerkschaften", pl:true, wer:"die Gewerkschaften", uns:"der Gewerkschaften",
  recap:[
   {t:"mc", q:"Wie stehen die Gewerkschaften zur 4-Tage-Woche?", o:[
@@ -1784,8 +1785,8 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
    ["Sie sind dafür, auch wenn dafür der Lohn um 20 % sinkt.",0,"Nein. Laut ver.di sind Lohneinbußen von 20 % für die meisten „schlicht unmöglich“."],
    ["Sie sind dagegen, weil die 4-Tage-Woche zu teuer ist.",0,"Nein. Dieses Argument nennen die Arbeitgeberverbände."]]},
   {t:"gap", q:"Die Gewerkschaften sind die Vertretung der ____.", o:[
-   ["Beschäftigten",1,"Richtig. In Gewerkschaften schließen sich Arbeitnehmerinnen und Arbeitnehmer zusammen."],
-   ["Unternehmen",0,"Nein. Die Unternehmen werden von den Arbeitgeberverbänden vertreten."],
+   ["Arbeitnehmer",1,"Richtig. In Gewerkschaften schließen sich Arbeitnehmer zusammen."],
+   ["Arbeitgeber",0,"Nein. Die Arbeitgeber werden von den Arbeitgeberverbänden vertreten."],
    ["Parteien",0,"Nein. Gewerkschaften sind keine Parteien."]]},
   {t:"mc", q:"Welche Aussage passt zu euch?", o:[
    ["Drei Tage Wochenende entlasten Menschen, die im Schichtdienst arbeiten.",1,"Richtig. So argumentiert die IG Metall."],
@@ -1793,34 +1794,34 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
    ["In Deutschland muss wieder mehr gearbeitet werden.",0,"Nein. Das sagt die CDU."],
    ["Jeder soll seine 40 Stunden einfach auf vier Tage verteilen.",0,"Nein. Das schlägt die CDU vor."]]}
  ],
- ex:{beh:"Die Beschäftigten in Deutschland arbeiten schon heute zu viel.",
+ ex:{beh:"Die Arbeitnehmer in Deutschland arbeiten schon heute zu viel.",
      beg:"viele regelmäßig Überstunden machen und das auf Kosten ihrer Gesundheit und ihrer Freizeit geht",
-     bel:"2022 leisteten die Beschäftigten 1,3 Milliarden Überstunden. 702 Millionen davon waren unbezahlt (ver.di).",},
+     bel:"2022 leisteten die Arbeitnehmer 1,3 Milliarden Überstunden. 702 Millionen davon waren unbezahlt (ver.di).",},
  ford:[
-  {f:"Weniger arbeiten, damit die Beschäftigten gesund bleiben",
-   beh:"Die 4-Tage-Woche schützt die Gesundheit der Beschäftigten.",
+  {f:"Weniger arbeiten, damit die Arbeitnehmer gesund bleiben",
+   beh:"Die 4-Tage-Woche schützt die Gesundheit der Arbeitnehmer.",
    beg:"lange Arbeitswochen erschöpfen und ein zusätzlicher freier Tag mehr Zeit zur Erholung gibt",
-   bel:"Im britischen Pilotprojekt zeigten 71 von 100 Beschäftigten weniger Anzeichen von Burnout. Der Krankenstand sank um rund zwei Drittel.",
+   bel:"Im britischen Pilotprojekt zeigten 71 von 100 Arbeitnehmern weniger Anzeichen von Burnout. Der Krankenstand sank um rund zwei Drittel.",
    kat:["ges"], kfb:"Es geht um Erholung, Burnout und Krankheit, also um die Gesundheit.",
    dis:[["Wer weniger arbeitet, muss auch weniger verdienen.","Das sagen die Arbeitgeberverbände, also eure Gegenseite."],
         ["Ich finde, dass Arbeit oft sehr anstrengend ist.","Das ist nur eine Meinung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
   {f:"Die 4-Tage-Woche nur mit vollem Lohn",
    beh:"Die 4-Tage-Woche darf nicht zu weniger Lohn führen.",
-   beg:"die meisten Beschäftigten ihr ganzes Einkommen zum Leben brauchen und sich sonst nur Besserverdienende weniger Arbeit leisten könnten",
-   bel:"73 von 100 Vollzeitbeschäftigten wünschen sich eine 4-Tage-Woche, aber nur bei gleichem Lohn. Nur 8 von 100 würden weniger Lohn in Kauf nehmen (WSI 2022).",
-   kat:["kos"], kfb:"Es geht darum, was die 4-Tage-Woche die Beschäftigten kosten würde: 20 % weniger Lohn kann sich kaum jemand leisten.",
+   beg:"die meisten Arbeitnehmer ihr ganzes Einkommen zum Leben brauchen und sich sonst nur Besserverdienende weniger Arbeit leisten könnten",
+   bel:"73 von 100 Arbeitnehmern in Vollzeit wünschen sich eine 4-Tage-Woche, aber nur bei gleichem Lohn. Nur 8 von 100 würden weniger Lohn in Kauf nehmen (WSI 2022).",
+   kat:["kos"], kfb:"Es geht darum, was die 4-Tage-Woche die Arbeitnehmer kosten würde: 20 % weniger Lohn kann sich kaum jemand leisten.",
    dis:[["Die Unternehmen sollen selbst entscheiden, wie viel Lohn sie zahlen.","Das passt zur Gegenseite. Ihr wollt gemeinsame Regeln im Tarifvertrag."],
         ["Geld ist nicht alles im Leben.","Das schwächt eure eigene Forderung. Ihr wollt ja gerade den vollen Lohn."]]},
   {f:"Mehr Zeit für Familie und Freizeit",
-   beh:"Die Beschäftigten wollen selbst mehr über ihre Zeit bestimmen.",
+   beh:"Die Arbeitnehmer wollen selbst mehr über ihre Zeit bestimmen.",
    beg:"viele Menschen neben der Arbeit Zeit für Familie, Freunde und Hobbys haben wollen",
-   bel:"72 von 100 Beschäftigten wollen höchstens acht Stunden am Tag arbeiten. 43 von 100 arbeiten aber schon heute regelmäßig länger (DGB-Index 2025).",
-   kat:["sel"], kfb:"Es geht darum, dass die Beschäftigten selbst über ihre Zeit bestimmen wollen.",
+   bel:"72 von 100 Arbeitnehmern wollen höchstens acht Stunden am Tag arbeiten. 43 von 100 arbeiten aber schon heute regelmäßig länger (DGB-Index 2025).",
+   kat:["sel"], kfb:"Es geht darum, dass die Arbeitnehmer selbst über ihre Zeit bestimmen wollen.",
    dis:[["Wer will, kann seine 40 Stunden auf vier Tage verteilen.","Das schlägt die CDU vor. Dann wären die Arbeitstage noch länger als acht Stunden."],
         ["Freizeit macht einfach mehr Spaß.","Das ist nur eine Meinung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
   {f:"Die 4-Tage-Woche lohnt sich auch für die Unternehmen",
-   beh:"Ausgeruhte Beschäftigte schaffen in vier Tagen genauso viel wie vorher in fünf.",
-   beg:"erholte Beschäftigte konzentrierter arbeiten, weniger Fehler machen und seltener krank sind",
+   beh:"Ausgeruhte Arbeitnehmer schaffen in vier Tagen genauso viel wie vorher in fünf.",
+   beg:"erholte Arbeitnehmer konzentrierter arbeiten, weniger Fehler machen und seltener krank sind",
    bel:"Im britischen Pilotprojekt behielten 54 von 61 Unternehmen die 4-Tage-Woche auch ein Jahr nach dem Test bei.",
    kat:["pro"], kfb:"Es geht darum, wie viel in einer Arbeitsstunde geschafft wird, also um die Produktivität.",
    dis:[["Für die gleiche Leistung müsste jede Stunde 25 % produktiver werden.","Das rechnet das IW vor. Es ist ein Argument der Gegenseite."],
@@ -1836,19 +1837,19 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
  fx:["Jeder Betrieb soll selbst entscheiden, ob er eine 4-Tage-Woche einführt.","Das sagen die Arbeitgeberverbände. Die Gewerkschaften wollen gemeinsame Regeln in Tarifverträgen."],
  geg:[
   ["ag","„Voller Lohn für weniger Arbeit? Das ist eine Milchmädchenrechnung! Jede Arbeitsstunde wird 25 % teurer.“",[
-   ["Ausgeruhte Beschäftigte schaffen mehr pro Stunde. Im britischen Test behielten 54 von 61 Unternehmen die 4-Tage-Woche bei. Es hat sich für sie also gelohnt.",1,"Treffer! Du greifst die Kosten auf und widerlegst sie mit einem Beleg."],
-   ["Stimmt, dann sollten die Beschäftigten eben auf einen Teil ihres Lohns verzichten.",0,"Eigentor! Damit gibst du der Gegenseite recht. Eure Forderung ist der volle Lohnausgleich."],
+   ["Ausgeruhte Arbeitnehmer schaffen mehr pro Stunde. Im britischen Test behielten 54 von 61 Unternehmen die 4-Tage-Woche bei. Es hat sich für sie also gelohnt.",1,"Treffer! Du greifst die Kosten auf und widerlegst sie mit einem Beleg."],
+   ["Stimmt, dann sollten die Arbeitnehmer eben auf einen Teil ihres Lohns verzichten.",0,"Eigentor! Damit gibst du der Gegenseite recht. Eure Forderung ist der volle Lohnausgleich."],
    ["Freizeit ist einfach schöner als Arbeit.",0,"Ausgewichen! Du gehst nicht auf die Kosten ein und nennst keinen Beleg."]]],
   ["ag","„Schon heute gibt es 2 Millionen offene Stellen. Wer soll denn die liegen gebliebene Arbeit machen?“",[
    ["Gerade die 4-Tage-Woche hilft: Mit 32 Stunden würden mehr Frauen in Vollzeit arbeiten. Schon 10 % von ihnen brächten mehr Arbeitsstunden als 400.000 Fachkräfte aus dem Ausland.",1,"Treffer! Du drehst das Argument um und nennst einen Beleg."],
-   ["Dann müssen die Beschäftigten eben mehr Überstunden machen.",0,"Eigentor! Überstunden machen krank. Genau das wollt ihr verhindern."],
+   ["Dann müssen die Arbeitnehmer eben mehr Überstunden machen.",0,"Eigentor! Überstunden machen krank. Genau das wollt ihr verhindern."],
    ["Offene Stellen sind nicht unser Problem.",0,"Ausgewichen! Das überzeugt im Fernsehen niemanden, und es fehlt ein Beleg."]]],
   ["cdu","„Wir müssen wieder mehr und effizienter arbeiten. Sonst verlieren wir unseren Wohlstand!“",[
-   ["Wer krank ist, arbeitet gar nicht. Im britischen Test sank der Krankenstand um rund zwei Drittel. Gesunde Beschäftigte sichern unseren Wohlstand.",1,"Treffer! Du zeigst mit einem Beleg, dass die 4-Tage-Woche dem Wohlstand sogar nützen kann."],
+   ["Wer krank ist, arbeitet gar nicht. Im britischen Test sank der Krankenstand um rund zwei Drittel. Gesunde Arbeitnehmer sichern unseren Wohlstand.",1,"Treffer! Du zeigst mit einem Beleg, dass die 4-Tage-Woche dem Wohlstand sogar nützen kann."],
    ["Ja, eigentlich sollten alle mehr Stunden arbeiten.",0,"Eigentor! Damit unterstützt du die CDU."],
    ["Wohlstand ist doch egal.",0,"Ausgewichen! Das überzeugt die Zuschauer nicht, und es fehlt ein Beleg."]]],
   ["cdu","„Jeder soll seine 40 Stunden einfach auf vier Tage verteilen. Dann muss niemand weniger arbeiten.“",[
-   ["Vier Tage mit je zehn Stunden machen müde und krank: Nach acht Stunden steigen Fehler und Unfallgefahr. 72 von 100 Beschäftigten wollen höchstens acht Stunden am Tag arbeiten.",1,"Treffer! Du nennst einen Grund und einen Beleg gegen den CDU-Vorschlag."],
+   ["Vier Tage mit je zehn Stunden machen müde und krank: Nach acht Stunden steigen Fehler und Unfallgefahr. 72 von 100 Arbeitnehmern wollen höchstens acht Stunden am Tag arbeiten.",1,"Treffer! Du nennst einen Grund und einen Beleg gegen den CDU-Vorschlag."],
    ["Gute Idee, Zehn-Stunden-Tage sind für alle super.",0,"Eigentor! Damit stimmst du der CDU zu."],
    ["Die CDU hat doch keine Ahnung.",0,"Das ist ein persönlicher Angriff, kein Argument. Damit verlierst du die Zuschauer."]]]
  ]},
@@ -1861,8 +1862,8 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
    ["Sie lehnen jede Form der 4-Tage-Woche ab.",0,"Nicht ganz. Gegen vier Tage mit gleicher Stundenzahl haben sie nichts."],
    ["Sie sind dafür, wenn der Staat die Kosten übernimmt.",0,"Nein. Davon war in euren Materialien keine Rede."]]},
   {t:"gap", q:"Die Arbeitgeberverbände sind die Vertretung der ____.", o:[
-   ["Unternehmen",1,"Richtig. In Arbeitgeberverbänden schließen sich Unternehmen zusammen."],
-   ["Beschäftigten",0,"Nein. Die Beschäftigten werden von den Gewerkschaften vertreten."],
+   ["Arbeitgeber",1,"Richtig. In Arbeitgeberverbänden schließen sich Arbeitgeber zusammen."],
+   ["Arbeitnehmer",0,"Nein. Die Arbeitnehmer werden von den Gewerkschaften vertreten."],
    ["Parteien",0,"Nein. Arbeitgeberverbände sind keine Parteien."]]},
   {t:"mc", q:"Welche Aussage passt zu euch?", o:[
    ["Bei 2 Millionen offenen Stellen kann niemand die liegen gebliebene Arbeit übernehmen.",1,"Richtig. So argumentieren die Arbeitgeberverbände Ruhr/Westfalen."],
@@ -1879,13 +1880,13 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
    beg:"Unternehmen beim gleichen Lohn für weniger Stunden mehr für jede Arbeitsstunde zahlen: Bei 32 statt 40 Stunden steigt der Stundenlohn um 25 %",
    bel:"Eine Arbeitsstunde kostet die Arbeitgeber in Deutschland schon heute 39,50 €. Das sind 30 % mehr als im Durchschnitt der EU-Länder (BDA).",
    kat:["kos"], kfb:"Es geht um die Arbeitskosten der Unternehmen.",
-   dis:[["Ein freier Tag mehr gibt den Beschäftigten Zeit zur Erholung.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
+   dis:[["Ein freier Tag mehr gibt den Arbeitnehmern Zeit zur Erholung.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
         ["Das wird bestimmt sehr teuer.","Das ist nur eine Vermutung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
   {f:"Keine kürzere Arbeitszeit bei Fachkräftemangel",
    beh:"Solange Fachkräfte fehlen, darf die Arbeitszeit nicht sinken.",
    beg:"Arbeit liegen bleibt, wenn alle einen Tag weniger arbeiten, und es keine zusätzlichen Fachkräfte gibt, die sie übernehmen könnten",
-   bel:"Schon heute gibt es 2 Millionen offene Stellen. Jedes Jahr braucht Deutschland 400.000 zusätzliche Arbeitskräfte (BDA).",
-   kat:["kos","pro"], kfb:"Fehlende Arbeitskräfte schaden den Unternehmen im Wettbewerb und es wird insgesamt weniger geschafft.",
+   bel:"Schon heute gibt es 2 Millionen offene Stellen. Jedes Jahr braucht Deutschland 400.000 zusätzliche Arbeitnehmer (BDA).",
+   kat:["kos","pro"], kfb:"Fehlende Arbeitnehmer schaden den Unternehmen im Wettbewerb und es wird insgesamt weniger geschafft.",
    dis:[["Mit 32 Stunden würden mehr Frauen in Vollzeit arbeiten.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
         ["Es gibt einfach zu wenige Leute, das weiß doch jeder.","„Das weiß doch jeder“ ist kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
   {f:"Gleiche Leistung muss gesichert bleiben",
@@ -1903,11 +1904,11 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
    dis:[["Die 4-Tage-Woche bei vollem Lohn soll möglichst bald für alle gelten.","Das fordert die Linke, also eure Gegenseite."],
         ["Jede Firma ist eben anders.","Das ist zu ungenau. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
   {f:"Kein zusätzlicher Stress durch die 4-Tage-Woche",
-   beh:"Die 4-Tage-Woche kann die Beschäftigten stärker belasten.",
+   beh:"Die 4-Tage-Woche kann die Arbeitnehmer stärker belasten.",
    beg:"der Druck an jedem Arbeitstag steigt, wenn die gleiche Arbeit in vier statt fünf Tagen erledigt werden muss",
    bel:"Das Institut für angewandte Arbeitswissenschaft (ifaa): Das Modell 100 – 80 – 100 „kann […] zu mehr Stress und zusätzlicher Belastung im Beruf und Privatleben führen.“", bz:1,
    kat:["ges"], kfb:"Es geht um Stress und Belastung, also um die Gesundheit.",
-   dis:[["71 von 100 Beschäftigten zeigten weniger Anzeichen von Burnout.","Das ist ein Beleg der Gegenseite. Er stützt die 4-Tage-Woche."],
+   dis:[["71 von 100 Arbeitnehmern zeigten weniger Anzeichen von Burnout.","Das ist ein Beleg der Gegenseite. Er stützt die 4-Tage-Woche."],
         ["Stress gehört zur Arbeit eben dazu.","Das schwächt euer Argument. Ihr wollt ja gerade vor zusätzlichem Stress warnen."]]}
  ],
  fx:["Die 4-Tage-Woche bei vollem Lohn soll überall eingeführt werden.","Das sagen die Linke und die Gewerkschaften. Die Arbeitgeberverbände lehnen das ab."],
@@ -1915,13 +1916,13 @@ ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzr
   ["gew","„Nach acht Stunden Arbeit steigt die Unfallgefahr. Kürzere Arbeitszeiten schützen die Gesundheit!“",[
    ["Gesundheit ist wichtig. Aber wenn die gleiche Arbeit in vier statt fünf Tagen erledigt werden muss, steigt der Stress. Davor warnt auch das ifaa.",1,"Treffer! Du nimmst das Argument ernst und widerlegst es mit einem Beleg."],
    ["Stimmt, deshalb sollten alle weniger arbeiten.",0,"Eigentor! Damit gibst du den Gewerkschaften recht."],
-   ["Gesundheit ist Privatsache der Beschäftigten.",0,"Das wirkt kalt und überzeugt die Zuschauer nicht. Außerdem fehlt ein Beleg."]]],
+   ["Gesundheit ist Privatsache der Arbeitnehmer.",0,"Das wirkt kalt und überzeugt die Zuschauer nicht. Außerdem fehlt ein Beleg."]]],
   ["gew","„Im britischen Pilotprojekt haben 54 von 61 Firmen die 4-Tage-Woche behalten. Es funktioniert!“",[
    ["Mitgemacht haben nur Firmen, die die 4-Tage-Woche sowieso wollten. Gemessen wurde der Umsatz, nicht die Produktivität. Das beweist nicht, dass es überall funktioniert.",1,"Treffer! Du stellst die Studie mit der Kritik des IW in Frage."],
    ["Toll, dann führen wir sie überall ein.",0,"Eigentor! Damit stimmst du der Gegenseite zu."],
    ["Großbritannien ist halt anders.",0,"Ausgewichen! Du sagst nicht, warum. Es fehlt eine Begründung."]]],
   ["lin","„Mit der 4-Tage-Woche kommen 300.000 Pflegekräfte zurück in ihren Beruf!“",[
-   ["Das ist nur eine Schätzung, die gilt, wenn sich die Arbeitsbedingungen deutlich verbessern. Schon heute fehlen 2 Millionen Arbeitskräfte. Wenn alle 20 % weniger arbeiten, wird die Lücke größer.",1,"Treffer! Du prüfst den Beleg der Gegenseite und nennst einen eigenen."],
+   ["Das ist nur eine Schätzung, die gilt, wenn sich die Arbeitsbedingungen deutlich verbessern. Schon heute fehlen 2 Millionen Arbeitnehmer. Wenn alle 20 % weniger arbeiten, wird die Lücke größer.",1,"Treffer! Du prüfst den Beleg der Gegenseite und nennst einen eigenen."],
    ["Super, dann ist der Fachkräftemangel ja gelöst.",0,"Eigentor! Damit gibst du der Linken recht."],
    ["Pflege ist nicht unser Thema.",0,"Ausgewichen! Die Zuschauer merken, dass du keine Antwort hast."]]],
   ["lin","„Die 4-Tage-Woche muss für alle gelten, damit sich nicht nur Reiche weniger Arbeit leisten können!“",[
@@ -1958,11 +1959,11 @@ cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die P
    kat:["kos"], kfb:"Es geht um Wohlstand und Geld für Renten und Krankenkassen, also um die Wirtschaft.",
    dis:[["Wer erholt ist, arbeitet konzentrierter.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
         ["Früher haben die Leute auch mehr gearbeitet.","Das ist kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
-  {f:"Keine kürzere Arbeitszeit bei Arbeitskräftemangel",
+  {f:"Keine kürzere Arbeitszeit bei Fachkräftemangel",
    beh:"Wenn alle 20 % weniger arbeiten, fehlen Lehrkräfte, Ärzte und Pflegekräfte.",
    beg:"schon heute viele Stellen unbesetzt sind und bald viele Babyboomer in Rente gehen",
    bel:"Rund zwei Millionen Arbeitsplätze sind in Deutschland unbesetzt (Wirtschaftsrat der CDU).",
-   kat:["kos","pro"], kfb:"Fehlende Arbeitskräfte schaden der Wirtschaft und es wird insgesamt weniger geschafft.",
+   kat:["kos","pro"], kfb:"Fehlende Arbeitnehmer schaden der Wirtschaft und es wird insgesamt weniger geschafft.",
    dis:[["300.000 Pflegekräfte würden in ihren Beruf zurückkehren.","Das ist ein Beleg der Linken. Er stützt die 4-Tage-Woche."],
         ["Bald arbeitet ja niemand mehr.","Das ist übertrieben und kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
   {f:"Mehr Freiraum für die Betriebe bei der Arbeitszeit",
@@ -1984,12 +1985,12 @@ cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die P
    beg:"deutsche Unternehmen mit Firmen aus anderen Ländern mithalten müssen und Aufträge verlieren, wenn Arbeit teurer wird",
    bel:"Hermann Gröhe (CDU): „In Zeiten von Fachkräftemangel die Arbeitszeit zu verkürzen und die Arbeit zu verteuern, würde der Wettbewerbsfähigkeit einen Bärendienst erweisen.“", bz:1,
    kat:["kos"], kfb:"Es geht um Arbeitskosten und Wettbewerb.",
-   dis:[["Die meisten Beschäftigten brauchen ihr ganzes Einkommen zum Leben.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
+   dis:[["Die meisten Arbeitnehmer brauchen ihr ganzes Einkommen zum Leben.","Das ist ein Argument der Gewerkschaften, also eurer Gegenseite."],
         ["Andere Länder sind sowieso billiger.","Das ist zu ungenau. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]}
  ],
  fx:["Alle sollen 32 Stunden arbeiten und den vollen Lohn bekommen.","Das sagen Gewerkschaften und Linke. Die CDU lehnt weniger Arbeitszeit ab."],
  geg:[
-  ["gew","„72 von 100 Beschäftigten wollen höchstens acht Stunden am Tag arbeiten!“",[
+  ["gew","„72 von 100 Arbeitnehmern wollen höchstens acht Stunden am Tag arbeiten!“",[
    ["Niemand will den Achtstundentag abschaffen. Die Wochenarbeitszeit bleibt gleich. Die Betriebe sollen sie nur flexibler einteilen können, wenn viele Aufträge da sind. Das sichert Arbeitsplätze.",1,"Treffer! Du nimmst die Sorge ernst und erklärst eure Forderung."],
    ["Dann sollen eben alle nur noch 32 Stunden arbeiten.",0,"Eigentor! Damit stimmst du den Gewerkschaften zu."],
    ["Umfragen kann man nicht trauen.",0,"Ausgewichen! Du sagst nicht, warum. Es fehlt eine Begründung."]]],
@@ -2001,9 +2002,9 @@ cdu:{letter:"C", name:"CDU", sign:"Parteizentrale · Sitzungssaal", short:"Die P
    ["Weniger Arbeit ist keine Lösung, denn schon heute sind 2 Millionen Stellen unbesetzt. Wenn die Betriebe die Arbeitszeit flexibler planen können, lässt sich die Arbeit besser verteilen, ohne dass etwas liegen bleibt.",1,"Treffer! Du nimmst das Problem ernst und nennst eure Lösung mit Beleg."],
    ["Ja, darum sollten alle weniger arbeiten.",0,"Eigentor! Damit stützt du die Forderung der Linken."],
    ["Wer gestresst ist, soll sich nicht so anstellen.",0,"Das ist abwertend, kein Argument. So verlierst du die Zuschauer."]]],
-  ["lin","„Auch die Firmen profitieren: Ausgeruhte Beschäftigte sind produktiver!“",[
+  ["lin","„Auch die Firmen profitieren: Ausgeruhte Arbeitnehmer sind produktiver!“",[
    ["Laut IW müsste jede Arbeitsstunde 25 % produktiver werden, damit die 4-Tage-Woche aufgeht. Zuletzt stieg die Produktivität aber nur um 0,8 % pro Jahr.",1,"Treffer! Du widerlegst die Behauptung mit einer Zahl."],
-   ["Stimmt, ausgeruhte Beschäftigte schaffen mehr.",0,"Eigentor! Damit gibst du der Linken recht."],
+   ["Stimmt, ausgeruhte Arbeitnehmer schaffen mehr.",0,"Eigentor! Damit gibst du der Linken recht."],
    ["Die Linke versteht nichts von Wirtschaft.",0,"Das ist ein persönlicher Angriff, kein Argument."]]]
  ]},
 /* ---------------------------------------------------------- D DIE LINKE */
@@ -2015,7 +2016,7 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
    ["eine 4-Tage-Woche nur als Test in einzelnen Firmen",0,"Nein. Die Linke will sie „nicht nur testen, sondern einführen“."],
    ["eine 4-Tage-Woche mit 40 Stunden an vier Tagen",0,"Nein. Das schlägt die CDU vor."]]},
   {t:"gap", q:"Die Linke fordert die 4-Tage-Woche mit vollem ____.", o:[
-   ["Lohnausgleich",1,"Richtig. Die Beschäftigten sollen weniger arbeiten, aber genauso viel verdienen."],
+   ["Lohnausgleich",1,"Richtig. Die Arbeitnehmer sollen weniger arbeiten, aber genauso viel verdienen."],
    ["Lohnverzicht",0,"Nein. Gerade weniger Lohn will die Linke verhindern."],
    ["Stundenumfang",0,"Nein. Die Linke will weniger Stunden, nicht gleich viele."]]},
   {t:"mc", q:"Welche Aussage passt zu euch?", o:[
@@ -2029,16 +2030,16 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
      bel:"Ates Gürpinar (Die Linke): „Millionen ziehen die Reißleine und gehen in Teilzeit. Sie müssen dafür erhebliche Lohneinbußen und geringere Renten in Kauf nehmen.“", bz:1,},
  ford:[
   {f:"Die 4-Tage-Woche gegen Stress und Burnout",
-   beh:"Die 4-Tage-Woche schützt die Beschäftigten vor Stress.",
+   beh:"Die 4-Tage-Woche schützt die Arbeitnehmer vor Stress.",
    beg:"viele Menschen durch den Stress auf der Arbeit krank werden und ein freier Tag mehr Zeit zur Erholung gibt",
-   bel:"Im britischen Pilotprojekt waren 39 von 100 Beschäftigten weniger gestresst. 71 von 100 zeigten weniger Anzeichen von Burnout.",
+   bel:"Im britischen Pilotprojekt waren 39 von 100 Arbeitnehmern weniger gestresst. 71 von 100 zeigten weniger Anzeichen von Burnout.",
    kat:["ges"], kfb:"Es geht um Stress und Burnout, also um die Gesundheit.",
    dis:[["Die 4-Tage-Woche kann zu mehr Stress führen.","Das sagt das ifaa, ein Institut der Arbeitgeber. Es ist ein Argument der Gegenseite."],
         ["Stress ist einfach schlimm.","Das ist nur eine Meinung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
   {f:"Mehr Zeit für Familie und Pflege von Angehörigen",
    beh:"Mit der 4-Tage-Woche passen Beruf und Familie besser zusammen.",
    beg:"viele Frauen in Teilzeit arbeiten, um Kinder zu betreuen oder Angehörige zu pflegen, und dadurch weniger verdienen und später weniger Rente bekommen",
-   bel:"75 % der Teilzeitbeschäftigten in NRW sind Frauen. Der Hauptgrund ist die Betreuung von Kindern oder pflegebedürftigen Angehörigen (WDR 2026).",
+   bel:"75 % der Arbeitnehmer in Teilzeit in NRW sind Frauen. Der Hauptgrund ist die Betreuung von Kindern oder pflegebedürftigen Angehörigen (WDR 2026).",
    kat:["sel"], kfb:"Es geht darum, dass Menschen selbst über ihre Zeit für Familie und Beruf bestimmen können.",
    dis:[["Ein Vater kann vier Tage je zehn Stunden arbeiten und freitags frei haben.","Das schlägt die CDU vor, also eure Gegenseite."],
         ["Familie ist das Wichtigste im Leben.","Das ist nur eine Meinung. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
@@ -2051,23 +2052,23 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
         ["Pflegekräfte haben einen sehr wichtigen Beruf.","Das stimmt, ist aber kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
   {f:"Die 4-Tage-Woche nützt auch den Unternehmen",
    beh:"Auch die Firmen profitieren von der 4-Tage-Woche.",
-   beg:"ausgeruhte Beschäftigte seltener krank sind und seltener kündigen und das den Firmen Kosten spart",
+   beg:"ausgeruhte Arbeitnehmer seltener krank sind und seltener kündigen und das den Firmen Kosten spart",
    bel:"Im britischen Pilotprojekt ging die Zahl der Kündigungen um 57 % zurück. 54 von 61 Unternehmen behielten die 4-Tage-Woche bei.",
    kat:["pro","kos"], kfb:"Es geht darum, dass Firmen besser arbeiten und Kosten sparen.",
    dis:[["Für die gleiche Leistung müsste jede Stunde 25 % produktiver werden.","Das rechnet das IW vor. Es ist ein Argument der Gegenseite."],
         ["Firmen verdienen sowieso genug.","Das ist eine Behauptung ohne Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]},
   {f:"Die 4-Tage-Woche für alle, nicht nur für wenige",
-   beh:"Die 4-Tage-Woche muss für alle Beschäftigten gelten, mit vollem Lohn.",
+   beh:"Die 4-Tage-Woche muss für alle Arbeitnehmer gelten, mit vollem Lohn.",
    beg:"sich ohne vollen Lohn nur Menschen mit hohem Einkommen weniger Arbeit leisten könnten und das ungerecht wäre",
    bel:"Sefika Minte (Die Linke NRW): „Eine große Mehrheit der Beschäftigten, genauer gesagt 76 Prozent, spricht sich für eine Vier-Tage-Woche aus. 62,7 Prozent von ihnen fordern dies jedoch nur bei vollem Lohnausgleich.“", bz:1,
    kat:["sel"], kfb:"Es geht darum, dass alle die Wahl haben, weniger zu arbeiten, nicht nur Reiche.",
    dis:[["Jeder Betrieb soll selbst entscheiden, ob er eine 4-Tage-Woche einführt.","Das fordern die Arbeitgeberverbände, also eure Gegenseite."],
         ["Das wollen doch sowieso alle.","„Alle“ ist übertrieben und kein Beleg. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat."]]}
  ],
- fx:["Beschäftigte sollen ihre 40 Stunden auf vier Tage verteilen.","Das schlägt die CDU vor. Die Linke will weniger Stunden bei vollem Lohn."],
+ fx:["Arbeitnehmer sollen ihre 40 Stunden auf vier Tage verteilen.","Das schlägt die CDU vor. Die Linke will weniger Stunden bei vollem Lohn."],
  geg:[
   ["ag","„Die Pilotprojekte beweisen gar nichts. Da haben nur Firmen mitgemacht, die die 4-Tage-Woche sowieso wollten!“",[
-   ["Trotzdem sind die Ergebnisse eindeutig: 71 von 100 Beschäftigten hatten weniger Anzeichen von Burnout. Genau deshalb sollte man die 4-Tage-Woche jetzt überall einführen.",1,"Treffer! Du hältst mit einem Beleg dagegen."],
+   ["Trotzdem sind die Ergebnisse eindeutig: 71 von 100 Arbeitnehmern hatten weniger Anzeichen von Burnout. Genau deshalb sollte man die 4-Tage-Woche jetzt überall einführen.",1,"Treffer! Du hältst mit einem Beleg dagegen."],
    ["Stimmt, die Studien sind wertlos.",0,"Eigentor! Damit gibst du deine wichtigsten Belege auf."],
    ["Studien sind langweilig, es geht um Menschen.",0,"Ausgewichen! Du gehst nicht auf die Kritik ein."]]],
   ["ag","„Eine 4-Tage-Woche für alle passt nicht zu jeder Branche, zum Beispiel nicht ins Krankenhaus!“",[
@@ -2075,13 +2076,13 @@ lin:{letter:"D", name:"Die Linke", sign:"Aktionsbüro · Hinterhof", short:"Part
    ["Stimmt, Pflegekräfte sollen weiter an fünf Tagen arbeiten.",0,"Eigentor! Damit lässt du gerade die Pflege im Stich."],
    ["Krankenhäuser sind ein anderes Thema.",0,"Ausgewichen! Die Zuschauer merken, dass du keine Antwort hast."]]],
   ["cdu","„Eine Pflicht zur 4-Tage-Woche nimmt den Menschen ihre Freiheit!“",[
-   ["Im Gegenteil: 76 % der Beschäftigten wünschen sich eine 4-Tage-Woche. Heute können sich aber nur Besserverdienende weniger Arbeit leisten. Mit vollem Lohn haben alle die Wahl.",1,"Treffer! Du zeigst, dass die 4-Tage-Woche mehr Freiheit bringt."],
+   ["Im Gegenteil: 76 % der Arbeitnehmer wünschen sich eine 4-Tage-Woche. Heute können sich aber nur Besserverdienende weniger Arbeit leisten. Mit vollem Lohn haben alle die Wahl.",1,"Treffer! Du zeigst, dass die 4-Tage-Woche mehr Freiheit bringt."],
    ["Dann soll die 4-Tage-Woche eben nur für Reiche gelten.",0,"Eigentor! Genau das wollt ihr verhindern."],
    ["Freiheit ist uns egal.",0,"Das überzeugt die Zuschauer nicht, und es fehlt ein Beleg."]]],
   ["cdu","„Bei Arbeitskräftemangel können wir es uns nicht leisten, weniger zu arbeiten!“",[
-   ["Viele Frauen arbeiten in Teilzeit, weil Vollzeit mit Familie nicht klappt. Mit der 4-Tage-Woche könnten sie mehr Stunden arbeiten. 75 % der Teilzeitbeschäftigten in NRW sind Frauen.",1,"Treffer! Du zeigst mit einem Beleg, wie die 4-Tage-Woche gegen den Mangel hilft."],
+   ["Viele Frauen arbeiten in Teilzeit, weil Vollzeit mit Familie nicht klappt. Mit der 4-Tage-Woche könnten sie mehr Stunden arbeiten. 75 % der Arbeitnehmer in Teilzeit in NRW sind Frauen.",1,"Treffer! Du zeigst mit einem Beleg, wie die 4-Tage-Woche gegen den Mangel hilft."],
    ["Stimmt, dann müssen alle eben mehr arbeiten.",0,"Eigentor! Damit stimmst du der CDU zu."],
-   ["Arbeitskräftemangel gibt es gar nicht.",0,"Das ist falsch. Schon heute sind rund 2 Millionen Stellen unbesetzt."]]]
+   ["Fachkräftemangel gibt es gar nicht.",0,"Das ist falsch. Schon heute sind rund 2 Millionen Stellen unbesetzt."]]]
  ]}
 };
 
@@ -2096,14 +2097,14 @@ const POS = {
  cdu:{gs:"Leistung soll sich lohnen: Wer viel arbeitet, soll auch viel davon haben. Unternehmen sollen möglichst frei wirtschaften können.",
   ziele:["eine wachsende Wirtschaft und sichere Arbeitsplätze","Unternehmen bei Steuern, Kosten und Bürokratie entlasten","Wer mehr arbeitet, soll mehr verdienen."],
   dis:[["für die Mitglieder Tarifverträge aushandeln und notfalls zum Streik aufrufen","Das ist der Auftrag der Gewerkschaften."],["für die Unternehmen Tarifverträge aushandeln","Das ist der Auftrag der Arbeitgeberverbände."],["kürzere Arbeitszeiten ohne weniger Lohn","Das fordert die Linke."]]},
- lin:{gs:"Viele Unternehmen machen hohe Gewinne, aber vielen Beschäftigten reicht das Geld kaum zum Leben. Das ist nicht gerecht.",
+ lin:{gs:"Viele Unternehmen machen hohe Gewinne, aber vielen Arbeitnehmern reicht das Geld kaum zum Leben. Das ist nicht gerecht.",
   ziele:["höhere Löhne und einen höheren Mindestlohn","kürzere Arbeitszeiten und weniger Stress bei der Arbeit, ohne weniger Lohn","Reiche und große Unternehmen sollen mehr Steuern zahlen"],
   dis:[["für die Mitglieder Tarifverträge aushandeln und notfalls zum Streik aufrufen","Das ist der Auftrag der Gewerkschaften."],["Löhne, die nicht schneller steigen als das, was die Unternehmen erwirtschaften","Das wollen die Arbeitgeberverbände."],["Unternehmen bei Steuern, Kosten und Bürokratie entlasten","Das will die CDU."]]}
 };
 /* Verortung auf dem Pfeil: von Arbeitnehmer- zu Arbeitgeberinteressen (nach Daniels Folie) */
 const PFEIL = ["gew","lin","cdu","ag"];
 const PFEIL_FB = {gew:"Die Gewerkschaften vertreten direkt die Arbeitnehmerinnen und Arbeitnehmer.",
- lin:"Die Linke steht auf der Seite der Beschäftigten und arbeitet oft mit Gewerkschaften zusammen. Sie ist aber eine Partei.",
+ lin:"Die Linke steht auf der Seite der Arbeitnehmer und arbeitet oft mit Gewerkschaften zusammen. Sie ist aber eine Partei.",
  cdu:"Die CDU will Arbeitnehmer und Arbeitgeber ansprechen, neigt aber meistens eher zur Seite der Arbeitgeber.",
  ag:"Die Arbeitgeberverbände vertreten direkt die Unternehmen."};
 /* E-Mail-Terminal (Aufgabe 1): fiktive Absender, echte Zitate mit Quelle. Antwort mit Lücken {0},{1}; Bausteine [Text, richtig, Rückmeldung] */
@@ -2114,7 +2115,7 @@ const MAILS = {
    zitat:"Der Acht-Stunden-Tag ist wertvoll und wichtig für den Schutz der Gesundheit. […] Statt Arbeit ohne Ende brauchen die Beschäftigten mehr Flexibilität, um Arbeit und Leben miteinander besser vereinbaren zu können.",
    wer:"Nadine Boguslawski, Tarif-Vorständin der IG Metall",quelle:"IG Metall: „Zu faul? Die Realität in den Betrieben“",gruss:"Viel Erfolg! Sandra",
    antwort:"Danke für den Tipp! Ich habe verstanden: Lange Arbeitstage sind ein Problem, weil {0} Außerdem soll man Arbeit und {1} besser miteinander vereinbaren können.",
-   gaps:[[["sie der Gesundheit schaden.",1,"Richtig. Der Acht-Stunden-Tag dient dem Schutz der Gesundheit."],["die Unternehmen dann mehr Lohn zahlen müssen.",0,"Nein. Im Zitat geht es nicht um Kosten, sondern um den Schutz der Gesundheit."],["die Beschäftigten dann zu viel verdienen.",0,"Nein. Schau noch einmal: Wofür ist der Acht-Stunden-Tag laut Zitat wichtig?"]],
+   gaps:[[["sie der Gesundheit schaden.",1,"Richtig. Der Acht-Stunden-Tag dient dem Schutz der Gesundheit."],["die Unternehmen dann mehr Lohn zahlen müssen.",0,"Nein. Im Zitat geht es nicht um Kosten, sondern um den Schutz der Gesundheit."],["die Arbeitnehmer dann zu viel verdienen.",0,"Nein. Schau noch einmal: Wofür ist der Acht-Stunden-Tag laut Zitat wichtig?"]],
          [["Privatleben",1,"Richtig. Gemeint ist „Arbeit und Leben“, also Beruf, Familie und Freizeit."],["Überstunden",0,"Nein. Die IG Metall will gerade keine „Arbeit ohne Ende“."],["Lohn",0,"Nein. Im Zitat steht: „Arbeit und Leben“ besser vereinbaren."]]]},
   {von:"Murat Demir",rolle:"Betriebsrat in einem Stahlwerk",betreff:"Denk an die Schichtarbeiter!",
    hallo:"Hi! Ich bin Murat und arbeite in einem Stahlwerk. Der Hochofen dort läuft Tag und Nacht, deshalb arbeiten wir in Schichten: Eine Woche fange ich um 6 Uhr morgens an, in der nächsten Woche arbeite ich bis 22 Uhr und dann eine Woche lang nachts. Mein Körper kommt kaum zur Ruhe, und für meine Kinder habe ich oft keine Zeit. Von zu Hause aus kann ich natürlich nicht arbeiten. Jörg Hofmann, damals Vorsitzender der IG Metall, hat es gut auf den Punkt gebracht:",
@@ -2151,16 +2152,16 @@ const MAILS = {
    zitat:"In Zeiten von Fachkräftemangel die Arbeitszeit zu verkürzen und die Arbeit zu verteuern, würde der Wettbewerbsfähigkeit einen Bärendienst erweisen.",
    wer:"Hermann Gröhe, damals stellvertretender Vorsitzender der CDU/CSU-Fraktion im Bundestag",quelle:"Süddeutsche Zeitung, 30.04.2023",gruss:"„Einen Bärendienst erweisen“ heißt übrigens: schaden. Gruß, Tobias",
    antwort:"Mach ich! Wenn alle kürzer arbeiten, fehlen den Betrieben noch mehr {0} Und wenn Arbeit teurer wird, können deutsche Unternehmen {1}",
-   gaps:[[["Fachkräfte.",1,"Richtig. Gröhe spricht vom Fachkräftemangel."],["Kunden.",0,"Nein. Gröhe spricht von Fachkräften, nicht von Kunden."],["Maschinen.",0,"Nein. Es geht um fehlende Arbeitskräfte."]],
+   gaps:[[["Fachkräfte.",1,"Richtig. Gröhe spricht vom Fachkräftemangel."],["Kunden.",0,"Nein. Gröhe spricht von Fachkräften, nicht von Kunden."],["Maschinen.",0,"Nein. Es geht um fehlende Arbeitnehmer."]],
          [["schlechter mit Unternehmen aus anderen Ländern mithalten.",1,"Richtig. Das meint „Wettbewerbsfähigkeit“."],["mehr Gewinn machen.",0,"Nein. Teurere Arbeit bedeutet höhere Kosten."],["besser mit dem Ausland konkurrieren.",0,"Nein. Gröhe sagt, das schadet der Wettbewerbsfähigkeit."]]]}],
  lin:[
   {von:"Aylin Yıldız",rolle:"Landesgeschäftsstelle Die Linke",betreff:"Was uns wichtig ist",
    hallo:"Hallo! Klasse, dass du uns in der Talkshow vertrittst. Sefika Minte aus dem Landesvorstand der Linken NRW sagt dazu:",
    zitat:"Eine große Mehrheit der Beschäftigten, genauer gesagt 76 Prozent, spricht sich für eine Vier-Tage-Woche aus. […] Die Linke setzt sich für eine Vier-Tage-Woche ohne Einkommensverluste ein, die den Bedürfnissen der Beschäftigten entspricht.",
    wer:"Sefika Minte, arbeitsmarktpolitische Sprecherin der Linken NRW",quelle:"Die Linke NRW, 16.10.2024",gruss:"Solidarische Grüße! Aylin",
-   antwort:"Danke! Ich habe verstanden: Die meisten Beschäftigten {0} Wir fordern sie {1}",
+   antwort:"Danke! Ich habe verstanden: Die meisten Arbeitnehmer {0} Wir fordern sie {1}",
    gaps:[[["sind für eine 4-Tage-Woche.",1,"Richtig. 76 Prozent sind dafür."],["sind gegen eine 4-Tage-Woche.",0,"Nein. 76 Prozent sprechen sich dafür aus."],["wollen länger arbeiten.",0,"Nein. Die Mehrheit will eine Vier-Tage-Woche."]],
-         [["so, dass die Beschäftigten nicht weniger verdienen.",1,"Richtig. „Ohne Einkommensverluste“ heißt: Der Lohn bleibt gleich."],["mit 20 Prozent weniger Lohn.",0,"Nein. Minte sagt „ohne Einkommensverluste“."],["nur für Beschäftigte, die auf Lohn verzichten.",0,"Nein. Die Beschäftigten sollen kein Geld verlieren."]]]},
+         [["so, dass die Arbeitnehmer nicht weniger verdienen.",1,"Richtig. „Ohne Einkommensverluste“ heißt: Der Lohn bleibt gleich."],["mit 20 Prozent weniger Lohn.",0,"Nein. Minte sagt „ohne Einkommensverluste“."],["nur für Arbeitnehmer, die auf Lohn verzichten.",0,"Nein. Die Arbeitnehmer sollen kein Geld verlieren."]]]},
   {von:"Paul Neumann",rolle:"Kreisverband Die Linke, Altenpfleger",betreff:"Denk an die Familien!",
    hallo:"Hi! Ich arbeite in der Pflege und habe zwei Kinder. Sefika Minte hat noch etwas Wichtiges gesagt:",
    zitat:"Eine Vier-Tage-Woche bietet zudem eine deutlich bessere Vereinbarkeit von Erwerbsarbeit, Care-Arbeit und ehrenamtlichem Engagement. Insbesondere die Nachfrage nach Teilzeitarbeit, die vor allem Frauen in ihrer beruflichen Entwicklung behindert […], könnte dadurch sinken.",
@@ -2171,29 +2172,29 @@ const MAILS = {
 };
 /* Recap-Schaubild (Aufgabe 1): Überzeugungen ➜ Argumente (fehlen) ➜ EINE Forderung für die Talkshow. Quelle: Rollen-ABs + Akteursräume 11.12. */
 const SCHEMA = {
- gew:{ue:["Gemeinsam sind die Beschäftigten stark.","Arbeit darf nicht krank machen.","Löhne müssen gerecht sein und mit den Preisen steigen."],
+ gew:{ue:["Gemeinsam sind die Arbeitnehmer stark.","Arbeit darf nicht krank machen.","Löhne müssen gerecht sein und mit den Preisen steigen."],
       ford:"Ja, die 4-Tage-Woche soll für alle kommen, aber nur bei vollem Lohnausgleich."},
  ag:{ue:["Wenn es den Unternehmen gut geht, profitieren alle davon.","Die Kosten müssen niedrig bleiben, damit die Unternehmen im Wettbewerb bestehen.","Niemand soll einem Unternehmen vorschreiben, wie es geführt wird."],
       ford:"Nein, keine 4-Tage-Woche bei vollem Lohn für alle. Jeder Betrieb entscheidet selbst, zum Beispiel 39 Stunden auf vier Tage verteilt."},
  cdu:{ue:["Leistung muss sich lohnen.","Unternehmen sollen nicht zu stark eingeschränkt werden.","Wohlstand entsteht durch mehr Arbeit."],
       ford:"Nein, keine 4-Tage-Woche als Pflicht für alle. Wer will, verteilt seine Stunden auf vier Tage (zum Beispiel 4 × 10 Stunden). Die 40 Stunden sollen bleiben, damit der Wohlstand erhalten bleibt."},
  lin:{ue:["Die Arbeitgeber dürfen nicht immer reicher werden. Sie müssen ihre Gewinne mit den Arbeitnehmern teilen.","Eine hohe Arbeitsbelastung macht krank.","Löhne müssen zum Leben reichen."],
-      ford:"Ja, die 4-Tage-Woche soll bald für alle Beschäftigten kommen, mit vollem Lohn. Für mehr Gesundheit und bessere Arbeits- und Lebensbedingungen."}
+      ford:"Ja, die 4-Tage-Woche soll bald für alle Arbeitnehmer kommen, mit vollem Lohn. Für mehr Gesundheit und bessere Arbeits- und Lebensbedingungen."}
 };
 
 /* Aufgabe „Argumente bauen“ (Version 9.0): welche Argumente gebaut werden und warum sie die Forderung stützen */
 const ARG = {
- gew:{rows:[0,1,2], exWhy:"ein freier Tag mehr die Beschäftigten entlastet.",
-      why:["eine 4-Tage-Woche für alle die Gesundheit aller Beschäftigten schützt.","es zeigt, warum die 4-Tage-Woche nur mit vollem Lohnausgleich kommen darf.","alle Beschäftigten mehr Zeit für Familie und Freizeit bekommen."],
-      whyX:["jeder Betrieb selbst entscheiden soll.","die Beschäftigten für weniger Arbeit auch weniger Lohn bekommen sollten."]},
+ gew:{rows:[0,1,2], exWhy:"ein freier Tag mehr die Arbeitnehmer entlastet.",
+      why:["eine 4-Tage-Woche für alle die Gesundheit aller Arbeitnehmer schützt.","es zeigt, warum die 4-Tage-Woche nur mit vollem Lohnausgleich kommen darf.","alle Arbeitnehmer mehr Zeit für Familie und Freizeit bekommen."],
+      whyX:["jeder Betrieb selbst entscheiden soll.","die Arbeitnehmer für weniger Arbeit auch weniger Lohn bekommen sollten."]},
  ag:{rows:[0,1,3], exWhy:"jeder Betrieb die Stunden schon heute selbst auf vier Tage verteilen kann.",
       why:["voller Lohn für weniger Arbeit die Unternehmen zu viel kostet.","bei einer 4-Tage-Woche für alle noch mehr Arbeit liegen bleiben würde.","jeder Betrieb selbst am besten weiß, welche Arbeitszeit zu ihm passt."],
-      whyX:["alle Beschäftigten bei vollem Lohn weniger arbeiten sollten.","der Staat die Arbeitszeit für alle Betriebe festlegen sollte."]},
+      whyX:["alle Arbeitnehmer bei vollem Lohn weniger arbeiten sollten.","der Staat die Arbeitszeit für alle Betriebe festlegen sollte."]},
  cdu:{rows:[0,1,3], exWhy:"nur mit genug Arbeit Renten, Krankenkassen und Pflege bezahlt werden können.",
       why:["die 40 Stunden bleiben müssen, damit der Wohlstand erhalten bleibt.","bei weniger Stunden noch mehr Lehrkräfte, Ärzte und Pflegekräfte fehlen würden.","jede und jeder selbst entscheiden soll, ob sie oder er an vier Tagen arbeitet."],
       whyX:["alle nur noch 32 Stunden arbeiten sollten.","die 4-Tage-Woche für alle Pflicht werden sollte."]},
  lin:{rows:[0,1,4], exWhy:"niemand für weniger Arbeit Lohn und Rente verlieren soll.",
-      why:["alle Beschäftigten vor Stress und Krankheit geschützt werden sollen.","Beruf und Familie für alle besser zusammenpassen sollen.","es zeigt, dass die meisten Beschäftigten die 4-Tage-Woche nur mit vollem Lohn wollen."],
+      why:["alle Arbeitnehmer vor Stress und Krankheit geschützt werden sollen.","Beruf und Familie für alle besser zusammenpassen sollen.","es zeigt, dass die meisten Arbeitnehmer die 4-Tage-Woche nur mit vollem Lohn wollen."],
       whyX:["jeder Betrieb selbst entscheiden soll.","man für weniger Arbeit auch weniger Lohn bekommen sollte."]}
 };
 
@@ -2213,7 +2214,7 @@ const WORDS = [
   {s:"Antwort, mit der man ein Gegenargument entkräftet",c:"Erwiderung"},
   {s:"Man arbeitet weniger Stunden, bekommt aber den gleichen Lohn wie vorher.",c:"Lohnausgleich"},
   {s:"Wie viel in einer Arbeitsstunde geschafft wird",c:"Produktivität"},
-  {s:"Es gibt zu wenige ausgebildete Arbeitskräfte für die offenen Stellen.",c:"Fachkräftemangel"},
+  {s:"Es gibt zu wenige ausgebildete Arbeitnehmer für die offenen Stellen.",c:"Fachkräftemangel"},
   {s:"Zeitlich begrenzter Test, mit dem man etwas Neues ausprobiert",c:"Pilotprojekt"}
 ];
 const GL_INTRO = [["Konjunktion","Bindewort wie „weil“ oder „deshalb“, das Sätze verbindet"],["Argumentation","Aufbau aus Behauptung, Begründung und Beleg, mit dem man andere überzeugt"],["Argument","Gründe, mit denen man andere von seiner Meinung überzeugen will"],["überzeugen","erreichen, dass andere einem zustimmen"],["These","eine Aussage, die man in einer Diskussion vertritt"],["Studie","wissenschaftliche Untersuchung"],["Zitat","wörtlich wiedergegebene Aussage einer Person"],["Fazit","Ergebnis, Zusammenfassung am Schluss"]];
@@ -2353,16 +2354,16 @@ const FMC=[
   ["100 % Arbeitszeit, 80 % Lohn, 100 % Leistung",0,"Nein. Beim Modell 100 – 80 – 100 bleibt der Lohn gleich."],
   ["100 % Lohn, 80 % Urlaub, 100 % Leistung",0,"Nein. Es geht um die Arbeitszeit, nicht um den Urlaub."]]},
  {q:"Was wurde im britischen Pilotprojekt 2022 getestet?", o:[
-  ["61 Unternehmen testeten sechs Monate lang die 4-Tage-Woche bei vollem Lohn.",1,"Richtig. Rund 2.900 Beschäftigte machten mit."],
+  ["61 Unternehmen testeten sechs Monate lang die 4-Tage-Woche bei vollem Lohn.",1,"Richtig. Rund 2.900 Arbeitnehmer machten mit."],
   ["Alle britischen Unternehmen mussten die 4-Tage-Woche einführen.",0,"Nein. Es war ein freiwilliger Test."],
   ["61 Unternehmen kürzten bei der 4-Tage-Woche den Lohn um 20 %.",0,"Nein. Der Lohn blieb gleich."]]},
  {q:"Was kritisiert das Institut der deutschen Wirtschaft (IW) an den Pilotprojekten?", o:[
   ["Es machten nur Unternehmen mit, die die 4-Tage-Woche ausprobieren wollten.",1,"Richtig. Deshalb seien die Ergebnisse nicht auf alle Betriebe übertragbar."],
-  ["Die Beschäftigten bekamen zu wenig Lohn.",0,"Nein. Der Lohn blieb gleich."],
+  ["Die Arbeitnehmer bekamen zu wenig Lohn.",0,"Nein. Der Lohn blieb gleich."],
   ["Der Test dauerte zu lange.",0,"Nein. Kritisiert wird, wer teilgenommen hat und was gemessen wurde."]]}
 ];
 
-const PAGES=[{t:"Recap: Unsere Position",ids:["cS","cM","cG"]},{t:"Argumente bauen",ids:["cA"]},{t:"Gegner-Training",ids:["c9"]},{t:"Warm-up vor der Show",ids:["fB","fA","fC"],fin:true}];
+const PAGES=[{t:"Recap: Unsere Position",ids:["cS"]},{t:"Argumente bauen",ids:["cA"]},{t:"Gegner-Training",ids:["c9"]},{t:"Warm-up vor der Show",ids:["fB","fA","fC"],fin:true}];
 function pageDone(i){return PAGES[i].ids.every(id=>$(id)&&$(id).classList.contains("solved"));}
 function pageOpen(i){return i===0||teacher||pageDone(i-1);}
 function pageGo(i){
@@ -2439,7 +2440,11 @@ function enterRoom(k){
   const SC=SCHEMA[k],sOpp={gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k];
   h+='<div class="card" id="cS"><span class="phase">Seite 1 · Recap</span><div class="task-title"><div class="num">1</div><h2>Wie hängt das zusammen?</h2><span class="done-badge">✓ erledigt</span></div>'
     +IB('<p>In der letzten Stunde habt ihr herausgearbeitet, wie '+W+' „'+(r.pl?'ticken':'tickt')+'“, also welche <b>Überzeugungen</b> '+(r.pl?'sie haben':'sie hat')+'. Daraus ergibt sich die <b>Forderung</b>, mit der '+W+' in die Talkshow '+(r.pl?'gehen':'geht')+': Soll die 4-Tage-Woche überall in Deutschland eingeführt werden?</p>')
-    +AB('<p class="instr"><span class="op">Ordne</span> die Kärtchen unter dem Schaubild in das Schaubild <span class="op">ein</span>. Tippe die Kärtchen an, die '+r.zu+' passen. Achtung: Zu jedem Feld gibt es zwei Kärtchen, die zu einem anderen Akteur gehören.</p>')
+    +'<button type="button" class="sopen" id="sOpen">✓ Info gelesen: Aufgabe öffnen</button><div id="sBody" hidden>'
+    +AB('<p class="instr">Wir wiederholen aus der letzten Stunde unsere Überzeugungen und unsere Forderung für die Talkshow.</p>'
+      +'<ol class="ssteps"><li data-s="ue"><b>Schritt 1:</b> Als Erstes halten wir unsere <b>Überzeugungen</b> fest. <span class="op">Ordne</span> die drei Kärtchen, die '+r.zu+' passen, in das Feld 💭 <span class="op">ein</span>.</li>'
+      +'<li data-s="fo"><b>Schritt 2:</b> Aus unseren Überzeugungen ergibt sich unsere <b>Forderung</b> für die Talkshow. <span class="op">Ordne</span> das passende Kärtchen in das Feld 📢 <span class="op">ein</span>.</li></ol>'
+      +'<p class="ahint">Tippe die Kärtchen unter dem Schaubild an. Achtung: Bei jedem Schritt passen zwei Kärtchen nicht zu euch.</p>')
     +MB('<div class="schema"><div class="schead">Schaubild: So hängt unsere Position zusammen</div><div class="sgrid">'
       +'<div class="szone" data-y="ue"><div class="szh"><span class="sico">💭</span>Unsere Überzeugungen<small>Wie ticken wir?</small></div><div class="kin"></div></div>'
       +'<div class="sarrow" aria-hidden="true">➜</div>'
@@ -2448,27 +2453,12 @@ function enterRoom(k){
       +'<div class="szone" data-y="fo"><div class="szh"><span class="sico">📢</span>Unsere Forderung für die Talkshow<small>Soll die 4-Tage-Woche kommen?</small></div><div class="kin"></div></div></div></div>'
       +'<div class="spool"><div class="spt" id="sPt"></div><div class="kpool" id="sPool"></div></div>'
       +'<div class="fb" id="sFb"></div>','🗂️ Material: Schaubild')
-    +'</div>';
-  /* cM E-Mail-Terminal */
-  h+='<div class="card locked-card" id="cM"><span class="phase">Seite 1 · Recap</span><div class="task-title"><div class="num">2*</div><h2>📧 Post für dich! *</h2><span class="done-badge">✓ erledigt</span></div>'
-    +AB('<p class="instr">Du vertrittst '+W+' in der Talkshow. Zwei Leute aus deiner Organisation haben dir dazu geschrieben. <span class="op">Beschreibe</span> in deinen Antworten, was '+W+(r.pl?' wollen':' will')+': Tippe für jede Lücke den passenden Baustein an und sende die Antwort ab.</p>')
-    +IB('<p>Die Absender der Mails sind ausgedacht (fiktiv). Die <b>Zitate</b> in den Mails sind aber <b>echt</b>: Sie stammen von Personen, die '+W+' vertreten. Die Quelle steht jeweils unter dem Zitat.</p>')
-    +MB('<div class="mailterm"><div class="mtbar"><span>📥 Posteingang</span><span class="mtme">An: dich</span></div><div class="mtwrap"><ul class="inbox" id="mInbox"></ul><div class="mpane" id="mPane"></div></div></div>','📧 Material: Dein Postfach')
-    +'</div>';
-  /* cG Wofür stehen wir? (Recap + Grundsatz/Ziele) */
-  const P=POS[k],opp={gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k];
-  const gcards=[{t:P.gs,y:"gs",i:0}].concat(P.ziele.map((z,n)=>({t:z,y:"z",i:1+n})),[{t:POS[opp].gs,y:"x",fb:"Das ist der Grundsatz "+rname(opp)+".",i:4}],P.dis.map((d,n)=>({t:d[0],y:"x",fb:d[1],i:5+n})));
-  h+='<div class="card locked-card" id="cG"><span class="phase">Seite 1 · Recap</span><div class="task-title"><div class="num">3*</div><h2>Unsere Überzeugungen *</h2><span class="done-badge">✓ erledigt</span></div>'
-    +IB('<div class="introgrid"><div class="text"><p>Bevor ihr mit der genauen Vorbereitung auf die Talkshow startet, überlegt ihr noch einmal selbst: Welche Position '+(r.pl?'haben ':'hat ')+W+'? Wofür '+(r.pl?'stehen sie':'steht sie')+', und was '+(r.pl?'wollen sie':'will sie')+' erreichen?</p><p>Am 11.12. habt ihr dazu eure Rollenkarte ausgefüllt.</p></div><figure class="rolepic gpic"><img src="'+IMG_TS[k]+'" alt="'+r.name+' in der Talkshow (KI-generiert)"><figcaption>Das seid ihr in der Talkshow</figcaption></figure></div>')
-    +AB('<p class="instr"><span class="op">Ordne</span> die Kärtchen richtig <span class="op">ein</span>: Was ist der Grundsatz '+rname(k)+', und was '+(r.pl?'wollen ':'will ')+W+' erreichen? Tippe erst ein Kärtchen an und dann den passenden Kasten. Achtung: Einige Kärtchen passen nicht '+r.zu+'.</p>')
-    +MB('<div class="kpool" id="kPool">'+shuffle(gcards).map(c=>'<button type="button" class="kcard" data-i="'+c.i+'" data-y="'+c.y+'"'+(c.fb?' data-fb="'+esc(c.fb)+'"':'')+'>'+(c.y==="z"||(c.y==="x"&&c.i>4)?c.t:'„'+c.t+'“')+'</button>').join("")+'</div>'
-      +'<div class="kzones"><div class="kzone" data-y="gs"><div class="kzh">🧭 Unser Grundsatz <small>(1 Kärtchen)</small></div><div class="kin"></div></div><div class="kzone" data-y="z"><div class="kzh">🎯 Das wollen wir erreichen <small>(3 Kärtchen)</small></div><div class="kin"></div></div></div><div class="fb" id="kFb"></div>','🃏 Material: Kärtchen')
-    +'</div>';
+    +'</div></div>';
   h+='<div class="pfoot" id="pf0"></div></section>';
   /* ---------- Seite 2: Argumente bauen ---------- */
   h+='<section class="tpage" id="tp1" hidden>';
   /* cA Argumente bauen (Version 9.0) */
-  h+='<div class="card locked-card" id="cA"><span class="phase">Seite 2 · Argumente bauen</span><div class="task-title"><div class="num">4</div><h2>🧱 Argumente bauen, die zu unserer Forderung führen</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="cA"><span class="phase">Seite 2 · Argumente bauen</span><div class="task-title"><div class="num">2</div><h2>🧱 Argumente bauen, die zu unserer Forderung führen</h2><span class="done-badge">✓ erledigt</span></div>'
     +IB('<div class="introgrid"><div class="text"><p>Ein <dfn>Argument</dfn> besteht aus drei Bausteinen:</p>'
     +'<ul class="aleg"><li><span class="asw beh"></span> 📣 <b>Behauptung</b>: Was wollen wir sagen?</li><li><span class="asw beg"></span> 💡 <b>Begründung</b>: Warum ist das so?</li><li><span class="asw bel"></span> 📊 <b>Beleg</b>: Woher wissen wir das? (eine Zahl, eine Studie oder ein Zitat)</li></ul>'
     +'<p>🔗 <b>Verbindungswörter</b> verknüpfen die Bausteine zu einem Satz: „weil“ leitet die Begründung ein. „Das zeigt zum Beispiel:“ leitet eine Zahl oder Studie ein, „Das sagt zum Beispiel auch“ das Zitat einer Person.</p>'
@@ -2479,7 +2469,7 @@ function enterRoom(k){
 
   /* ---------- Seite 3: Gegner-Training ---------- */
   h+='<section class="tpage" id="tp2" hidden>';
-  h+='<div class="card locked-card" id="c9"><span class="phase">Seite 3 · Gegner-Training</span><div class="task-title"><div class="num">5</div><h2>Lasst die Luft raus!</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="c9"><span class="phase">Seite 3 · Gegner-Training</span><div class="task-title"><div class="num">3</div><h2>Lasst die Luft raus!</h2><span class="done-badge">✓ erledigt</span></div>'
     +AB('<p class="instr"><span class="op">Widerlege</span> die Gegenargumente. Tippe die Erwiderung an, die auf das Gegenargument eingeht und es mit einem Grund oder Beleg entkräftet.</p>')
     +IB('<div class="introgrid"><div class="text"><p>In der Talkshow wird die Gegenseite Argumente haben, '+(k==="ag"||k==="cdu"?"warum die 4-Tage-Woche eingeführt werden sollte":"warum die 4-Tage-Woche ein Problem ist")+'. Hier kannst du gegen aufblasbare Gegner trainieren, was du ihnen entgegnen kannst. Jede richtige <dfn>Erwiderung</dfn> lässt Luft raus. Bei einer schwachen Antwort pumpt sich dein Gegner wieder auf.</p></div>'+glHTML(GL_GEG)+'</div>')
     +'<div id="gArena"></div></div>';
@@ -2518,14 +2508,14 @@ function bindRoom(){
   $("backTrain").addEventListener("click",()=>showFinal(false));
   document.querySelectorAll("#bnav button").forEach(b=>b.addEventListener("click",()=>bookGo(+b.dataset.i)));
   document.querySelectorAll("#pnav button").forEach(b=>b.addEventListener("click",()=>pageGo(+b.dataset.i)));
-  mailOpen(0);
   /* Aufgabe 1: Schaubild in zwei Schritten (je ein Pop-up, eigenes Kärtchen-Set mit 2 Ablenkern) */
   const k=S.k,W=r.wer,SC=SCHEMA[k],sOpp={gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k];
   const sFb=$("sFb"),sOppF={gew:["ag","cdu"],ag:["gew","lin"],cdu:["lin","gew"],lin:["cdu","ag"]}[k];
   const SSET={ue:SC.ue.map((t,n)=>({t,i:n})).concat(SCHEMA[sOpp].ue.slice(0,2).map((t,n)=>({t,i:3+n,o:sOpp}))),
               fo:[{t:SC.ford,i:0}].concat(sOppF.map((o,n)=>({t:SCHEMA[o].ford,i:1+n,o})))};
   const sStep=y=>{
-    S.sCur=y;document.querySelectorAll("#cS .szone").forEach(z=>z.classList.toggle("want",z.dataset.y===y));
+    S.sCur=y;document.querySelectorAll("#cS .ssteps li").forEach(l=>{const o=["ue","fo"];l.classList.toggle("cur",l.dataset.s===y);l.classList.toggle("done",o.indexOf(l.dataset.s)<o.indexOf(y)||y==="end");});
+    document.querySelectorAll("#cS .szone").forEach(z=>z.classList.toggle("want",z.dataset.y===y));
     $("sPt").innerHTML=y==="ue"?"Kärtchen für 💭 <b>Unsere Überzeugungen</b> (3 passen)":"Kärtchen für 📢 <b>Unsere Forderung für die Talkshow</b> (1 passt)";
     $("sPool").innerHTML=shuffle(SSET[y]).map(c=>'<button type="button" class="kcard scard" data-i="'+c.i+'"'+(c.o?' data-o="'+c.o+'"':'')+'>'+c.t+'</button>').join("");
     $("sPool").querySelectorAll(".scard").forEach(c=>c.addEventListener("click",()=>{
@@ -2534,37 +2524,14 @@ function bindRoom(){
       if(c.dataset.o){c.classList.add("wrong");c.disabled=true;fbShow(sFb,false,"Passt nicht zu euch. Das ist "+(y==="fo"?"die Forderung ":"eine Überzeugung ")+rname(c.dataset.o)+".");fail("cS");lsF("cS",part,i);return;}
       const z=document.querySelector('#cS .szone[data-y="'+y+'"]');c.classList.add("placed");z.querySelector(".kin").appendChild(c);
       if(y==="fo")S.sFo=true;else S.sUe.add(i);lsR("cS",y==="fo"?3:i);
-      if(y==="ue"&&S.sUe.size===3){fbShow(sFb,true,"Richtig. Das sind eure drei Überzeugungen.");$("sPool").innerHTML="";$("sPt").innerHTML="";z.classList.remove("want");setTimeout(()=>sPopOpen(2),700);}
-      else if(y==="fo"){z.classList.remove("want");$("sPool").innerHTML="";$("sPt").innerHTML="";S.sCur=null;
+      if(y==="ue"&&S.sUe.size===3){fbShow(sFb,true,"Richtig. Das sind eure drei Überzeugungen.");$("sPool").innerHTML="";$("sPt").innerHTML="";z.classList.remove("want");setTimeout(()=>sStep("fo"),600);}
+      else if(y==="fo"){z.classList.remove("want");$("sPool").innerHTML="";$("sPt").innerHTML="";S.sCur=null;document.querySelectorAll("#cS .ssteps li").forEach(l=>{l.classList.remove("cur");l.classList.add("done");});
         $("sQ").innerHTML='<span class="bigq">?</span><p><b>Was fehlt?</b> Die Argumente! Sie verbinden eure Überzeugungen mit eurer Forderung. Ein Argument besteht aus <b>Behauptung</b>, <b>Begründung</b> und <b>Beleg</b>. Genau das baut ihr heute.</p>';$("sMid").classList.add("show");
         fbShow(sFb,true,"Stark! Links und rechts stimmt alles. Aber in der Mitte fehlt noch etwas …");}
       else fbShow(sFb,true,"Richtig. Das ist eine eurer Überzeugungen.");
       update();}));
   };
-  window.sPopOpen=n=>{
-    $("spStep").textContent="Schritt "+n+" von 2";
-    $("spT").textContent=n===1?"💭 Wofür stehen wir?":"📢 Was fordern wir?";
-    $("spTxt").innerHTML=n===1?"Zuerst wiederholen wir noch einmal unsere <b>Überzeugungen</b>, also das, wofür "+W+" "+(r.pl?"stehen":"steht")+".":"Okay, jetzt ist klar, wofür wir stehen. Daraus ergibt sich, was wir in der Talkshow <b>fordern</b>: Soll die 4-Tage-Woche überall in Deutschland eingeführt werden?";
-    $("spBtn").onclick=()=>{$("sPop").hidden=true;sStep(n===1?"ue":"fo");$("cS").scrollIntoView({block:"start"});};
-    $("sPop").hidden=false;
-  };
-  sPopOpen(1);
-  /* Aufgabe 2: Kärtchen einordnen */
-  let kSel=null;const kFb=$("kFb");
-  document.querySelectorAll("#kPool .kcard").forEach(c=>c.addEventListener("click",()=>{
-    if(c.classList.contains("placed")||c.classList.contains("wrong"))return;
-    if(kSel)kSel.classList.remove("sel");if(kSel===c){kSel=null;return;}kSel=c;c.classList.add("sel");}));
-  document.querySelectorAll("#cG .kzone").forEach(z=>z.addEventListener("click",()=>{
-    if(!kSel)return;const c=kSel,y=c.dataset.y,zy=z.dataset.y,i=+c.dataset.i,part=zy==="gs"?0:1+S.ziele.size;
-    if((zy==="gs"&&S.gs)||(zy==="z"&&S.ziele.size>=3)){fbShow(kFb,false,"Dieser Kasten ist schon voll.");return;}
-    if(y===zy){c.classList.remove("sel");c.classList.add("placed");z.querySelector(".kin").appendChild(c);kSel=null;
-      if(y==="gs")S.gs=true;else S.ziele.add(i);lsR("cG",y==="gs"?0:i);
-      const all=S.gs&&S.ziele.size===3;fbShow(kFb,true,all?"Stark! Ihr wisst, wofür ihr steht und was ihr erreichen wollt.":(y==="gs"?"Richtig. Das ist euer Grundsatz.":"Richtig. Das wollt ihr erreichen."));update();}
-    else{z.classList.remove("shake");void z.offsetWidth;z.classList.add("shake");setTimeout(()=>z.classList.remove("shake"),450);
-      if(y==="x"){c.classList.remove("sel");c.classList.add("wrong");c.disabled=true;kSel=null;fbShow(kFb,false,"Passt nicht zu euch. "+c.dataset.fb);}
-      else fbShow(kFb,false,y==="gs"?"Das ist euer Grundsatz, also eure Grundüberzeugung. Leg ihn in den anderen Kasten.":"Das ist ein Ziel, das ihr erreichen wollt, kein Grundsatz. Leg es in den anderen Kasten.");
-      fail("cG");lsF("cG",part,i);}
-  }));
+  $("sOpen").addEventListener("click",()=>{$("sOpen").hidden=true;$("sBody").hidden=false;sStep("ue");update();});
   $("bPrev").addEventListener("click",()=>bookGo(S.page-1));$("bNext").addEventListener("click",()=>bookGo(S.page+1));
   /* Aufwärmen + Sachfragen */
   const bindMC=(sel,set,lsid)=>document.querySelectorAll(sel).forEach(mc=>{
@@ -2834,13 +2801,13 @@ function initArgs(){
 function update(){
   if(!S)return;
   const gDone=S.geg?S.geg.opps.reduce((a,o)=>a+(AIR-S.geg.air[o]),0):0;
-  const n=S.sUe.size+(S.sFo?1:0)+S.mail.fill.flat().filter(x=>x!==null).length+(S.gs?1:0)+S.ziele.size+(S.ar?S.ar.row*6+(S.ar.done?0:S.ar.step):0)+gDone+S.miss.size+S.fmc.size+(S.words?1:0);
-  const total=4+4+4+18+4+2+3+1;
+  const n=S.sUe.size+(S.sFo?1:0)+(S.ar?S.ar.row*6+(S.ar.done?0:S.ar.step):0)+gDone+S.miss.size+S.fmc.size+(S.words?1:0);
+  const total=4+18+4+2+3+1;
   $("bar").style.width=(n/total*100)+"%";$("barTxt").textContent=(S.inFinal?"Finaler Check · ":"")+n+" von "+total+" Schritten geschafft";
-  const done={cS:S.sFo&&S.sUe.size===3,cM:S.mail.sent.every(x=>x),cG:S.gs&&S.ziele.size===3,cA:!!(S.ar&&S.ar.done),c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
+  const done={cS:S.sFo&&S.sUe.size===3,cA:!!(S.ar&&S.ar.done),c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
   Object.keys(done).forEach(id=>$(id).classList.toggle("solved",done[id]));
   if(window.Lernstand){Object.keys(done).forEach(id=>{if(done[id])Lernstand.erledigt(id);});if(done.fC&&$("lsBox")&&!$("lsBox").innerHTML)Lernstand.zeigen($("lsBox"));}
-  const chain=[["cS",["cM"]],["cM",["cG"]],["cG",["cA"]],["cA",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
+  const chain=[["cS",["cA"]],["cA",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
   chain.forEach(([a,bs])=>{if(done[a]||teacher)bs.forEach(b=>$(b).classList.remove("locked-card"));});
   if(!$("c9").classList.contains("locked-card"))startGegner();
   if(S.tpage===undefined)S.tpage=0;
@@ -2851,14 +2818,14 @@ function update(){
     else t.classList.add("hide");
   };
   const pg=PAGES[S.tpage||0].ids;
-  tease($("teaser"),[["cM","Aufgabe 2","das Schaubild vollständig ausgefüllt"],["cG","Aufgabe 3","beide Mails beantwortet"]].filter(x=>pg.includes(x[0])),pg);
+  tease($("teaser"),[].filter(x=>pg.includes(x[0])),pg);
   pageNav();
   bookNav();
 }
 function unlockAll(){
   document.querySelectorAll("#room .locked-card").forEach(c=>c.classList.remove("locked-card"));
   ["teaser"].forEach(id=>{if($(id))$(id).classList.add("hide");});
-  startGegner();pageNav();if($("mInbox"))mailInbox();
+  startGegner();pageNav();
 }
 
 /* =====================================================================
@@ -2910,12 +2877,10 @@ $("eyeBtn").addEventListener("click",function(){
 /* Lernstand: Tracking + Feedback + QR-Code (werkzeuge/lernstand.js) */
 if(window.Lernstand)Lernstand.einrichten({
   seite:"ts",
-  aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("gateFinal").hidden&&$("sPop").hidden,
+  aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("gateFinal").hidden,
   raumName:k=>ROOMS[k]?"Raum "+ROOMS[k].letter+" · "+ROOMS[k].name:k,
   aufgaben:[
     {id:"cS",titel:"Schaubild: Überzeugungen ➜ Argumente ➜ Forderung",bereich:"#cS",antworten:true},
-    {id:"cM",titel:"Post für dich (Mails)",bereich:"#cM",antworten:true},
-    {id:"cG",titel:"Wofür stehen wir? (Grundsatz und Ziele)",bereich:"#cG",antworten:true},
     {id:"cA",titel:"Argumente bauen",bereich:"#cA",antworten:true},
     {id:"c9",titel:"Gegner-Training",bereich:"#c9",antworten:true},
     {id:"fA",titel:"Was fehlt?",bereich:"#fA",antworten:true},
@@ -2928,8 +2893,6 @@ if(window.Lernstand)Lernstand.einrichten({
     const o={};ORDER.forEach(k=>{const r=ROOMS[k];o[k]={name:r.name,buchstabe:r.letter,
       forderungen:r.ford.map(f=>f.f),
       cS:[1,2,3].map(n=>({text:"Überzeugung "+n,optionen:SCHEMA[k].ue.concat(SCHEMA[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].ue.slice(0,2))})).concat([{text:"Forderung für die Talkshow",optionen:[SCHEMA[k].ford].concat({gew:["ag","cdu"],ag:["gew","lin"],cdu:["lin","gew"],lin:["cdu","ag"]}[k].map(o=>SCHEMA[o].ford))}]),
-      cM:[0,1].flatMap(i=>[0,1].map(g=>({text:"Mail "+(i+1)+" ("+MAILS[k][i].von+") · Lücke "+(g+1),optionen:MAILS[k][i].gaps[g].map(o=>o[0])}))),
-      cG:[{text:"Kasten „Unser Grundsatz“"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 1"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 2"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 3"}].map(x=>Object.assign(x,{optionen:[POS[k].gs].concat(POS[k].ziele,[POS[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].gs],POS[k].dis.map(d=>d[0]))})),
       cA:ARG[k].rows.flatMap((fi,n)=>["Behauptung","Verbindungswort (Begründung)","Begründung","Verbindungswort (Beleg)","Beleg","Stützt die Forderung, weil …"].map(t=>({text:"Argument "+(n+1)+" („"+r.ford[fi].f+"“) · "+t,optionen:["Baustein: Behauptung","Baustein: Begründung","Baustein: Beleg","Baustein der Gegenseite","Baustein eines anderen Arguments","„obwohl“","„falls“","falsches Beleg-Verbindungswort","„Trotzdem gilt:“","Grund eines anderen Arguments","Grund passt nicht zur Forderung"]}))),
       c9:r.geg.map(g=>({text:g[1],optionen:g[2].map(x=>x[0])})),
       fA:[0,1].map(j=>({text:"Was fehlt? Argument zu „"+r.ford[j].f+"“",optionen:BAU.map(x=>x.n)})),
@@ -2938,11 +2901,9 @@ if(window.Lernstand)Lernstand.einrichten({
     return o;}
 });
 if(window.Lernschutz)Lernschutz.einrichten({
-  aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("questBox").hidden&&$("gateFinal").hidden&&$("sPop").hidden,
+  aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("questBox").hidden&&$("gateFinal").hidden,
   aufgaben:[
     {id:"cS",bereich:"#cS",antwort:".scard",schluessel:()=>"cS-"+(S?S.k:"")},
-    {id:"cM",bereich:"#cM",antwort:".mopt",schluessel:()=>"cM-"+(S?S.k+"-"+S.mail.cur:"")},
-    {id:"cG",bereich:"#cG",antwort:".kcard,.kzone",schluessel:()=>"cG-"+(S?S.k:"")},
     {id:"cA",bereich:"#cA",antwort:".astone,.aopt,.awhy button",schluessel:()=>"cA-"+(S?S.k:"")},
     {id:"c9",bereich:"#c9",antwort:".gopts button",schluessel:()=>"c9-"+(S?S.k:"")},
     {id:"fA",bereich:"#fA",antwort:".miss button",schluessel:()=>"fA-"+(S?S.k:"")},
