@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="3.0">
+<meta name="version" content="4.0">
 <meta name="lernschutz" content="aus">
-<title>Baukasten: Musterseite mit allen Aufgabentypen · v3.0</title>
+<title>Baukasten: Musterseite mit allen Aufgabentypen · v4.0</title>
 <style>
 /* =====================================================================
    GESTALTUNG – Grundwerte. Stilwelten je Bereich kommen aus LU.stile
@@ -143,6 +143,28 @@ main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
 .lu-zrfrei .lu-material{margin-bottom:8px}
 .lu-zrzaehl{font-size:14px;color:var(--muted);font-weight:700}
 @media (max-width:640px){.lu-zr{grid-template-columns:1fr}}
+
+/* ---------- E-Mail ---------- */
+.lu-mail{border:3px solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.lu-mail .bar{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;font-weight:800;border-bottom:2px solid var(--ink);background:var(--box2)}
+.lu-mail .wrap{display:grid;grid-template-columns:240px minmax(0,1fr)}
+.lu-mail .inbox{list-style:none;margin:0;padding:0;border-right:2px solid var(--line)}
+.lu-mitem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px;cursor:pointer}
+.lu-mitem .dot{width:18px;flex:none;color:var(--accent)}
+.lu-mitem .tx{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.lu-mitem small{font-size:12px;color:var(--muted)}
+.lu-mitem.cur{background:var(--qbg);box-shadow:inset 5px 0 0 var(--accent)}
+.lu-mitem.sent .dot{color:var(--ok)}
+.lu-mitem:disabled{opacity:.5;cursor:default}
+.lu-mail .pane{padding:14px 16px;min-width:0}
+.lu-mail .head{border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:8px;font-size:15px}
+.lu-mail .head small{color:var(--muted)}
+.lu-mquote{margin:10px 0;padding:10px 14px;border-left:6px solid var(--ink);background:var(--box);font-style:italic;font-size:17px;border-radius:0 8px 8px 0}
+.lu-mquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--muted)}
+.lu-mreply{margin-top:12px;border:2px dashed var(--ink);border-radius:10px;padding:10px 12px}
+.lu-mreply .rt{font-size:17px;line-height:2;margin:4px 0 10px}
+.lu-msent{display:inline-block;margin-top:4px;font-weight:800;color:var(--ok);border:2px solid var(--ok);border-radius:20px;padding:4px 14px}
+@media (max-width:900px){.lu-mail .wrap{grid-template-columns:1fr}.lu-mail .inbox{border-right:0;border-bottom:2px solid var(--line)}}
 
 /* ---------- Zweistufig ---------- */
 .lu-zs h4{margin:10px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
@@ -319,7 +341,7 @@ main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
 <header class="lu-top" id="luTop" hidden>
   <button class="lu-eye" id="luEye" type="button" aria-label="Lehrkraft: alles freischalten" title="Lehrkraft: alles freischalten">👁️</button>
   <span class="lu-fach" id="luFach"></span>
-  <span class="lu-ttl"><span id="luTtl"></span><span class="version-nr">v3.0</span></span>
+  <span class="lu-ttl"><span id="luTtl"></span><span class="version-nr">v4.0</span></span>
   <div class="lu-prog"><div class="bar"><i id="luBar"></i></div><small id="luProg"></small></div>
   <button class="lu-rund" id="luHilfeBtn" type="button" aria-label="Was muss ich machen?">?</button>
   <div class="lu-setwrap">
@@ -437,6 +459,29 @@ const LU = {
           saetze: [
             "Bei einer {{unmittelbaren|indirekten|freiwilligen}} Wahl bestimmen die Wählenden die Abgeordneten direkt.",
             "Dass jede Stimme gleich viel zählt, beschreibt der Grundsatz der {{gleichen|freien|geheimen}} Wahl."
+          ] },
+        { typ: "email", titel: "Post für dich",
+          auftrag: "<b>Beantworte</b> die Mails im Posteingang. Tippe in deiner Antwort auf eine Lücke und wähle den passenden Baustein.",
+          hinweis: "Die Absender sind ausgedacht (fiktiv). Die Zitate sind echt und stammen aus dem Grundgesetz.",
+          mails: [
+            { von: "Lena Wagner", rolle: "Schülervertretung", betreff: "Frage zur Juniorwahl",
+              hallo: "Hi! Wir organisieren an unserer Schule eine Juniorwahl. Ich habe im Grundgesetz nachgeschaut, wie gewählt wird:",
+              zitat: "Die Abgeordneten des Deutschen Bundestages werden in allgemeiner, unmittelbarer, freier, gleicher und geheimer Wahl gewählt.",
+              wer: "Grundgesetz, Artikel 38 Absatz 1", quelle: "Grundgesetz für die Bundesrepublik Deutschland",
+              gruss: "Was heißt das für unsere Wahl? Lena",
+              antwort: "Hallo Lena, bei eurer Juniorwahl sollte jede Stimme {0} Außerdem braucht ihr eine Wahlkabine, damit die Wahl {1}",
+              luecken: [
+                [["gleich viel zählen.", 1, "Richtig: Das ist die gleiche Wahl."], ["doppelt zählen, wenn jemand älter ist.", 0, "Nein. „Gleich“ heißt: Jede Stimme zählt gleich viel."], ["nur zählen, wenn man eine Partei kennt.", 0, "Nein. Alle Stimmen zählen, das ist die allgemeine und gleiche Wahl."]],
+                [["geheim bleibt.", 1, "Richtig: In der Kabine sieht niemand, wie du wählst."], ["schneller geht.", 0, "Nein. Die Kabine schützt das Wahlgeheimnis."], ["öffentlich ist.", 0, "Nein. Das Gegenteil: Die Wahl ist geheim."]] ] },
+            { von: "Tim Becker", rolle: "Klasse 9", betreff: "Darf ich mitwählen?",
+              hallo: "Hey, ich bin 15. Darf ich bei der Bundestagswahl eigentlich schon wählen? Im Grundgesetz steht:",
+              zitat: "Wahlberechtigt ist, wer das achtzehnte Lebensjahr vollendet hat.",
+              wer: "Grundgesetz, Artikel 38 Absatz 2", quelle: "Grundgesetz für die Bundesrepublik Deutschland",
+              gruss: "Danke dir! Tim",
+              antwort: "Hallo Tim, bei der Bundestagswahl darfst du erst {0} Bei der Kommunalwahl in NRW darfst du aber {1}",
+              luecken: [
+                [["ab 18 Jahren wählen.", 1, "Richtig: „das achtzehnte Lebensjahr vollendet“ heißt 18 Jahre alt."], ["ab 16 Jahren wählen.", 0, "Nein. Für die Bundestagswahl gilt laut Grundgesetz 18."], ["ab 21 Jahren wählen.", 0, "Nein. Lies noch einmal: das achtzehnte Lebensjahr."]],
+                [["schon ab 16 wählen.", 1, "Richtig. In NRW gilt für Kommunalwahlen 16."], ["gar nicht wählen.", 0, "Doch: In NRW darf man bei Kommunalwahlen ab 16 wählen."], ["schon ab 12 wählen.", 0, "Nein. Für Kommunalwahlen in NRW gilt 16."]] ] }
           ] }
       ]
     },
@@ -755,7 +800,7 @@ function bereichOffen(b, i) {
   if (LU.modus === "los") return !!S.los._pflicht && (b.key === S.los._pflicht || bFertig(S.los._pflicht));
   return true;
 }
-const ANTWORT_TYPEN = ["auswahl", "luecke", "zuordnen", "paare", "reihenfolge", "regler", "zweiregler", "zweistufig", "kausalnetz", "simulation", "fehler", "argument", "erwiderung", "entscheidung", "schreiben"];
+const ANTWORT_TYPEN = ["auswahl", "luecke", "zuordnen", "paare", "reihenfolge", "regler", "zweiregler", "zweistufig", "email", "kausalnetz", "simulation", "fehler", "argument", "erwiderung", "entscheidung", "schreiben"];
 
 /* ---------- Stile ---------- */
 (function () {
@@ -1423,6 +1468,54 @@ TYP.zweiregler = { bau(x) {
     haken.onchange = () => { if (!haken.checked) return; haken.disabled = true; x.body.querySelectorAll("input[type=range],.lu-knopf").forEach(e => { e.disabled = true; e.style.pointerEvents = "none"; }); S.wahl[key] = R.map((r, j) => r.name.replace(/<[^>]+>/g, "") + ": " + stufe(j)).join(", "); sichere(); ST.wahl(x.id, v.join("-")); const z = zone(); if (z) zeigFrei(z); x.fb("ok", "✓ Festgehalten." + (z ? " " + fmt(z.text) : "")); x.fertig(); };
     x.body.appendChild(l);
   }
+} };
+
+/* email – Posteingang: Mails mit Zitat lesen, Antwort mit Lücken {0},{1} aus Bausteinen bauen und senden.
+   Mails werden nacheinander frei; fertig, wenn alle gesendet sind. */
+TYP.email = { bau(x) {
+  const s = x.s, M = s.mails, fill = M.map(m => m.luecken.map(() => null)), sent = M.map(() => false);
+  let cur = 0;
+  const box = document.createElement("div"); box.className = "lu-mail";
+  box.innerHTML = '<div class="bar"><span>📥 Posteingang</span><span style="font-weight:600;opacity:.8">An: dich</span></div><div class="wrap"><ul class="inbox"></ul><div class="pane" aria-live="polite"></div></div>';
+  const inbox = box.querySelector(".inbox"), pane = box.querySelector(".pane");
+  if (s.hinweis) x.body.insertAdjacentHTML("beforeend", '<div class="lu-material">ℹ️ ' + fmt(s.hinweis) + "</div>");
+  x.body.appendChild(box);
+  const liste = () => {
+    inbox.innerHTML = "";
+    M.forEach((m, i) => {
+      const zu = i > 0 && !sent[i - 1] && !LEHRER, li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "lu-mitem" + (i === cur ? " cur" : "") + (sent[i] ? " sent" : ""); b.disabled = zu;
+      b.innerHTML = '<span class="dot">' + (sent[i] ? "✓" : zu ? "🔒" : "●") + '</span><span class="tx"><b>' + fmt(m.von) + "</b><span>" + fmt(m.betreff) + "</span><small>" + (sent[i] ? "beantwortet" : zu ? "kommt nach Mail " + i : "neu") + "</small></span>";
+      b.onclick = () => oeffne(i); li.appendChild(b); inbox.appendChild(li);
+    });
+  };
+  const oeffne = i => {
+    cur = i; const m = M[i], F = fill[i];
+    const rt = m.antwort.replace(/\{(\d)\}/g, (z, g) => F[+g] !== null ? '<span class="lu-gap ok">' + fmt(m.luecken[g][F[+g]][0]) + "</span>" : '<button type="button" class="lu-gap" data-g="' + g + '">Lücke ' + (+g + 1) + " 👆</button>");
+    pane.innerHTML = '<div class="head"><div><b>Von:</b> ' + fmt(m.von) + (m.rolle ? " <small>(" + fmt(m.rolle) + (s.fiktiv === false ? "" : ", fiktiv") + ")</small>" : "") + "</div><div><b>Betreff:</b> " + fmt(m.betreff) + "</div></div>" +
+      (m.hallo ? "<p>" + fmt(m.hallo) + "</p>" : "") + (m.zitat ? '<blockquote class="lu-mquote">„' + fmt(m.zitat) + "“<cite>" + fmt(m.wer || "") + (m.quelle ? " · Quelle: " + fmt(m.quelle) : "") + "</cite></blockquote>" : "") + (m.gruss ? "<p>" + fmt(m.gruss) + "</p>" : "") +
+      '<div class="lu-mreply"><b>↩️ Deine Antwort an ' + esc(m.von.split(" ")[0]) + '</b><p class="rt">' + rt + '</p><div class="wahl lu-wahlreihe"></div>' + (sent[i] ? '<span class="lu-msent">✓ Gesendet</span>' : '<button type="button" class="lu-btn senden"' + (F.every(v => v !== null) ? "" : " disabled") + ">📤 Antwort senden</button>") + "</div>";
+    liste();
+    const wahl = pane.querySelector(".wahl");
+    pane.querySelectorAll("button.lu-gap").forEach(gb => gb.onclick = () => {
+      const g = +gb.dataset.g; pane.querySelectorAll("button.lu-gap").forEach(z => z.classList.toggle("offen", z === gb));
+      wahl.innerHTML = "<b style=\"width:100%\">Baustein für Lücke " + (g + 1) + ":</b>";
+      mische(m.luecken[g].map((o, j) => [o, j])).forEach(([o, j]) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "lu-opt lu-antwort"; b.innerHTML = fmt(o[0]);
+        b.onclick = () => {
+          if (o[1]) { F[g] = j; x.richtig(i + "-" + g); x.fb("ok", "✓ " + fmt(o[2] || "Passt.")); oeffne(i); }
+          else { b.classList.add("bad"); b.disabled = true; x.wackel(b); x.fb("bad", "✗ " + fmt(o[2] || "Das passt nicht zum Zitat.")); x.falsch(i + "-" + g, j); }
+        };
+        wahl.appendChild(b);
+      });
+    });
+    const sb = pane.querySelector(".senden");
+    if (sb) sb.onclick = () => {
+      if (!F.every(v => v !== null)) return; sent[i] = true; x.fb("ok", "📤 Gesendet." + (M[i + 1] ? " Im Posteingang wartet eine neue Mail." : ""));
+      if (sent.every(Boolean)) { x.fb("ok", "✓ Alle Mails beantwortet."); oeffne(i); x.fertig(); } else oeffne(i);
+    };
+  };
+  oeffne(0);
 } };
 
 /* zweistufig – Antwort + Begründung, optional Sicherheitseinschätzung */
