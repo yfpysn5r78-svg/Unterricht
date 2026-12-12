@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="13.0">
+<meta name="version" content="14.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v13.0</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v14.0</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -839,6 +839,27 @@
   .ssteps li.done::before{content:"✓";color:var(--ok)}
   .sopen[hidden]{display:none}
 
+  /* ===== v14.0: Argumente in der Gruppe testen ===== */
+  .tsteps li{opacity:1}
+  .tsteps li::before{content:"▶"}
+  .tmh{font-weight:900;font-size:16px;margin:4px 0 8px}
+  .tmine{margin-bottom:14px}
+  #tMine .sprech{margin:0 0 8px}
+  .tchecks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tcheck{border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--box);display:flex;flex-direction:column;gap:6px}
+  .tcheck.done{border:3px solid var(--ok)}
+  .tch{font-weight:900}
+  .tcheck label{display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer}
+  .tcheck input{width:22px;height:22px;flex:none;margin-top:1px}
+  .tdone{font:inherit;font-weight:800;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+  .tdone:disabled{opacity:.5;cursor:default}
+  .tmiss{font-size:14px;font-style:italic}
+  .tcode{margin-top:14px;border:3px double var(--ink);border-radius:12px;padding:10px;background:var(--card)}
+  .tcode p{margin:0 0 8px}
+  .tcrow{display:flex;gap:8px;align-items:center}
+  #tCodeIn{font:inherit;font-size:22px;width:110px;text-align:center;padding:6px;border-radius:10px;border:2px solid var(--ink);letter-spacing:.2em}
+  @media (max-width:820px){.tchecks{grid-template-columns:1fr}}
+
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
 <script id="lernschutz">
@@ -1589,7 +1610,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v13.0</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v14.0</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -1634,6 +1655,7 @@
    EINSTELLUNGEN FÜR DIE LEHRKRAFT
    ===================================================================== */
 const CODE = "C203";                       /* Passcode der Lernumgebung */
+const GEGNER_CODE = "180";                  /* Lehrkraft-Code für das Gegner-Training (Seite 4) */
 const ROOM_CODES = {                       /* Raum-Codes je Gruppe */
   gew: "314",
   ag:  "527",
@@ -2184,17 +2206,17 @@ const SCHEMA = {
 
 /* Aufgabe „Argumente bauen“ (Version 9.0): welche Argumente gebaut werden und warum sie die Forderung stützen */
 const ARG = {
- gew:{rows:[0,1,2], exWhy:"ein freier Tag mehr die Arbeitnehmer entlastet.",
-      why:["eine 4-Tage-Woche für alle die Gesundheit aller Arbeitnehmer schützt.","es zeigt, warum die 4-Tage-Woche nur mit vollem Lohnausgleich kommen darf.","alle Arbeitnehmer mehr Zeit für Familie und Freizeit bekommen."],
+ gew:{exWhy:"ein freier Tag mehr die Arbeitnehmer entlastet.",
+      why:["eine 4-Tage-Woche für alle die Gesundheit aller Arbeitnehmer schützt.","es zeigt, warum die 4-Tage-Woche nur mit vollem Lohnausgleich kommen darf.","alle Arbeitnehmer mehr Zeit für Familie und Freizeit bekommen.","es zeigt, dass die 4-Tage-Woche mit vollem Lohn auch für die Unternehmen funktioniert.","eine 4-Tage-Woche für alle mehr Frauen eine Vollzeitstelle ermöglicht."],
       whyX:["jeder Betrieb selbst entscheiden soll.","die Arbeitnehmer für weniger Arbeit auch weniger Lohn bekommen sollten."]},
- ag:{rows:[0,1,3], exWhy:"jeder Betrieb die Stunden schon heute selbst auf vier Tage verteilen kann.",
-      why:["voller Lohn für weniger Arbeit die Unternehmen zu viel kostet.","bei einer 4-Tage-Woche für alle noch mehr Arbeit liegen bleiben würde.","jeder Betrieb selbst am besten weiß, welche Arbeitszeit zu ihm passt."],
+ ag:{exWhy:"jeder Betrieb die Stunden schon heute selbst auf vier Tage verteilen kann.",
+      why:["voller Lohn für weniger Arbeit die Unternehmen zu viel kostet.","bei einer 4-Tage-Woche für alle noch mehr Arbeit liegen bleiben würde.","die gleiche Arbeit in vier Tagen nicht zu schaffen ist, wenn der volle Lohn weiterbezahlt wird.","jeder Betrieb selbst am besten weiß, welche Arbeitszeit zu ihm passt.","die 4-Tage-Woche mit vollem Lohn die Arbeitnehmer unter mehr Druck setzen würde."],
       whyX:["alle Arbeitnehmer bei vollem Lohn weniger arbeiten sollten.","der Staat die Arbeitszeit für alle Betriebe festlegen sollte."]},
- cdu:{rows:[0,1,3], exWhy:"nur mit genug Arbeit Renten, Krankenkassen und Pflege bezahlt werden können.",
-      why:["die 40 Stunden bleiben müssen, damit der Wohlstand erhalten bleibt.","bei weniger Stunden noch mehr Lehrkräfte, Ärzte und Pflegekräfte fehlen würden.","jede und jeder selbst entscheiden soll, ob sie oder er an vier Tagen arbeitet."],
+ cdu:{exWhy:"nur mit genug Arbeit Renten, Krankenkassen und Pflege bezahlt werden können.",
+      why:["die 40 Stunden bleiben müssen, damit der Wohlstand erhalten bleibt.","bei weniger Stunden noch mehr Lehrkräfte, Ärzte und Pflegekräfte fehlen würden.","die Betriebe die Stunden flexibel auf vier Tage verteilen können sollen, statt weniger zu arbeiten.","jede und jeder selbst entscheiden soll, ob sie oder er an vier Tagen arbeitet.","weniger Arbeit bei vollem Lohn unseren Wohlstand gefährden würde."],
       whyX:["alle nur noch 32 Stunden arbeiten sollten.","die 4-Tage-Woche für alle Pflicht werden sollte."]},
- lin:{rows:[0,1,4], exWhy:"niemand für weniger Arbeit Lohn und Rente verlieren soll.",
-      why:["alle Arbeitnehmer vor Stress und Krankheit geschützt werden sollen.","Beruf und Familie für alle besser zusammenpassen sollen.","es zeigt, dass die meisten Arbeitnehmer die 4-Tage-Woche nur mit vollem Lohn wollen."],
+ lin:{exWhy:"niemand für weniger Arbeit Lohn und Rente verlieren soll.",
+      why:["alle Arbeitnehmer vor Stress und Krankheit geschützt werden sollen.","Beruf und Familie für alle besser zusammenpassen sollen.","bessere Arbeitsbedingungen dringend gebrauchte Pflegekräfte zurück in den Beruf holen.","es zeigt, dass sich die 4-Tage-Woche mit vollem Lohn auch für die Firmen lohnt.","es zeigt, dass die meisten Arbeitnehmer die 4-Tage-Woche nur mit vollem Lohn wollen."],
       whyX:["jeder Betrieb selbst entscheiden soll.","man für weniger Arbeit auch weniger Lohn bekommen sollte."]}
 };
 
@@ -2363,7 +2385,7 @@ const FMC=[
   ["Der Test dauerte zu lange.",0,"Nein. Kritisiert wird, wer teilgenommen hat und was gemessen wurde."]]}
 ];
 
-const PAGES=[{t:"Recap: Unsere Position",ids:["cS"]},{t:"Argumente bauen",ids:["cA"]},{t:"Gegner-Training",ids:["c9"]},{t:"Warm-up vor der Show",ids:["fB","fA","fC"],fin:true}];
+const PAGES=[{t:"Recap: Unsere Position",ids:["cS"]},{t:"Argumente bauen",ids:["cA"]},{t:"Argumente in der Gruppe testen",ids:["cT"]},{t:"Gegner-Training",ids:["c9"]},{t:"Warm-up vor der Show",ids:["fB","fA","fC"],fin:true}];
 function pageDone(i){return PAGES[i].ids.every(id=>$(id)&&$(id).classList.contains("solved"));}
 function pageOpen(i){return i===0||teacher||pageDone(i-1);}
 function pageGo(i){
@@ -2378,7 +2400,7 @@ function pageNav(){
     b.classList.toggle("cur",j===S.tpage);b.classList.toggle("lk",!op);b.disabled=!op;b.querySelector(".bs").textContent=!op?"🔒":(dn?"✓":"");});
   PAGES.forEach((p,j)=>{const f=$("pf"+j);if(!f)return;const dn=pageDone(j)||teacher;let h="";
     if(j<PAGES.length-1){
-      if(!dn)h='<div class="pfhint">🔒 Seite '+(j+2)+' öffnet sich, sobald du alle Aufgaben auf dieser Seite gelöst hast.</div>';
+      if(!dn)h='<div class="pfhint">🔒 Seite '+(j+2)+(PAGES[j].ids.includes("cT")?' öffnet sich, wenn du mindestens zwei Argumente geprüft und den Code der Lehrkraft eingegeben hast.':' öffnet sich, sobald du alle Aufgaben auf dieser Seite gelöst hast.')+'</div>';
       else{
         h+='<button type="button" class="gbtn inline pnext" data-i="'+(j+1)+'">Weiter zu Seite '+(j+2)+': '+PAGES[j+1].t+' ›</button>';}
     }
@@ -2464,18 +2486,33 @@ function enterRoom(k){
     +'<p>Die drei Bausteine sind wichtig, damit ihr Menschen von eurer Position <dfn>überzeugen</dfn> könnt. Das ist euer Ziel in der Talkshow.</p>'
     +'<p>Besonders gut werden eure Argumente, wenn ihr die drei Bausteine sprachlich miteinander verbindet. Dafür braucht ihr 🔗 <b>Verbindungswörter</b>: „weil“ leitet die Begründung ein. „Das zeigt zum Beispiel:“ leitet eine Zahl oder Studie ein, „Das sagt zum Beispiel auch“ das Zitat einer Person.</p></div>'+glHTML(GL_INTRO)+'</div>')
     +'<button type="button" class="sopen topen">✓ Info gelesen: Aufgabe öffnen</button><div class="tbody" hidden>'
-    +AB('<p class="instr"><span class="op">Ordne</span> die Bausteine aus den drei Stapeln in drei vollständige Argumente '+rname(k)+' <span class="op">ein</span>. Lege zuerst die drei Bausteine eines Arguments, beginnend mit der 📣 Behauptung. Wähle dann in den 🔗 Leisten die passenden Verbindungswörter. <span class="op">Begründe</span> zum Schluss, warum das Argument eure Forderung stützt. Vorsicht: Nicht alle Bausteine passen zu euch.</p><p class="ahint">Die erste Zeile ist ein Beispiel.</p>')
+    +AB('<p class="instr"><span class="op">Ordne</span> die Bausteine aus den drei Stapeln in drei vollständige Argumente '+rname(k)+' <span class="op">ein</span>. Du kannst dir drei der fünf Argumente aussuchen. Lege zuerst die drei Bausteine eines Arguments, beginnend mit der 📣 Behauptung. Wähle dann in den 🔗 Leisten die passenden Verbindungswörter. <span class="op">Begründe</span> zum Schluss, warum das Argument eure Forderung stützt. Vorsicht: Nicht alle Bausteine passen zu euch.</p><p class="ahint">Die erste Zeile ist ein Beispiel.</p>')
     +MB('<div id="aBuild"></div>','🧩 Material: Bausteine')+'</div></div>';
   h+='<div class="pfoot" id="pf1"></div></section>';
 
-  /* ---------- Seite 3: Gegner-Training ---------- */
+  /* ---------- Seite 3: Argumente in der Gruppe testen ---------- */
   h+='<section class="tpage" id="tp2" hidden>';
-  h+='<div class="card locked-card" id="c9"><span class="phase">Seite 3 · Gegner-Training</span><div class="task-title"><div class="num">3</div><h2>Lasst die Luft raus!</h2><span class="done-badge">✓ erledigt</span></div>'
+  h+='<div class="card locked-card" id="cT"><span class="phase">Seite 3 · Argumente in der Gruppe testen</span><div class="task-title"><div class="num">3</div><h2>🎤 Argumente in der Gruppe testen</h2><span class="done-badge">✓ erledigt</span></div>'
+    +IB('<p>Ihr habt verschiedene Argumente gebaut. Jetzt testet ihr sie in der Gruppe: Würden sie das Publikum in der Talkshow überzeugen?</p><p>Reihum stellt jede und jeder ein Argument vor. Die anderen hören genau zu und überprüfen mit der Checkliste, ob alle Bausteine dabei sind.</p>')
+    +'<button type="button" class="sopen topen">✓ Info gelesen: Aufgabe öffnen</button><div class="tbody" hidden>'
+    +AB('<ol class="ssteps tsteps"><li><b>Schritt 1:</b> <span class="op">Stelle</span> deiner Gruppe eines deiner Argumente <span class="op">dar</span>. Sprich frei und nutze die Verbindungswörter.</li>'
+      +'<li><b>Schritt 2:</b> <span class="op">Überprüfe</span> die Argumente der anderen mit der Checkliste: Sind alle Bausteine dabei? Führt das Argument zu eurer Forderung? Sag der Person danach kurz, was gefehlt hat.</li></ol>')
+    +MB('<div class="tmine"><div class="tmh">🎤 Deine Argumente zum Vortragen</div><div id="tMine"></div></div>'
+      +'<div class="tmh">✅ Checkliste für die Argumente der anderen</div><div class="tchecks">'+[0,1,2,3].map(n=>'<div class="tcheck" data-n="'+n+'"><div class="tch">Argument '+(n+1)+'</div>'
+        +[["beh","📣 Es gibt eine klare Behauptung."],["beg","💡 Es gibt eine Begründung mit „weil“."],["bel","📊 Es gibt einen Beleg (Zahl, Studie oder Zitat)."],["ford","📢 Das Argument führt zu unserer Forderung."]].map(x=>'<label><input type="checkbox" data-c="'+x[0]+'"> '+x[1]+'</label>').join("")
+        +'<button type="button" class="tdone" disabled>✓ Argument geprüft</button><div class="tmiss"></div></div>').join("")+'</div>'
+      +'<div class="tcode"><div class="tmh">🔐 Code für das Gegner-Training</div><p>Wenn alle in eurer Gruppe fertig sind, nennt euch die Lehrkraft den Code.</p><div class="tcrow"><input type="text" id="tCodeIn" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="Code für das Gegner-Training"><button type="button" class="gbtn inline" id="tCodeBtn">Freischalten</button></div><div class="fb" id="tFb"></div></div>','🧩 Material: Checkliste')
+    +'</div></div>';
+  h+='<div class="pfoot" id="pf2"></div></section>';
+
+  /* ---------- Seite 4: Gegner-Training ---------- */
+  h+='<section class="tpage" id="tp3" hidden>';
+  h+='<div class="card locked-card" id="c9"><span class="phase">Seite 4 · Gegner-Training</span><div class="task-title"><div class="num">4</div><h2>Lasst die Luft raus!</h2><span class="done-badge">✓ erledigt</span></div>'
     +IB('<div class="introgrid"><div class="text"><p>In der Talkshow wird die Gegenseite Argumente haben, '+(k==="ag"||k==="cdu"?"warum die 4-Tage-Woche eingeführt werden sollte":"warum die 4-Tage-Woche ein Problem ist")+'. Hier kannst du gegen aufblasbare Gegner trainieren, was du ihnen entgegnen kannst. Jede richtige <dfn>Erwiderung</dfn> lässt Luft raus. Bei einer schwachen Antwort pumpt sich dein Gegner wieder auf.</p></div>'+glHTML(GL_GEG)+'</div>')
     +'<button type="button" class="sopen topen">✓ Info gelesen: Aufgabe öffnen</button><div class="tbody" hidden>'
     +AB('<p class="instr"><span class="op">Widerlege</span> die Gegenargumente. Tippe die Erwiderung an, die auf das Gegenargument eingeht und es mit einem Grund oder Beleg entkräftet.</p>')
     +'<div id="gArena"></div></div></div>';
-  h+='<div class="pfoot" id="pf2"></div></section>';
+  h+='<div class="pfoot" id="pf3"></div></section>';
   h+='<div class="card teaser" id="teaser"></div></div>';
 
 
@@ -2534,6 +2571,17 @@ function bindRoom(){
       update();}));
   };
   document.querySelectorAll(".topen").forEach(b=>b.addEventListener("click",()=>{b.hidden=true;b.nextElementSibling.hidden=false;update();}));
+  /* Seite 3: Gruppe testen */
+  S.gt={checked:new Set(),code:false};
+  document.querySelectorAll("#cT .tcheck").forEach(c=>{const n=+c.dataset.n,bt=c.querySelector(".tdone");
+    c.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{bt.disabled=S.gt.checked.has(n)||![...c.querySelectorAll("input")].some(x=>x.checked);}));
+    bt.addEventListener("click",()=>{S.gt.checked.add(n);bt.disabled=true;bt.textContent="✓ geprüft";c.classList.add("done");
+      const miss=[...c.querySelectorAll("input")].filter(x=>!x.checked).map(x=>({beh:"Behauptung",beg:"Begründung",bel:"Beleg",ford:"Bezug zur Forderung"})[x.dataset.c]);
+      c.querySelector(".tmiss").innerHTML=miss.length?"Gib Rückmeldung: Es fehlte "+miss.join(", ")+".":"Stark: Alles dabei!";
+      c.querySelectorAll("input").forEach(x=>x.disabled=true);update();});});
+  const tCheck=()=>{const v=$("tCodeIn").value.trim();if(v===GEGNER_CODE){S.gt.code=true;fbShow($("tFb"),true,"Das Gegner-Training ist freigeschaltet.");$("tCodeIn").disabled=true;$("tCodeBtn").disabled=true;update();}
+    else fbShow($("tFb"),false,"Der Code stimmt nicht. Frag deine Lehrkraft.");};
+  $("tCodeBtn").addEventListener("click",tCheck);$("tCodeIn").addEventListener("keydown",e=>{if(e.key==="Enter")tCheck();});
   $("sOpen").addEventListener("click",()=>{$("sOpen").hidden=true;$("sBody").hidden=false;sStep("ue");update();});
   $("bPrev").addEventListener("click",()=>bookGo(S.page-1));$("bNext").addEventListener("click",()=>bookGo(S.page+1));
   /* Aufwärmen + Sachfragen */
@@ -2739,16 +2787,16 @@ function aSlot(b,html){return '<div class="aslot '+b+(html?' full':'')+'" data-b
 function aStrip(c,word){return '<div class="astrip'+(word?' set':'')+'" data-c="'+c+'">'+(word?'<span class="aw">🔗 '+word+'</span>':'<button type="button" class="atog" disabled>🔗 ▾</button><div class="amenu" hidden></div>')+'</div>';}
 function initArgs(){
   const k=S.k,r=ROOMS[k],A=ARG[k],o=OPP[k],R=ROOMS[o];
-  S.ar={row:0,step:0,fi:null,done:false};
+  S.ar={row:0,step:0,fi:null,done:false,built:[]};
   const ex=r.ex;
   let h='<div class="abuild"><div class="arows">';
   h+='<div class="arow ex"><div class="alab">Beispiel</div>'+aSlot("beh",ex.beh)+aStrip("c1","weil")+aSlot("beg","… "+ex.beg)+aStrip("c2",belZem(ex))+aSlot("bel",ex.bel)+'<div class="aarr lit">➜</div>'
     +'<div class="awhy done"><b>Dieses Argument stützt unsere Forderung, weil</b> '+A.exWhy+'</div></div>';
-  A.rows.forEach((fi,n)=>{h+='<div class="arow'+(n?' wait':' cur')+'" data-n="'+n+'"><div class="alab">Argument '+(n+1)+'</div>'+aSlot("beh")+aStrip("c1")+aSlot("beg")+aStrip("c2")+aSlot("bel")+'<div class="aarr">➜</div><div class="awhy" hidden></div></div>';});
+  [0,1,2].forEach(n=>{h+='<div class="arow'+(n?' wait':' cur')+'" data-n="'+n+'"><div class="alab">Argument '+(n+1)+'</div>'+aSlot("beh")+aStrip("c1")+aSlot("beg")+aStrip("c2")+aSlot("bel")+'<div class="aarr">➜</div><div class="awhy" hidden></div></div>';});
   h+='</div><div class="aford"><div class="afh">📢 Unsere Forderung für die Talkshow</div><p>'+SCHEMA[k].ford+'</p></div></div>';
   const st=(b,fi,txt,x)=>'<button type="button" class="astone '+b+'" data-b="'+b+'" data-fi="'+fi+'"'+(x?' data-x="1"':'')+'>'+(b==="beg"?"… ":"")+txt+'</button>';
   h+='<div class="apools">'+["beh","beg","bel"].map(b=>'<div class="apool '+b+'"><div class="apt">'+ASN[b]+'en</div>'
-    +shuffle(A.rows.map(fi=>st(b,fi,r.ford[fi][b])).concat([st(b,"x",R.ford[0][b],1)])).join("")+'</div>').join("").replace("Belegen</div>","Belege</div>").replace("Begründungen</div>","Begründungen</div>")+'</div><div class="fb" id="aFb"></div>';
+    +shuffle(r.ford.map((f,fi)=>st(b,fi,f[b])).concat([st(b,"x",R.ford[0][b],1)])).join("")+'</div>').join("").replace("Belegen</div>","Belege</div>").replace("Begründungen</div>","Begründungen</div>")+'</div><div class="fb" id="aFb"></div>';
   const host=$("aBuild");host.innerHTML=h;
   const fb=$("aFb");
   const row=()=>host.querySelector('.arow[data-n="'+S.ar.row+'"]');
@@ -2763,7 +2811,7 @@ function initArgs(){
     if(rw&&!S.ar.done&&ASN[stp])rw.querySelector('.aslot[data-b="'+stp+'"]').classList.add("want");};
   const next=()=>{S.ar.step++;
     if(S.ar.step===5){const rw=row();rw.querySelector(".aarr").classList.add("lit");showWhy(rw);}
-    if(S.ar.step===6){S.ar.row++;S.ar.step=0;S.ar.fi=null;if(S.ar.row===A.rows.length){S.ar.done=true;fbShow(fb,true,"Alle drei Argumente stehen und führen zu eurer Forderung!");host.querySelectorAll(".apool .astone").forEach(x=>x.classList.add("out"));}}
+    if(S.ar.step===6){S.ar.row++;S.ar.step=0;S.ar.fi=null;if(S.ar.row===3){S.ar.done=true;fbShow(fb,true,"Alle drei Argumente stehen und führen zu eurer Forderung!");$("tMine").innerHTML=S.ar.built.map((fi,n)=>'<div class="sprech"><div class="st">Argument '+(n+1)+'</div><p>'+argText(r.ford[fi],{j1:"weil",j2:belZem(r.ford[fi])},true)+'</p></div>').join("");host.querySelectorAll(".apool .astone").forEach(x=>x.classList.add("out"));}}
     mark();update();};
   host.querySelectorAll(".astone").forEach(c=>c.addEventListener("click",()=>{
     if(S.ar.done||c.classList.contains("out"))return;
@@ -2772,7 +2820,7 @@ function initArgs(){
     if(b!==stp){fl(c,w,"Jetzt brauchst du "+(stp==="beh"?"eine ":"einen ")+ASN[stp].replace(/^\S+ /,"<b>")+"</b>: "+BN[stp].q);return;}
     if(c.dataset.x){c.classList.add("out");fl(null,3,"Dieser Baustein gehört "+R.zu+". Er führt nicht zu eurer Forderung.");return;}
     if(stp!=="beh"&&+c.dataset.fi!==S.ar.fi){fl(c,4,"Dieser Baustein gehört zu einer anderen Behauptung. Frag dich: Passt er zu „"+r.ford[S.ar.fi].beh+"“?");return;}
-    if(stp==="beh")S.ar.fi=+c.dataset.fi;
+    if(stp==="beh"){S.ar.fi=+c.dataset.fi;S.ar.built.push(S.ar.fi);}
     lsR("cA",idx());
     const slot=row().querySelector('.aslot[data-b="'+stp+'"]');slot.classList.add("full","pop");slot.innerHTML=c.innerHTML;c.remove();
     fbShow(fb,true,ASN[stp]+" passt.");next();
@@ -2789,7 +2837,7 @@ function initArgs(){
       menu.hidden=!menu.hidden;});
   });
   function showWhy(rw){
-    const n=A.rows.indexOf(S.ar.fi),wb=rw.querySelector(".awhy"),oth=A.why.filter((x,i)=>i!==n)[S.ar.row%2],xx=A.whyX[S.ar.row%2];
+    const n=S.ar.fi,wb=rw.querySelector(".awhy"),oth=A.why.filter((x,i)=>i!==n)[S.ar.row%2],xx=A.whyX[S.ar.row%2];
     const opts=[[A.why[n],1,"Richtig. Genau so führt das Argument zu eurer Forderung."],[oth,0,"Das stimmt zwar für eure Forderung, passt aber zu einem anderen Argument."],[xx,0,"Das passt nicht zu eurer Forderung. Schau noch einmal rechts in den Kasten."]];
     wb.hidden=false;
     wb.innerHTML='<div class="awq"><b>Dieses Argument stützt unsere Forderung, weil …</b></div><div class="opts">'+shuffle(opts.map((x,i)=>x.concat(i))).map(x=>'<button type="button" data-ok="'+x[1]+'" data-o="'+x[3]+'" data-fb="'+esc(x[2])+'">… '+x[0]+'</button>').join("")+'</div>';
@@ -2807,10 +2855,10 @@ function update(){
   const n=S.sUe.size+(S.sFo?1:0)+(S.ar?S.ar.row*6+(S.ar.done?0:S.ar.step):0)+gDone+S.miss.size+S.fmc.size+(S.words?1:0);
   const total=4+18+4+2+3+1;
   $("bar").style.width=(n/total*100)+"%";$("barTxt").textContent=(S.inFinal?"Finaler Check · ":"")+n+" von "+total+" Schritten geschafft";
-  const done={cS:S.sFo&&S.sUe.size===3,cA:!!(S.ar&&S.ar.done),c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
+  const done={cS:S.sFo&&S.sUe.size===3,cA:!!(S.ar&&S.ar.done),cT:!!(S.gt&&S.gt.code&&S.gt.checked.size>=2),c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
   Object.keys(done).forEach(id=>$(id).classList.toggle("solved",done[id]));
   if(window.Lernstand){Object.keys(done).forEach(id=>{if(done[id])Lernstand.erledigt(id);});if(done.fC&&$("lsBox")&&!$("lsBox").innerHTML)Lernstand.zeigen($("lsBox"));}
-  const chain=[["cS",["cA"]],["cA",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
+  const chain=[["cS",["cA"]],["cA",["cT"]],["cT",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
   chain.forEach(([a,bs])=>{if(done[a]||teacher)bs.forEach(b=>$(b).classList.remove("locked-card"));});
   if(!$("c9").classList.contains("locked-card"))startGegner();
   if(S.tpage===undefined)S.tpage=0;
@@ -2885,6 +2933,7 @@ if(window.Lernstand)Lernstand.einrichten({
   aufgaben:[
     {id:"cS",titel:"Schaubild: Überzeugungen ➜ Argumente ➜ Forderung",bereich:"#cS",antworten:true},
     {id:"cA",titel:"Argumente bauen",bereich:"#cA",antworten:true},
+    {id:"cT",titel:"Argumente in der Gruppe testen",bereich:"#cT",antworten:false},
     {id:"c9",titel:"Gegner-Training",bereich:"#c9",antworten:true},
     {id:"fA",titel:"Was fehlt?",bereich:"#fA",antworten:true},
     {id:"fB",titel:"Kennst du dich aus?",bereich:"#fB",antworten:true},
@@ -2896,7 +2945,7 @@ if(window.Lernstand)Lernstand.einrichten({
     const o={};ORDER.forEach(k=>{const r=ROOMS[k];o[k]={name:r.name,buchstabe:r.letter,
       forderungen:r.ford.map(f=>f.f),
       cS:[1,2,3].map(n=>({text:"Überzeugung "+n,optionen:SCHEMA[k].ue.concat(SCHEMA[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].ue.slice(0,2))})).concat([{text:"Forderung für die Talkshow",optionen:[SCHEMA[k].ford].concat({gew:["ag","cdu"],ag:["gew","lin"],cdu:["lin","gew"],lin:["cdu","ag"]}[k].map(o=>SCHEMA[o].ford))}]),
-      cA:ARG[k].rows.flatMap((fi,n)=>["Behauptung","Begründung","Beleg","Verbindungswort (Begründung)","Verbindungswort (Beleg)","Stützt die Forderung, weil …"].map(t=>({text:"Argument "+(n+1)+" („"+r.ford[fi].f+"“) · "+t,optionen:["Baustein: Behauptung","Baustein: Begründung","Baustein: Beleg","Baustein der Gegenseite","Baustein eines anderen Arguments","„obwohl“","„falls“","falsches Beleg-Verbindungswort","„Trotzdem gilt:“","Grund eines anderen Arguments","Grund passt nicht zur Forderung"]}))),
+      cA:[0,1,2].flatMap(n=>["Behauptung","Begründung","Beleg","Verbindungswort (Begründung)","Verbindungswort (Beleg)","Stützt die Forderung, weil …"].map(t=>({text:"Argument "+(n+1)+" · "+t,optionen:["Baustein: Behauptung","Baustein: Begründung","Baustein: Beleg","Baustein der Gegenseite","Baustein eines anderen Arguments","„obwohl“","„falls“","falsches Beleg-Verbindungswort","„Trotzdem gilt:“","Grund eines anderen Arguments","Grund passt nicht zur Forderung"]}))),
       c9:r.geg.map(g=>({text:g[1],optionen:g[2].map(x=>x[0])})),
       fA:[0,1].map(j=>({text:"Was fehlt? Argument zu „"+r.ford[j].f+"“",optionen:BAU.map(x=>x.n)})),
       fB:FMC.map(q=>({text:q.q,optionen:q.o.map(x=>x[0])})),
