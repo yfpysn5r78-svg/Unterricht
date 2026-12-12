@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="12.0">
+<meta name="version" content="12.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v12.0</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v12.1</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -1589,7 +1589,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v12.0</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v12.1</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -2459,10 +2459,10 @@ function enterRoom(k){
   h+='<section class="tpage" id="tp1" hidden>';
   /* cA Argumente bauen (Version 9.0) */
   h+='<div class="card locked-card" id="cA"><span class="phase">Seite 2 · Argumente bauen</span><div class="task-title"><div class="num">2</div><h2>🧱 Argumente bauen, die zu unserer Forderung führen</h2><span class="done-badge">✓ erledigt</span></div>'
-    +IB('<div class="introgrid"><div class="text"><p>Ein <dfn>Argument</dfn> besteht aus drei Bausteinen:</p>'
+    +IB('<div class="introgrid"><div class="text"><p>Nachdem wir nun unsere Position und unsere Forderung geklärt haben, schauen wir, wie wir unsere Forderung erreichen können. Das geht mit guten <dfn>Argumenten</dfn>, die unsere Forderung unterstützen. Ein Argument besteht aus drei Bausteinen:</p>'
     +'<ul class="aleg"><li><span class="asw beh"></span> 📣 <b>Behauptung</b>: Was wollen wir sagen?</li><li><span class="asw beg"></span> 💡 <b>Begründung</b>: Warum ist das so?</li><li><span class="asw bel"></span> 📊 <b>Beleg</b>: Woher wissen wir das? (eine Zahl, eine Studie oder ein Zitat)</li></ul>'
-    +'<p>🔗 <b>Verbindungswörter</b> verknüpfen die Bausteine zu einem Satz: „weil“ leitet die Begründung ein. „Das zeigt zum Beispiel:“ leitet eine Zahl oder Studie ein, „Das sagt zum Beispiel auch“ das Zitat einer Person.</p>'
-    +'<p>Jedes Argument muss zu eurer <b>Forderung für die Talkshow</b> führen. Sie steht rechts neben den Argumenten.</p></div>'+glHTML(GL_INTRO)+'</div>')
+    +'<p>Die drei Bausteine sind wichtig, damit ihr Menschen von eurer Position <dfn>überzeugen</dfn> könnt. Das ist euer Ziel in der Talkshow.</p>'
+    +'<p>Besonders gut werden eure Argumente, wenn ihr die drei Bausteine sprachlich miteinander verbindet. Dafür braucht ihr 🔗 <b>Verbindungswörter</b>: „weil“ leitet die Begründung ein. „Das zeigt zum Beispiel:“ leitet eine Zahl oder Studie ein, „Das sagt zum Beispiel auch“ das Zitat einer Person.</p></div>'+glHTML(GL_INTRO)+'</div>')
     +'<button type="button" class="sopen topen">✓ Info gelesen: Aufgabe öffnen</button><div class="tbody" hidden>'
     +AB('<p class="instr"><span class="op">Ordne</span> die Bausteine aus den drei Stapeln in drei vollständige Argumente '+rname(k)+' <span class="op">ein</span>. Beginne jedes Argument mit einer 📣 Behauptung, wähle dann in der 🔗 Leiste das passende Verbindungswort. <span class="op">Begründe</span> zum Schluss, warum das Argument eure Forderung stützt. Vorsicht: Nicht alle Bausteine passen zu euch.</p><p class="ahint">Die erste Zeile ist ein Beispiel.</p>')
     +MB('<div id="aBuild"></div>','🧩 Material: Bausteine')+'</div></div>';
