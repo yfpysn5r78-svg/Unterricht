@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="8.0">
+<meta name="version" content="9.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v8.0</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v9.0</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -753,6 +753,60 @@
   .szone.shake{animation:shake .4s;border-color:var(--bad)}
   .scard.placed{font-size:14px}
   @media (max-width:900px){.schema{grid-template-columns:1fr}.sarrow{transform:rotate(90deg)}}
+
+  /* ================= Version 9.0: Argumente bauen (3 Stapel, Verbindungswörter, Forderung rechts) ================= */
+  .ahint{margin:6px 0 0;font-style:italic;color:var(--muted)}
+  .aleg{list-style:none;padding:0;margin:6px 0}
+  .aleg li{margin:4px 0;display:flex;align-items:center;gap:6px}
+  .asw{display:inline-block;width:34px;height:20px;border-radius:4px;flex:none}
+  .asw.beh,.aslot.beh.full,.astone.beh{background:#ffe0b8;border:3px solid #6b3d00}
+  .asw.beg,.aslot.beg.full,.astone.beg{background:repeating-linear-gradient(45deg,#d4e6ff 0 8px,#c0d8fb 8px 11px);border:3px dashed #123e78}
+  .asw.bel,.aslot.bel.full,.astone.bel{background:radial-gradient(#b5dcb0 1.6px,transparent 1.8px) 0 0/9px 9px,#dcf2d8;border:3px dotted #1d5a17}
+  .abuild{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;align-items:stretch}
+  .arows{display:flex;flex-direction:column;gap:10px}
+  .arow{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr) 92px minmax(0,1fr) 30px;gap:6px;align-items:stretch;border:2px solid var(--line);border-radius:12px;padding:24px 8px 8px;position:relative;background:var(--box)}
+  .arow.ex{border-style:dashed;opacity:.92}
+  .arow.cur{border:3px solid var(--accent);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+  .arow.wait{opacity:.45}
+  .arow.done{border-color:var(--ok)}
+  .alab{position:absolute;top:3px;left:10px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .arow.ex .alab::after{content:" · so geht's"}
+  .aslot{min-height:74px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:6px 8px;font-size:14px;line-height:1.35;color:#111;background:rgba(255,255,255,.5)}
+  .aslot.full{justify-content:flex-start;align-items:flex-start;text-align:left}
+  .aslot .ghost{color:var(--muted);font-size:14px}
+  .aslot.want{border:3px solid var(--accent);animation:apulse 1.4s infinite}
+  .aslot.full .ghost{display:none}
+  .astrip{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+  .astrip::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px solid var(--line);z-index:0}
+  .atog{position:relative;z-index:1;font:inherit;font-weight:800;font-size:15px;padding:8px 10px;border-radius:20px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+  .atog:disabled{opacity:.4;cursor:default}
+  .atog.want:not(:disabled){border:3px solid var(--accent);animation:apulse 1.4s infinite}
+  .amenu{position:absolute;top:calc(50% + 22px);left:50%;transform:translateX(-50%);z-index:20;width:230px;background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .amenu[hidden]{display:none}
+  .aopt{font:inherit;font-size:15px;font-weight:700;text-align:left;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:var(--box);color:var(--ink);cursor:pointer}
+  .aopt.wrong{text-decoration:line-through;opacity:.55;border-style:dashed}
+  .aw{position:relative;z-index:1;background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:800;text-align:center;color:var(--ink);line-height:1.25}
+  .aarr{display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:var(--line);opacity:.5}
+  .aarr.lit{color:var(--accent);opacity:1;animation:aglow 1s 2}
+  .awhy{grid-column:1/-1;border-top:2px dashed var(--line);padding-top:6px;font-size:15px}
+  .awhy.done{border-top-style:solid}
+  .awhy .opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  .awhy .opts button{font:inherit;font-size:15px;text-align:left;padding:8px 10px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+  .awhy .opts button.wrong{text-decoration:line-through;opacity:.55;border-style:dashed}
+  .aford{border:6px double var(--ink);border-radius:12px;padding:12px;background:var(--card);display:flex;flex-direction:column;justify-content:center;position:sticky;top:10px;align-self:start;min-height:200px}
+  .afh{font-weight:900;font-size:15px;margin-bottom:6px}
+  .aford p{margin:0;font-size:15.5px;font-weight:700;line-height:1.4;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  .apools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  .apool{border:2px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;background:var(--box)}
+  .apool.want{border:3px solid var(--accent)}
+  .apt{font-weight:900;font-size:15px}
+  .astone{font:inherit;font-size:14px;line-height:1.35;text-align:left;color:#111;padding:8px 10px;border-radius:8px;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+  .astone.out{opacity:.35;text-decoration:line-through;cursor:default}
+  .pop{animation:apop .35s ease-out}
+  @keyframes apulse{0%,100%{box-shadow:0 0 0 0 rgba(127,209,255,.0)}50%{box-shadow:0 0 0 5px rgba(127,209,255,.55)}}
+  @keyframes aglow{50%{transform:scale(1.35)}}
+  @keyframes apop{0%{transform:scale(.85)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+  @media (max-width:900px){.abuild{grid-template-columns:1fr}.aford{position:static;min-height:0;order:-1}.arow{grid-template-columns:1fr}.astrip{min-height:44px}.aarr{transform:rotate(90deg)}.apools{grid-template-columns:1fr}}
 
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
@@ -1504,7 +1558,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v8.0</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v9.0</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -2088,13 +2142,29 @@ const MAILS = {
 /* Recap-Schaubild (Aufgabe 1): Überzeugungen ➜ Argumente (fehlen) ➜ EINE Forderung für die Talkshow. Quelle: Rollen-ABs + Akteursräume 11.12. */
 const SCHEMA = {
  gew:{ue:["Gemeinsam sind die Beschäftigten stark.","Arbeit darf nicht krank machen.","Löhne müssen gerecht sein und mit den Preisen steigen."],
-      ford:"Die 4-Tage-Woche soll für alle kommen, aber nur bei vollem Lohn."},
+      ford:"Ja, die 4-Tage-Woche soll für alle kommen, aber nur bei vollem Lohnausgleich."},
  ag:{ue:["Wenn es den Unternehmen gut geht, profitieren alle davon.","Die Kosten müssen niedrig bleiben, damit die Unternehmen im Wettbewerb bestehen.","Niemand soll einem Unternehmen vorschreiben, wie es geführt wird."],
-      ford:"Keine 4-Tage-Woche bei vollem Lohn für alle. Jeder Betrieb soll selbst entscheiden."},
+      ford:"Nein, keine 4-Tage-Woche bei vollem Lohn für alle. Jeder Betrieb entscheidet selbst, zum Beispiel 39 Stunden auf vier Tage verteilt."},
  cdu:{ue:["Leistung muss sich lohnen.","Unternehmen sollen nicht zu stark eingeschränkt werden.","Wohlstand entsteht durch mehr Arbeit."],
-      ford:"Keine 4-Tage-Woche als Pflicht für alle. Wenn vier Tage, dann mit gleich vielen Stunden (zum Beispiel 4 × 10 Stunden)."},
+      ford:"Nein, keine 4-Tage-Woche als Pflicht für alle. Wer will, verteilt seine Stunden auf vier Tage (zum Beispiel 4 × 10 Stunden). Die 40 Stunden sollen bleiben, damit der Wohlstand erhalten bleibt."},
  lin:{ue:["Gewinne müssen gerecht verteilt werden.","Eine hohe Arbeitsbelastung macht krank.","Löhne müssen zum Leben reichen."],
-      ford:"Die 4-Tage-Woche soll für alle Beschäftigten kommen, mit vollem Lohn."}
+      ford:"Ja, die 4-Tage-Woche soll bald für alle Beschäftigten kommen, mit vollem Lohn. Für mehr Gesundheit und bessere Arbeits- und Lebensbedingungen."}
+};
+
+/* Aufgabe „Argumente bauen“ (Version 9.0): welche Argumente gebaut werden und warum sie die Forderung stützen */
+const ARG = {
+ gew:{rows:[0,1,2], exWhy:"ein freier Tag mehr die Beschäftigten entlastet.",
+      why:["eine 4-Tage-Woche für alle die Gesundheit aller Beschäftigten schützt.","es zeigt, warum die 4-Tage-Woche nur mit vollem Lohnausgleich kommen darf.","alle Beschäftigten mehr Zeit für Familie und Freizeit bekommen."],
+      whyX:["jeder Betrieb selbst entscheiden soll.","die Beschäftigten für weniger Arbeit auch weniger Lohn bekommen sollten."]},
+ ag:{rows:[0,1,3], exWhy:"jeder Betrieb die Stunden schon heute selbst auf vier Tage verteilen kann.",
+      why:["voller Lohn für weniger Arbeit die Unternehmen zu viel kostet.","bei einer 4-Tage-Woche für alle noch mehr Arbeit liegen bleiben würde.","jeder Betrieb selbst am besten weiß, welche Arbeitszeit zu ihm passt."],
+      whyX:["alle Beschäftigten bei vollem Lohn weniger arbeiten sollten.","der Staat die Arbeitszeit für alle Betriebe festlegen sollte."]},
+ cdu:{rows:[0,1,3], exWhy:"nur mit genug Arbeit Renten, Krankenkassen und Pflege bezahlt werden können.",
+      why:["die 40 Stunden bleiben müssen, damit der Wohlstand erhalten bleibt.","bei weniger Stunden noch mehr Lehrkräfte, Ärzte und Pflegekräfte fehlen würden.","jede und jeder selbst entscheiden soll, ob sie oder er an vier Tagen arbeitet."],
+      whyX:["alle nur noch 32 Stunden arbeiten sollten.","die 4-Tage-Woche für alle Pflicht werden sollte."]},
+ lin:{rows:[0,1,4], exWhy:"niemand für weniger Arbeit Lohn und Rente verlieren soll.",
+      why:["alle Beschäftigten vor Stress und Krankheit geschützt werden sollen.","Beruf und Familie für alle besser zusammenpassen sollen.","es zeigt, dass die meisten Beschäftigten die 4-Tage-Woche nur mit vollem Lohn wollen."],
+      whyX:["jeder Betrieb selbst entscheiden soll.","man für weniger Arbeit auch weniger Lohn bekommen sollte."]}
 };
 
 
@@ -2262,7 +2332,7 @@ const FMC=[
   ["Der Test dauerte zu lange.",0,"Nein. Kritisiert wird, wer teilgenommen hat und was gemessen wurde."]]}
 ];
 
-const PAGES=[{t:"Recap: Unsere Position",ids:["cS","cM","cG"]},{t:"Argumente bauen",ids:["c3"]},{t:"Gegner-Training",ids:["c9"]},{t:"Warm-up vor der Show",ids:["fB","fA","fC"],fin:true}];
+const PAGES=[{t:"Recap: Unsere Position",ids:["cS","cM","cG"]},{t:"Argumente bauen",ids:["cA"]},{t:"Gegner-Training",ids:["c9"]},{t:"Warm-up vor der Show",ids:["fB","fA","fC"],fin:true}];
 function pageDone(i){return PAGES[i].ids.every(id=>$(id)&&$(id).classList.contains("solved"));}
 function pageOpen(i){return i===0||teacher||pageDone(i-1);}
 function pageGo(i){
@@ -2369,15 +2439,14 @@ function enterRoom(k){
   h+='<div class="pfoot" id="pf0"></div></section>';
   /* ---------- Seite 2: Argumente bauen ---------- */
   h+='<section class="tpage" id="tp1" hidden>';
-  /* c3 Steine und Zement + erste Mauer */
-  h+='<div class="card locked-card" id="c3"><span class="phase">Seite 2 · Wie überzeuge ich?</span><div class="task-title"><div class="num">4</div><h2>🧱 Steine und 🪣 Zement: Erste Mauer bauen</h2><span class="done-badge">✓ erledigt</span></div>'
-    +AB('<p class="instr"><span class="op">Ordne</span> die Steine und den Zement eines Arguments '+rname(k)+' in der richtigen Reihenfolge <span class="op">ein</span>. Tippe immer abwechselnd einen 🧱 Stein und 🪣 Zement an.</p>')
-    +IB('<div class="introgrid"><div class="text"><p>Das Publikum an den Fernsehern kann man vor allem dann gut überzeugen, wenn man eine <b>vollständige</b> <dfn>Argumentation</dfn> hat. Eine Argumentation baust du wie eine Mauer:</p>'
-    +'<p>🧱 <b>Die Steine</b> sind die drei Bausteine eines Arguments: Behauptung, Begründung und Beleg.<br>🪣 <b>Der Zement</b> sind <dfn>Konjunktionen</dfn> und Satzanfänge wie „weil“, „Das zeigt zum Beispiel:“ oder „Das sagt zum Beispiel auch“. Er hält die Steine zusammen.<br>Du nimmst <b>immer abwechselnd</b> einen Stein und Zement.</p></div>'+glHTML(GL_INTRO)+'</div>'
-    +'<div class="bricks">'+BAU.map(x=>'<div class="brick" data-b="'+x.b+'"><div class="bi">🧱</div><div class="bn">'+x.n+'</div><div class="bq">'+x.q+'</div><div class="bt">'+x.t+'</div></div>').join("")+'</div>'
-    +'<div class="zemrow"><div class="zc"><b>🪣 Grund einleiten</b><span>weil · da · denn · Ein Grund dafür ist, dass …</span></div><div class="zc"><b>🪣 Beleg einleiten</b><span>Zahl oder Studie: Das zeigt zum Beispiel: · Ein Beleg dafür ist:<br>Aussage einer Person: Das sagt zum Beispiel auch …</span></div></div>'
-    +'<div class="tipline"><b>Vorsicht, falscher Zement:</b> „obwohl“, „trotzdem“ und „dennoch“ drücken einen Gegensatz aus, „falls“ und „wenn“ eine Bedingung. Damit hält dein Argument nicht. Und: Eine Meinung ist <b>kein Beleg</b>. Ein Beleg ist eine Zahl, eine Studie oder ein Zitat.</div>'    )
-    +MB('<div id="ordBuild"></div>','🧩 Material: Steine und Zement')+'<div id="ordDone"></div></div>';
+  /* cA Argumente bauen (Version 9.0) */
+  h+='<div class="card locked-card" id="cA"><span class="phase">Seite 2 · Argumente bauen</span><div class="task-title"><div class="num">4</div><h2>🧱 Argumente bauen, die zu unserer Forderung führen</h2><span class="done-badge">✓ erledigt</span></div>'
+    +IB('<div class="introgrid"><div class="text"><p>Ein <dfn>Argument</dfn> besteht aus drei Bausteinen:</p>'
+    +'<ul class="aleg"><li><span class="asw beh"></span> 📣 <b>Behauptung</b>: Was wollen wir sagen?</li><li><span class="asw beg"></span> 💡 <b>Begründung</b>: Warum ist das so?</li><li><span class="asw bel"></span> 📊 <b>Beleg</b>: Woher wissen wir das? (eine Zahl, eine Studie oder ein Zitat)</li></ul>'
+    +'<p>🔗 <b>Verbindungswörter</b> verknüpfen die Bausteine zu einem Satz: „weil“ leitet die Begründung ein. „Das zeigt zum Beispiel:“ leitet eine Zahl oder Studie ein, „Das sagt zum Beispiel auch“ das Zitat einer Person.</p>'
+    +'<p>Jedes Argument muss zu eurer <b>Forderung für die Talkshow</b> führen. Sie steht rechts neben den Argumenten.</p></div>'+glHTML(GL_INTRO)+'</div>')
+    +AB('<p class="instr"><span class="op">Ordne</span> die Bausteine aus den drei Stapeln in drei vollständige Argumente '+rname(k)+' <span class="op">ein</span>. Beginne jedes Argument mit einer 📣 Behauptung, wähle dann in der 🔗 Leiste das passende Verbindungswort. <span class="op">Begründe</span> zum Schluss, warum das Argument eure Forderung stützt. Vorsicht: Nicht alle Bausteine passen zu euch.</p><p class="ahint">Die erste Zeile ist ein Beispiel.</p>')
+    +MB('<div id="aBuild"></div>','🧩 Material: Bausteine')+'</div>';
   h+='<div class="pfoot" id="pf1"></div></section>';
 
   /* ---------- Seite 3: Gegner-Training ---------- */
@@ -2398,7 +2467,7 @@ function enterRoom(k){
   FMC.forEach((q,i)=>{h+='<div class="mc" data-i="'+i+'"><div class="q">'+(i+1)+'. '+q.q+'</div><div class="opts">'+shuffle(withIdx(q.o)).map(o=>'<button type="button" data-ok="'+o[1]+'" data-o="'+o[3]+'" data-fb="'+esc(o[2])+'">'+o[0]+'</button>').join("")+'</div><div class="fb"></div></div>';});
   h+='</div>';
   h+='<div class="card fcard bpage locked-card" id="fA"><span class="phase">Kapitel 2 · Argumente-Check</span><div class="task-title"><div class="num">2</div><h2>Was fehlt hier?</h2><span class="done-badge">✓ erledigt</span></div>'
-    +'<p>Jede Zeile ist ein 🧱 <b>Baustein</b> eines Arguments, verbunden mit 🪣 Zement. Bei diesen Argumenten fehlt jeweils ein Baustein.</p><p class="instr"><span class="op">Benenne</span> jeweils den Baustein, der fehlt.</p>';
+    +'<p>Jede Zeile ist ein 🧱 <b>Baustein</b> eines Arguments, verbunden mit 🔗 Verbindungswörtern. Bei diesen Argumenten fehlt jeweils ein Baustein.</p><p class="instr"><span class="op">Benenne</span> jeweils den Baustein, der fehlt.</p>';
   missDef.forEach(([fi,gap],j)=>{const f=r.ford[fi];
     const line=b=>b==="beh"?f.beh:(b==="beg"?'<mark class="zem">weil</mark> '+f.beg:b==="bel"?'<mark class="zem">'+belZem(f)+'</mark> '+belAfter(belZem(f),f.bel):'');
     h+='<div class="miss" data-j="'+j+'" data-gap="'+gap+'"><div class="ml">'+BAU.map(x=>x.b===gap?'<div class="ms gap">🧱 ❓ Hier fehlt ein Baustein.</div>':'<div class="ms">🧱 '+line(x.b)+'</div>').join("")+'</div>'
@@ -2471,9 +2540,8 @@ function bindRoom(){
     }));
   });
   bindMC("#fB .mc",S.fmc,"fB");
-  /* Phase I: erste Mauer */
-  makeBuild($("ordBuild"),{f:r.ex,dis:[],zem:[["weil","j1"],["Das zeigt zum Beispiel:","j2"],["Das sagt zum Beispiel auch","j2z"]].concat([ZEM_X[0],ZEM_X[1]].map(z=>[z[0],"x",z[2]])),lsid:"c3",
-    onDone:z=>{S.ord=true;$("ordDone").innerHTML='<div class="fb show ok">✓ Die Mauer steht! So klingt das fertige Argument:</div><div class="sprech"><p>'+argText(r.ex,z,true)+'</p></div>';update();}});
+  /* Argumente bauen */
+  initArgs();
   /* Was fehlt? (finaler Check) */
   document.querySelectorAll("#fA .miss").forEach(m=>m.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
     const j=+m.dataset.j;if(S.miss.has(j))return;const fb=m.querySelector(".fb");const gap=m.dataset.gap;
@@ -2649,16 +2717,91 @@ function leaveRoom(){
   $("room").hidden=true;$("room").innerHTML="";document.body.classList.remove("studio");$("lobby").hidden=false;delete document.body.dataset.room;S=null;selected=null;
   $("tbTitle").textContent="Talkshow-Training: 4-Tage-Woche";$("bar").style.width="0";$("barTxt").textContent="Wähle den Raum deiner Gruppe";window.scrollTo(0,0);
 }
+/* ---------- Aufgabe 4: Argumente bauen (3 Stapel, Verbindungswort-Leisten, Forderung rechts) ---------- */
+const ASTEP=["beh","c1","beg","c2","bel","why"];
+const ASN={beh:"📣 Behauptung",beg:"💡 Begründung",bel:"📊 Beleg"};
+const OPP={gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"};
+function c1Opts(){return [["weil",1,"„weil“ leitet die Begründung ein."],["obwohl",0,"„obwohl“ leitet einen Gegensatz ein. Du willst aber einen Grund anschließen."],["falls",0,"„falls“ leitet eine Bedingung ein, keinen Grund."]];}
+function c2Opts(f){const z=belZem(f),o=f.bz?"Das zeigt zum Beispiel:":"Das sagt zum Beispiel auch";
+  return [[z,1,f.bz?"„"+z+"“ leitet das Zitat einer Person ein.":"„"+z+"“ leitet eine Zahl oder Studie ein."],
+    [o,0,f.bz?"Euer Beleg ist die <b>Aussage einer Person oder Organisation</b>. Dafür braucht ihr ein Verbindungswort, das ein Zitat einleitet.":"Euer Beleg ist eine <b>Zahl oder Studie</b>, keine Aussage einer Person. Dafür braucht ihr ein Verbindungswort, das einen Beleg einleitet."],
+    ["Trotzdem gilt:",0,"„Trotzdem“ drückt einen Gegensatz aus. Damit widersprichst du dir selbst."]];}
+function aSlot(b,html){return '<div class="aslot '+b+(html?' full':'')+'" data-b="'+b+'">'+(html||'<span class="ghost">'+ASN[b]+'</span>')+'</div>';}
+function aStrip(c,word){return '<div class="astrip'+(word?' set':'')+'" data-c="'+c+'">'+(word?'<span class="aw">🔗 '+word+'</span>':'<button type="button" class="atog" disabled>🔗 ▾</button><div class="amenu" hidden></div>')+'</div>';}
+function initArgs(){
+  const k=S.k,r=ROOMS[k],A=ARG[k],o=OPP[k],R=ROOMS[o];
+  S.ar={row:0,step:0,fi:null,done:false};
+  const ex=r.ex;
+  let h='<div class="abuild"><div class="arows">';
+  h+='<div class="arow ex"><div class="alab">Beispiel</div>'+aSlot("beh",ex.beh)+aStrip("c1","weil")+aSlot("beg","… "+ex.beg)+aStrip("c2",belZem(ex))+aSlot("bel",ex.bel)+'<div class="aarr lit">➜</div>'
+    +'<div class="awhy done"><b>Dieses Argument stützt unsere Forderung, weil</b> '+A.exWhy+'</div></div>';
+  A.rows.forEach((fi,n)=>{h+='<div class="arow'+(n?' wait':' cur')+'" data-n="'+n+'"><div class="alab">Argument '+(n+1)+'</div>'+aSlot("beh")+aStrip("c1")+aSlot("beg")+aStrip("c2")+aSlot("bel")+'<div class="aarr">➜</div><div class="awhy" hidden></div></div>';});
+  h+='</div><div class="aford"><div class="afh">📢 Unsere Forderung für die Talkshow</div><p>'+SCHEMA[k].ford+'</p></div></div>';
+  const st=(b,fi,txt,x)=>'<button type="button" class="astone '+b+'" data-b="'+b+'" data-fi="'+fi+'"'+(x?' data-x="1"':'')+'>'+(b==="beg"?"… ":"")+txt+'</button>';
+  h+='<div class="apools">'+["beh","beg","bel"].map(b=>'<div class="apool '+b+'"><div class="apt">'+ASN[b]+'en</div>'
+    +shuffle(A.rows.map(fi=>st(b,fi,r.ford[fi][b])).concat([st(b,"x",R.ford[0][b],1)])).join("")+'</div>').join("").replace("Belegen</div>","Belege</div>").replace("Begründungen</div>","Begründungen</div>")+'</div><div class="fb" id="aFb"></div>';
+  const host=$("aBuild");host.innerHTML=h;
+  const fb=$("aFb");
+  const row=()=>host.querySelector('.arow[data-n="'+S.ar.row+'"]');
+  const idx=()=>S.ar.row*6+S.ar.step;
+  const fl=(el,w,msg)=>{fbShow(fb,false,msg);if(el)shake(el);fail("cA");lsF("cA",idx(),w);};
+  const mark=()=>{host.querySelectorAll(".arow[data-n]").forEach(x=>{const n=+x.dataset.n;x.classList.toggle("cur",n===S.ar.row&&!S.ar.done);x.classList.toggle("wait",n>S.ar.row);x.classList.toggle("done",n<S.ar.row||S.ar.done);});
+    const rw=row(),stp=ASTEP[S.ar.step];
+    host.querySelectorAll(".atog").forEach(t=>{t.disabled=true;});
+    if(rw&&!S.ar.done&&(stp==="c1"||stp==="c2")){const t=rw.querySelector('.astrip[data-c="'+stp+'"] .atog');t.disabled=false;t.classList.add("want");}
+    host.querySelectorAll(".apool").forEach(p=>p.classList.toggle("want",!S.ar.done&&p.classList.contains(stp)));
+    host.querySelectorAll(".aslot").forEach(x=>x.classList.remove("want"));
+    if(rw&&!S.ar.done&&ASN[stp])rw.querySelector('.aslot[data-b="'+stp+'"]').classList.add("want");};
+  const next=()=>{S.ar.step++;
+    if(S.ar.step===5){const rw=row();rw.querySelector(".aarr").classList.add("lit");showWhy(rw);}
+    if(S.ar.step===6){S.ar.row++;S.ar.step=0;S.ar.fi=null;if(S.ar.row===A.rows.length){S.ar.done=true;fbShow(fb,true,"Alle drei Argumente stehen und führen zu eurer Forderung!");host.querySelectorAll(".apool .astone").forEach(x=>x.classList.add("out"));}}
+    mark();update();};
+  host.querySelectorAll(".astone").forEach(c=>c.addEventListener("click",()=>{
+    if(S.ar.done||c.classList.contains("out"))return;
+    const stp=ASTEP[S.ar.step],b=c.dataset.b,w=["beh","beg","bel"].indexOf(b);
+    if(!ASN[stp]){fbShow(fb,false,stp==="why"?"Beantworte erst, warum das Argument eure Forderung stützt.":"Wähle zuerst in der 🔗 Leiste das passende Verbindungswort.");shake(c);return;}
+    if(b!==stp){fl(c,w,"Jetzt brauchst du "+(stp==="beh"?"eine ":"einen ")+ASN[stp].replace(/^\S+ /,"<b>")+"</b>: "+BN[stp].q);return;}
+    if(c.dataset.x){c.classList.add("out");fl(null,3,"Dieser Baustein gehört "+R.zu+". Er führt nicht zu eurer Forderung.");return;}
+    if(stp!=="beh"&&+c.dataset.fi!==S.ar.fi){fl(c,4,"Dieser Baustein gehört zu einer anderen Behauptung. Frag dich: Passt er zu „"+r.ford[S.ar.fi].beh+"“?");return;}
+    if(stp==="beh")S.ar.fi=+c.dataset.fi;
+    lsR("cA",idx());
+    const slot=row().querySelector('.aslot[data-b="'+stp+'"]');slot.classList.add("full","pop");slot.innerHTML=c.innerHTML;c.remove();
+    fbShow(fb,true,ASN[stp]+" passt.");next();
+  }));
+  host.querySelectorAll(".arow[data-n] .astrip").forEach(sp=>{
+    const tog=sp.querySelector(".atog"),menu=sp.querySelector(".amenu");
+    tog.addEventListener("click",()=>{if(tog.disabled)return;
+      if(menu.hidden){const opts=sp.dataset.c==="c1"?c1Opts():c2Opts(r.ford[S.ar.fi]);
+        menu.innerHTML=shuffle(opts.map((x,i)=>x.concat(i))).map(x=>'<button type="button" class="aopt" data-ok="'+x[1]+'" data-o="'+x[3]+'" data-fb="'+esc(x[2])+'">'+x[0]+'</button>').join("");
+        menu.querySelectorAll(".aopt").forEach(bt=>bt.addEventListener("click",()=>{
+          if(bt.dataset.ok==="1"){lsR("cA",idx());sp.classList.add("set","pop");sp.innerHTML='<span class="aw">🔗 '+bt.textContent+'</span>';fbShow(fb,true,bt.dataset.fb);next();}
+          else{bt.classList.add("wrong");fl(bt,(sp.dataset.c==="c1"?4:6)+(+bt.dataset.o),bt.dataset.fb);}
+        }));}
+      menu.hidden=!menu.hidden;});
+  });
+  function showWhy(rw){
+    const n=S.ar.row,wb=rw.querySelector(".awhy"),oth=A.why.filter((x,i)=>i!==n)[0],xx=A.whyX[n%2];
+    const opts=[[A.why[n],1,"Richtig. Genau so führt das Argument zu eurer Forderung."],[oth,0,"Das stimmt zwar für eure Forderung, passt aber zu einem anderen Argument."],[xx,0,"Das passt nicht zu eurer Forderung. Schau noch einmal rechts in den Kasten."]];
+    wb.hidden=false;
+    wb.innerHTML='<div class="awq"><b>Dieses Argument stützt unsere Forderung, weil …</b></div><div class="opts">'+shuffle(opts.map((x,i)=>x.concat(i))).map(x=>'<button type="button" data-ok="'+x[1]+'" data-o="'+x[3]+'" data-fb="'+esc(x[2])+'">… '+x[0]+'</button>').join("")+'</div>';
+    wb.querySelectorAll("button").forEach(bt=>bt.addEventListener("click",()=>{
+      if(S.ar.step!==5||+rw.dataset.n!==S.ar.row)return;
+      if(bt.dataset.ok==="1"){lsR("cA",idx());wb.classList.add("done");wb.innerHTML='<b>Dieses Argument stützt unsere Forderung, weil</b> '+bt.textContent.replace(/^… /,"");fbShow(fb,true,bt.dataset.fb);next();}
+      else{bt.classList.add("wrong");fl(bt,8+(+bt.dataset.o),bt.dataset.fb);}
+    }));
+  }
+  mark();
+}
 function update(){
   if(!S)return;
   const gDone=S.geg?S.geg.opps.reduce((a,o)=>a+(AIR-S.geg.air[o]),0):0;
-  const n=S.sUe.size+(S.sFo?1:0)+S.mail.fill.flat().filter(x=>x!==null).length+(S.gs?1:0)+S.ziele.size+(S.ord?1:0)+gDone+S.miss.size+S.fmc.size+(S.words?1:0);
-  const total=4+4+4+1+4+2+3+1;
+  const n=S.sUe.size+(S.sFo?1:0)+S.mail.fill.flat().filter(x=>x!==null).length+(S.gs?1:0)+S.ziele.size+(S.ar?S.ar.row*6+(S.ar.done?0:S.ar.step):0)+gDone+S.miss.size+S.fmc.size+(S.words?1:0);
+  const total=4+4+4+18+4+2+3+1;
   $("bar").style.width=(n/total*100)+"%";$("barTxt").textContent=(S.inFinal?"Finaler Check · ":"")+n+" von "+total+" Schritten geschafft";
-  const done={cS:S.sFo&&S.sUe.size===3,cM:S.mail.sent.every(x=>x),cG:S.gs&&S.ziele.size===3,c3:S.ord,c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
+  const done={cS:S.sFo&&S.sUe.size===3,cM:S.mail.sent.every(x=>x),cG:S.gs&&S.ziele.size===3,cA:!!(S.ar&&S.ar.done),c9:!!(S.geg&&S.geg.done),fA:S.miss.size===2,fB:S.fmc.size===3,fC:S.words};
   Object.keys(done).forEach(id=>$(id).classList.toggle("solved",done[id]));
   if(window.Lernstand){Object.keys(done).forEach(id=>{if(done[id])Lernstand.erledigt(id);});if(done.fC&&$("lsBox")&&!$("lsBox").innerHTML)Lernstand.zeigen($("lsBox"));}
-  const chain=[["cS",["cM"]],["cM",["cG"]],["cG",["c3"]],["c3",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
+  const chain=[["cS",["cM"]],["cM",["cG"]],["cG",["cA"]],["cA",["c9"]],["fB",["fA"]],["fA",["fC"]],["fC",["fP"]]];
   chain.forEach(([a,bs])=>{if(done[a]||teacher)bs.forEach(b=>$(b).classList.remove("locked-card"));});
   if(!$("c9").classList.contains("locked-card"))startGegner();
   if(S.tpage===undefined)S.tpage=0;
@@ -2734,7 +2877,7 @@ if(window.Lernstand)Lernstand.einrichten({
     {id:"cS",titel:"Schaubild: Überzeugungen ➜ Argumente ➜ Forderung",bereich:"#cS",antworten:true},
     {id:"cM",titel:"Post für dich (Mails)",bereich:"#cM",antworten:true},
     {id:"cG",titel:"Wofür stehen wir? (Grundsatz und Ziele)",bereich:"#cG",antworten:true},
-    {id:"c3",titel:"Erste Mauer bauen",bereich:"#c3",antworten:true},
+    {id:"cA",titel:"Argumente bauen",bereich:"#cA",antworten:true},
     {id:"c9",titel:"Gegner-Training",bereich:"#c9",antworten:true},
     {id:"fA",titel:"Was fehlt?",bereich:"#fA",antworten:true},
     {id:"fB",titel:"Kennst du dich aus?",bereich:"#fB",antworten:true},
@@ -2748,7 +2891,7 @@ if(window.Lernstand)Lernstand.einrichten({
       cS:[{text:"Überzeugung 1"},{text:"Überzeugung 2"},{text:"Überzeugung 3"},{text:"Forderung für die Talkshow"}].map(x=>Object.assign(x,{optionen:SCHEMA[k].ue.concat([SCHEMA[k].ford],SCHEMA[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].ue.slice(0,2),ORDER.filter(o=>o!==k).map(o=>SCHEMA[o].ford))})),
       cM:[0,1].flatMap(i=>[0,1].map(g=>({text:"Mail "+(i+1)+" ("+MAILS[k][i].von+") · Lücke "+(g+1),optionen:MAILS[k][i].gaps[g].map(o=>o[0])}))),
       cG:[{text:"Kasten „Unser Grundsatz“"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 1"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 2"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 3"}].map(x=>Object.assign(x,{optionen:[POS[k].gs].concat(POS[k].ziele,[POS[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].gs],POS[k].dis.map(d=>d[0]))})),
-      c3:SCHRITT.map(s=>({text:"Erste Mauer · "+s,optionen:TEIL})),
+      cA:ARG[k].rows.flatMap((fi,n)=>["Behauptung","Verbindungswort (Begründung)","Begründung","Verbindungswort (Beleg)","Beleg","Stützt die Forderung, weil …"].map(t=>({text:"Argument "+(n+1)+" („"+r.ford[fi].f+"“) · "+t,optionen:["Baustein: Behauptung","Baustein: Begründung","Baustein: Beleg","Baustein der Gegenseite","Baustein eines anderen Arguments","„obwohl“","„falls“","falsches Beleg-Verbindungswort","„Trotzdem gilt:“","Grund eines anderen Arguments","Grund passt nicht zur Forderung"]}))),
       c9:r.geg.map(g=>({text:g[1],optionen:g[2].map(x=>x[0])})),
       fA:[0,1].map(j=>({text:"Was fehlt? Argument zu „"+r.ford[j].f+"“",optionen:BAU.map(x=>x.n)})),
       fB:FMC.map(q=>({text:q.q,optionen:q.o.map(x=>x[0])})),
@@ -2761,7 +2904,7 @@ if(window.Lernschutz)Lernschutz.einrichten({
     {id:"cS",bereich:"#cS",antwort:".scard,.szone",schluessel:()=>"cS-"+(S?S.k:"")},
     {id:"cM",bereich:"#cM",antwort:".mopt",schluessel:()=>"cM-"+(S?S.k+"-"+S.mail.cur:"")},
     {id:"cG",bereich:"#cG",antwort:".kcard,.kzone",schluessel:()=>"cG-"+(S?S.k:"")},
-    {id:"c3",bereich:"#c3",antwort:".chip",schluessel:()=>"c3-"+(S?S.k:"")},
+    {id:"cA",bereich:"#cA",antwort:".astone,.aopt,.awhy button",schluessel:()=>"cA-"+(S?S.k:"")},
     {id:"c9",bereich:"#c9",antwort:".gopts button",schluessel:()=>"c9-"+(S?S.k:"")},
     {id:"fA",bereich:"#fA",antwort:".miss button",schluessel:()=>"fA-"+(S?S.k:"")},
     {id:"fB",bereich:"#fB",antwort:".mc button",schluessel:()=>"fB-"+(S?S.k:"")},
