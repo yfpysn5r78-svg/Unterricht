@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="9.0">
+<meta name="version" content="10.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v9.0</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v10.0</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -808,6 +808,26 @@
   @keyframes apop{0%{transform:scale(.85)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
   @media (max-width:900px){.abuild{grid-template-columns:1fr}.aford{position:static;min-height:0;order:-1}.arow{grid-template-columns:1fr}.astrip{min-height:44px}.aarr{transform:rotate(90deg)}.apools{grid-template-columns:1fr}}
 
+  /* ===== v10.0: Schaubild deutlicher, Kärtchen darunter, Schritt-Pop-ups ===== */
+  .schema{display:block;border:3px solid var(--ink);border-radius:14px;padding:0 12px 12px;background:var(--card)}
+  .schead{margin:0 -12px 12px;padding:8px 12px;border-bottom:3px solid var(--ink);border-radius:11px 11px 0 0;background:var(--box);font-weight:900;font-size:15px;letter-spacing:.03em;text-transform:uppercase}
+  .sgrid{display:grid;grid-template-columns:minmax(0,1.3fr) 54px minmax(0,1fr) 54px minmax(0,1.1fr);gap:6px;align-items:stretch}
+  .szone,.smid{min-height:230px}
+  .szone{cursor:default;border-width:4px}
+  .szone.want{border-color:var(--accent);box-shadow:0 0 0 5px rgba(127,209,255,.35)}
+  .szh{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:16px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid var(--line)}
+  .szh small{display:block;font-size:13px;font-style:italic;margin-top:2px}
+  .sico{font-size:30px;line-height:1.1}
+  .sarrow{font-size:44px;color:var(--accent)}
+  .spool{margin-top:14px;border-top:3px dashed var(--line);padding-top:10px}
+  .spool:has(#sPool:empty){display:none}
+  .spt{font-size:15px;margin-bottom:8px}
+  .scard.wrong{text-decoration:line-through;opacity:.45;border-style:dashed}
+  .spbox{max-width:520px;text-align:center}
+  .spstep{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border:2px solid currentColor;border-radius:20px;padding:2px 12px;margin-bottom:8px}
+  .spbox p{font-size:18px;line-height:1.45}
+  @media (max-width:900px){.sgrid{grid-template-columns:1fr}}
+
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
 <script id="lernschutz">
@@ -1546,6 +1566,16 @@
   </div>
 </div>
 
+<!-- ===== Aufgabe 1: Schritt-Pop-ups ===== -->
+<div class="gate" id="sPop" hidden>
+  <div class="gbox spbox" role="dialog" aria-labelledby="spT">
+    <div class="spstep" id="spStep"></div>
+    <h2 id="spT"></h2>
+    <p id="spTxt"></p>
+    <button class="gbtn" id="spBtn" type="button">Los geht's</button>
+  </div>
+</div>
+
 <!-- ===== Übergang zum finalen Check ===== -->
 <div class="gate" id="gateFinal" hidden>
   <div class="gbox" role="dialog" aria-labelledby="gfT">
@@ -1558,7 +1588,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v9.0</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v10.0</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -2147,7 +2177,7 @@ const SCHEMA = {
       ford:"Nein, keine 4-Tage-Woche bei vollem Lohn für alle. Jeder Betrieb entscheidet selbst, zum Beispiel 39 Stunden auf vier Tage verteilt."},
  cdu:{ue:["Leistung muss sich lohnen.","Unternehmen sollen nicht zu stark eingeschränkt werden.","Wohlstand entsteht durch mehr Arbeit."],
       ford:"Nein, keine 4-Tage-Woche als Pflicht für alle. Wer will, verteilt seine Stunden auf vier Tage (zum Beispiel 4 × 10 Stunden). Die 40 Stunden sollen bleiben, damit der Wohlstand erhalten bleibt."},
- lin:{ue:["Gewinne müssen gerecht verteilt werden.","Eine hohe Arbeitsbelastung macht krank.","Löhne müssen zum Leben reichen."],
+ lin:{ue:["Die Arbeitgeber dürfen nicht immer reicher werden. Sie müssen ihre Gewinne mit den Arbeitnehmern teilen.","Eine hohe Arbeitsbelastung macht krank.","Löhne müssen zum Leben reichen."],
       ford:"Ja, die 4-Tage-Woche soll bald für alle Beschäftigten kommen, mit vollem Lohn. Für mehr Gesundheit und bessere Arbeits- und Lebensbedingungen."}
 };
 
@@ -2407,18 +2437,16 @@ function enterRoom(k){
   h+='<section class="tpage" id="tp0">';
   /* cS Recap-Schaubild */
   const SC=SCHEMA[k],sOpp={gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k];
-  const scards=SC.ue.map((t,n)=>({t,y:"ue",i:n})).concat([{t:SC.ford,y:"fo",i:3}],
-    SCHEMA[sOpp].ue.slice(0,2).map((t,n)=>({t,y:"x",x:"ue",o:sOpp,i:4+n})),
-    ORDER.filter(o=>o!==k).map((o,n)=>({t:SCHEMA[o].ford,y:"x",x:"fo",o,i:6+n})));
   h+='<div class="card" id="cS"><span class="phase">Seite 1 · Recap</span><div class="task-title"><div class="num">1</div><h2>Wie hängt das zusammen?</h2><span class="done-badge">✓ erledigt</span></div>'
     +IB('<p>In der letzten Stunde habt ihr herausgearbeitet, wie '+W+' „'+(r.pl?'ticken':'tickt')+'“, also welche <b>Überzeugungen</b> '+(r.pl?'sie haben':'sie hat')+'. Daraus ergibt sich die <b>Forderung</b>, mit der '+W+' in die Talkshow '+(r.pl?'gehen':'geht')+': Soll die 4-Tage-Woche überall in Deutschland eingeführt werden?</p>')
-    +AB('<p class="instr"><span class="op">Ordne</span> die Kärtchen in das Schaubild <span class="op">ein</span>: Welche drei Überzeugungen '+(r.pl?'haben ':'hat ')+W+'? Und welche Forderung '+(r.pl?'stellen sie':'stellt sie')+' in der Talkshow? Tippe erst ein Kärtchen an und dann die passende Spalte. Achtung: Einige Kärtchen gehören zu anderen Akteuren.</p>')
-    +MB('<div class="kpool" id="sPool">'+shuffle(scards).map(c=>'<button type="button" class="kcard scard" data-i="'+c.i+'" data-y="'+c.y+'"'+(c.x?' data-x="'+c.x+'" data-o="'+c.o+'"':'')+'>'+c.t+'</button>').join("")+'</div>'
-      +'<div class="schema"><div class="szone" data-y="ue"><div class="szh">💭 Unsere Überzeugungen <small>(3 Kärtchen)</small></div><div class="kin"></div></div>'
+    +AB('<p class="instr"><span class="op">Ordne</span> die Kärtchen unter dem Schaubild in das Schaubild <span class="op">ein</span>. Tippe die Kärtchen an, die '+r.zu+' passen. Achtung: Zu jedem Feld gibt es zwei Kärtchen, die zu einem anderen Akteur gehören.</p>')
+    +MB('<div class="schema"><div class="schead">Schaubild: So hängt unsere Position zusammen</div><div class="sgrid">'
+      +'<div class="szone" data-y="ue"><div class="szh"><span class="sico">💭</span>Unsere Überzeugungen<small>Wie ticken wir?</small></div><div class="kin"></div></div>'
       +'<div class="sarrow" aria-hidden="true">➜</div>'
-      +'<div class="smid" id="sMid"><div class="szh">🧱 Unsere Argumente</div><div class="sq" id="sQ"></div></div>'
+      +'<div class="smid" id="sMid"><div class="szh"><span class="sico">🧱</span>Unsere Argumente</div><div class="sq" id="sQ"></div></div>'
       +'<div class="sarrow" aria-hidden="true">➜</div>'
-      +'<div class="szone" data-y="fo"><div class="szh">📢 Unsere Forderung für die Talkshow <small>(1 Kärtchen)</small></div><div class="kin"></div></div></div>'
+      +'<div class="szone" data-y="fo"><div class="szh"><span class="sico">📢</span>Unsere Forderung für die Talkshow<small>Soll die 4-Tage-Woche kommen?</small></div><div class="kin"></div></div></div></div>'
+      +'<div class="spool"><div class="spt" id="sPt"></div><div class="kpool" id="sPool"></div></div>'
       +'<div class="fb" id="sFb"></div>','🗂️ Material: Schaubild')
     +'</div>';
   /* cM E-Mail-Terminal */
@@ -2491,25 +2519,36 @@ function bindRoom(){
   document.querySelectorAll("#bnav button").forEach(b=>b.addEventListener("click",()=>bookGo(+b.dataset.i)));
   document.querySelectorAll("#pnav button").forEach(b=>b.addEventListener("click",()=>pageGo(+b.dataset.i)));
   mailOpen(0);
-  /* Aufgabe 1: Schaubild */
-  let sSel=null;const sFb=$("sFb");
-  document.querySelectorAll("#sPool .scard").forEach(c=>c.addEventListener("click",()=>{
-    if(c.classList.contains("placed")||c.classList.contains("wrong"))return;
-    if(sSel)sSel.classList.remove("sel");if(sSel===c){sSel=null;return;}sSel=c;c.classList.add("sel");}));
-  document.querySelectorAll("#cS .szone").forEach(z=>z.addEventListener("click",()=>{
-    if(!sSel)return;const c=sSel,y=c.dataset.y,zy=z.dataset.y,i=+c.dataset.i,part=zy==="fo"?3:S.sUe.size;
-    if((zy==="fo"&&S.sFo)||(zy==="ue"&&S.sUe.size>=3)){fbShow(sFb,false,"Diese Spalte ist schon voll.");return;}
-    if(y===zy){c.classList.remove("sel");c.classList.add("placed");z.querySelector(".kin").appendChild(c);sSel=null;
+  /* Aufgabe 1: Schaubild in zwei Schritten (je ein Pop-up, eigenes Kärtchen-Set mit 2 Ablenkern) */
+  const k=S.k,W=r.wer,SC=SCHEMA[k],sOpp={gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k];
+  const sFb=$("sFb"),sOppF={gew:["ag","cdu"],ag:["gew","lin"],cdu:["lin","gew"],lin:["cdu","ag"]}[k];
+  const SSET={ue:SC.ue.map((t,n)=>({t,i:n})).concat(SCHEMA[sOpp].ue.slice(0,2).map((t,n)=>({t,i:3+n,o:sOpp}))),
+              fo:[{t:SC.ford,i:0}].concat(sOppF.map((o,n)=>({t:SCHEMA[o].ford,i:1+n,o})))};
+  const sStep=y=>{
+    S.sCur=y;document.querySelectorAll("#cS .szone").forEach(z=>z.classList.toggle("want",z.dataset.y===y));
+    $("sPt").innerHTML=y==="ue"?"Kärtchen für 💭 <b>Unsere Überzeugungen</b> (3 passen)":"Kärtchen für 📢 <b>Unsere Forderung für die Talkshow</b> (1 passt)";
+    $("sPool").innerHTML=shuffle(SSET[y]).map(c=>'<button type="button" class="kcard scard" data-i="'+c.i+'"'+(c.o?' data-o="'+c.o+'"':'')+'>'+c.t+'</button>').join("");
+    $("sPool").querySelectorAll(".scard").forEach(c=>c.addEventListener("click",()=>{
+      if(c.classList.contains("wrong")||S.sCur!==y)return;
+      const i=+c.dataset.i,part=y==="fo"?3:S.sUe.size;
+      if(c.dataset.o){c.classList.add("wrong");c.disabled=true;fbShow(sFb,false,"Passt nicht zu euch. Das ist "+(y==="fo"?"die Forderung ":"eine Überzeugung ")+rname(c.dataset.o)+".");fail("cS");lsF("cS",part,i);return;}
+      const z=document.querySelector('#cS .szone[data-y="'+y+'"]');c.classList.add("placed");z.querySelector(".kin").appendChild(c);
       if(y==="fo")S.sFo=true;else S.sUe.add(i);lsR("cS",y==="fo"?3:i);
-      const all=S.sFo&&S.sUe.size===3;
-      if(all){$("sQ").innerHTML='<span class="bigq">?</span><p><b>Was fehlt?</b> Die Argumente! Sie verbinden eure Überzeugungen mit eurer Forderung. Ein Argument besteht aus <b>Behauptung</b>, <b>Begründung</b> und <b>Beleg</b>. Genau das baut ihr heute.</p>';$("sMid").classList.add("show");}
-      fbShow(sFb,true,all?"Stark! Links und rechts stimmt alles. Aber in der Mitte fehlt noch etwas …":(y==="fo"?"Richtig. Das ist eure Forderung für die Talkshow.":"Richtig. Das ist eine eurer Überzeugungen."));update();}
-    else{z.classList.remove("shake");void z.offsetWidth;z.classList.add("shake");setTimeout(()=>z.classList.remove("shake"),450);
-      if(y==="x"){c.classList.remove("sel");c.classList.add("wrong");c.disabled=true;sSel=null;
-        fbShow(sFb,false,"Passt nicht zu euch. Das ist "+(c.dataset.x==="fo"?"die Forderung ":"eine Überzeugung ")+rname(c.dataset.o)+".");}
-      else fbShow(sFb,false,y==="fo"?"Das ist keine Überzeugung, sondern eure Forderung für die Talkshow: Was soll mit der 4-Tage-Woche passieren?":"Das ist keine Forderung zur 4-Tage-Woche, sondern eine Überzeugung: Wie tickt ihr grundsätzlich?");
-      fail("cS");lsF("cS",part,i);}
-  }));
+      if(y==="ue"&&S.sUe.size===3){fbShow(sFb,true,"Richtig. Das sind eure drei Überzeugungen.");$("sPool").innerHTML="";$("sPt").innerHTML="";z.classList.remove("want");setTimeout(()=>sPopOpen(2),700);}
+      else if(y==="fo"){z.classList.remove("want");$("sPool").innerHTML="";$("sPt").innerHTML="";S.sCur=null;
+        $("sQ").innerHTML='<span class="bigq">?</span><p><b>Was fehlt?</b> Die Argumente! Sie verbinden eure Überzeugungen mit eurer Forderung. Ein Argument besteht aus <b>Behauptung</b>, <b>Begründung</b> und <b>Beleg</b>. Genau das baut ihr heute.</p>';$("sMid").classList.add("show");
+        fbShow(sFb,true,"Stark! Links und rechts stimmt alles. Aber in der Mitte fehlt noch etwas …");}
+      else fbShow(sFb,true,"Richtig. Das ist eine eurer Überzeugungen.");
+      update();}));
+  };
+  window.sPopOpen=n=>{
+    $("spStep").textContent="Schritt "+n+" von 2";
+    $("spT").textContent=n===1?"💭 Wofür stehen wir?":"📢 Was fordern wir?";
+    $("spTxt").innerHTML=n===1?"Zuerst wiederholen wir noch einmal unsere <b>Überzeugungen</b>, also das, wofür "+W+" "+(r.pl?"stehen":"steht")+".":"Okay, jetzt ist klar, wofür wir stehen. Daraus ergibt sich, was wir in der Talkshow <b>fordern</b>: Soll die 4-Tage-Woche überall in Deutschland eingeführt werden?";
+    $("spBtn").onclick=()=>{$("sPop").hidden=true;sStep(n===1?"ue":"fo");$("cS").scrollIntoView({block:"start"});};
+    $("sPop").hidden=false;
+  };
+  sPopOpen(1);
   /* Aufgabe 2: Kärtchen einordnen */
   let kSel=null;const kFb=$("kFb");
   document.querySelectorAll("#kPool .kcard").forEach(c=>c.addEventListener("click",()=>{
@@ -2871,7 +2910,7 @@ $("eyeBtn").addEventListener("click",function(){
 /* Lernstand: Tracking + Feedback + QR-Code (werkzeuge/lernstand.js) */
 if(window.Lernstand)Lernstand.einrichten({
   seite:"ts",
-  aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("gateFinal").hidden,
+  aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("gateFinal").hidden&&$("sPop").hidden,
   raumName:k=>ROOMS[k]?"Raum "+ROOMS[k].letter+" · "+ROOMS[k].name:k,
   aufgaben:[
     {id:"cS",titel:"Schaubild: Überzeugungen ➜ Argumente ➜ Forderung",bereich:"#cS",antworten:true},
@@ -2888,7 +2927,7 @@ if(window.Lernstand)Lernstand.einrichten({
     const SCHRITT=SEQ.map(k=>k[0]==="j"?"Zement: "+JN[k].n:"Stein: "+BN[k].n);
     const o={};ORDER.forEach(k=>{const r=ROOMS[k];o[k]={name:r.name,buchstabe:r.letter,
       forderungen:r.ford.map(f=>f.f),
-      cS:[{text:"Überzeugung 1"},{text:"Überzeugung 2"},{text:"Überzeugung 3"},{text:"Forderung für die Talkshow"}].map(x=>Object.assign(x,{optionen:SCHEMA[k].ue.concat([SCHEMA[k].ford],SCHEMA[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].ue.slice(0,2),ORDER.filter(o=>o!==k).map(o=>SCHEMA[o].ford))})),
+      cS:[1,2,3].map(n=>({text:"Überzeugung "+n,optionen:SCHEMA[k].ue.concat(SCHEMA[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].ue.slice(0,2))})).concat([{text:"Forderung für die Talkshow",optionen:[SCHEMA[k].ford].concat({gew:["ag","cdu"],ag:["gew","lin"],cdu:["lin","gew"],lin:["cdu","ag"]}[k].map(o=>SCHEMA[o].ford))}]),
       cM:[0,1].flatMap(i=>[0,1].map(g=>({text:"Mail "+(i+1)+" ("+MAILS[k][i].von+") · Lücke "+(g+1),optionen:MAILS[k][i].gaps[g].map(o=>o[0])}))),
       cG:[{text:"Kasten „Unser Grundsatz“"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 1"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 2"},{text:"Kasten „Das wollen wir erreichen“ · Kärtchen 3"}].map(x=>Object.assign(x,{optionen:[POS[k].gs].concat(POS[k].ziele,[POS[{gew:"ag",ag:"gew",cdu:"lin",lin:"cdu"}[k]].gs],POS[k].dis.map(d=>d[0]))})),
       cA:ARG[k].rows.flatMap((fi,n)=>["Behauptung","Verbindungswort (Begründung)","Begründung","Verbindungswort (Beleg)","Beleg","Stützt die Forderung, weil …"].map(t=>({text:"Argument "+(n+1)+" („"+r.ford[fi].f+"“) · "+t,optionen:["Baustein: Behauptung","Baustein: Begründung","Baustein: Beleg","Baustein der Gegenseite","Baustein eines anderen Arguments","„obwohl“","„falls“","falsches Beleg-Verbindungswort","„Trotzdem gilt:“","Grund eines anderen Arguments","Grund passt nicht zur Forderung"]}))),
@@ -2899,9 +2938,9 @@ if(window.Lernstand)Lernstand.einrichten({
     return o;}
 });
 if(window.Lernschutz)Lernschutz.einrichten({
-  aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("questBox").hidden&&$("gateFinal").hidden,
+  aktiv:()=>!document.body.classList.contains("locked")&&$("gateRoom").hidden&&$("questBox").hidden&&$("gateFinal").hidden&&$("sPop").hidden,
   aufgaben:[
-    {id:"cS",bereich:"#cS",antwort:".scard,.szone",schluessel:()=>"cS-"+(S?S.k:"")},
+    {id:"cS",bereich:"#cS",antwort:".scard",schluessel:()=>"cS-"+(S?S.k:"")},
     {id:"cM",bereich:"#cM",antwort:".mopt",schluessel:()=>"cM-"+(S?S.k+"-"+S.mail.cur:"")},
     {id:"cG",bereich:"#cG",antwort:".kcard,.kzone",schluessel:()=>"cG-"+(S?S.k:"")},
     {id:"cA",bereich:"#cA",antwort:".astone,.aopt,.awhy button",schluessel:()=>"cA-"+(S?S.k:"")},
