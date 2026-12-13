@@ -15,8 +15,8 @@ lernschutz_einbauen.alle(ROOT)
 import version_einbauen
 VERSION = version_einbauen.alle(ROOT)
 BASE = "https://yfpysn5r78-svg.github.io/Unterricht/"
-FAECHER = [("geschichte", "Geschichte"), ("sozialwissenschaft", "Sozialwissenschaft"), ("wirtschaft", "Wirtschaft"), ("testumgebung", "Testumgebung"), ("4-friends", "4 Friends")]
-IMMER_ZEIGEN = {"4-friends"}  # auch ohne Seiten in der Übersicht anzeigen
+FAECHER = [("geschichte", "Geschichte"), ("wirtschaft", "Wirtschaft"), ("sozialwissenschaft", "Sozialwissenschaft"), ("testumgebung", "Testumgebung"), ("4-friends", "4 Friends")]
+IMMER_ZEIGEN = {"geschichte", "wirtschaft", "sozialwissenschaft", "4-friends"}  # auch ohne Seiten in der Übersicht anzeigen
 
 
 PW_DATEI = ROOT / "werkzeuge" / "passwoerter.json"
@@ -108,7 +108,7 @@ for ordner, fach in FAECHER:
     if not jahrgaenge and ordner in IMMER_ZEIGEN:
         jahrgaenge.append('<p class="leer">Noch keine Seiten.</p>')
     if jahrgaenge:
-        blocks.append(f'<details class="fach" data-id="{ordner}"><summary><h2>{fach}</h2></summary>\n' + "\n".join(jahrgaenge) + "</details>")
+        blocks.append(f'<details class="fach f-{ordner}" data-id="{ordner}"><summary><h2>{fach}</h2></summary>\n' + "\n".join(jahrgaenge) + "</details>")
 
 seite = f"""<!DOCTYPE html>
 <html lang="de">
@@ -126,6 +126,21 @@ seite = f"""<!DOCTYPE html>
   h1{{font-size:30px;margin:0;flex:1}}
   .kopf button{{font:inherit;font-size:15px;font-weight:700;padding:8px 14px;border:2px solid var(--fg);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer}}
   details.fach{{background:var(--card);border:1px solid var(--rand);border-radius:14px;padding:12px 22px;margin-bottom:18px}}
+  /* Fachfarben */
+  details.fach{{--fc:var(--fg);--ft:transparent;border-left:8px solid var(--fc)}}
+  details.f-geschichte{{--fc:#d9480f;--ft:#fff4e6}}
+  details.f-wirtschaft{{--fc:#1864ab;--ft:#e7f5ff}}
+  details.f-sozialwissenschaft{{--fc:#6f42c1;--ft:#f3f0ff}}
+  html.dunkel details.f-geschichte{{--fc:#ff922b;--ft:#3a2414}}
+  html.dunkel details.f-wirtschaft{{--fc:#4dabf7;--ft:#14283a}}
+  html.dunkel details.f-sozialwissenschaft{{--fc:#b197fc;--ft:#2a2140}}
+  details.fach>summary h2,details.fach>summary:before{{color:var(--fc)}}
+  details.fach[open]>summary{{border-bottom-color:var(--fc)!important}}
+  details.fach details.jg{{border-left:4px solid var(--fc);border-radius:8px;padding:2px 12px 6px;background:linear-gradient(90deg,var(--ft),transparent 60%)}}
+  details.fach details.jg>summary h3,details.fach details.jg>summary:before{{color:var(--fc)}}
+  details.fach .thema{{color:var(--fc)}}
+  details.fach li a{{border-left:6px solid var(--fc)}}
+  details.fach li a:after{{color:var(--fc)}}
   summary{{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}}
   summary::-webkit-details-marker{{display:none}}
   summary:before{{content:"▸";flex:none;width:1em;color:var(--leise);transition:transform .15s}}
