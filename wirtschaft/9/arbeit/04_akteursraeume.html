@@ -564,6 +564,7 @@
    Einbindung in einer Seite (am Ende, nach dem Seitenskript):
      Lernstand.einrichten({
        seite: "ak",                                   // Kürzel der Seite (steht im QR-Code)
+      qr: false,                                     // optional: nur Rückmeldung, kein QR-Code
        aktiv: () => true,                             // optional: false, solange Start-/Code-Bildschirm offen
        aufgaben: [{ id: "c3", titel: "Verständnis-Check", bereich: "#c3", antworten: true }],
        katalog: () => ({ ... })                       // optional: Texte der Aufgaben für die Auswertung
@@ -765,7 +766,7 @@
      Speicher
      ================================================================= */
   var SPEICHER = "lernstand|" + location.pathname;
-  var cfg = { seite: "x", aktiv: function () { return true; }, aufgaben: [], katalog: null };
+  var cfg = { seite: "x", aktiv: function () { return true; }, aufgaben: [], katalog: null, qr: true };
   var D = null;
 
   function neu(raum) {
@@ -923,6 +924,9 @@
     var s = saetze(ae).map(function (z) { return '<li><span aria-hidden="true">' + z[0] + "</span><span>" + z[1] + "</span></li>"; }).join("");
     var raum = cfg.raumName ? cfg.raumName(d.raum) : d.raum;
     var qr;
+    if (cfg.qr === false) return '<div class="lst"><h3>📊 Deine Rückmeldung</h3>' +
+      "<table><thead><tr><th>Aufgabe</th><th>Ampel</th><th>Fehlversuche</th><th>Zeit</th></tr></thead><tbody>" + zeilen + "</tbody></table>" +
+      "<ul>" + s + "</ul></div>";
     try { qr = QR.svg(code()); } catch (e) { qr = "<p>Der Code konnte nicht erzeugt werden.</p>"; }
     return '<div class="lst"><h3>📊 Deine Rückmeldung</h3>' +
       "<table><thead><tr><th>Aufgabe</th><th>Ampel</th><th>Fehlversuche</th><th>Zeit</th></tr></thead><tbody>" + zeilen + "</tbody></table>" +
@@ -963,6 +967,7 @@
       if (c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
       if (c.katalog) cfg.katalog = c.katalog;
       if (c.raumName) cfg.raumName = c.raumName;
+      if (c.qr === false) cfg.qr = false;
       lade();
       katalogSchreiben();
       pruefe();
