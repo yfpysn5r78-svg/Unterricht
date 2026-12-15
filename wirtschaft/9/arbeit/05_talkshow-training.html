@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="16.3">
+<meta name="version" content="16.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v16.3</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v16.4</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -1683,7 +1683,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v16.3</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v16.4</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -1713,7 +1713,7 @@
       <span class="onair"><i></i> Talkshow im Januar</span>
       <h1>Fit für die Talkshow<small>Soll die 4-Tage-Woche in Deutschland verpflichtend eingeführt werden?</small></h1>
       <p style="margin-top:12px">In der Talkshow treffen die Gewerkschaften, die Arbeitgeberverbände, die CDU und die Linke aufeinander. Gemeint ist immer das Modell <b>100 – 80 – 100</b>: 80 % Arbeitszeit, 100 % Lohn, 100 % Leistung.</p>
-      <p>Heute trainiert jede Gruppe in ihrem eigenen Raum. Tippe auf die Tür <b>deiner Gruppe</b> und gib euren <b>Raum-Code</b> ein.</p>
+      <p>Heute trainiert jede Gruppe in ihrem eigenen Raum. Tippe auf den Raum <b>deiner Gruppe</b> und gib euren <b>Raum-Code</b> ein.</p>
     </div>
     <div class="doors" id="doors"></div>
     <p class="lobbynote">Die anderen Räume sind verschlossen. Den anderen Gruppen begegnest du im Gegner-Training und im Januar in der Talkshow.</p>
@@ -1945,7 +1945,7 @@ gew:{letter:"A", name:"Gewerkschaften", sign:"Raum 2.14 · Besprechungszimmer de
    ["Was die Arbeitnehmer wirklich wollen, wissen wir als Gewerkschaften am besten. Schließlich sind wir jeden Tag in den Betrieben und sprechen mit den Leuten.",0,"Ausgewichen! Du nennst keine Zahl und keine Studie. So kann die Gegenseite einfach widersprechen."]]]
  ]},
 /* ---------------------------------------------------------- B ARBEITGEBERVERBÄNDE */
-ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzraum", short:"Die Vertretung der Unternehmen",
+ag:{letter:"B", name:"Arbeitgeberverbände", sign:"Executive Floor · Konferenzraum", short:"Die Vertretung der Arbeitgeber",
  h1:"Trainingscamp der Arbeitgeberverbände", sub:"Position: CONTRA 4-Tage-Woche bei vollem Lohnausgleich", zu:"zu den Arbeitgeberverbänden", pl:true, wer:"die Arbeitgeberverbände", uns:"der Arbeitgeberverbände",
  recap:[
   {t:"mc", q:"Wie stehen die Arbeitgeberverbände zur 4-Tage-Woche?", o:[
@@ -2503,7 +2503,7 @@ function enterRoom(k){
   document.body.dataset.room=k;
   $("tbTitle").textContent="Raum "+r.letter+" · "+r.name;
   const W=r.wer, Wc=W.charAt(0).toUpperCase()+W.slice(1);
-  let h='<div id="train"><div class="card scene">'+scene(k)+'<div class="sc-cap"><div><span class="roomsign">'+r.sign+'</span><h1>'+r.h1+'<small>'+r.sub+'</small></h1></div><button class="backbtn" id="backBtn" type="button">← zurück in den Flur</button></div></div>';
+  let h='<div id="train"><div class="card scene">'+scene(k)+'<div class="sc-cap"><div><span class="roomsign">'+r.sign+'</span><h1>'+r.h1+'<small>'+r.sub+'</small></h1></div><button class="backbtn" id="backBtn" type="button">← zurück zur Raumauswahl</button></div></div>';
 
   /* ===== Seiten zum Durchklicken ===== */
   h+='<nav class="bnav pnav" id="pnav">'+PAGES.map((pg,i)=>'<button type="button" data-i="'+i+'"><span class="bi">'+(pg.n||i+1)+'</span><span class="bt">'+pg.t+'</span><span class="bs"></span></button>').join("")+'</nav>';
@@ -2519,7 +2519,7 @@ function enterRoom(k){
     +IB('<div class="introgrid"><div class="text"><figure class="rklogo"><img src="'+IMG_RK[k]+'" alt="Symbol '+rname(k)+' von der Rollenkarte (KI-generiert)">'+KIBADGE+'<figcaption>Unser Symbol auf der Rollenkarte</figcaption></figure><p>In der letzten Stunde habt ihr herausgearbeitet, wie '+W+' „'+(r.pl?'ticken':'tickt')+'“, also welche <dfn>Überzeugungen</dfn> '+(r.pl?'sie haben':'sie hat')+'. Daraus ergibt sich die <dfn>Forderung</dfn>, mit der '+W+' in die Talkshow '+(r.pl?'gehen':'geht')+'.</p><p>Die Talkshow wird zu folgender Frage durchgeführt:</p><p class="tsq">'+TSQ+'</p></div>'+glHTML(GL_S.concat(k==="gew"?[GL_LA]:[]))+'</div>')
     +'<button type="button" class="sopen" id="sOpen">✓ Info gelesen: Aufgabe öffnen</button><div id="sBody" hidden>'
     +AB('<p class="instr">Wir wiederholen aus der letzten Stunde unsere Überzeugungen und unsere Forderung für die Talkshow.</p>'
-      +'<ol class="ssteps"><li data-s="ue"><b>Schritt 1:</b> Als Erstes halten wir unsere <b>Überzeugungen</b> fest. <span class="op">Ordne</span> die drei Kärtchen, die zu den Überzeugungen '+rname(k)+' passen, in das Feld 💭 <span class="op">ein</span>.</li>'
+      +'<ol class="ssteps"><li data-s="ue"><b>Schritt 1:</b> Als Erstes halten wir unsere <b>Überzeugungen</b> fest. <span class="op">Ordne</span> die drei Kärtchen, die zu den Überzeugungen '+rname(k)+' passen, in das Feld 💭 <span class="op">ein</span> (antippen).</li>'
       +'<li data-s="fo"><b>Schritt 2:</b> Aus unseren Überzeugungen ergibt sich unsere <b>Forderung</b> für die Talkshow. <span class="op">Ordne</span> das passende Kärtchen in das Feld 📢 <span class="op">ein</span> (antippen).</li></ol>'
       +'<p class="ahint">Tippe die Kärtchen unter dem Schaubild an. Achtung: Bei jedem Schritt passen zwei Kärtchen nicht zu euch.</p>')
     +MB('<div class="schema"><div class="schead">Schaubild: So hängt unsere Position zusammen</div><div class="sgrid">'
