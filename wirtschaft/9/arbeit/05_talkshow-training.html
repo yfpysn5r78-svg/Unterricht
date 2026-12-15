@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="16.8">
+<meta name="version" content="16.9">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v16.8</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v16.9</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -1683,7 +1683,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v16.8</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v16.9</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -2572,12 +2572,10 @@ function enterRoom(k){
   /* ---------- 3b: Unsere Top 3 ---------- */
   h+='<section class="tpage" id="tp4" hidden>';
   h+='<div class="card" id="cB"><span class="phase">3b · In der Gruppe</span><div class="task-title"><div class="num">3b</div><h2>🏆 Unsere Top 3 Argumente</h2><span class="done-badge">✓ erledigt</span></div>'
-    +IB('<p>Ihr habt jetzt mögliche Argumente gehört, die zu eurer Forderung für die Talkshow passen. Nicht alle sind gleich stark. In der Talkshow braucht ihr eure besten Argumente.</p>')
-    +'<button type="button" class="sopen topen">✓ Info gelesen: Aufgabe öffnen</button><div class="tbody" hidden>'
-    +AB('<ol class="ssteps tsteps"><li><b>Schritt 1:</b> Sprecht euch gemeinsam ab und <span class="op">beurteilt</span>, welche drei Argumente am stärksten sind.</li>'
-      +'<li><b>Schritt 2:</b> Bringt sie in eine Rangfolge von 1 bis 3 (1 = stärkstes Argument) und schreibt sie auf der zweiten Seite eurer Rollenkarte in das Feld <b>6 „Unsere Top 3 Argumente“</b>, jeweils mit 📣 Behauptung, 💡 Begründung und 📊 Beleg.</li></ol>')
+    +IB('<p>Ihr habt jetzt mögliche Argumente gehört, die zu eurer Forderung für die Talkshow passen. Nicht alle sind gleich stark. In der Talkshow braucht ihr eure besten Argumente.</p>'
+      +'<p><b>Eure Aufgabe:</b> <span class="op">Beurteilt</span> gemeinsam, welche drei Argumente am stärksten sind. Bringt sie in eine Rangfolge von 1 bis 3 (1 = stärkstes Argument) und schreibt sie auf der zweiten Seite eurer Rollenkarte in das Feld <b>6 „Unsere Top 3 Argumente“</b>, jeweils mit 📣 Behauptung, 💡 Begründung und 📊 Beleg.</p>')
     +'<div class="tcode"><div class="tmh">🔐 Code für das Gegner-Training</div><p>Wenn eure Top 3 auf der Rollenkarte stehen, nennt euch die Lehrkraft den Code.</p><div class="tcrow"><input type="text" id="tCodeIn" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="Code für das Gegner-Training"><button type="button" class="gbtn inline" id="tCodeBtn">Freischalten</button></div><div class="fb" id="tFb"></div></div>'
-    +'</div></div>';
+    +'</div>';
   h+='<div class="pfoot" id="pf4"></div></section>';
 
   /* ---------- 4: Gegner-Training ---------- */
