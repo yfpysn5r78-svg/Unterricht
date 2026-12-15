@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="16.9">
+<meta name="version" content="16.10">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v16.9</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v16.10</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -929,6 +929,11 @@
 @media (max-width:700px){.wgrid{grid-template-columns:1fr}}
 .wgrid .pool .chip{flex:none;height:auto;width:auto}
 
+/* v16.10: Kritik am Aufbau und Inhaltlich kontern nebeneinander */
+.gcols{display:grid;grid-template-columns:1fr 2fr;gap:18px;align-items:start}
+.gcol .gopts{margin-top:4px}
+@media (max-width:760px){.gcols{grid-template-columns:1fr}}
+
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
 <script id="lernschutz">
@@ -1683,7 +1688,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v16.9</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v16.10</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -2804,10 +2809,10 @@ function showArg(){
   const left=STRUCT_MAX-G.struct;
   $("gRound").innerHTML='<div class="speech '+side+'"><span class="sw2">'+{gew:"Die Gewerkschaften sagen:",ag:"Die Arbeitgeberverbände sagen:",cdu:"Die CDU sagt:",lin:"Die Linke sagt:"}[o]+'</span>„'+g[1]+'“</div>'
     +(ws.length?'<div class="gwort">📖 '+ws.map(w=>'<b>'+w+'</b>: '+GEGW[w]).join(" · ")+'</div>':'')
-    +'<div class="glab">🧱 Kritik am Aufbau <small>(noch '+left+'× möglich)</small></div>'
-    +'<div class="gopts gst"><button type="button" data-st="1"'+(left?'':' disabled')+'>'+(left?'„'+STRUCT_TXT+'“':'Aufgebraucht: Jetzt kannst du nur noch inhaltlich kontern.')+'</button></div>'
-    +'<div class="glab">🧠 Inhaltlich kontern</div>'
-    +'<div class="gopts gin">'+shuffle(withIdx(g[3])).map(x=>'<button type="button" data-ok="'+x[1]+'" data-o="'+x[3]+'" data-fb="'+esc(x[2])+'">'+x[0]+'</button>').join("")+'</div><div class="fb" id="gFb"></div><div id="gNext"></div>';
+    +'<div class="gcols"><div class="gcol"><div class="glab">🧱 Kritik am Aufbau <small>(noch '+left+'× möglich)</small></div>'
+    +'<div class="gopts gst"><button type="button" data-st="1"'+(left?'':' disabled')+'>'+(left?'„'+STRUCT_TXT+'“':'Aufgebraucht: Jetzt kannst du nur noch inhaltlich kontern.')+'</button></div></div>'
+    +'<div class="gcol"><div class="glab">🧠 Inhaltlich kontern</div>'
+    +'<div class="gopts gin">'+shuffle(withIdx(g[3])).map(x=>'<button type="button" data-ok="'+x[1]+'" data-o="'+x[3]+'" data-fb="'+esc(x[2])+'">'+x[0]+'</button>').join("")+'</div></div></div><div class="fb" id="gFb"></div><div id="gNext"></div>';
   document.querySelectorAll("#gRound .gin button").forEach(b=>b.addEventListener("click",()=>answer(b,o,gi)));
   const sb=document.querySelector("#gRound .gst button");
   sb.addEventListener("click",()=>{if(sb.disabled)return;
