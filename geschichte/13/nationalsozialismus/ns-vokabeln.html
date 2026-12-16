@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="version" content="2.0">
-<title>NS Vokabeln · v2.0</title>
+<meta name="version" content="2.1">
+<title>NS Vokabeln · v2.1</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
@@ -24,8 +24,8 @@
     flex: 0 0 26vw;
     display: block;
     padding: 0;
-    height: 27vh;
-    min-height: 170px;
+    height: 23vh;
+    min-height: 150px;
     perspective: 1400px;
     border: none;
     background: none;
@@ -63,12 +63,26 @@
   .hinten {
     background: #fffdf6;
     border: 4px solid #2f4858;
-    font-size: clamp(13px, min(1.6vw, 2.8vh), 30px);
+    font-size: clamp(13px, min(1.45vw, 2.35vh), 28px);
     line-height: 1.35;
     transform: rotateY(180deg);
   }
   .karte:focus-visible .seite { outline: 4px solid #e0a100; outline-offset: 4px; }
   .karte:hover .vorne { background: #3a5a6e; }
+  .leitfrage {
+    align-self: center;
+    width: calc(78vw + 5vw);
+    padding: 2.2vh 2vw;
+    border-radius: 16px;
+    background: #d6dadf;
+    border: 3px dashed #5b6670;
+    color: #1d2733;
+    text-align: center;
+    font-size: clamp(16px, min(1.6vw, 2.8vh), 32px);
+    font-weight: 600;
+    line-height: 1.3;
+    box-shadow: 0 6px 18px rgba(0,0,0,.10);
+  }
   .version-nr {
     position: fixed; right: 10px; bottom: 6px;
     font-size: 11px; color: #9aa5b0;
@@ -338,7 +352,9 @@
   </button>
 </div>
 
-<span class="version-nr">v2.0</span>
+<div class="leitfrage">Was waren die Kernelemente der nationalsozialistischen Ideologie und wie nutzten die Nationalsozialisten Sprache, um diese Ideologie zu verbreiten und ihre Verbrechen zu verschleiern?</div>
+
+<span class="version-nr">v2.1</span>
 
 <script>
   document.querySelectorAll(".karte").forEach(function (k) {
