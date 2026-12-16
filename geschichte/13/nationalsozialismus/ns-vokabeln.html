@@ -3,15 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="version" content="3.0">
-<title>NS Vokabeln · v3.0</title>
+<meta name="version" content="3.1">
+<title>NS Vokabeln · v3.1</title>
 <style>
+  /* Farbschema Nationalsozialismus (wie Kapitel A der Seite NS-Wirtschaftspolitik) */
+  :root {
+    --bg:#d9d3c4; --card:#fbf8f1; --ink:#1d1d1d; --muted:#5a5448; --line:#b8ae99;
+    --accent:#3d4f6b; --hfont:Georgia,"Times New Roman",serif;
+    --font:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --radius:12px; --shadow:0 4px 14px rgba(60,40,20,.14);
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
-    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-    background: #eef1f4;
-    color: #1d2733;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -46,29 +53,31 @@
     display: flex; align-items: center; justify-content: center;
     text-align: center;
     padding: 1.6vw;
-    border-radius: 16px;
+    border-radius: var(--radius);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    box-shadow: 0 6px 18px rgba(0,0,0,.14);
+    box-shadow: var(--shadow);
   }
   .vorne {
-    background: #2f4858;
+    background: var(--accent);
     color: #fff;
+    font-family: var(--hfont);
     font-size: clamp(16px, min(2.2vw, 4.4vh), 44px);
     hyphens: manual;
     font-weight: 700;
     line-height: 1.2;
-    border: 4px solid #2f4858;
+    border: 2px solid var(--accent);
   }
   .hinten {
-    background: #fffdf6;
-    border: 4px solid #2f4858;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-left: 8px solid var(--accent);
     font-size: clamp(13px, min(1.45vw, 2.35vh), 28px);
     line-height: 1.35;
     transform: rotateY(180deg);
   }
-  .karte:focus-visible .seite { outline: 4px solid #e0a100; outline-offset: 4px; }
-  .karte:hover .vorne { background: #3a5a6e; }
+  .karte:focus-visible .seite { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .karte:hover .vorne { background: #4a5f7f; }
   .karte.leitkarte {
     flex: none;
     align-self: center;
@@ -76,17 +85,18 @@
     height: 13vh;
     min-height: 90px;
   }
-  .leitkarte .seite { border: 3px dashed #5b6670; }
-  .leitkarte .vorne { background: #8a949e; color: #fff; }
-  .karte.leitkarte:hover .vorne { background: #78838d; }
+  .leitkarte .seite { border: 3px dashed var(--muted); }
+  .leitkarte .vorne { background: #847c6d; color: #fff; }
+  .karte.leitkarte:hover .vorne { background: #766e60; }
   .leitkarte .hinten {
-    background: #d6dadf;
+    background: #ece6da;
+    font-family: var(--hfont);
     font-weight: 600;
     font-size: clamp(16px, min(1.6vw, 2.8vh), 32px);
   }
   .version-nr {
     position: fixed; right: 10px; bottom: 6px;
-    font-size: 11px; color: #9aa5b0;
+    font-size: 11px; color: var(--muted);
   }
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
@@ -360,7 +370,7 @@
   </span>
 </button>
 
-<span class="version-nr">v3.0</span>
+<span class="version-nr">v3.1</span>
 
 <script>
   document.querySelectorAll(".karte").forEach(function (k) {

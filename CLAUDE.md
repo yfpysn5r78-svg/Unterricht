@@ -39,3 +39,12 @@ Format X.Y (z. B. 3.1). Der Dateiname bleibt immer gleich (Links und QR-Codes bl
 3. `python3 werkzeuge/build_index.py` – erneuert `index.html` und die QR-Codes in `qr/`
 4. Alles committen und pushen.
 5. Dem Nutzer die direkten Links zu den neuen Seiten nennen.
+
+## Gestaltungsstandard Nationalsozialismus (Vorgabe Daniel, 16.12.2026)
+Alle Seiten zum Thema Nationalsozialismus (z. B. `geschichte/13/nationalsozialismus/`) nutzen das Farbschema und Design von Kapitel A aus `05_ns-wirtschaftspolitik.html`:
+- Hintergrund `#d9d3c4`, Karten/Flächen `#fbf8f1`, Text `#1d1d1d`, gedämpfter Text `#5a5448`, Linien/Rahmen `#b8ae99` (2px)
+- Akzent und Buttons `#3d4f6b` (Schrift weiß)
+- Überschriften in Georgia (`Georgia,"Times New Roman",serif`), Fließtext in Systemschrift
+- Eckenradius 12px, Schatten `0 4px 14px rgba(60,40,20,.14)`
+- Graue Hervorhebungen (z. B. Leitfrage) in warmem Grau `#847c6d` / `#ece6da` mit gestricheltem Rahmen `#5a5448` (S/W-tauglich)
+Beispiel: `geschichte/13/nationalsozialismus/ns-vokabeln.html`.
