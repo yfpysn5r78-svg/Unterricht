@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="version" content="2.2">
-<title>NS Vokabeln · v2.2</title>
+<meta name="version" content="3.0">
+<title>NS Vokabeln · v3.0</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
@@ -69,19 +69,20 @@
   }
   .karte:focus-visible .seite { outline: 4px solid #e0a100; outline-offset: 4px; }
   .karte:hover .vorne { background: #3a5a6e; }
-  .leitfrage {
+  .karte.leitkarte {
+    flex: none;
     align-self: center;
     width: calc(78vw + 5vw);
-    padding: 2.2vh 2vw;
-    border-radius: 16px;
+    height: 13vh;
+    min-height: 90px;
+  }
+  .leitkarte .seite { border: 3px dashed #5b6670; }
+  .leitkarte .vorne { background: #8a949e; color: #fff; }
+  .karte.leitkarte:hover .vorne { background: #78838d; }
+  .leitkarte .hinten {
     background: #d6dadf;
-    border: 3px dashed #5b6670;
-    color: #1d2733;
-    text-align: center;
-    font-size: clamp(16px, min(1.6vw, 2.8vh), 32px);
     font-weight: 600;
-    line-height: 1.3;
-    box-shadow: 0 6px 18px rgba(0,0,0,.10);
+    font-size: clamp(16px, min(1.6vw, 2.8vh), 32px);
   }
   .version-nr {
     position: fixed; right: 10px; bottom: 6px;
@@ -352,9 +353,14 @@
   </button>
 </div>
 
-<div class="leitfrage">Was waren die Kernelemente der NS-Ideologie und inwiefern war Sprache ein Herrschaftsinstrument der Nationalsozialisten?</div>
+<button class="karte leitkarte" type="button" aria-pressed="false">
+  <span class="innen">
+    <span class="seite vorne">Leitfrage</span>
+    <span class="seite hinten">Was waren die Kernelemente der NS-Ideologie und inwiefern war Sprache ein Herrschaftsinstrument der Nationalsozialisten?</span>
+  </span>
+</button>
 
-<span class="version-nr">v2.2</span>
+<span class="version-nr">v3.0</span>
 
 <script>
   document.querySelectorAll(".karte").forEach(function (k) {
