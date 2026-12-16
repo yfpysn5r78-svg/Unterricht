@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="16.12">
+<meta name="version" content="16.13">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v16.12</title>
+<title>Talkshow-Training: Fit für die Diskussion zur 4-Tage-Woche · v16.13</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad) Talkshow-Training zur 4-Tage-Woche: vier Akteursräume (Gewerkschaften, Arbeitgeberverbände, CDU, Die Linke), Mails, Überzeugungen, Aufbau einer Argumentation, Gegner-Training, Warm-up mit Backstage-Pass mit aufblasbaren Gegnern.">
 <style>
 
@@ -942,6 +942,14 @@
 @media (max-width:1400px){#train:has(#tp0:not([hidden])),#train:has(#tp1:not([hidden])){padding-right:124px}}
 @media (max-width:700px){#train:has(#tp0:not([hidden])),#train:has(#tp1:not([hidden])){padding-right:0}.rkhint{position:static;transform:none;width:auto;border-right:4px solid #000;border-radius:16px;flex-direction:row;flex-wrap:wrap;justify-content:center;margin:0 0 12px}}
 
+/* v16.13 Wörter-Hilfe: Knopf ohne writing-mode am summary (Safari/iPad setzt Emoji und Text sonst versetzt) */
+details.gl summary{writing-mode:horizontal-tb;transform:none;flex-direction:column-reverse;justify-content:center;gap:8px;padding:12px 9px;line-height:1}
+details.gl summary span{display:block;line-height:1}
+details.gl summary span:last-child{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+details.gl[open] summary{flex-direction:row;justify-content:flex-start;padding:10px 12px}
+details.gl[open] summary span:last-child{writing-mode:horizontal-tb;-webkit-writing-mode:horizontal-tb;transform:none}
+@media (max-width:820px){details.gl summary{flex-direction:row;justify-content:flex-start;padding:10px 12px}details.gl summary span:last-child{writing-mode:horizontal-tb;-webkit-writing-mode:horizontal-tb;transform:none}}
+
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
 <script id="lernschutz">
@@ -1696,7 +1704,7 @@
 
 <!-- ===== Kopfzeile ===== -->
 <header class="topbar">
-  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v16.12</span></div>
+  <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben und Räume freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title" id="tbTitle">Talkshow-Training: 4-Tage-Woche</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v16.13</span></div>
   <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt">Wähle den Raum deiner Gruppe</div></div>
   <div class="tb-right">
     <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
