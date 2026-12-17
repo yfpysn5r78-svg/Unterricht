@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.0">
+<meta name="version" content="1.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Das große Börsen-Weihnachtsquiz · v1.0</title>
+<title>Das große Börsen-Weihnachtsquiz · v1.1</title>
 <meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss WPWA Klasse 10: 15 Fragen zur Reihe Verantwortliches finanzielles Handeln – Quiz, Schätzfragen und Reihenfolge (Sparen/Konsum, magisches Dreieck, Aktie, Börsengang BikeBoost, Kursbildung, Bärenmarkt, Klumpenrisiko, Greenwashing, feindliche Übernahme). Weihnachtsdesign mit fallenden Schneeflocken.">
 <style>
   :root{
-    --bg1:#0b1a33; --bg2:#14294d; --card:rgba(255,255,255,.07); --card2:rgba(255,255,255,.12);
+    --bg1:#0b1a33; --bg2:#14294d; --card:#18294a; --card2:#20345c;
     --ink:#f4f7ff; --muted:#b6c3dc; --line:rgba(255,255,255,.18);
     --red:#e0323f; --green:#1fa35c; --gold:#f5c451; --ok:#2fd27a; --bad:#ff6b7a;
     --radius:20px;
@@ -108,7 +108,7 @@
   .karte .wert{font-size:.7em;color:var(--muted);margin-left:8px}
 
   /* Erklärung */
-  .erklaerung{background:rgba(245,196,81,.12);border-left:6px solid var(--gold);border-radius:12px;padding:1.6vh 1.4vw;font-size:clamp(17px,min(1.8vw,3vh),30px);line-height:1.35}
+  .erklaerung{background:#2a3044;border-left:6px solid var(--gold);border-radius:12px;padding:1.6vh 1.4vw;font-size:clamp(17px,min(1.8vw,3vh),30px);line-height:1.35}
   .erklaerung b{color:var(--gold)}
   .quelle{font-size:clamp(13px,1vw,16px);color:var(--muted);margin-top:6px}
 
@@ -339,7 +339,7 @@
 <div class="lichter" id="lichter" aria-hidden="true"></div>
 
 <div class="kopf">
-  <span class="titel">🎄 Börsen-Weihnachtsquiz</span><span class="version-nr">v1.0</span>
+  <span class="titel">🎄 Börsen-Weihnachtsquiz</span><span class="version-nr">v1.1</span>
   <span>· WPWA 10</span>
   <span class="platz"></span>
   <div class="punkte" id="punkte"></div>
@@ -361,7 +361,7 @@
 /* ---------------- Fragen ---------------- */
 const FRAGEN = [
   {typ:"quiz", frage:"Du kaufst dir von deinem Geld neue Sneaker. Was ist das?",
-   optionen:["Sparen","Investieren","Konsum","Eine Geldanlage mit Fußgeruch"], richtig:2,
+   optionen:["Sparen","Investieren","Konsum","Eine Anleihe"], richtig:2,
    erklaerung:"<b>Konsum</b> heißt: Geld ausgeben für Dinge, die man jetzt nutzt. Beim <b>Sparen</b> legt man Geld zurück, beim <b>Investieren</b> hofft man, dass es mehr wird."},
   {typ:"quiz", frage:"Welche drei Ziele bilden das magische Dreieck der Geldanlage?",
    optionen:["Sicherheit, Verfügbarkeit, Gewinn","Plätzchen, Punsch, Geschenke","Kredit, Zinsen, Schulden","Aktie, Anleihe, Sparbuch"], richtig:0,
@@ -548,15 +548,15 @@ document.addEventListener("keydown", e => {
 
 /* ---------------- Schnee + Lichter ---------------- */
 (function(){
-  const s = $("#schnee"), zeichen = ["❄","❅","❆","•","•"];
-  for(let i=0;i<70;i++){
+  const s = $("#schnee"), zeichen = ["❄","•","•"];
+  for(let i=0;i<28;i++){
     const d = document.createElement("div");
     d.className = "flocke";
     d.textContent = zeichen[i % zeichen.length];
     d.style.left = (Math.random()*100) + "vw";
-    d.style.fontSize = (10 + Math.random()*22) + "px";
-    d.style.opacity = (.35 + Math.random()*.6).toFixed(2);
-    d.style.animationDuration = (9 + Math.random()*14) + "s";
+    d.style.fontSize = (8 + Math.random()*10) + "px";
+    d.style.opacity = (.15 + Math.random()*.25).toFixed(2);
+    d.style.animationDuration = (16 + Math.random()*16) + "s";
     d.style.animationDelay = (-Math.random()*20) + "s";
     s.appendChild(d);
   }
