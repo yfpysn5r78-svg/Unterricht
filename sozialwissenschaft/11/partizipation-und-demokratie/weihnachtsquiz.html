@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das große Politik-Weihnachtsquiz · v1.0</title>
+<meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss SoWi EF (Klasse 11): 25 Fragen zu Verfassungsprinzipien, Wahlrecht, Wahlalter, Wahlrecht ab Geburt, Föderalismus, Gesetzgebung und politischem Allgemeinwissen (Kanzler, Bundespräsidenten mit Fotos, Landeshauptstädte) – Quiz, Bildfragen, Schätzfragen und Reihenfolge. Weihnachtsdesign mit dezenten Schneeflocken.">
+<style>
+  :root{
+    --bg1:#0b1a33; --bg2:#14294d; --card:#18294a; --card2:#20345c;
+    --ink:#f4f7ff; --muted:#b6c3dc; --line:rgba(255,255,255,.18);
+    --red:#e0323f; --green:#1fa35c; --gold:#f5c451; --ok:#2fd27a; --bad:#ff6b7a;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(ellipse at 50% 0%,var(--bg2) 0%,var(--bg1) 65%,#060e1d 100%) fixed;
+    color:var(--ink);font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    overflow:hidden;user-select:none;-webkit-user-select:none;
+  }
+  .hide{display:none!important}
+
+  /* ---------- Schnee ---------- */
+  #schnee{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .flocke{position:absolute;top:-40px;color:#fff;opacity:.85;animation:fallen linear infinite;will-change:transform}
+  @keyframes fallen{
+    0%{transform:translate(0,-5vh) rotate(0deg)}
+    25%{transform:translate(18px,22vh) rotate(90deg)}
+    50%{transform:translate(-14px,50vh) rotate(180deg)}
+    75%{transform:translate(16px,78vh) rotate(270deg)}
+    100%{transform:translate(0,108vh) rotate(360deg)}
+  }
+  body.ohne-schnee #schnee{display:none}
+  .schneeboden{position:fixed;left:0;right:0;bottom:-30px;height:70px;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse 120px 50px at 8% 60%,#fff 98%,transparent 100%),
+               radial-gradient(ellipse 160px 55px at 30% 70%,#f2f6ff 98%,transparent 100%),
+               radial-gradient(ellipse 140px 50px at 55% 62%,#fff 98%,transparent 100%),
+               radial-gradient(ellipse 180px 60px at 80% 70%,#eef3ff 98%,transparent 100%),
+               radial-gradient(ellipse 120px 48px at 98% 60%,#fff 98%,transparent 100%);
+    opacity:.9}
+
+  /* ---------- Lichterkette ---------- */
+  .lichter{position:fixed;top:0;left:0;right:0;height:34px;z-index:5;pointer-events:none;display:flex;justify-content:space-around;
+    background:radial-gradient(ellipse at 50% -300%,transparent 70%,rgba(0,0,0,0) 71%)}
+  .lichter::before{content:"";position:absolute;left:0;right:0;top:6px;height:12px;border-bottom:2px solid #2b3a2e;border-radius:0 0 50% 50%/0 0 100% 100%}
+  .birne{width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:14px;position:relative;animation:blink 2.4s ease-in-out infinite}
+  .birne::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;background:#3b4a3e;border-radius:2px}
+  .birne:nth-child(4n+1){background:#ff4d5a;box-shadow:0 0 12px #ff4d5a}
+  .birne:nth-child(4n+2){background:#ffd166;box-shadow:0 0 12px #ffd166;animation-delay:.6s}
+  .birne:nth-child(4n+3){background:#3ddc84;box-shadow:0 0 12px #3ddc84;animation-delay:1.2s}
+  .birne:nth-child(4n+4){background:#58b4ff;box-shadow:0 0 12px #58b4ff;animation-delay:1.8s}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+
+  /* ---------- Kopfzeile ---------- */
+  .kopf{position:fixed;top:34px;left:0;right:0;z-index:6;display:flex;align-items:center;gap:14px;padding:8px 22px;font-size:17px;color:var(--muted)}
+  .kopf .titel{font-weight:700;color:var(--ink)}
+  .version-nr{font-size:13px;opacity:.7;margin-left:4px}
+  .kopf .platz{flex:1}
+  .punkte{display:flex;gap:6px}
+  .punkte span{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);display:inline-block}
+  .punkte span.fertig{background:var(--muted)}
+  .punkte span.jetzt{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+  .kbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:6px 12px;font-size:17px;cursor:pointer}
+  .kbtn:hover{background:var(--card2)}
+
+  /* ---------- Bühne ---------- */
+  .buehne{position:relative;z-index:3;height:100vh;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;align-items:center;padding:100px 4vw 96px}
+  .folie{width:min(1400px,100%);display:flex;flex-direction:column;gap:1.8vh}
+  .zeile{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .nummer{font-size:clamp(18px,1.6vw,26px);color:var(--muted);font-weight:600}
+  .typ{font-size:clamp(16px,1.4vw,22px);font-weight:700;padding:6px 16px;border-radius:999px;border:2px solid currentColor}
+  .typ.quiz{color:#ffd166}.typ.bild{color:#ff9fb0}.typ.schaetz{color:#7cc8ff}.typ.reihe{color:#8ef0b0}
+  .frage{font-size:clamp(26px,min(3.4vw,5.4vh),54px);font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+  .hinweis{font-size:clamp(18px,1.6vw,26px);color:var(--muted);margin:0}
+
+  /* Quiz */
+  .optionen{display:grid;grid-template-columns:1fr 1fr;gap:2vh 1.6vw}
+  .opt{display:flex;align-items:center;gap:18px;background:var(--card);border:3px solid var(--line);border-radius:var(--radius);
+    padding:2.2vh 1.6vw;font-size:clamp(20px,min(2.3vw,3.9vh),38px);color:var(--ink);cursor:pointer;text-align:left;transition:.25s;font-family:inherit;min-height:12vh}
+  .opt:hover{background:var(--card2)}
+  .opt .bst{flex:none;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card2);border:2px solid var(--line)}
+  .opt.gewaehlt{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,196,81,.35)}
+  .opt.richtig{border-color:var(--ok);background:rgba(47,210,122,.22)}
+  .opt.richtig .bst{background:var(--ok);color:#05210f;border-color:var(--ok)}
+  .opt.falsch{opacity:.38}
+  .opt .zeichen{margin-left:auto;font-size:1.2em}
+
+  /* Bildfrage */
+  .mitbild{display:grid;grid-template-columns:auto 1fr;gap:2.4vw;align-items:center}
+  .portrait{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .portrait img{height:min(42vh,520px);width:auto;max-width:34vw;object-fit:cover;border-radius:18px;border:4px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.45);background:#fff}
+  .portrait small{font-size:clamp(11px,.8vw,14px);color:var(--muted);max-width:34vw;text-align:center}
+  .mitbild .optionen{grid-template-columns:1fr;gap:1.4vh}
+  .mitbild .opt{min-height:8vh;padding:1.4vh 1.4vw}
+
+  /* Schätzen */
+  .schaetzbox{display:flex;flex-direction:column;align-items:center;gap:1vh;background:var(--card);border:3px dashed var(--line);border-radius:var(--radius);padding:4vh 2vw;min-height:28vh;justify-content:center}
+  .schaetzbox .fragezeichen{font-size:clamp(70px,9vw,150px);font-weight:800;color:#7cc8ff;animation:wackel 2.5s ease-in-out infinite}
+  @keyframes wackel{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .schaetzbox .zahl{font-size:clamp(70px,9vw,150px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+  .schaetzbox .einheit{font-size:clamp(24px,2.4vw,40px);color:var(--ink);font-weight:700}
+  .schaetzbox.offen{border-style:solid;border-color:var(--gold)}
+
+  /* Reihenfolge */
+  .karten{display:flex;flex-direction:column;gap:1vh}
+  .karte{display:flex;align-items:center;gap:18px;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:.9vh 1.4vw;
+    font-size:clamp(18px,min(2.1vw,3.4vh),34px);cursor:pointer;transition:transform .5s ease, background .25s, border-color .25s;font-family:inherit;color:var(--ink);text-align:left}
+  .karte:hover{background:var(--card2)}
+  .karte .platz{flex:none;width:1.9em;height:1.9em;border-radius:12px;display:grid;place-items:center;font-weight:800;border:2px dashed var(--muted);color:var(--gold)}
+  .karte.belegt .platz{border-style:solid;border-color:var(--gold)}
+  .karte .zeichen{margin-left:auto;font-size:1.1em}
+  .karte.loesung{border-color:var(--ok)}
+  .karte.loesung .platz{background:var(--ok);color:#05210f;border:2px solid var(--ok)}
+  .karte .wert{font-size:.7em;color:var(--muted);margin-left:8px}
+  .karten.viele{gap:.7vh}
+  .karten.viele .karte{padding:.5vh 1.2vw;font-size:clamp(16px,min(1.9vw,3vh),31px)}
+  .karten.viele .karte .platz{width:1.7em;height:1.7em}
+
+  /* Erklärung */
+  .erklaerung{background:#2a3044;border-left:6px solid var(--gold);border-radius:12px;padding:1.6vh 1.4vw;font-size:clamp(17px,min(1.8vw,3vh),30px);line-height:1.35}
+  .erklaerung b{color:var(--gold)}
+  .quelle{font-size:clamp(13px,1vw,16px);color:var(--muted);margin-top:6px}
+
+  /* Steuerung */
+  .steuer{position:fixed;bottom:16px;left:0;right:0;z-index:7;display:flex;justify-content:center;gap:14px}
+  .sbtn{font-family:inherit;font-size:clamp(18px,1.6vw,26px);font-weight:700;border:none;border-radius:14px;padding:12px 26px;cursor:pointer;color:#fff;background:#2c3e63;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .sbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .sbtn.rot{background:var(--red)} .sbtn.gruen{background:var(--green)}
+  .sbtn[disabled]{opacity:.35;cursor:default}
+
+  /* Start / Ende */
+  .gross{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2.5vh}
+  .gross h1{font-size:clamp(44px,6vw,100px);margin:0;line-height:1.05;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+  .gross h1 .gold{color:var(--gold)}
+  .gross p{font-size:clamp(20px,2vw,32px);color:var(--muted);margin:0;max-width:1000px}
+  .emoji{font-size:clamp(70px,9vw,140px);line-height:1;animation:schweb 3s ease-in-out infinite}
+  @keyframes schweb{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .legende{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .tasten{font-size:clamp(14px,1.1vw,18px);color:var(--muted)}
+  kbd{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:inherit}
+
+  @media (prefers-reduced-motion:reduce){.flocke,.birne,.emoji,.fragezeichen{animation:none!important}}
+  @media (max-width:800px){.optionen{grid-template-columns:1fr}body{overflow:auto}.buehne{height:auto;min-height:100vh}}
+</style>
+<!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
+<script id="lernschutz">
+/* Lernschutz – gemeinsamer Baustein für alle Lernseiten im Repository „Unterricht“.
+   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
+   eingesetzt. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
+
+   1. Mindestzeit: Eine Aufgabe kann frühestens MINDESTZEIT ms, nachdem sie auf dem Bildschirm
+      erschienen ist, beantwortet werden. Frühere Antworten werden gesperrt (Pop-up „Nimm dir Zeit“).
+   2. Raten: RATEN_ANZAHL Fehlversuche innerhalb von RATEN_FENSTER ms lösen das Pop-up
+      „Hängst du fest?“ aus.
+   Zähler werden im Browser gespeichert (localStorage, Schlüssel „lernschutz|<Pfad>“).
+
+   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
+     Lernschutz.einrichten({
+       aktiv: () => true,                // optional: false, solange z. B. ein Startbildschirm offen ist
+       aufgaben: [{
+         id: "t1",                       // Name der Aufgabe
+         bereich: "#t1",                 // Element mit Text + Aufgabe; die Zeit läuft, sobald es sichtbar ist
+         antwort: ".mc button",          // Bedienelemente, die als Antwort zählen (innerhalb von bereich)
+         schluessel: () => "t1-" + n     // optional: wechselt der Inhalt im selben Bereich (Schritte), neuer Schlüssel = neue Zeit
+       }]
+     });
+   Bei jeder falschen Antwort im Seitenskript:  Lernschutz.falsch("t1");
+*/
+(function () {
+  "use strict";
+  if (window.Lernschutz) return;
+
+  var MINDESTZEIT = 12000;
+  var RATEN_ANZAHL = 3;
+  var RATEN_FENSTER = 30000;
+  var GESPERRT = ".tlock,[hidden],[aria-hidden='true'],[inert]";
+
+  var cfg = { aktiv: function () { return true; }, aufgaben: [] };
+  var start = {};          // Schlüssel -> Zeitpunkt, ab dem die Aufgabe sichtbar war
+  var fehler = [];         // Zeitpunkte der letzten Fehlversuche
+  var letzteSperre = 0;
+  var pop = null, popTimer = null;
+  var SPEICHER = "lernschutz|" + location.pathname;
+
+  /* ---------- Speichern ---------- */
+  function lade() {
+    try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; }
+  }
+  function vermerke(art, aufgabe) {
+    var d = lade();
+    d.zuSchnell = d.zuSchnell || 0; d.fehlversuche = d.fehlversuche || 0; d.ratenWarnungen = d.ratenWarnungen || 0;
+    if (art === "zuSchnell") d.zuSchnell++;
+    if (art === "falsch") d.fehlversuche++;
+    if (art === "raten") d.ratenWarnungen++;
+    d.verlauf = (d.verlauf || []).concat([{ t: new Date().toISOString(), art: art, aufgabe: aufgabe }]).slice(-300);
+    try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {}
+    if (window.Lernstand && window.Lernstand.lernschutz) window.Lernstand.lernschutz(art, aufgabe);
+  }
+
+  /* ---------- Sichtbarkeit ---------- */
+  function sichtbar(el) {
+    if (!el || !el.isConnected || el.closest(GESPERRT)) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    var drin = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    return drin >= Math.min(r.height, h) * 0.3 && getComputedStyle(el).visibility !== "hidden";
+  }
+  function schluessel(a, el, i, anzahl) {
+    if (a.schluessel) { try { var k = a.schluessel(el); if (k != null) return a.id + "|" + k; } catch (e) {} }
+    return anzahl > 1 ? a.id + "|" + i : a.id;
+  }
+  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
+  function pruefeSichtbarkeit() {
+    if (!aktiv() || document.hidden) return;
+    var jetzt = Date.now();
+    cfg.aufgaben.forEach(function (a) {
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        var k = schluessel(a, els[i], i, els.length);
+        if (!start[k] && sichtbar(els[i])) start[k] = jetzt;
+      }
+    });
+  }
+
+  /* ---------- Antworten abfangen ---------- */
+  function finde(ziel) {
+    for (var n = 0; n < cfg.aufgaben.length; n++) {
+      var a = cfg.aufgaben[n];
+      var ctl = ziel.closest(a.antwort);
+      if (!ctl) continue;
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].contains(ctl)) return { a: a, k: schluessel(a, els[i], i, els.length) };
+      }
+    }
+    return null;
+  }
+  function abfangen(e) {
+    if (pop && pop.contains(e.target)) return;
+    if (!(e.target instanceof Element) || !aktiv()) return;
+    if (e.type === "keydown" && !(e.key === "Enter" && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
+    var f = finde(e.target);
+    if (!f) return;
+    if (!start[f.k]) start[f.k] = Date.now();
+    var rest = MINDESTZEIT - (Date.now() - start[f.k]);
+    if (rest <= 0) return;
+    e.stopImmediatePropagation();
+    // pointerdown nur stoppen (Wischen/Scrollen bleibt möglich), Pop-up erst beim Loslassen/Klick
+    if (e.type === "pointerdown") return;
+    e.preventDefault();
+    if (Date.now() - letzteSperre > 1500) vermerke("zuSchnell", f.a.id);
+    letzteSperre = Date.now();
+    if (!pop) zeigeZeit(f.k);
+  }
+
+  /* ---------- Pop-up ---------- */
+  function stil() {
+    if (document.getElementById("ls-stil")) return;
+    var s = document.createElement("style");
+    s.id = "ls-stil";
+    s.textContent =
+      "#ls-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      "#ls-pop .ls-box{background:#fff;color:#111;max-width:440px;width:100%;border:3px solid #111;border-radius:14px;padding:22px 22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;animation:ls-in .18s ease-out}" +
+      "#ls-pop.ls-raten .ls-box{border-style:double;border-width:6px}" +
+      "#ls-pop .ls-sym{font-size:44px;line-height:1;margin-bottom:6px}" +
+      "#ls-pop h2{margin:0 0 10px;font-size:24px;font-weight:800;color:#111}" +
+      "#ls-pop p{margin:0 0 10px;font-size:17px;line-height:1.45;color:#111}" +
+      "#ls-pop .ls-hin{font-weight:700;border-top:2px dashed #111;padding-top:10px}" +
+      "#ls-pop .ls-zeit{font-size:15px;color:#444;font-variant-numeric:tabular-nums}" +
+      "#ls-pop button{margin-top:6px;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
+      "#ls-pop button:focus-visible{outline:3px solid #111;outline-offset:3px}" +
+      "@keyframes ls-in{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}";
+    document.head.appendChild(s);
+  }
+  function zeige(html, klasse) {
+    stil();
+    schliessen();
+    pop = document.createElement("div");
+    pop.id = "ls-pop";
+    if (klasse) pop.className = klasse;
+    pop.setAttribute("role", "alertdialog");
+    pop.setAttribute("aria-modal", "true");
+    pop.innerHTML = '<div class="ls-box">' + html + '<button type="button" class="ls-ok">Verstanden</button></div>';
+    document.body.appendChild(pop);
+    var b = pop.querySelector(".ls-ok");
+    b.addEventListener("click", schliessen);
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") schliessen(); });
+    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
+  }
+  function schliessen() {
+    if (popTimer) { clearInterval(popTimer); popTimer = null; }
+    if (pop) { pop.remove(); pop = null; }
+  }
+  function zeigeZeit(k) {
+    zeige('<div class="ls-sym" aria-hidden="true">⏳</div><h2>Nimm dir Zeit!</h2>' +
+      "<p>Lies den Text genau, denk über die Frage nach und entscheide in Ruhe.</p>" +
+      '<p class="ls-zeit"></p>');
+    var z = pop.querySelector(".ls-zeit");
+    var tick = function () {
+      var s = Math.ceil((MINDESTZEIT - (Date.now() - start[k])) / 1000);
+      z.textContent = s > 0 ? "Du kannst in " + s + " Sekunde" + (s === 1 ? "" : "n") + " antworten." : "Du kannst jetzt antworten.";
+      if (s <= 0 && popTimer) { clearInterval(popTimer); popTimer = null; }
+    };
+    tick();
+    popTimer = setInterval(tick, 250);
+  }
+  function zeigeRaten() {
+    zeige('<div class="ls-sym" aria-hidden="true">🤔</div><h2>Hängst du fest?</h2>' +
+      "<p>Mehrere Versuche hintereinander waren nicht richtig. Lies noch einmal nach.</p>" +
+      '<p class="ls-hin">Wenn du nicht weiterkommst, frag deine Lehrkraft.</p>', "ls-raten");
+  }
+
+  /* ---------- Schnittstelle ---------- */
+  window.Lernschutz = {
+    einrichten: function (c) {
+      if (c && typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
+      if (c && c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
+      pruefeSichtbarkeit();
+    },
+    falsch: function (id) {
+      var jetzt = Date.now();
+      vermerke("falsch", id || "");
+      fehler = fehler.filter(function (t) { return jetzt - t < RATEN_FENSTER; });
+      fehler.push(jetzt);
+      if (fehler.length >= RATEN_ANZAHL) {
+        fehler = [];
+        vermerke("raten", id || "");
+        setTimeout(zeigeRaten, 350);
+      }
+    },
+    daten: lade
+  };
+
+  ["pointerdown", "pointerup", "click", "keydown", "dragstart"].forEach(function (t) {
+    document.addEventListener(t, abfangen, { capture: true, passive: false });
+  });
+  setInterval(pruefeSichtbarkeit, 250);
+  document.addEventListener("scroll", pruefeSichtbarkeit, { capture: true, passive: true });
+})();
+</script>
+<!-- LERNSCHUTZ:ENDE -->
+</head>
+<body>
+
+<div id="schnee" aria-hidden="true"></div>
+<div class="schneeboden" aria-hidden="true"></div>
+<div class="lichter" id="lichter" aria-hidden="true"></div>
+
+<div class="kopf">
+  <span class="titel">🎄 Politik-Weihnachtsquiz</span><span class="version-nr">v1.0</span>
+  <span>· SoWi EF</span>
+  <span class="platz"></span>
+  <div class="punkte" id="punkte"></div>
+  <button class="kbtn" id="btnSchnee" title="Schnee an/aus">❄️</button>
+  <button class="kbtn" id="btnVoll" title="Vollbild">⛶</button>
+</div>
+
+<main class="buehne">
+  <div class="folie" id="folie"></div>
+</main>
+
+<div class="steuer" id="steuer">
+  <button class="sbtn" id="btnZurueck">← Zurück</button>
+  <button class="sbtn rot" id="btnAufloesen">Auflösen 🎁</button>
+  <button class="sbtn gruen" id="btnWeiter">Weiter →</button>
+</div>
+
+<script>
+/* ---------------- Fragen ---------------- */
+const FRAGEN = [
+  {typ:"quiz", frage:"„Alle Staatsgewalt geht vom Volke aus.“ In welchem Artikel des Grundgesetzes steht dieser Satz?",
+   optionen:["Art. 1 GG","Art. 20 GG","Art. 38 GG","Art. 79 GG"], richtig:1,
+   erklaerung:"<b>Art. 20 Abs. 2 GG.</b> In Art. 20 stehen auch die Verfassungsprinzipien: Demokratie, Republik, Bundesstaat, Rechtsstaat und Sozialstaat."},
+  {typ:"bild", frage:"Wer ist das?", bild:"bilder/heuss.jpg",
+   bildnachweis:"Foto: Bundesarchiv, Bild 146-1983-098-20a, CC BY-SA 3.0 DE, via Wikimedia Commons",
+   optionen:["Konrad Adenauer","Theodor Heuss","Ludwig Erhard","Richard von Weizsäcker"], richtig:1,
+   erklaerung:"<b>Theodor Heuss</b> (FDP) war von 1949 bis 1959 der <b>erste Bundespräsident</b>. Er hat vorher im Parlamentarischen Rat am Grundgesetz mitgeschrieben."},
+  {typ:"quiz", frage:"Was ist die Landeshauptstadt von Nordrhein-Westfalen?",
+   optionen:["Köln","Bonn","Düsseldorf","Dortmund"], richtig:2,
+   erklaerung:"<b>Düsseldorf.</b> Köln ist die größte Stadt in NRW. Bonn war bis 1990 Hauptstadt der Bundesrepublik."},
+  {typ:"schaetz", frage:"Wie hoch war die Wahlbeteiligung bei der Bundestagswahl 2025?",
+   wert:82.5, einheit:"Prozent", komma:1, hinweis:"Schätzt eine Zahl in Prozent!",
+   erklaerung:"<b>82,5 %</b> – so hoch wie seit 1987 nicht mehr. 2021 waren es 76,4 %.",
+   quelle:"Quelle: Die Bundeswahlleiterin, Pressemitteilung Nr. 29/25 vom 14.03.2025"},
+  {typ:"quiz", frage:"Was passt nicht? Welcher Begriff ist KEIN Verfassungsprinzip aus Art. 20 GG?",
+   optionen:["Sozialstaat","Rechtsstaat","Marktwirtschaft","Bundesstaat"], richtig:2,
+   erklaerung:"Die <b>Marktwirtschaft</b> steht nicht im Grundgesetz. Die Wirtschaftsordnung ist dort nicht festgelegt."},
+  {typ:"reihe", frage:"Bringt diese Bundeskanzler in die richtige zeitliche Reihenfolge!",
+   karten:["Konrad Adenauer","Willy Brandt","Helmut Kohl","Gerhard Schröder","Angela Merkel","Friedrich Merz"],
+   erklaerung:"Adenauer <b>1949</b>, Brandt <b>1969</b>, Kohl <b>1982</b>, Schröder <b>1998</b>, Merkel <b>2005</b>, Merz <b>2025</b>. Dazwischen regierten auch Erhard, Kiesinger, Schmidt und Scholz."},
+  {typ:"bild", frage:"Wer ist das?", bild:"bilder/brandt.jpg",
+   bildnachweis:"Foto: Engelbert Reineke, Bundesarchiv, B 145 Bild-F057884-0009, CC BY-SA 3.0 DE, via Wikimedia Commons",
+   optionen:["Helmut Schmidt","Willy Brandt","Kurt Georg Kiesinger","Gustav Heinemann"], richtig:1,
+   erklaerung:"<b>Willy Brandt</b> (SPD) war von 1969 bis 1974 Bundeskanzler. Bekannt ist sein Satz „Wir wollen mehr Demokratie wagen“. 1971 bekam er den Friedensnobelpreis."},
+  {typ:"quiz", frage:"Was ist die Landeshauptstadt von Rheinland-Pfalz?",
+   optionen:["Mainz","Koblenz","Trier","Ludwigshafen"], richtig:0,
+   erklaerung:"<b>Mainz.</b> Deutschland hat 16 Bundesländer und damit 16 Landeshauptstädte."},
+  {typ:"schaetz", frage:"Über den Bundesrat wirken die Länder an der Gesetzgebung mit. Wie viele Stimmen hat der Bundesrat insgesamt?",
+   wert:69, einheit:"Stimmen", hinweis:"Schätzt eine Zahl!",
+   erklaerung:"<b>69 Stimmen.</b> Jedes Land hat je nach Einwohnerzahl 3 bis 6 Stimmen. NRW hat 6."},
+  {typ:"quiz", frage:"„Jede Stimme zählt gleich viel.“ Welcher Wahlrechtsgrundsatz ist das?",
+   optionen:["allgemein","unmittelbar","gleich","geheim"], richtig:2,
+   erklaerung:"<b>Gleich.</b> Art. 38 GG nennt fünf Grundsätze: Die Wahl ist allgemein, unmittelbar, frei, gleich und geheim."},
+  {typ:"bild", frage:"Wer ist das?", bild:"bilder/kohl.jpg",
+   bildnachweis:"Foto: Christian Lambiotte, CC BY 4.0, via Wikimedia Commons",
+   optionen:["Helmut Kohl","Franz Josef Strauß","Helmut Schmidt","Wolfgang Schäuble"], richtig:0,
+   erklaerung:"<b>Helmut Kohl</b> (CDU) war von 1982 bis 1998 Bundeskanzler – 16 Jahre, länger als alle anderen. Man nennt ihn auch „Kanzler der Einheit“."},
+  {typ:"reihe", frage:"Bringt die Geschichte des Wahlrechts in die richtige Reihenfolge!",
+   karten:["Frauen erhalten das Wahlrecht.","Das Grundgesetz tritt in Kraft.","Das Wahlalter für den Bundestag sinkt von 21 auf 18.","In NRW dürfen 16-Jährige erstmals bei Kommunalwahlen wählen.","16-Jährige dürfen erstmals bei der Europawahl wählen.","16-Jährige dürfen erstmals den Landtag NRW wählen."],
+   erklaerung:"<b>1918 – 1949 – 1970 – 1999 – 2024 – 2027.</b> Das Wahlalter 16 für die Landtagswahl hat der Landtag NRW im Dezember 2025 beschlossen.",
+   quelle:"Quelle: epd/evangelisch.de, 17.12.2025"},
+  {typ:"quiz", frage:"Wer ist zurzeit Bundespräsident?",
+   optionen:["Joachim Gauck","Frank-Walter Steinmeier","Olaf Scholz","Christian Wulff"], richtig:1,
+   erklaerung:"<b>Frank-Walter Steinmeier</b> ist seit 2017 Bundespräsident. Seine zweite Amtszeit endet 2027. Gauck und Wulff waren seine Vorgänger."},
+  {typ:"schaetz", frage:"Bundestagswahl 2025: Wie viel Prozent der Wahlberechtigten waren 60 Jahre oder älter?",
+   wert:42.6, einheit:"Prozent", komma:1, hinweis:"Schätzt eine Zahl in Prozent!",
+   erklaerung:"<b>42,6 %.</b> Unter 30 Jahre alt waren nur 13,0 %. Das ist ein Argument für ein niedrigeres Wahlalter.",
+   quelle:"Quelle: bpb, Zahlen und Fakten: Bundestagswahlen – Wahlberechtigte"},
+  {typ:"quiz", frage:"Wer wählt den Bundeskanzler oder die Bundeskanzlerin?",
+   optionen:["das Volk direkt","der Bundesrat","die Bundesversammlung","der Bundestag"], richtig:3,
+   erklaerung:"Der <b>Bundestag</b> wählt den Kanzler auf Vorschlag des Bundespräsidenten (Art. 63 GG). Die <b>Bundesversammlung</b> wählt den Bundespräsidenten."},
+  {typ:"quiz", frage:"Was ist die Landeshauptstadt von Schleswig-Holstein?",
+   optionen:["Lübeck","Flensburg","Kiel","Hamburg"], richtig:2,
+   erklaerung:"<b>Kiel.</b> Hamburg ist kein Teil von Schleswig-Holstein, sondern ein eigener Stadtstaat – wie Berlin und Bremen."},
+  {typ:"quiz", frage:"Was darf nach der Ewigkeitsklausel (Art. 79 Abs. 3 GG) niemals abgeschafft werden?",
+   optionen:["die Zahl von genau 16 Bundesländern","das Wahlalter 18","die Gliederung des Bundes in Länder","die 5-Prozent-Hürde"], richtig:2,
+   erklaerung:"Geschützt sind die <b>Gliederung in Länder</b>, ihre Mitwirkung an der Gesetzgebung und die Grundsätze aus Art. 1 und Art. 20. Die Zahl der Länder dürfte sich ändern, das Wahlalter auch."},
+  {typ:"bild", frage:"Wer ist das?", bild:"bilder/merkel.jpg",
+   bildnachweis:"Foto: Raimond Spekking, CC BY-SA 4.0, via Wikimedia Commons",
+   optionen:["Ursula von der Leyen","Manuela Schwesig","Angela Merkel","Annegret Kramp-Karrenbauer"], richtig:2,
+   erklaerung:"<b>Angela Merkel</b> (CDU) war von 2005 bis 2021 die <b>erste Bundeskanzlerin</b>. Wie Kohl regierte sie 16 Jahre."},
+  {typ:"quiz", frage:"Wahlrecht ab Geburt: Beim Stellvertretermodell hat das Kind das Wahlrecht. Wer gibt die Stimme ab?",
+   optionen:["das Kind selbst, sobald es sich eingetragen hat","die Eltern, treuhänderisch für das Kind","das Jugendamt","die Klassenleitung"], richtig:1,
+   erklaerung:"Die <b>Eltern</b> wählen stellvertretend. Antwort A beschreibt das <b>Eintragungsmodell</b>. Kritiker sehen beim Stellvertretermodell die <b>Gleichheit der Wahl</b> verletzt."},
+  {typ:"schaetz", frage:"Wie viele Menschen in Deutschland dürfen den Bundestag nicht wählen, weil sie unter 18 sind?",
+   wert:13, einheit:"Millionen Menschen", hinweis:"Schätzt eine Zahl in Millionen!",
+   erklaerung:"Rund <b>13 Millionen</b> Menschen sind zu jung für die Bundestagswahl.",
+   quelle:"Quelle: A. Neubacher, DER SPIEGEL 23/2020 (wie M1 „Sollen Kinder ab Geburt wählen dürfen?“)"},
+  {typ:"reihe", frage:"Wie entsteht ein Bundesgesetz? Bringt die Schritte in die richtige Reihenfolge!",
+   karten:["Ein Gesetzentwurf wird eingebracht, z. B. von der Bundesregierung.","Der Bundestag berät den Entwurf in drei Lesungen.","Der Bundestag beschließt das Gesetz.","Der Bundesrat stimmt zu oder legt Einspruch ein.","Der Bundespräsident unterschreibt das Gesetz.","Das Gesetz wird im Bundesgesetzblatt verkündet."],
+   erklaerung:"Erst nach der <b>Verkündung im Bundesgesetzblatt</b> kann das Gesetz in Kraft treten."},
+  {typ:"quiz", frage:"Was ist die Landeshauptstadt von Sachsen-Anhalt?",
+   optionen:["Halle (Saale)","Magdeburg","Leipzig","Dessau"], richtig:1,
+   erklaerung:"<b>Magdeburg.</b> Halle ist sogar etwas größer. Leipzig liegt in Sachsen, dessen Hauptstadt Dresden ist."},
+  {typ:"schaetz", frage:"Wie viele Abgeordnete sitzen seit der Wahl 2025 im Bundestag?",
+   wert:630, einheit:"Abgeordnete", hinweis:"Schätzt eine Zahl!",
+   erklaerung:"<b>630.</b> Durch die Wahlrechtsreform ist der Bundestag kleiner geworden. 2021 waren es noch 735 Abgeordnete.",
+   quelle:"Quelle: Die Bundeswahlleiterin, Pressemitteilung Nr. 29/25 vom 14.03.2025"},
+  {typ:"schaetz", frage:"Shell-Jugendstudie 2024: Wie viel Prozent der 12- bis 25-Jährigen bezeichnen sich als politisch interessiert?",
+   wert:55, einheit:"Prozent", hinweis:"Schätzt eine Zahl in Prozent!",
+   erklaerung:"<b>55 %</b> – deutlich mehr als früher. 2002 waren es nur 34 %.",
+   quelle:"Quelle: Shell-Jugendstudie 2024, Zusammenfassung"},
+  {typ:"quiz", frage:"Weihnachts-Finale: Wer ist Ministerpräsident von Nordrhein-Westfalen?",
+   optionen:["Armin Laschet","Hendrik Wüst","Markus Söder","Der Weihnachtsmann"], richtig:1,
+   erklaerung:"<b>Hendrik Wüst</b> (CDU) ist seit 2021 Ministerpräsident von NRW. Er regiert mit einer Koalition aus CDU und Grünen. 🎅"}
+];
+
+/* ---------------- Zustand ---------------- */
+let pos = -1;               // -1 = Start, FRAGEN.length = Ende
+const zustand = FRAGEN.map(() => ({offen:false, wahl:null, reihe:[], mischung:null}));
+const $ = s => document.querySelector(s);
+const folie = $("#folie");
+
+function mische(n){
+  let a = [...Array(n).keys()], ok = false;
+  while(!ok){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} ok = a.some((v,i)=>v!==i) && a[0]!==0; }
+  return a;
+}
+const BST = ["A","B","C","D"];
+const TYPNAME = {quiz:"❓ Quiz", bild:"📸 Wer ist das?", schaetz:"🤔 Schätzfrage", reihe:"🔢 Reihenfolge"};
+
+function zahlText(f, v){
+  if(f.jahr) return String(Math.round(v));
+  return v.toLocaleString("de-DE",{minimumFractionDigits:f.komma||0, maximumFractionDigits:f.komma||0});
+}
+
+/* ---------------- Anzeigen ---------------- */
+function zeige(){
+  punkteZeichnen();
+  $("#btnZurueck").disabled = pos < 0;
+  $("#btnAufloesen").classList.toggle("hide", pos < 0 || pos >= FRAGEN.length);
+  $("#btnWeiter").classList.toggle("hide", pos >= FRAGEN.length);
+  $("#btnWeiter").textContent = pos < 0 ? "Los geht's! 🎅" : (pos === FRAGEN.length-1 ? "Zum Abschluss 🎄" : "Weiter →");
+
+  if(pos < 0){ folie.innerHTML = startHTML(); return; }
+  if(pos >= FRAGEN.length){ folie.innerHTML = endeHTML(); return; }
+
+  const f = FRAGEN[pos], z = zustand[pos];
+  $("#btnAufloesen").classList.toggle("hide", z.offen);
+  let h = `<div class="zeile"><span class="nummer">Frage ${pos+1} von ${FRAGEN.length}</span><span class="typ ${f.typ}">${TYPNAME[f.typ]}</span></div>
+           <h2 class="frage">${f.frage}</h2>`;
+  if(f.typ === "quiz" || f.typ === "bild"){
+    if(f.typ === "bild") h += `<div class="mitbild"><div class="portrait"><img src="${f.bild}" alt="Porträtfoto"><small>${f.bildnachweis}</small></div>`;
+    h += `<div class="optionen">` + f.optionen.map((o,i)=>{
+      let k = "opt";
+      if(z.wahl === i) k += " gewaehlt";
+      if(z.offen) k += (i === f.richtig ? " richtig" : " falsch");
+      const zeichen = z.offen && i === f.richtig ? "✓" : "";
+      return `<button class="${k}" data-i="${i}"><span class="bst">${BST[i]}</span><span>${o}</span><span class="zeichen">${zeichen}</span></button>`;
+    }).join("") + `</div>`;
+    if(f.typ === "bild") h += `</div>`;
+  }
+  if(f.typ === "schaetz"){
+    h += `<p class="hinweis">${f.hinweis} Wer kommt am nächsten dran?</p>`;
+    h += z.offen
+      ? `<div class="schaetzbox offen"><div class="zahl" id="zahl">0</div><div class="einheit">${f.einheit}</div></div>`
+      : `<div class="schaetzbox"><div class="fragezeichen">?</div></div>`;
+  }
+  if(f.typ === "reihe"){
+    if(!z.mischung) z.mischung = mische(f.karten.length);
+    const folge = z.offen ? f.karten.map((_,i)=>i) : z.mischung;
+    if(!z.offen) h += `<p class="hinweis">Klickt die Karten in der Reihenfolge an, die die Klasse vorschlägt.</p>`;
+    h += `<div class="karten${f.karten.length > 5 ? " viele" : ""}">` + folge.map(i=>{
+      const vorschlag = z.reihe.indexOf(i);
+      let k = "karte" + (vorschlag>=0 ? " belegt" : "") + (z.offen ? " loesung" : "");
+      let platz = z.offen ? (i+1) : (vorschlag>=0 ? vorschlag+1 : "");
+      let zeichen = "";
+      if(z.offen && z.reihe.length){ zeichen = vorschlag === i ? "✓" : (vorschlag>=0 ? `<span class="wert">Tipp: ${vorschlag+1}</span> ✗` : ""); }
+      return `<button class="${k}" data-i="${i}"><span class="platz">${platz}</span><span>${f.karten[i]}</span><span class="zeichen">${zeichen}</span></button>`;
+    }).join("") + `</div>`;
+  }
+  if(z.offen){
+    h += `<div class="erklaerung">💡 ${f.erklaerung}${f.quelle ? `<div class="quelle">${f.quelle}</div>` : ""}</div>`;
+  }
+  folie.innerHTML = h;
+
+  if((f.typ === "quiz" || f.typ === "bild") && !z.offen){
+    folie.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i=+b.dataset.i; z.wahl = (z.wahl===i ? null : i); zeige(); });
+  }
+  if(f.typ === "reihe" && !z.offen){
+    folie.querySelectorAll(".karte").forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, p = z.reihe.indexOf(i);
+      if(p >= 0) z.reihe.splice(p,1); else z.reihe.push(i);
+      zeige();
+    });
+  }
+}
+
+function startHTML(){
+  return `<div class="gross">
+    <div class="emoji">🎅🗳️</div>
+    <h1>Das große<br><span class="gold">Politik-Weihnachtsquiz</span></h1>
+    <p>${FRAGEN.length} Fragen zu Grundgesetz, Wahlrecht und Föderalismus – und ein bisschen politisches Allgemeinwissen.</p>
+    <div class="legende"><span class="typ quiz">❓ Quiz</span><span class="typ bild">📸 Wer ist das?</span><span class="typ schaetz">🤔 Schätzfrage</span><span class="typ reihe">🔢 Reihenfolge</span></div>
+    <p class="tasten">Tastatur: <kbd>→</kbd> weiter · <kbd>←</kbd> zurück · <kbd>Enter</kbd> auflösen · <kbd>F</kbd> Vollbild</p>
+  </div>`;
+}
+function endeHTML(){
+  return `<div class="gross">
+    <div class="emoji">🎄🎁</div>
+    <h1>Frohe Weihnachten<br><span class="gold">und einen guten Rutsch!</span></h1>
+    <p>Danke fürs Mitspielen – erholt euch gut!</p>
+  </div>`;
+}
+
+function punkteZeichnen(){
+  $("#punkte").innerHTML = FRAGEN.map((_,i)=>`<span class="${i===pos?"jetzt":(zustand[i].offen?"fertig":"")}"></span>`).join("");
+}
+
+/* ---------------- Auflösen ---------------- */
+function aufloesen(){
+  if(pos < 0 || pos >= FRAGEN.length) return;
+  const f = FRAGEN[pos], z = zustand[pos];
+  if(z.offen) return;
+  z.offen = true;
+  zeige();
+  const erk = folie.querySelector(".erklaerung");
+  if(erk) erk.scrollIntoView({block:"nearest", behavior:"smooth"});
+  if(f.typ === "schaetz"){
+    const el = $("#zahl"), start = performance.now(), dauer = 1800;
+    const schritt = t => {
+      const p = Math.min(1,(t-start)/dauer), e = 1 - Math.pow(1-p,3);
+      el.textContent = zahlText(f, f.wert*e);
+      if(p < 1) requestAnimationFrame(schritt); else el.textContent = zahlText(f, f.wert);
+    };
+    requestAnimationFrame(schritt);
+  }
+}
+function weiter(){ if(pos < FRAGEN.length){ pos++; zeige(); } }
+function zurueck(){ if(pos > -1){ pos--; zeige(); } }
+
+$("#btnWeiter").onclick = weiter;
+$("#btnZurueck").onclick = zurueck;
+$("#btnAufloesen").onclick = aufloesen;
+$("#btnSchnee").onclick = () => document.body.classList.toggle("ohne-schnee");
+function vollbild(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+  else document.exitFullscreen?.();
+}
+$("#btnVoll").onclick = vollbild;
+document.addEventListener("keydown", e => {
+  if(e.key === "ArrowRight" || e.key === "PageDown" || e.key === " "){ e.preventDefault(); weiter(); }
+  else if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); zurueck(); }
+  else if(e.key === "Enter"){ e.preventDefault(); aufloesen(); }
+  else if(e.key === "f" || e.key === "F"){ vollbild(); }
+});
+
+/* ---------------- Schnee + Lichter ---------------- */
+(function(){
+  const s = $("#schnee"), zeichen = ["❄","•","•"];
+  for(let i=0;i<28;i++){
+    const d = document.createElement("div");
+    d.className = "flocke";
+    d.textContent = zeichen[i % zeichen.length];
+    d.style.left = (Math.random()*100) + "vw";
+    d.style.fontSize = (8 + Math.random()*10) + "px";
+    d.style.opacity = (.15 + Math.random()*.25).toFixed(2);
+    d.style.animationDuration = (16 + Math.random()*16) + "s";
+    d.style.animationDelay = (-Math.random()*20) + "s";
+    s.appendChild(d);
+  }
+  const l = $("#lichter");
+  for(let i=0;i<28;i++){ const b=document.createElement("span"); b.className="birne"; l.appendChild(b); }
+})();
+
+zeige();
+</script>
+<script>
+/* Lernschutz: Beamer-Quiz ohne Schülereingaben – die Lehrkraft löst auf, es gibt keine bewerteten Antworten. */
+Lernschutz.einrichten({ aufgaben: [] });
+</script>
+</body>
+</html>
