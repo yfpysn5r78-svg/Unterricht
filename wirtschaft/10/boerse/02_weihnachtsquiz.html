@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.1">
+<meta name="version" content="2.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Das große Börsen-Weihnachtsquiz · v1.1</title>
-<meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss WPWA Klasse 10: 15 Fragen zur Reihe Verantwortliches finanzielles Handeln – Quiz, Schätzfragen und Reihenfolge (Sparen/Konsum, magisches Dreieck, Aktie, Börsengang BikeBoost, Kursbildung, Bärenmarkt, Klumpenrisiko, Greenwashing, feindliche Übernahme). Weihnachtsdesign mit fallenden Schneeflocken.">
+<title>Das große Börsen-Weihnachtsquiz · v2.0</title>
+<meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss WPWA Klasse 10: 20 Runden (jeweils leicht oder schwer) zur Reihe Verantwortliches finanzielles Handeln – Quiz, Schätzfragen und Reihenfolge (Sparen/Konsum, magisches Dreieck, Aktie, Börsengang BikeBoost, Kursbildung, Bärenmarkt, Klumpenrisiko, Greenwashing, feindliche Übernahme, Wechselkurs, neue Euro-Scheine). Mit Bilderrätseln (NYSE, Bulle und Bär, Dollar, neues Euro-Design). Weihnachtsdesign mit fallenden Schneeflocken.">
 <style>
   :root{
     --bg1:#0b1a33; --bg2:#14294d; --card:#18294a; --card2:#20345c;
@@ -130,6 +130,29 @@
   .tasten{font-size:clamp(14px,1.1vw,18px);color:var(--muted)}
   kbd{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:inherit}
 
+  /* Leicht/Schwer */
+  .stufe{font-size:clamp(16px,1.4vw,22px);font-weight:700;padding:6px 16px;border-radius:999px;background:var(--card2)}
+  .stufe.schwer{border:2px dashed #ff8a94} .stufe.leicht{border:2px solid #7ee2a8}
+  .wechsel{font-family:inherit;font-size:clamp(14px,1.1vw,18px);background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 14px;cursor:pointer;margin-left:auto}
+  .wahltitel{font-size:clamp(40px,5vw,84px)!important}
+  .wahl{display:flex;gap:3vw;margin-top:2vh}
+  .wahlbtn{font-family:inherit;font-size:clamp(30px,3.4vw,56px);font-weight:800;color:#fff;border:none;border-radius:28px;padding:3vh 4vw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:22vw;box-shadow:0 8px 0 rgba(0,0,0,.35);transition:transform .15s}
+  .wahlbtn:hover{transform:translateY(-4px)}
+  .wahlbtn.leicht{background:var(--green)} .wahlbtn.schwer{background:var(--red)}
+  .wahlbtn small{font-size:.4em;font-weight:600;opacity:.85}
+  .gross-emoji{font-size:1.3em}
+  .typ.bild{color:#f2a8ff}
+  /* Bilder */
+  .bildzeile{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2vw;align-items:center}
+  .bildrahmen{margin:0;background:#fff;padding:10px 10px 6px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:rotate(-1deg)}
+  .bildrahmen img{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:6px;background:#eee}
+  .bildrahmen figcaption{font-size:clamp(10px,.8vw,13px);color:#555;padding-top:5px;line-height:1.3}
+  .bildrahmen figcaption a{color:#555}
+  .bildinhalt{display:flex;flex-direction:column;gap:1.4vh}
+  .optionen.einspaltig{grid-template-columns:1fr;gap:1.2vh}
+  .optionen.einspaltig .opt{min-height:0;padding:1.4vh 1.2vw;font-size:clamp(18px,min(1.8vw,3.2vh),30px)}
+  .bildinhalt .schaetzbox{min-height:20vh}
+  @media (max-width:800px){.bildzeile{grid-template-columns:1fr}.wahl{flex-direction:column}}
   @media (prefers-reduced-motion:reduce){.flocke,.birne,.emoji,.fragezeichen{animation:none!important}}
   @media (max-width:800px){.optionen{grid-template-columns:1fr}body{overflow:auto}.buehne{height:auto;min-height:100vh}}
 </style>
@@ -339,7 +362,7 @@
 <div class="lichter" id="lichter" aria-hidden="true"></div>
 
 <div class="kopf">
-  <span class="titel">🎄 Börsen-Weihnachtsquiz</span><span class="version-nr">v1.1</span>
+  <span class="titel">🎄 Börsen-Weihnachtsquiz</span><span class="version-nr">v2.0</span>
   <span>· WPWA 10</span>
   <span class="platz"></span>
   <div class="punkte" id="punkte"></div>
@@ -358,70 +381,177 @@
 </div>
 
 <script>
-/* ---------------- Fragen ---------------- */
-const FRAGEN = [
-  {typ:"quiz", frage:"Du kaufst dir von deinem Geld neue Sneaker. Was ist das?",
-   optionen:["Sparen","Investieren","Konsum","Eine Anleihe"], richtig:2,
-   erklaerung:"<b>Konsum</b> heißt: Geld ausgeben für Dinge, die man jetzt nutzt. Beim <b>Sparen</b> legt man Geld zurück, beim <b>Investieren</b> hofft man, dass es mehr wird."},
-  {typ:"quiz", frage:"Welche drei Ziele bilden das magische Dreieck der Geldanlage?",
-   optionen:["Sicherheit, Verfügbarkeit, Gewinn","Plätzchen, Punsch, Geschenke","Kredit, Zinsen, Schulden","Aktie, Anleihe, Sparbuch"], richtig:0,
-   erklaerung:"<b>Sicherheit, Liquidität (Verfügbarkeit) und Rentabilität (Gewinn).</b> Alle drei auf einmal geht nicht – man muss abwägen, was einem wichtiger ist."},
-  {typ:"schaetz", frage:"Ihr legt 100 € an. Ihr bekommt 5 % Zinsen pro Jahr, 30 Jahre lang. Die Zinsen bleiben auf dem Konto. Wie viel Geld habt ihr am Ende?",
-   wert:432, einheit:"Euro", hinweis:"Schätzt einen Betrag in Euro!",
-   erklaerung:"Das ist der <b>Zinseszins-Effekt</b>: Auch die Zinsen bringen wieder Zinsen. Ohne Zinseszins wären es nur 250 €."},
-  {typ:"quiz", frage:"Wer eine Aktie kauft, wird …",
-   optionen:["Miteigentümer des Unternehmens","Gläubiger, der feste Zinsen bekommt","Mitarbeiter im Unternehmen","Rentier beim Weihnachtsmann"], richtig:0,
-   erklaerung:"Eine <b>Aktie</b> ist ein kleiner Anteil am Unternehmen. Wer eine <b>Anleihe</b> kauft, leiht dem Unternehmen oder Staat Geld und bekommt dafür Zinsen."},
-  {typ:"schaetz", frage:"In welchem Jahr wurde die Frankfurter Börse gegründet?",
-   wert:1585, einheit:"", jahr:true, hinweis:"Schätzt eine Jahreszahl!",
-   erklaerung:"<b>1585</b> – vor über 440 Jahren! Damals trafen sich Kaufleute, um feste Wechselkurse für verschiedene Münzen zu vereinbaren."},
-  {typ:"reihe", frage:"Bringt den Börsengang von BikeBoost in die richtige Reihenfolge!",
-   karten:["BikeBoost braucht Geld für neue Maschinen.","Banken helfen: Anzahl der Aktien und Preis werden festgelegt.","Werbung: Viele Menschen erfahren vom Börsengang.","Zeichnungsfrist: Interessierte Käufer bestellen Aktien.","Erster Börsentag: Das Geld fließt an BikeBoost."],
-   erklaerung:"Wichtig: Nur beim <b>Börsengang</b> bekommt BikeBoost das Geld. Danach handeln die Anleger die Aktien untereinander."},
-  {typ:"quiz", frage:"BikeBoost ist schon an der Börse. Anleger A verkauft eine BikeBoost-Aktie an Anleger B. Wer bekommt das Geld?",
-   optionen:["BikeBoost","Anleger A","Die Börse","Der Weihnachtsmann"], richtig:1,
-   erklaerung:"Das Geld bekommt der <b>Verkäufer</b>, also Anleger A. Das Unternehmen verkauft seine Aktien nur einmal – beim Börsengang."},
-  {typ:"reihe", frage:"Warum steigt der Kurs? Bringt die Kette in die richtige Reihenfolge!",
-   karten:["Nachricht: BikeBoost baut ein E-Bike, das 500 km mit einer Akkuladung fährt.","Viele Anleger wollen jetzt BikeBoost-Aktien haben.","Es gibt mehr Käufer als Verkäufer: Die Nachfrage ist größer als das Angebot.","Der Kurs der BikeBoost-Aktie steigt."],
-   erklaerung:"<b>Angebot und Nachfrage</b> bestimmen den Kurs. Gute Nachrichten → mehr Nachfrage → der Kurs steigt."},
-  {typ:"quiz", frage:"Die Kurse an der Börse fallen seit Wochen. Wie nennt man das?",
-   optionen:["Bullenmarkt","Bärenmarkt","Rentiermarkt","Weihnachtsmarkt"], richtig:1,
-   erklaerung:"Der <b>Bär</b> schlägt mit der Tatze nach unten: fallende Kurse. Der <b>Bulle</b> stößt mit den Hörnern nach oben: steigende Kurse."},
-  {typ:"schaetz", frage:"Wie viele Menschen in Deutschland besitzen Aktien, Aktienfonds oder ETFs?",
-   wert:14.1, einheit:"Millionen Menschen", komma:1, hinweis:"Schätzt eine Zahl in Millionen!",
-   erklaerung:"Das ist ungefähr <b>jeder fünfte</b> Mensch ab 14 Jahren. Fast 5 Millionen davon sind jünger als 40.",
-   quelle:"Quelle: Deutsches Aktieninstitut, Aktionärszahlen 2025"},
-  {typ:"quiz", frage:"Mia steckt ihr ganzes Spielgeld in eine einzige Schokoladen-Aktie. Welches Risiko geht sie ein?",
-   optionen:["Klumpenrisiko","Zinsrisiko","Lebkuchenrisiko","Gar keins – Schokolade geht immer"], richtig:0,
-   erklaerung:"<b>Klumpenrisiko</b>: alles auf eine Karte. Wer sein Geld auf viele Aktien verteilt (<b>Diversifikation</b>), verteilt auch das Risiko."},
-  {typ:"reihe", frage:"Ordnet die Geldanlagen nach ihrem Risiko – vom sichersten zum riskantesten!",
-   karten:["Sparbuch / Tagesgeld","Anleihe vom Staat","Fonds mit vielen verschiedenen Aktien","Eine einzige Aktie"],
-   erklaerung:"Je höher die Chance auf Gewinn, desto höher meist auch das <b>Risiko</b>. Das ist der Zielkonflikt im magischen Dreieck."},
-  {typ:"quiz", frage:"Ein Fonds nennt sich „Grüne Zukunft“, steckt aber viel Geld in Ölkonzerne. Wie nennt man das?",
-   optionen:["Dividende","Greenwashing","Tannenbaum-Effekt","Kapitalerhöhung"], richtig:1,
-   erklaerung:"<b>Greenwashing</b>: Nachhaltigkeit wird nur vorgetäuscht. Siegel wie das <b>FNG-Siegel</b> helfen beim Prüfen."},
-  {typ:"quiz", frage:"Der Kurs von BikeBoost ist sehr niedrig. Der Konkurrent SuperBike kauft ganz viele BikeBoost-Aktien. Was droht BikeBoost?",
-   optionen:["Ein zweiter Börsengang","Eine feindliche Übernahme","Eine Dividende","Eine frühe Bescherung"], richtig:1,
-   erklaerung:"Bei niedrigem Kurs sind die Aktien billig. SuperBike kann BikeBoost gegen seinen Willen übernehmen: eine <b>feindliche Übernahme</b>. Deshalb ist der Kurs dem Unternehmen nicht egal."},
-  {typ:"schaetz", frage:"Weihnachts-Finale: Wie viel Geld wollen die Menschen in Deutschland dieses Jahr im Durchschnitt für Weihnachtsgeschenke ausgeben?",
-   wert:262, einheit:"Euro pro Person", hinweis:"Schätzt einen Betrag in Euro!",
-   erklaerung:"<b>Durchschnitt</b> heißt: Manche geben viel mehr aus, viele aber auch deutlich weniger. Und die besten Geschenke kosten sowieso nichts. 🎁",
-   quelle:"Quelle: Umfrage des Handelsverbands Deutschland (HDE), November 2026"}
+/* ---------------- Fragen: jede Runde hat eine leichte und eine schwere Frage ---------------- */
+const NYSE_BILD = {bild:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/NYC_NYSE.jpg/960px-NYC_NYSE.jpg",
+  credit:'Foto: Arnoldius, <a href="https://commons.wikimedia.org/wiki/File:NYC_NYSE.jpg" target="_blank">Wikimedia Commons</a>, CC BY-SA 3.0'};
+const BULLE_BILD = {bild:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bulle_und_B%C3%A4r_Frankfurt.jpg/960px-Bulle_und_B%C3%A4r_Frankfurt.jpg",
+  credit:'Foto: Eva Kröcher, <a href="https://commons.wikimedia.org/wiki/File:Bulle_und_B%C3%A4r_Frankfurt.jpg" target="_blank">Wikimedia Commons</a>, CC BY-SA 2.5; Skulptur: Reinhard Dachlauer'};
+const DOLLAR_BILD = {bild:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/US_one_dollar_bill%2C_obverse%2C_series_2009.jpg/960px-US_one_dollar_bill%2C_obverse%2C_series_2009.jpg",
+  credit:'Bild: U.S. Bureau of Engraving and Printing, <a href="https://commons.wikimedia.org/wiki/File:US_one_dollar_bill,_obverse,_series_2009.jpg" target="_blank">Wikimedia Commons</a>, gemeinfrei'};
+const EZB = "https://www.ecb.europa.eu/euro/banknotes/future_banknotes/selected-design/shared/img/";
+const EZB_CREDIT = 'Gestaltungsentwurf der künftigen Euro-Banknoten. Quelle: <a href="https://www.ecb.europa.eu/euro/banknotes/future_banknotes/selected-design/html/index.de.html" target="_blank">Europäische Zentralbank</a>';
+
+const RUNDEN = [
+ { leicht:{typ:"quiz", frage:"Du kaufst dir von deinem Geld neue Sneaker. Was ist das?",
+    optionen:["Sparen","Investieren","Konsum","Eine Anleihe"], richtig:2,
+    erklaerung:"<b>Konsum</b> heißt: Geld ausgeben für Dinge, die man jetzt nutzt. Beim <b>Sparen</b> legt man Geld zurück, beim <b>Investieren</b> hofft man, dass es mehr wird."},
+   schwer:{typ:"quiz", frage:"Was unterscheidet Investieren vom Sparen?",
+    optionen:["Beim Investieren hofft man auf mehr Gewinn, trägt aber ein Risiko","Investieren ist immer sicherer als Sparen","Beim Investieren bekommt man feste Zinsen","Es gibt keinen Unterschied"], richtig:0,
+    erklaerung:"<b>Sparen</b> ist sicher, bringt aber wenig. <b>Investieren</b> (z. B. in Aktien) bietet mehr Chancen auf Gewinn – man kann aber auch Geld verlieren."} },
+
+ { leicht:{typ:"quiz", frage:"Welche drei Ziele bilden das magische Dreieck der Geldanlage?",
+    optionen:["Sicherheit, Verfügbarkeit, Gewinn","Plätzchen, Punsch, Geschenke","Kredit, Zinsen, Schulden","Aktie, Anleihe, Sparbuch"], richtig:0,
+    erklaerung:"<b>Sicherheit, Liquidität (Verfügbarkeit) und Rentabilität (Gewinn).</b> Alle drei auf einmal geht nicht – man muss abwägen."},
+   schwer:{typ:"quiz", frage:"Ein Tagesgeldkonto ist sicher und man kommt jederzeit an sein Geld. Welches Ziel des magischen Dreiecks erfüllt es schlecht?",
+    optionen:["Sicherheit","Liquidität","Rentabilität","Gar keins – es ist perfekt"], richtig:2,
+    erklaerung:"Tagesgeld bringt nur wenig Zinsen: Die <b>Rentabilität</b> ist gering. Das ist der Preis für Sicherheit und Liquidität."} },
+
+ { leicht:{typ:"schaetz", frage:"Ihr legt 100 € an und bekommt 10 % Zinsen pro Jahr. Die Zinsen bleiben auf dem Konto. Wie viel Geld habt ihr nach 2 Jahren?",
+    wert:121, einheit:"Euro", hinweis:"Schätzt oder rechnet einen Betrag in Euro!",
+    erklaerung:"Nach einem Jahr: 110 €. Im zweiten Jahr gibt es auch auf die 10 € Zinsen wieder Zinsen: 110 € + 11 € = <b>121 €</b>. Das ist der <b>Zinseszins</b>."},
+   schwer:{typ:"schaetz", frage:"Ihr legt 100 € an. Ihr bekommt 5 % Zinsen pro Jahr, 30 Jahre lang. Die Zinsen bleiben auf dem Konto. Wie viel Geld habt ihr am Ende?",
+    wert:432, einheit:"Euro", hinweis:"Schätzt einen Betrag in Euro!",
+    erklaerung:"Das ist der <b>Zinseszins-Effekt</b>: Auch die Zinsen bringen wieder Zinsen. Ohne Zinseszins wären es nur 250 €."} },
+
+ { leicht:Object.assign({typ:"quiz", frage:"Was ist das für ein Gebäude?",
+    optionen:["Die Börse in New York an der Wall Street","Das Weiße Haus in Washington","Ein Museum in London","Die Bundesbank in Frankfurt"], richtig:0,
+    erklaerung:"Die <b>New York Stock Exchange (NYSE)</b> an der Wall Street ist die größte Börse der Welt."}, NYSE_BILD),
+   schwer:Object.assign({typ:"schaetz", frage:"Das ist die Börse in New York an der Wall Street. In welchem Jahr wurde sie gegründet?",
+    wert:1792, einheit:"", jahr:true, hinweis:"Schätzt eine Jahreszahl!",
+    erklaerung:"<b>1792</b> trafen sich 24 Händler unter einer Platane an der Wall Street und vereinbarten Regeln für den Handel mit Wertpapieren."}, NYSE_BILD) },
+
+ { leicht:{typ:"quiz", frage:"Wer eine Aktie kauft, wird …",
+    optionen:["Miteigentümer des Unternehmens","Gläubiger, der feste Zinsen bekommt","Mitarbeiter im Unternehmen","Rentier beim Weihnachtsmann"], richtig:0,
+    erklaerung:"Eine <b>Aktie</b> ist ein kleiner Anteil am Unternehmen. Wer eine <b>Anleihe</b> kauft, leiht dem Unternehmen oder Staat Geld und bekommt dafür Zinsen."},
+   schwer:{typ:"quiz", frage:"Ein Unternehmen gibt einen Teil seines Gewinns an die Aktionäre weiter. Wie heißt dieses Geld?",
+    optionen:["Zinsen","Dividende","Rabatt","Weihnachtsgeld"], richtig:1,
+    erklaerung:"Die <b>Dividende</b> ist der Anteil am Gewinn für die Aktionäre. Zinsen gibt es dagegen bei Anleihen oder auf dem Sparkonto."} },
+
+ { leicht:{typ:"schaetz", frage:"Der DAX ist der wichtigste deutsche Aktienindex. Wie viele Unternehmen sind im DAX?",
+    wert:40, einheit:"Unternehmen", hinweis:"Schätzt eine Zahl!",
+    erklaerung:"Im <b>DAX</b> sind die <b>40</b> größten Unternehmen an der Frankfurter Börse. Der DAX zeigt, wie es diesen Aktien insgesamt geht."},
+   schwer:{typ:"schaetz", frage:"In welchem Jahr wurde die Frankfurter Börse gegründet?",
+    wert:1585, einheit:"", jahr:true, hinweis:"Schätzt eine Jahreszahl!",
+    erklaerung:"<b>1585</b> – vor über 440 Jahren! Damals trafen sich Kaufleute, um feste Wechselkurse für verschiedene Münzen zu vereinbaren."} },
+
+ { leicht:{typ:"reihe", frage:"Bringt die Schritte in die richtige Reihenfolge!",
+    karten:["BikeBoost braucht Geld für neue Maschinen.","BikeBoost verkauft beim Börsengang Aktien.","Mit dem Geld der Käufer kauft BikeBoost neue Maschinen."],
+    erklaerung:"Mit dem <b>Börsengang</b> bekommt BikeBoost <b>Eigenkapital</b>: Geld, das es nicht zurückzahlen muss."},
+   schwer:{typ:"reihe", frage:"Bringt den Börsengang von BikeBoost in die richtige Reihenfolge!",
+    karten:["BikeBoost braucht Geld für neue Maschinen.","Banken helfen: Anzahl der Aktien und Preis werden festgelegt.","Werbung: Viele Menschen erfahren vom Börsengang.","Zeichnungsfrist: Interessierte Käufer bestellen Aktien.","Erster Börsentag: Das Geld fließt an BikeBoost."],
+    erklaerung:"Wichtig: Nur beim <b>Börsengang</b> bekommt BikeBoost das Geld. Danach handeln die Anleger die Aktien untereinander."} },
+
+ { leicht:{typ:"quiz", frage:"BikeBoost geht an die Börse und verkauft neue Aktien. Wer bekommt das Geld der Käufer?",
+    optionen:["BikeBoost","Die Banken","Die Börse","Der Weihnachtsmann"], richtig:0,
+    erklaerung:"Beim <b>Börsengang</b> bekommt das Unternehmen selbst das Geld. Die Banken helfen nur und bekommen dafür eine Gebühr."},
+   schwer:{typ:"quiz", frage:"BikeBoost ist schon an der Börse. Anleger A verkauft eine BikeBoost-Aktie an Anleger B. Wer bekommt das Geld?",
+    optionen:["BikeBoost","Anleger A","Die Börse","Der Weihnachtsmann"], richtig:1,
+    erklaerung:"Das Geld bekommt der <b>Verkäufer</b>, also Anleger A. Das Unternehmen verkauft seine Aktien nur einmal – beim Börsengang."} },
+
+ { leicht:Object.assign({typ:"quiz", frage:"Diese beiden Figuren stehen vor einer Börse. In welcher Stadt?",
+    optionen:["Berlin","Frankfurt am Main","München","Düsseldorf"], richtig:1,
+    erklaerung:"<b>Bulle und Bär</b> stehen vor der <b>Frankfurter Börse</b>, der wichtigsten Börse in Deutschland."}, BULLE_BILD),
+   schwer:Object.assign({typ:"quiz", frage:"An der Börse sagt man: Die Anleger sind „bullish“. Was bedeutet das?",
+    optionen:["Sie erwarten steigende Kurse","Sie erwarten fallende Kurse","Sie sind wütend und schreien","Sie kaufen nur Aktien von Bauernhöfen"], richtig:0,
+    erklaerung:"Der <b>Bulle</b> stößt mit den Hörnern nach oben: <b>bullish</b> = man erwartet steigende Kurse. Der Bär schlägt mit der Tatze nach unten: <b>bearish</b>."}, BULLE_BILD) },
+
+ { leicht:{typ:"reihe", frage:"Warum steigt der Kurs? Bringt die Kette in die richtige Reihenfolge!",
+    karten:["Gute Nachricht: BikeBoost baut ein E-Bike mit Superakku.","Viele Anleger wollen BikeBoost-Aktien kaufen.","Der Kurs der BikeBoost-Aktie steigt."],
+    erklaerung:"Gute Nachrichten → mehr Menschen wollen kaufen → der Kurs steigt."},
+   schwer:{typ:"reihe", frage:"Warum steigt der Kurs? Bringt die Kette in die richtige Reihenfolge!",
+    karten:["Nachricht: BikeBoost baut ein E-Bike, das 500 km mit einer Akkuladung fährt.","Viele Anleger wollen jetzt BikeBoost-Aktien haben.","Es gibt mehr Käufer als Verkäufer: Die Nachfrage ist größer als das Angebot.","Der Kurs der BikeBoost-Aktie steigt."],
+    erklaerung:"<b>Angebot und Nachfrage</b> bestimmen den Kurs. Gute Nachrichten → mehr Nachfrage → der Kurs steigt."} },
+
+ { leicht:{typ:"quiz", frage:"Die Kurse an der Börse fallen seit Wochen. Wie nennt man das?",
+    optionen:["Bullenmarkt","Bärenmarkt","Rentiermarkt","Weihnachtsmarkt"], richtig:1,
+    erklaerung:"Der <b>Bär</b> schlägt mit der Tatze nach unten: fallende Kurse. Der <b>Bulle</b> stößt mit den Hörnern nach oben: steigende Kurse."},
+   schwer:{typ:"quiz", frage:"Was ist der DAX?",
+    optionen:["Ein Aktienindex: Er zeigt die Entwicklung der 40 größten deutschen Aktien","Eine Bank in Frankfurt","Der Name der Frankfurter Börse","Eine Abkürzung für Dividende"], richtig:0,
+    erklaerung:"Ein <b>Aktienindex</b> fasst viele Kurse zu einer Zahl zusammen. Steigt der DAX, geht es den großen deutschen Aktien im Durchschnitt gut."} },
+
+ { leicht:Object.assign({typ:"quiz", frage:"Welche Währung ist das?",
+    optionen:["US-Dollar","Britisches Pfund","Schweizer Franken","Monopoly-Geld"], richtig:0,
+    erklaerung:"Das ist ein <b>1-Dollar-Schein</b> aus den USA. Der US-Dollar ist die wichtigste Währung der Welt."}, DOLLAR_BILD),
+   schwer:Object.assign({typ:"quiz", frage:"Ein T-Shirt kostet in den USA 20 Dollar. Wovon hängt ab, wie viele Euro das sind?",
+    optionen:["Vom Wechselkurs","Vom DAX","Von der Dividende","Vom Wetter in New York"], richtig:0,
+    erklaerung:"Der <b>Wechselkurs</b> sagt, wie viel eine Währung in einer anderen wert ist. Auch er entsteht durch Angebot und Nachfrage."}, DOLLAR_BILD) },
+
+ { leicht:{typ:"schaetz", frage:"Wie viele Menschen in Deutschland besitzen Aktien, Aktienfonds oder ETFs?",
+    wert:14.1, einheit:"Millionen Menschen", komma:1, hinweis:"Tipp: Es sind zwischen 10 und 20 Millionen. Wer kommt am nächsten dran?",
+    erklaerung:"Das ist ungefähr <b>jeder fünfte</b> Mensch ab 14 Jahren. Fast 5 Millionen davon sind jünger als 40.",
+    quelle:"Quelle: Deutsches Aktieninstitut, Aktionärszahlen 2025"},
+   schwer:{typ:"schaetz", frage:"Wie viele Menschen in Deutschland besitzen Aktien, Aktienfonds oder ETFs?",
+    wert:14.1, einheit:"Millionen Menschen", komma:1, hinweis:"Schätzt eine Zahl in Millionen!",
+    erklaerung:"Das ist ungefähr <b>jeder fünfte</b> Mensch ab 14 Jahren. Fast 5 Millionen davon sind jünger als 40.",
+    quelle:"Quelle: Deutsches Aktieninstitut, Aktionärszahlen 2025"} },
+
+ { leicht:{typ:"quiz", frage:"Mia steckt ihr ganzes Spielgeld in eine einzige Schokoladen-Aktie. Welches Risiko geht sie ein?",
+    optionen:["Klumpenrisiko","Zinsrisiko","Lebkuchenrisiko","Gar keins – Schokolade geht immer"], richtig:0,
+    erklaerung:"<b>Klumpenrisiko</b>: alles auf eine Karte. Wer sein Geld auf viele Aktien verteilt (<b>Diversifikation</b>), verteilt auch das Risiko."},
+   schwer:{typ:"quiz", frage:"Was bedeutet Diversifikation?",
+    optionen:["Geld auf viele verschiedene Anlagen verteilen","Alles in die Aktie mit dem höchsten Gewinn stecken","Aktien ganz schnell kaufen und wieder verkaufen","Nur Aktien aus dem eigenen Land kaufen"], richtig:0,
+    erklaerung:"<b>Diversifikation</b> heißt streuen. Fällt eine Aktie, gleichen die anderen den Verlust vielleicht aus. Dafür gibt es auch keine Riesengewinne mit einer Aktie."} },
+
+ { leicht:{typ:"reihe", frage:"Ordnet die Geldanlagen nach ihrem Risiko – vom sichersten zum riskantesten!",
+    karten:["Sparbuch / Tagesgeld","Fonds mit vielen verschiedenen Aktien","Eine einzige Aktie"],
+    erklaerung:"Je höher die Chance auf Gewinn, desto höher meist auch das <b>Risiko</b>."},
+   schwer:{typ:"reihe", frage:"Ordnet die Geldanlagen nach ihrem Risiko – vom sichersten zum riskantesten!",
+    karten:["Sparbuch / Tagesgeld","Anleihe vom Staat","Fonds mit vielen verschiedenen Aktien","Eine einzige Aktie"],
+    erklaerung:"Je höher die Chance auf Gewinn, desto höher meist auch das <b>Risiko</b>. Das ist der Zielkonflikt im magischen Dreieck."} },
+
+ { leicht:{typ:"quiz", frage:"Was ist das?", bild:EZB+"banknote-design-proposal-h-20-front.jpg", credit:EZB_CREDIT,
+    optionen:["Der neue 20-Euro-Schein","Ein Plakat für Vogelschutz","Eine Aktie von BikeBoost","Ein Rubbellos"], richtig:0,
+    erklaerung:"So soll der <b>neue 20-Euro-Schein</b> aussehen. Die EZB hat das Design am 14. Dezember 2026 ausgewählt."},
+   schwer:{typ:"quiz", frage:"Die Euro-Scheine bekommen ein neues Design. Welches Thema hat es?", bild:EZB+"banknote-design-proposal-h-20-front.jpg", credit:EZB_CREDIT,
+    optionen:["Flüsse und Vögel","Brücken und Tore","Berühmte Europäer","Berge und Burgen"], richtig:0,
+    erklaerung:"Das Thema heißt <b>„Flüsse und Vögel: Stark durch Vielfalt“</b>. Die jetzigen Scheine zeigen dagegen Fenster, Tore und Brücken."} },
+
+ { leicht:{typ:"quiz", frage:"Ein Fonds nennt sich „Grüne Zukunft“, steckt aber viel Geld in Ölkonzerne. Wie nennt man das?",
+    optionen:["Dividende","Greenwashing","Tannenbaum-Effekt","Kapitalerhöhung"], richtig:1,
+    erklaerung:"<b>Greenwashing</b>: Nachhaltigkeit wird nur vorgetäuscht. Siegel wie das <b>FNG-Siegel</b> helfen beim Prüfen."},
+   schwer:{typ:"quiz", frage:"Nachhaltige Geldanlagen werden nach ESG-Kriterien geprüft. Wofür steht das E?",
+    optionen:["Environment – Umwelt","Euro","Ertrag","Eigenkapital"], richtig:0,
+    erklaerung:"<b>E</b> = Environment (Umwelt), <b>S</b> = Social (Soziales), <b>G</b> = Governance (gute Unternehmensführung)."} },
+
+ { leicht:{typ:"quiz", frage:"Der Kurs von BikeBoost ist sehr niedrig. Der Konkurrent SuperBike kauft ganz viele BikeBoost-Aktien. Was droht BikeBoost?",
+    optionen:["Ein zweiter Börsengang","Eine feindliche Übernahme","Eine Dividende","Eine frühe Bescherung"], richtig:1,
+    erklaerung:"Bei niedrigem Kurs sind die Aktien billig. SuperBike kann BikeBoost gegen seinen Willen übernehmen: eine <b>feindliche Übernahme</b>."},
+   schwer:{typ:"quiz", frage:"BikeBoost will später neue Aktien ausgeben, um Geld für Maschinen zu bekommen. Warum hilft dabei ein hoher Kurs?",
+    optionen:["Die neuen Aktien bringen mehr Geld ein","Die Zinsen für Kredite fallen weg","BikeBoost muss keine Steuern zahlen","Die alten Aktien werden ungültig"], richtig:0,
+    erklaerung:"Neue Aktien werden ungefähr zum aktuellen Kurs verkauft (<b>Kapitalerhöhung</b>). Je höher der Kurs, desto mehr Geld bekommt BikeBoost."} },
+
+ { leicht:{typ:"quiz", frage:"Welcher Vogel ist auf dem neuen 50-Euro-Schein?", bild:EZB+"banknote-design-proposal-h-50-front.jpg", credit:EZB_CREDIT,
+    optionen:["Ein Storch","Ein Pinguin","Ein Adler","Ein Papagei"], richtig:0,
+    erklaerung:"Ein <b>Storch</b>. Auf jedem neuen Schein ist ein anderer Vogel aus Europa zu sehen."},
+   schwer:{typ:"quiz", frage:"Ab wann soll man mit den neuen Euro-Scheinen bezahlen können?", bild:EZB+"banknote-design-proposal-h-50-front.jpg", credit:EZB_CREDIT,
+    optionen:["Schon ab Weihnachten 2026","Ab Sommer 2027","Voraussichtlich Anfang der 2030er-Jahre","Nie – Bargeld wird abgeschafft"], richtig:2,
+    erklaerung:"Die ersten neuen Scheine kommen voraussichtlich <b>Anfang der 2030er-Jahre</b>. Die jetzigen Scheine bleiben gültig."} },
+
+ { leicht:{typ:"schaetz", frage:"Weihnachts-Finale: Wie viel Geld wollen die Menschen in Deutschland dieses Jahr im Durchschnitt für Weihnachtsgeschenke ausgeben?",
+    wert:262, einheit:"Euro pro Person", hinweis:"Tipp: zwischen 100 und 500 Euro. Wer kommt am nächsten dran?",
+    erklaerung:"<b>Durchschnitt</b> heißt: Manche geben viel mehr aus, viele aber auch deutlich weniger. Und die besten Geschenke kosten sowieso nichts. 🎁",
+    quelle:"Quelle: Umfrage des Handelsverbands Deutschland (HDE), November 2026"},
+   schwer:{typ:"schaetz", frage:"Weihnachts-Finale: Wie viel Geld wollen die Menschen in Deutschland dieses Jahr im Durchschnitt für Weihnachtsgeschenke ausgeben?",
+    wert:262, einheit:"Euro pro Person", hinweis:"Schätzt einen Betrag in Euro!",
+    erklaerung:"<b>Durchschnitt</b> heißt: Manche geben viel mehr aus, viele aber auch deutlich weniger. Und die besten Geschenke kosten sowieso nichts. 🎁",
+    quelle:"Quelle: Umfrage des Handelsverbands Deutschland (HDE), November 2026"} }
 ];
 
 /* ---------------- Zustand ---------------- */
-let pos = -1;               // -1 = Start, FRAGEN.length = Ende
-const zustand = FRAGEN.map(() => ({offen:false, wahl:null, reihe:[], mischung:null}));
+let pos = -1;               // -1 = Start, RUNDEN.length = Ende
+const zustand = RUNDEN.map(() => ({stufe:null, offen:false, wahl:null, reihe:[], mischung:null}));
 const $ = s => document.querySelector(s);
 const folie = $("#folie");
 
 function mische(n){
   let a = [...Array(n).keys()], ok = false;
-  while(!ok){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} ok = a.some((v,i)=>v!==i) && a[0]!==0; }
+  while(!ok){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} ok = a[0]!==0; }
   return a;
 }
 const BST = ["A","B","C","D"];
 const TYPNAME = {quiz:"❓ Quiz", schaetz:"🤔 Schätzfrage", reihe:"🔢 Reihenfolge"};
+function typName(f){ return f.bild ? "🖼️ Bilderrätsel" : TYPNAME[f.typ]; }
+function frageVon(i){ const z = zustand[i]; return z.stufe ? RUNDEN[i][z.stufe] : null; }
 
 function zahlText(f, v){
   if(f.jahr) return String(Math.round(v));
@@ -431,20 +561,25 @@ function zahlText(f, v){
 /* ---------------- Anzeigen ---------------- */
 function zeige(){
   punkteZeichnen();
+  const istFrage = pos >= 0 && pos < RUNDEN.length, z = istFrage ? zustand[pos] : null;
   $("#btnZurueck").disabled = pos < 0;
-  $("#btnAufloesen").classList.toggle("hide", pos < 0 || pos >= FRAGEN.length);
-  $("#btnWeiter").classList.toggle("hide", pos >= FRAGEN.length);
-  $("#btnWeiter").textContent = pos < 0 ? "Los geht's! 🎅" : (pos === FRAGEN.length-1 ? "Zum Abschluss 🎄" : "Weiter →");
+  $("#btnAufloesen").classList.toggle("hide", !istFrage || !z.stufe || z.offen);
+  $("#btnWeiter").classList.toggle("hide", pos >= RUNDEN.length);
+  $("#btnWeiter").textContent = pos < 0 ? "Los geht's! 🎅" : (pos === RUNDEN.length-1 ? "Zum Abschluss 🎄" : "Weiter →");
 
   if(pos < 0){ folie.innerHTML = startHTML(); return; }
-  if(pos >= FRAGEN.length){ folie.innerHTML = endeHTML(); return; }
+  if(pos >= RUNDEN.length){ folie.innerHTML = endeHTML(); return; }
+  if(!z.stufe){ folie.innerHTML = wahlHTML(); 
+    folie.querySelectorAll("[data-stufe]").forEach(b => b.onclick = () => waehle(b.dataset.stufe)); return; }
 
-  const f = FRAGEN[pos], z = zustand[pos];
-  $("#btnAufloesen").classList.toggle("hide", z.offen);
-  let h = `<div class="zeile"><span class="nummer">Frage ${pos+1} von ${FRAGEN.length}</span><span class="typ ${f.typ}">${TYPNAME[f.typ]}</span></div>
+  const f = RUNDEN[pos][z.stufe];
+  let h = `<div class="zeile"><span class="nummer">Frage ${pos+1} von ${RUNDEN.length}</span><span class="typ ${f.typ}">${typName(f)}</span>
+           <span class="stufe ${z.stufe}">${z.stufe==="leicht" ? "🟢 Leicht" : "🔴 Schwer"}</span>
+           ${z.offen ? "" : `<button class="wechsel" id="btnWechsel">↺ andere Stufe</button>`}</div>
            <h2 class="frage">${f.frage}</h2>`;
+  let inhalt = "";
   if(f.typ === "quiz"){
-    h += `<div class="optionen">` + f.optionen.map((o,i)=>{
+    inhalt += `<div class="optionen${f.bild ? " einspaltig" : ""}">` + f.optionen.map((o,i)=>{
       let k = "opt";
       if(z.wahl === i) k += " gewaehlt";
       if(z.offen) k += (i === f.richtig ? " richtig" : " falsch");
@@ -453,16 +588,16 @@ function zeige(){
     }).join("") + `</div>`;
   }
   if(f.typ === "schaetz"){
-    h += `<p class="hinweis">${f.hinweis} Wer kommt am nächsten dran?</p>`;
-    h += z.offen
+    inhalt += `<p class="hinweis">${f.hinweis}</p>`;
+    inhalt += z.offen
       ? `<div class="schaetzbox offen"><div class="zahl" id="zahl">0</div><div class="einheit">${f.einheit}</div></div>`
       : `<div class="schaetzbox"><div class="fragezeichen">?</div></div>`;
   }
   if(f.typ === "reihe"){
     if(!z.mischung) z.mischung = mische(f.karten.length);
     const folge = z.offen ? f.karten.map((_,i)=>i) : z.mischung;
-    if(!z.offen) h += `<p class="hinweis">Klickt die Karten in der Reihenfolge an, die die Klasse vorschlägt.</p>`;
-    h += `<div class="karten">` + folge.map(i=>{
+    if(!z.offen) inhalt += `<p class="hinweis">Klickt die Karten in der Reihenfolge an, die die Klasse vorschlägt.</p>`;
+    inhalt += `<div class="karten">` + folge.map(i=>{
       const vorschlag = z.reihe.indexOf(i);
       let k = "karte" + (vorschlag>=0 ? " belegt" : "") + (z.offen ? " loesung" : "");
       let platz = z.offen ? (i+1) : (vorschlag>=0 ? vorschlag+1 : "");
@@ -471,11 +606,16 @@ function zeige(){
       return `<button class="${k}" data-i="${i}"><span class="platz">${platz}</span><span>${f.karten[i]}</span><span class="zeichen">${zeichen}</span></button>`;
     }).join("") + `</div>`;
   }
+  if(f.bild){
+    h += `<div class="bildzeile"><figure class="bildrahmen"><img src="${f.bild}" alt="Bild zur Frage"><figcaption>${f.credit}</figcaption></figure><div class="bildinhalt">${inhalt}</div></div>`;
+  } else h += inhalt;
   if(z.offen){
     h += `<div class="erklaerung">💡 ${f.erklaerung}${f.quelle ? `<div class="quelle">${f.quelle}</div>` : ""}</div>`;
   }
   folie.innerHTML = h;
 
+  const w = $("#btnWechsel");
+  if(w) w.onclick = () => { z.stufe = null; z.wahl = null; z.reihe = []; z.mischung = null; zeige(); };
   if(f.typ === "quiz" && !z.offen){
     folie.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i=+b.dataset.i; z.wahl = (z.wahl===i ? null : i); zeige(); });
   }
@@ -488,13 +628,29 @@ function zeige(){
   }
 }
 
+function wahlHTML(){
+  return `<div class="gross">
+    <div class="nummer">Frage ${pos+1} von ${RUNDEN.length}</div>
+    <h1 class="wahltitel">Leicht oder schwer?</h1>
+    <p>Die Klasse entscheidet!</p>
+    <div class="wahl">
+      <button class="wahlbtn leicht" data-stufe="leicht"><span class="gross-emoji">🟢</span>Leicht<small>Taste 1</small></button>
+      <button class="wahlbtn schwer" data-stufe="schwer"><span class="gross-emoji">🔴</span>Schwer<small>Taste 2</small></button>
+    </div>
+  </div>`;
+}
+function waehle(stufe){
+  if(pos < 0 || pos >= RUNDEN.length || zustand[pos].stufe) return;
+  zustand[pos].stufe = stufe; zeige();
+}
+
 function startHTML(){
   return `<div class="gross">
     <div class="emoji">🎅📈</div>
     <h1>Das große<br><span class="gold">Börsen-Weihnachtsquiz</span></h1>
-    <p>15 Fragen zu allem, was wir seit dem Sommer gelernt haben: vom Sparen über BikeBoost bis zum Bärenmarkt.</p>
-    <div class="legende"><span class="typ quiz">❓ Quiz</span><span class="typ schaetz">🤔 Schätzfrage</span><span class="typ reihe">🔢 Reihenfolge</span></div>
-    <p class="tasten">Tastatur: <kbd>→</kbd> weiter · <kbd>←</kbd> zurück · <kbd>Enter</kbd> auflösen · <kbd>F</kbd> Vollbild</p>
+    <p>${RUNDEN.length} Fragen zu allem, was wir seit dem Sommer gelernt haben. Vor jeder Frage entscheidet ihr: leicht oder schwer?</p>
+    <div class="legende"><span class="typ quiz">❓ Quiz</span><span class="typ schaetz">🤔 Schätzfrage</span><span class="typ reihe">🔢 Reihenfolge</span><span class="typ bild">🖼️ Bilderrätsel</span></div>
+    <p class="tasten">Tastatur: <kbd>→</kbd> weiter · <kbd>←</kbd> zurück · <kbd>1</kbd> leicht · <kbd>2</kbd> schwer · <kbd>Enter</kbd> auflösen · <kbd>F</kbd> Vollbild</p>
   </div>`;
 }
 function endeHTML(){
@@ -507,14 +663,14 @@ function endeHTML(){
 }
 
 function punkteZeichnen(){
-  $("#punkte").innerHTML = FRAGEN.map((_,i)=>`<span class="${i===pos?"jetzt":(zustand[i].offen?"fertig":"")}"></span>`).join("");
+  $("#punkte").innerHTML = RUNDEN.map((_,i)=>`<span class="${i===pos?"jetzt":(zustand[i].offen?"fertig":"")}"></span>`).join("");
 }
 
 /* ---------------- Auflösen ---------------- */
 function aufloesen(){
-  if(pos < 0 || pos >= FRAGEN.length) return;
-  const f = FRAGEN[pos], z = zustand[pos];
-  if(z.offen) return;
+  if(pos < 0 || pos >= RUNDEN.length) return;
+  const z = zustand[pos], f = frageVon(pos);
+  if(!f || z.offen) return;
   z.offen = true;
   zeige();
   if(f.typ === "schaetz"){
@@ -527,7 +683,7 @@ function aufloesen(){
     requestAnimationFrame(schritt);
   }
 }
-function weiter(){ if(pos < FRAGEN.length){ pos++; zeige(); } }
+function weiter(){ if(pos < RUNDEN.length){ pos++; zeige(); } }
 function zurueck(){ if(pos > -1){ pos--; zeige(); } }
 
 $("#btnWeiter").onclick = weiter;
@@ -543,6 +699,8 @@ document.addEventListener("keydown", e => {
   if(e.key === "ArrowRight" || e.key === "PageDown" || e.key === " "){ e.preventDefault(); weiter(); }
   else if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); zurueck(); }
   else if(e.key === "Enter"){ e.preventDefault(); aufloesen(); }
+  else if(e.key === "1"){ waehle("leicht"); }
+  else if(e.key === "2"){ waehle("schwer"); }
   else if(e.key === "f" || e.key === "F"){ vollbild(); }
 });
 
