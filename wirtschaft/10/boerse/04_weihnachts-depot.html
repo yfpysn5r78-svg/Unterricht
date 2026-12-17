@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Weihnachts-Depot – Börsenspiel · v1.0</title>
+<meta name="claude:search" content="Beamer-Spiel für die ganze Klasse (WPWA 10, Weihnachten): Die Klasse verteilt 1.000 € auf Lebkuchen AG, Rentier-Logistik und SchlittenWerk. Dann 5 Ereigniskarten (Schneechaos, Streik …), am Ende Vergleich mit 'alles auf eine Aktie' – Klumpenrisiko und Diversifikation.">
+<style>
+  :root{
+    --bg1:#0b1a33; --bg2:#14294d; --card:#18294a; --card2:#20345c;
+    --ink:#f4f7ff; --muted:#b6c3dc; --line:rgba(255,255,255,.18);
+    --red:#e0323f; --green:#1fa35c; --gold:#f5c451; --ok:#2fd27a; --bad:#ff6b7a;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(ellipse at 50% 0%,var(--bg2) 0%,var(--bg1) 65%,#060e1d 100%) fixed;
+    color:var(--ink);font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    overflow:hidden;user-select:none;-webkit-user-select:none;
+  }
+  .hide{display:none!important}
+
+  /* ---------- Schnee ---------- */
+  #schnee{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .flocke{position:absolute;top:-40px;color:#fff;opacity:.85;animation:fallen linear infinite;will-change:transform}
+  @keyframes fallen{
+    0%{transform:translate(0,-5vh) rotate(0deg)}
+    25%{transform:translate(18px,22vh) rotate(90deg)}
+    50%{transform:translate(-14px,50vh) rotate(180deg)}
+    75%{transform:translate(16px,78vh) rotate(270deg)}
+    100%{transform:translate(0,108vh) rotate(360deg)}
+  }
+  body.ohne-schnee #schnee{display:none}
+  .schneeboden{position:fixed;left:0;right:0;bottom:-30px;height:70px;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse 120px 50px at 8% 60%,#fff 98%,transparent 100%),
+               radial-gradient(ellipse 160px 55px at 30% 70%,#f2f6ff 98%,transparent 100%),
+               radial-gradient(ellipse 140px 50px at 55% 62%,#fff 98%,transparent 100%),
+               radial-gradient(ellipse 180px 60px at 80% 70%,#eef3ff 98%,transparent 100%),
+               radial-gradient(ellipse 120px 48px at 98% 60%,#fff 98%,transparent 100%);
+    opacity:.9}
+
+  /* ---------- Lichterkette ---------- */
+  .lichter{position:fixed;top:0;left:0;right:0;height:34px;z-index:5;pointer-events:none;display:flex;justify-content:space-around;
+    background:radial-gradient(ellipse at 50% -300%,transparent 70%,rgba(0,0,0,0) 71%)}
+  .lichter::before{content:"";position:absolute;left:0;right:0;top:6px;height:12px;border-bottom:2px solid #2b3a2e;border-radius:0 0 50% 50%/0 0 100% 100%}
+  .birne{width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:14px;position:relative;animation:blink 2.4s ease-in-out infinite}
+  .birne::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;background:#3b4a3e;border-radius:2px}
+  .birne:nth-child(4n+1){background:#ff4d5a;box-shadow:0 0 12px #ff4d5a}
+  .birne:nth-child(4n+2){background:#ffd166;box-shadow:0 0 12px #ffd166;animation-delay:.6s}
+  .birne:nth-child(4n+3){background:#3ddc84;box-shadow:0 0 12px #3ddc84;animation-delay:1.2s}
+  .birne:nth-child(4n+4){background:#58b4ff;box-shadow:0 0 12px #58b4ff;animation-delay:1.8s}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+
+  /* ---------- Kopfzeile ---------- */
+  .kopf{position:fixed;top:34px;left:0;right:0;z-index:6;display:flex;align-items:center;gap:14px;padding:8px 22px;font-size:17px;color:var(--muted)}
+  .kopf .titel{font-weight:700;color:var(--ink)}
+  .version-nr{font-size:13px;opacity:.7;margin-left:4px}
+  .kopf .platz{flex:1}
+  .punkte{display:flex;gap:6px}
+  .punkte span{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);display:inline-block}
+  .punkte span.fertig{background:var(--muted)}
+  .punkte span.jetzt{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+  .kbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:6px 12px;font-size:17px;cursor:pointer}
+  .kbtn:hover{background:var(--card2)}
+
+  /* ---------- Bühne ---------- */
+  .buehne{position:relative;z-index:3;height:100vh;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;align-items:center;padding:100px 4vw 96px}
+  .folie{width:min(1400px,100%);display:flex;flex-direction:column;gap:1.8vh}
+  .zeile{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .nummer{font-size:clamp(18px,1.6vw,26px);color:var(--muted);font-weight:600}
+  .typ{font-size:clamp(16px,1.4vw,22px);font-weight:700;padding:6px 16px;border-radius:999px;border:2px solid currentColor}
+  .typ.quiz{color:#ffd166}.typ.schaetz{color:#7cc8ff}.typ.reihe{color:#8ef0b0}
+  .frage{font-size:clamp(26px,min(3.4vw,5.4vh),54px);font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+  .hinweis{font-size:clamp(18px,1.6vw,26px);color:var(--muted);margin:0}
+
+  /* Quiz */
+  .optionen{display:grid;grid-template-columns:1fr 1fr;gap:2vh 1.6vw}
+  .opt{display:flex;align-items:center;gap:18px;background:var(--card);border:3px solid var(--line);border-radius:var(--radius);
+    padding:2.2vh 1.6vw;font-size:clamp(20px,min(2.3vw,3.9vh),38px);color:var(--ink);cursor:pointer;text-align:left;transition:.25s;font-family:inherit;min-height:12vh}
+  .opt:hover{background:var(--card2)}
+  .opt .bst{flex:none;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card2);border:2px solid var(--line)}
+  .opt.gewaehlt{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,196,81,.35)}
+  .opt.richtig{border-color:var(--ok);background:rgba(47,210,122,.22)}
+  .opt.richtig .bst{background:var(--ok);color:#05210f;border-color:var(--ok)}
+  .opt.falsch{opacity:.38}
+  .opt .zeichen{margin-left:auto;font-size:1.2em}
+
+  /* Schätzen */
+  .schaetzbox{display:flex;flex-direction:column;align-items:center;gap:1vh;background:var(--card);border:3px dashed var(--line);border-radius:var(--radius);padding:4vh 2vw;min-height:28vh;justify-content:center}
+  .schaetzbox .fragezeichen{font-size:clamp(70px,9vw,150px);font-weight:800;color:#7cc8ff;animation:wackel 2.5s ease-in-out infinite}
+  @keyframes wackel{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .schaetzbox .zahl{font-size:clamp(70px,9vw,150px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+  .schaetzbox .einheit{font-size:clamp(24px,2.4vw,40px);color:var(--ink);font-weight:700}
+  .schaetzbox.offen{border-style:solid;border-color:var(--gold)}
+
+  /* Reihenfolge */
+  .karten{display:flex;flex-direction:column;gap:1vh}
+  .karte{display:flex;align-items:center;gap:18px;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:.9vh 1.4vw;
+    font-size:clamp(18px,min(2.1vw,3.4vh),34px);cursor:pointer;transition:transform .5s ease, background .25s, border-color .25s;font-family:inherit;color:var(--ink);text-align:left}
+  .karte:hover{background:var(--card2)}
+  .karte .platz{flex:none;width:1.9em;height:1.9em;border-radius:12px;display:grid;place-items:center;font-weight:800;border:2px dashed var(--muted);color:var(--gold)}
+  .karte.belegt .platz{border-style:solid;border-color:var(--gold)}
+  .karte .zeichen{margin-left:auto;font-size:1.1em}
+  .karte.loesung{border-color:var(--ok)}
+  .karte.loesung .platz{background:var(--ok);color:#05210f;border:2px solid var(--ok)}
+  .karte .wert{font-size:.7em;color:var(--muted);margin-left:8px}
+
+  /* Erklärung */
+  .erklaerung{background:#2a3044;border-left:6px solid var(--gold);border-radius:12px;padding:1.6vh 1.4vw;font-size:clamp(17px,min(1.8vw,3vh),30px);line-height:1.35}
+  .erklaerung b{color:var(--gold)}
+  .quelle{font-size:clamp(13px,1vw,16px);color:var(--muted);margin-top:6px}
+
+  /* Steuerung */
+  .steuer{position:fixed;bottom:16px;left:0;right:0;z-index:7;display:flex;justify-content:center;gap:14px}
+  .sbtn{font-family:inherit;font-size:clamp(18px,1.6vw,26px);font-weight:700;border:none;border-radius:14px;padding:12px 26px;cursor:pointer;color:#fff;background:#2c3e63;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .sbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .sbtn.rot{background:var(--red)} .sbtn.gruen{background:var(--green)}
+  .sbtn[disabled]{opacity:.35;cursor:default}
+
+  /* Start / Ende */
+  .gross{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2.5vh}
+  .gross h1{font-size:clamp(44px,6vw,100px);margin:0;line-height:1.05;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+  .gross h1 .gold{color:var(--gold)}
+  .gross p{font-size:clamp(20px,2vw,32px);color:var(--muted);margin:0;max-width:1000px}
+  .emoji{font-size:clamp(70px,9vw,140px);line-height:1;animation:schweb 3s ease-in-out infinite}
+  @keyframes schweb{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .legende{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .tasten{font-size:clamp(14px,1.1vw,18px);color:var(--muted)}
+  kbd{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:inherit}
+
+  /* Leicht/Schwer */
+  .stufe{font-size:clamp(16px,1.4vw,22px);font-weight:700;padding:6px 16px;border-radius:999px;background:var(--card2)}
+  .stufe.schwer{border:2px dashed #ff8a94} .stufe.leicht{border:2px solid #7ee2a8}
+  .wechsel{font-family:inherit;font-size:clamp(14px,1.1vw,18px);background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 14px;cursor:pointer;margin-left:auto}
+  .wahltitel{font-size:clamp(40px,5vw,84px)!important}
+  .wahl{display:flex;gap:3vw;margin-top:2vh}
+  .wahlbtn{font-family:inherit;font-size:clamp(30px,3.4vw,56px);font-weight:800;color:#fff;border:none;border-radius:28px;padding:3vh 4vw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:22vw;box-shadow:0 8px 0 rgba(0,0,0,.35);transition:transform .15s}
+  .wahlbtn:hover{transform:translateY(-4px)}
+  .wahlbtn.leicht{background:var(--green)} .wahlbtn.schwer{background:var(--red)}
+  .wahlbtn small{font-size:.4em;font-weight:600;opacity:.85}
+  .gross-emoji{font-size:1.3em}
+  .typ.bild{color:#f2a8ff}
+  /* Bilder */
+  .bildzeile{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2vw;align-items:center}
+  .bildrahmen{margin:0;background:#fff;padding:10px 10px 6px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:rotate(-1deg)}
+  .bildrahmen img{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:6px;background:#eee}
+  .bildrahmen figcaption{font-size:clamp(10px,.8vw,13px);color:#555;padding-top:5px;line-height:1.3}
+  .bildrahmen figcaption a{color:#555}
+  .bildinhalt{display:flex;flex-direction:column;gap:1.4vh}
+  .optionen.einspaltig{grid-template-columns:1fr;gap:1.2vh}
+  .optionen.einspaltig .opt{min-height:0;padding:1.4vh 1.2vw;font-size:clamp(18px,min(1.8vw,3.2vh),30px)}
+  .bildinhalt .schaetzbox{min-height:20vh}
+  @media (max-width:800px){.bildzeile{grid-template-columns:1fr}.wahl{flex-direction:column}}
+  @media (prefers-reduced-motion:reduce){.flocke,.birne,.emoji,.fragezeichen{animation:none!important}}
+  @media (max-width:800px){.optionen{grid-template-columns:1fr}body{overflow:auto}.buehne{height:auto;min-height:100vh}}
+
+  /* ---------- Spiel ---------- */
+
+  .aktien{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
+  .aktie{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:2vh 1.4vw;text-align:center;display:flex;flex-direction:column;gap:.8vh;align-items:center}
+  .aktie .ic{font-size:clamp(50px,5.5vw,90px);line-height:1}
+  .aktie h3{font-size:clamp(22px,2.2vw,36px);margin:0}
+  .aktie .info{font-size:clamp(15px,1.3vw,21px);color:var(--muted)}
+  .aktie .betrag{font-size:clamp(34px,3.6vw,60px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+  .aktie .knoepfe{display:flex;gap:12px}
+  .rund{font-family:inherit;font-size:clamp(26px,2.4vw,40px);font-weight:800;width:2.2em;height:2.2em;border-radius:50%;border:none;cursor:pointer;color:#fff;background:#2c3e63;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .rund.plus{background:var(--green)}
+  .rund:disabled{opacity:.3;cursor:default}
+  .aktie .kurs{font-size:clamp(16px,1.4vw,22px);color:var(--muted)}
+  .aktie .aend{font-size:clamp(22px,2vw,34px);font-weight:800;min-height:1.3em}
+  .rest{text-align:center;font-size:clamp(22px,2.2vw,36px);font-weight:700}
+  .mitte{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .karte-ereignis{background:#f4efe1;color:#1d1d1d;border-radius:18px;padding:2.4vh 2.4vw;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center;border:6px double #8a6d2b;animation:flip .6s ease}
+  @keyframes flip{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+  .karte-ereignis .ic{font-size:clamp(50px,5vw,80px);line-height:1}
+  .karte-ereignis h2{font-size:clamp(26px,2.8vw,46px);margin:.6vh 0;font-family:Georgia,serif}
+  .karte-ereignis p{font-size:clamp(18px,1.7vw,28px);margin:0}
+  .summe{display:flex;justify-content:center;align-items:baseline;gap:18px;font-size:clamp(24px,2.2vw,36px);font-weight:700}
+  .summe .zahl{font-size:clamp(44px,4.6vw,76px);color:var(--gold);font-variant-numeric:tabular-nums}
+  .balken{display:flex;flex-direction:column;gap:1.4vh}
+  .bz{display:grid;grid-template-columns:minmax(180px,22vw) 1fr minmax(120px,9vw);gap:14px;align-items:center;font-size:clamp(18px,1.7vw,28px)}
+  .bz .bar{height:4.2vh;border-radius:10px;background:var(--card2);position:relative;overflow:hidden}
+  .bz .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:repeating-linear-gradient(45deg,#4f7fd0 0 12px,#3d6ab8 12px 24px);transition:width 1.2s ease}
+  .bz.euer .bar i{background:var(--gold)}
+  .bz.euer{font-weight:800}
+  .bz .wert{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+
+</style>
+<!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
+<script id="lernschutz">
+/* Lernschutz – gemeinsamer Baustein für alle Lernseiten im Repository „Unterricht“.
+   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
+   eingesetzt. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
+
+   1. Mindestzeit: Eine Aufgabe kann frühestens MINDESTZEIT ms, nachdem sie auf dem Bildschirm
+      erschienen ist, beantwortet werden. Frühere Antworten werden gesperrt (Pop-up „Nimm dir Zeit“).
+   2. Raten: RATEN_ANZAHL Fehlversuche innerhalb von RATEN_FENSTER ms lösen das Pop-up
+      „Hängst du fest?“ aus.
+   Zähler werden im Browser gespeichert (localStorage, Schlüssel „lernschutz|<Pfad>“).
+
+   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
+     Lernschutz.einrichten({
+       aktiv: () => true,                // optional: false, solange z. B. ein Startbildschirm offen ist
+       aufgaben: [{
+         id: "t1",                       // Name der Aufgabe
+         bereich: "#t1",                 // Element mit Text + Aufgabe; die Zeit läuft, sobald es sichtbar ist
+         antwort: ".mc button",          // Bedienelemente, die als Antwort zählen (innerhalb von bereich)
+         schluessel: () => "t1-" + n     // optional: wechselt der Inhalt im selben Bereich (Schritte), neuer Schlüssel = neue Zeit
+       }]
+     });
+   Bei jeder falschen Antwort im Seitenskript:  Lernschutz.falsch("t1");
+*/
+(function () {
+  "use strict";
+  if (window.Lernschutz) return;
+
+  var MINDESTZEIT = 12000;
+  var RATEN_ANZAHL = 3;
+  var RATEN_FENSTER = 30000;
+  var GESPERRT = ".tlock,[hidden],[aria-hidden='true'],[inert]";
+
+  var cfg = { aktiv: function () { return true; }, aufgaben: [] };
+  var start = {};          // Schlüssel -> Zeitpunkt, ab dem die Aufgabe sichtbar war
+  var fehler = [];         // Zeitpunkte der letzten Fehlversuche
+  var letzteSperre = 0;
+  var pop = null, popTimer = null;
+  var SPEICHER = "lernschutz|" + location.pathname;
+
+  /* ---------- Speichern ---------- */
+  function lade() {
+    try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; }
+  }
+  function vermerke(art, aufgabe) {
+    var d = lade();
+    d.zuSchnell = d.zuSchnell || 0; d.fehlversuche = d.fehlversuche || 0; d.ratenWarnungen = d.ratenWarnungen || 0;
+    if (art === "zuSchnell") d.zuSchnell++;
+    if (art === "falsch") d.fehlversuche++;
+    if (art === "raten") d.ratenWarnungen++;
+    d.verlauf = (d.verlauf || []).concat([{ t: new Date().toISOString(), art: art, aufgabe: aufgabe }]).slice(-300);
+    try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {}
+    if (window.Lernstand && window.Lernstand.lernschutz) window.Lernstand.lernschutz(art, aufgabe);
+  }
+
+  /* ---------- Sichtbarkeit ---------- */
+  function sichtbar(el) {
+    if (!el || !el.isConnected || el.closest(GESPERRT)) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    var drin = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    return drin >= Math.min(r.height, h) * 0.3 && getComputedStyle(el).visibility !== "hidden";
+  }
+  function schluessel(a, el, i, anzahl) {
+    if (a.schluessel) { try { var k = a.schluessel(el); if (k != null) return a.id + "|" + k; } catch (e) {} }
+    return anzahl > 1 ? a.id + "|" + i : a.id;
+  }
+  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
+  function pruefeSichtbarkeit() {
+    if (!aktiv() || document.hidden) return;
+    var jetzt = Date.now();
+    cfg.aufgaben.forEach(function (a) {
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        var k = schluessel(a, els[i], i, els.length);
+        if (!start[k] && sichtbar(els[i])) start[k] = jetzt;
+      }
+    });
+  }
+
+  /* ---------- Antworten abfangen ---------- */
+  function finde(ziel) {
+    for (var n = 0; n < cfg.aufgaben.length; n++) {
+      var a = cfg.aufgaben[n];
+      var ctl = ziel.closest(a.antwort);
+      if (!ctl) continue;
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].contains(ctl)) return { a: a, k: schluessel(a, els[i], i, els.length) };
+      }
+    }
+    return null;
+  }
+  function abfangen(e) {
+    if (pop && pop.contains(e.target)) return;
+    if (!(e.target instanceof Element) || !aktiv()) return;
+    if (e.type === "keydown" && !(e.key === "Enter" && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
+    var f = finde(e.target);
+    if (!f) return;
+    if (!start[f.k]) start[f.k] = Date.now();
+    var rest = MINDESTZEIT - (Date.now() - start[f.k]);
+    if (rest <= 0) return;
+    e.stopImmediatePropagation();
+    // pointerdown nur stoppen (Wischen/Scrollen bleibt möglich), Pop-up erst beim Loslassen/Klick
+    if (e.type === "pointerdown") return;
+    e.preventDefault();
+    if (Date.now() - letzteSperre > 1500) vermerke("zuSchnell", f.a.id);
+    letzteSperre = Date.now();
+    if (!pop) zeigeZeit(f.k);
+  }
+
+  /* ---------- Pop-up ---------- */
+  function stil() {
+    if (document.getElementById("ls-stil")) return;
+    var s = document.createElement("style");
+    s.id = "ls-stil";
+    s.textContent =
+      "#ls-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      "#ls-pop .ls-box{background:#fff;color:#111;max-width:440px;width:100%;border:3px solid #111;border-radius:14px;padding:22px 22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;animation:ls-in .18s ease-out}" +
+      "#ls-pop.ls-raten .ls-box{border-style:double;border-width:6px}" +
+      "#ls-pop .ls-sym{font-size:44px;line-height:1;margin-bottom:6px}" +
+      "#ls-pop h2{margin:0 0 10px;font-size:24px;font-weight:800;color:#111}" +
+      "#ls-pop p{margin:0 0 10px;font-size:17px;line-height:1.45;color:#111}" +
+      "#ls-pop .ls-hin{font-weight:700;border-top:2px dashed #111;padding-top:10px}" +
+      "#ls-pop .ls-zeit{font-size:15px;color:#444;font-variant-numeric:tabular-nums}" +
+      "#ls-pop button{margin-top:6px;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
+      "#ls-pop button:focus-visible{outline:3px solid #111;outline-offset:3px}" +
+      "@keyframes ls-in{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}";
+    document.head.appendChild(s);
+  }
+  function zeige(html, klasse) {
+    stil();
+    schliessen();
+    pop = document.createElement("div");
+    pop.id = "ls-pop";
+    if (klasse) pop.className = klasse;
+    pop.setAttribute("role", "alertdialog");
+    pop.setAttribute("aria-modal", "true");
+    pop.innerHTML = '<div class="ls-box">' + html + '<button type="button" class="ls-ok">Verstanden</button></div>';
+    document.body.appendChild(pop);
+    var b = pop.querySelector(".ls-ok");
+    b.addEventListener("click", schliessen);
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") schliessen(); });
+    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
+  }
+  function schliessen() {
+    if (popTimer) { clearInterval(popTimer); popTimer = null; }
+    if (pop) { pop.remove(); pop = null; }
+  }
+  function zeigeZeit(k) {
+    zeige('<div class="ls-sym" aria-hidden="true">⏳</div><h2>Nimm dir Zeit!</h2>' +
+      "<p>Lies den Text genau, denk über die Frage nach und entscheide in Ruhe.</p>" +
+      '<p class="ls-zeit"></p>');
+    var z = pop.querySelector(".ls-zeit");
+    var tick = function () {
+      var s = Math.ceil((MINDESTZEIT - (Date.now() - start[k])) / 1000);
+      z.textContent = s > 0 ? "Du kannst in " + s + " Sekunde" + (s === 1 ? "" : "n") + " antworten." : "Du kannst jetzt antworten.";
+      if (s <= 0 && popTimer) { clearInterval(popTimer); popTimer = null; }
+    };
+    tick();
+    popTimer = setInterval(tick, 250);
+  }
+  function zeigeRaten() {
+    zeige('<div class="ls-sym" aria-hidden="true">🤔</div><h2>Hängst du fest?</h2>' +
+      "<p>Mehrere Versuche hintereinander waren nicht richtig. Lies noch einmal nach.</p>" +
+      '<p class="ls-hin">Wenn du nicht weiterkommst, frag deine Lehrkraft.</p>', "ls-raten");
+  }
+
+  /* ---------- Schnittstelle ---------- */
+  window.Lernschutz = {
+    einrichten: function (c) {
+      if (c && typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
+      if (c && c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
+      pruefeSichtbarkeit();
+    },
+    falsch: function (id) {
+      var jetzt = Date.now();
+      vermerke("falsch", id || "");
+      fehler = fehler.filter(function (t) { return jetzt - t < RATEN_FENSTER; });
+      fehler.push(jetzt);
+      if (fehler.length >= RATEN_ANZAHL) {
+        fehler = [];
+        vermerke("raten", id || "");
+        setTimeout(zeigeRaten, 350);
+      }
+    },
+    daten: lade
+  };
+
+  ["pointerdown", "pointerup", "click", "keydown", "dragstart"].forEach(function (t) {
+    document.addEventListener(t, abfangen, { capture: true, passive: false });
+  });
+  setInterval(pruefeSichtbarkeit, 250);
+  document.addEventListener("scroll", pruefeSichtbarkeit, { capture: true, passive: true });
+})();
+</script>
+<!-- LERNSCHUTZ:ENDE -->
+</head>
+<body>
+
+<div id="schnee" aria-hidden="true"></div>
+<div class="schneeboden" aria-hidden="true"></div>
+<div class="lichter" id="lichter" aria-hidden="true"></div>
+
+<div class="kopf">
+  <span class="titel">🎁 Das Weihnachts-Depot</span><span class="version-nr">v1.0</span>
+  <span>· WPWA 10</span>
+  <span class="platz"></span>
+  <div class="punkte" id="punkte"></div>
+  <button class="kbtn" id="btnSchnee" title="Schnee an/aus">❄️</button>
+  <button class="kbtn" id="btnVoll" title="Vollbild">⛶</button>
+</div>
+
+<main class="buehne">
+  <div class="folie" id="folie"></div>
+</main>
+
+
+
+<script>
+const $ = s => document.querySelector(s);
+const folie = $("#folie");
+$("#btnSchnee").onclick = () => document.body.classList.toggle("ohne-schnee");
+function vollbild(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+  else document.exitFullscreen?.();
+}
+$("#btnVoll").onclick = vollbild;
+document.addEventListener("keydown", e => { if(e.key === "f" || e.key === "F") vollbild(); });
+
+const AKTIEN = [
+  {id:"L", ic:"🍪", name:"Lebkuchen AG", info:"backt Lebkuchen und Plätzchen"},
+  {id:"R", ic:"🦌", name:"Rentier-Logistik", info:"liefert Pakete aus"},
+  {id:"S", ic:"🛷", name:"SchlittenWerk", info:"baut Schlitten"}
+];
+const KARTEN = [
+  {ic:"☀️", t:"Kein Schnee in Sicht!", p:"Der Dezember ist warm und grün.", e:{S:-30, R:+5}},
+  {ic:"🌨️", t:"Schneechaos!", p:"Alle wollen Schlitten – aber die Straßen sind dicht.", e:{S:+35, R:-15, L:+5}},
+  {ic:"🏆", t:"Testsieger!", p:"Die Lebkuchen AG gewinnt den großen Plätzchen-Test.", e:{L:+25}},
+  {ic:"🌿", t:"Zimt wird teuer", p:"Die Gewürzpreise steigen stark.", e:{L:-20}},
+  {ic:"📦", t:"Online-Shopping-Rekord", p:"So viele Pakete wie noch nie.", e:{R:+25}},
+  {ic:"🪧", t:"Streik!", p:"Die Fahrer von Rentier-Logistik streiken.", e:{R:-25}},
+  {ic:"📉", t:"Wirtschaftskrise", p:"Viele Menschen sparen und kaufen weniger.", e:{L:-10, R:-10, S:-10}},
+  {ic:"💶", t:"Weihnachtsgeld für alle", p:"Die Menschen kaufen mehr ein.", e:{L:+10, R:+10, S:+10}},
+  {ic:"🔧", t:"Rückruf bei SchlittenWerk", p:"Bei vielen Schlitten brechen die Kufen.", e:{S:-25}},
+  {ic:"🤝", t:"Großkunde gefunden", p:"Ein großer Online-Shop wählt Rentier-Logistik.", e:{R:+20}},
+  {ic:"🎄", t:"Lebkuchen-Hype im Internet", p:"Ein Video über Lebkuchen geht viral.", e:{L:+15}}
+];
+const RUNDEN = 5, START = 1000;
+let phase = "verteilen", runde = 0, karte = null, stapel = [];
+const anteil = {L:0, R:0, S:0};    // verteiltes Geld in €
+const kurs = {L:100, R:100, S:100};
+const letzte = {L:0, R:0, S:0};
+const eur = v => Math.round(v).toLocaleString("de-DE") + " €";
+const wert = (betrag, id) => betrag * kurs[id] / 100;
+function depot(){ return AKTIEN.reduce((s,a)=> s + wert(anteil[a.id], a.id), 0); }
+function rest(){ return START - anteil.L - anteil.R - anteil.S; }
+
+function zeige(){
+  $("#punkte").innerHTML = phase==="verteilen" ? "" : Array.from({length:RUNDEN},(_,i)=>`<span class="${i<runde?"fertig":(i===runde?"jetzt":"")}"></span>`).join("");
+  if(phase === "verteilen"){
+    folie.innerHTML = `<h2 class="frage" style="text-align:center">🎁 Das Weihnachts-Depot: Verteilt 1.000 € auf drei Aktien!</h2>
+      <div class="aktien">${AKTIEN.map(a=>`<div class="aktie"><div class="ic">${a.ic}</div><h3>${a.name}</h3><div class="info">${a.info}</div>
+        <div class="betrag">${eur(anteil[a.id])}</div>
+        <div class="knoepfe"><button class="rund" data-id="${a.id}" data-d="-100" ${anteil[a.id]<=0?"disabled":""}>−</button><button class="rund plus" data-id="${a.id}" data-d="100" ${rest()<=0?"disabled":""}>+</button></div></div>`).join("")}</div>
+      <div class="rest">Noch zu verteilen: <span style="color:var(--gold)">${eur(rest())}</span></div>
+      <div class="mitte"><button class="sbtn gruen" id="los" ${rest()>0?"disabled":""}>Depot kaufen und los! 📈</button></div>
+      <p class="hinweis" style="text-align:center">Tipp: Alles auf eine Aktie – oder lieber verteilen? Danach werden ${RUNDEN} Ereigniskarten gezogen.</p>`;
+    folie.querySelectorAll(".rund").forEach(b => b.onclick = () => { anteil[b.dataset.id] += +b.dataset.d; zeige(); });
+    $("#los").onclick = () => { phase = "spiel"; stapel = KARTEN.map((_,i)=>i).sort(()=>Math.random()-.5); zeige(); };
+    return;
+  }
+  if(phase === "spiel"){
+    folie.innerHTML = `<div class="zeile"><span class="nummer">Runde ${Math.min(runde+ (karte?0:1), RUNDEN)} von ${RUNDEN}</span></div>
+      <div class="aktien">${AKTIEN.map(a=>{ const d = letzte[a.id];
+        return `<div class="aktie"><div class="ic">${a.ic}</div><h3>${a.name}</h3><div class="kurs">Kurs: ${kurs[a.id].toFixed(0)} (Start: 100)</div>
+        <div class="betrag">${eur(wert(anteil[a.id],a.id))}</div><div class="aend" style="color:${d>0?"var(--ok)":(d<0?"var(--bad)":"var(--muted)")}">${karte && d ? (d>0?"▲ +":"▼ −")+Math.abs(d)+" %" : "&nbsp;"}</div></div>`; }).join("")}</div>
+      ${karte ? `<div class="karte-ereignis"><div class="ic">${karte.ic}</div><h2>${karte.t}</h2><p>${karte.p}</p></div>` : ""}
+      <div class="summe">Euer Depot: <span class="zahl">${eur(depot())}</span></div>
+      <div class="mitte">${runde < RUNDEN ? `<button class="sbtn rot" id="ziehen">🎴 Ereigniskarte ziehen</button>` : `<button class="sbtn gruen" id="ende">Zum Ergebnis 🏁</button>`}</div>`;
+    const z = $("#ziehen"); if(z) z.onclick = ziehen;
+    const e = $("#ende"); if(e) e.onclick = () => { phase = "ende"; zeige(); };
+    return;
+  }
+  // Ende: Vergleich
+  const vergleich = [{n:"🎁 Euer Depot", v:depot(), euer:true}].concat(AKTIEN.map(a=>({n:`Alles in ${a.ic} ${a.name}`, v: START*kurs[a.id]/100})));
+  const max = Math.max(...vergleich.map(x=>x.v), START);
+  folie.innerHTML = `<h2 class="frage" style="text-align:center">🏁 Ergebnis nach ${RUNDEN} Runden</h2>
+    <div class="balken">${vergleich.map(x=>`<div class="bz${x.euer?" euer":""}"><span>${x.n}</span><div class="bar"><i style="width:0" data-w="${x.v/max*100}"></i></div><span class="wert" style="color:${x.v>=START?"var(--ok)":"var(--bad)"}">${eur(x.v)}</span></div>`).join("")}</div>
+    <div class="erklaerung">💡 Wer alles auf <b>eine</b> Aktie setzt, kann viel gewinnen – oder viel verlieren (<b>Klumpenrisiko</b>). Wer <b>streut</b>, landet meistens in der Mitte. Das nennt man <b>Diversifikation</b>.</div>
+    <div class="mitte"><button class="sbtn" id="neu">↺ Neues Spiel</button></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>folie.querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%")));
+  $("#neu").onclick = () => { phase="verteilen"; runde=0; karte=null; ["L","R","S"].forEach(k=>{anteil[k]=0;kurs[k]=100;letzte[k]=0;}); zeige(); };
+}
+function ziehen(){
+  karte = KARTEN[stapel[runde]];
+  ["L","R","S"].forEach(k=>{ letzte[k] = karte.e[k]||0; kurs[k] = kurs[k]*(1+letzte[k]/100); });
+  runde++; zeige();
+}
+document.addEventListener("keydown", e => { if(e.key===" "||e.key==="Enter"){ const b = $("#ziehen")||$("#ende"); if(b){ e.preventDefault(); b.click(); } } });
+zeige();
+
+
+/* ---------------- Schnee + Lichter ---------------- */
+(function(){
+  const s = $("#schnee"), zeichen = ["❄","•","•"];
+  for(let i=0;i<28;i++){
+    const d = document.createElement("div");
+    d.className = "flocke";
+    d.textContent = zeichen[i % zeichen.length];
+    d.style.left = (Math.random()*100) + "vw";
+    d.style.fontSize = (8 + Math.random()*10) + "px";
+    d.style.opacity = (.15 + Math.random()*.25).toFixed(2);
+    d.style.animationDuration = (16 + Math.random()*16) + "s";
+    d.style.animationDelay = (-Math.random()*20) + "s";
+    s.appendChild(d);
+  }
+  const l = $("#lichter");
+  for(let i=0;i<28;i++){ const b=document.createElement("span"); b.className="birne"; l.appendChild(b); }
+})();
+</script>
+<script>
+/* Lernschutz: Beamer-Spiel ohne Schülereingaben – die Lehrkraft steuert, es gibt keine bewerteten Antworten. */
+Lernschutz.einrichten({ aufgaben: [] });
+</script>
+</body>
+</html>

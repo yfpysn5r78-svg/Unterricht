@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.0">
+<meta name="version" content="2.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Das große Börsen-Weihnachtsquiz · v2.0</title>
+<title>Das große Börsen-Weihnachtsquiz · v2.1</title>
 <meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss WPWA Klasse 10: 20 Runden (jeweils leicht oder schwer) zur Reihe Verantwortliches finanzielles Handeln – Quiz, Schätzfragen und Reihenfolge (Sparen/Konsum, magisches Dreieck, Aktie, Börsengang BikeBoost, Kursbildung, Bärenmarkt, Klumpenrisiko, Greenwashing, feindliche Übernahme, Wechselkurs, neue Euro-Scheine). Mit Bilderrätseln (NYSE, Bulle und Bär, Dollar, neues Euro-Design). Weihnachtsdesign mit fallenden Schneeflocken.">
 <style>
   :root{
@@ -362,7 +362,7 @@
 <div class="lichter" id="lichter" aria-hidden="true"></div>
 
 <div class="kopf">
-  <span class="titel">🎄 Börsen-Weihnachtsquiz</span><span class="version-nr">v2.0</span>
+  <span class="titel">🎄 Börsen-Weihnachtsquiz</span><span class="version-nr">v2.1</span>
   <span>· WPWA 10</span>
   <span class="platz"></span>
   <div class="punkte" id="punkte"></div>
@@ -382,11 +382,11 @@
 
 <script>
 /* ---------------- Fragen: jede Runde hat eine leichte und eine schwere Frage ---------------- */
-const NYSE_BILD = {bild:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/NYC_NYSE.jpg/960px-NYC_NYSE.jpg",
+const NYSE_BILD = {bild:"bilder/nyse.jpg",
   credit:'Foto: Arnoldius, <a href="https://commons.wikimedia.org/wiki/File:NYC_NYSE.jpg" target="_blank">Wikimedia Commons</a>, CC BY-SA 3.0'};
-const BULLE_BILD = {bild:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bulle_und_B%C3%A4r_Frankfurt.jpg/960px-Bulle_und_B%C3%A4r_Frankfurt.jpg",
+const BULLE_BILD = {bild:"bilder/bulle-baer.jpg",
   credit:'Foto: Eva Kröcher, <a href="https://commons.wikimedia.org/wiki/File:Bulle_und_B%C3%A4r_Frankfurt.jpg" target="_blank">Wikimedia Commons</a>, CC BY-SA 2.5; Skulptur: Reinhard Dachlauer'};
-const DOLLAR_BILD = {bild:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/US_one_dollar_bill%2C_obverse%2C_series_2009.jpg/960px-US_one_dollar_bill%2C_obverse%2C_series_2009.jpg",
+const DOLLAR_BILD = {bild:"bilder/dollar.jpg",
   credit:'Bild: U.S. Bureau of Engraving and Printing, <a href="https://commons.wikimedia.org/wiki/File:US_one_dollar_bill,_obverse,_series_2009.jpg" target="_blank">Wikimedia Commons</a>, gemeinfrei'};
 const EZB = "https://www.ecb.europa.eu/euro/banknotes/future_banknotes/selected-design/shared/img/";
 const EZB_CREDIT = 'Gestaltungsentwurf der künftigen Euro-Banknoten. Quelle: <a href="https://www.ecb.europa.eu/euro/banknotes/future_banknotes/selected-design/html/index.de.html" target="_blank">Europäische Zentralbank</a>';
@@ -659,6 +659,7 @@ function endeHTML(){
     <h1>Frohe Weihnachten<br><span class="gold">und einen guten Rutsch!</span></h1>
     <p>Euer Depot macht übrigens keine Ferien: Das Planspiel Börse läuft noch bis zum 25. Januar 2027.</p>
     <p>Kurs für 2027: 📈 steigend!</p>
+    <p class="tasten">Noch Zeit? 🎮 <a href="03_bulle-oder-baer.html" style="color:var(--gold)">Bulle oder Bär?</a> · <a href="04_weihnachts-depot.html" style="color:var(--gold)">Weihnachts-Depot</a> · <a href="05_kurs-rennen.html" style="color:var(--gold)">Kurs-Rennen</a> · <a href="06_bild-aufdecken.html" style="color:var(--gold)">Was ist das?</a></p>
   </div>`;
 }
 
