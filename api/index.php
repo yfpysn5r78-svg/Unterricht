@@ -196,7 +196,7 @@ try {
 
     switch ($aktion) {
         case 'ping':
-            try { schema(); }
+            try { db()->query("SELECT COUNT(*) FROM ls_sitzung")->fetchColumn(); }
             catch (PDOException $e) {
                 // nur der Fehlercode, keine Details (1045 = Zugang abgelehnt, 2002/2005 = Host nicht erreichbar)
                 antwort(['ok' => false, 'datenbank' => false, 'code' => (int)($e->errorInfo[1] ?? 0) ?: (int)$e->getCode()], 500);
