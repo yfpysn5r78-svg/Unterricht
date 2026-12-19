@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.0">
+<meta name="version" content="2.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Das große Weimar-Weihnachtsquiz · v1.0</title>
-<meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss Geschichte Q2 GK (Jg. 13): 15 Fragen zur Reihe Weimarer Republik – Quiz, Schätzfragen und Aufdeckfragen mit historischen Bildern hinter 24 Adventstürchen (Scheidemann 9.11.1918, Versailles, Hyperinflation 1923, Stresemann, Hindenburg). Inhalte: Revolution 1918/19, Frauenwahlrecht, Reparationen, Dolchstoßlegende, Hitler-Putsch, Weltwirtschaftskrise, Arbeitslosigkeit, Präsidialkabinette/Art. 48, Reichstagswahl 1932, 30. Januar 1933. Weihnachtsdesign mit Schneeflocken und Lichterkette.">
+<title>Das große Weimar-Weihnachtsquiz · v2.0</title>
+<meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss Geschichte Q2 GK (Jg. 13): 15 Fragen zu den Stunden der Reihe Weimarer Republik – Quiz, Schätzfragen und Aufdeckfragen mit Bildern hinter 24 Adventstürchen (Scheidemann 9.11.1918, Andrang Sparkasse 1931, Ich suche Arbeit jeder Art, Karikatur Das Firmenschild, Hindenburg). Inhalte: MSPD/USPD, Verfassung (Ersatzkaiser), Weimarer Koalition, Versailles Art. 160, Reparationen, Hyperinflation, Legalitätstaktik, Weltwirtschaftskrise, Regieren ohne Parlament (Art. 25/48), NSDAP-Wahl 1932, 30. Januar 1933. Weihnachtsdesign.">
 <style>
   :root{
     --bg1:#0b1a33; --bg2:#14294d; --card:#18294a; --card2:#20345c;
@@ -357,7 +357,7 @@
 <div class="lichter" id="lichter" aria-hidden="true"></div>
 
 <div class="kopf">
-  <span class="titel">🎄 Weimar-Weihnachtsquiz</span><span class="version-nr">v1.0</span>
+  <span class="titel">🎄 Weimar-Weihnachtsquiz</span><span class="version-nr">v2.0</span>
   <span>· Geschichte Q2</span>
   <span class="platz"></span>
   <div class="punkte" id="punkte"></div>
@@ -381,76 +381,75 @@
 const WC = t => `<a href="https://commons.wikimedia.org/wiki/File:${t}" target="_blank">Wikimedia Commons</a>`;
 
 const FRAGEN = [
- { typ:"aufdecken", frage:"Was passiert hier?", hinweis:"Hinter den Türchen versteckt sich ein berühmtes Foto.",
+ { typ:"aufdecken", frage:"Was passiert hier?", hinweis:"Hinter den Türchen versteckt sich ein berühmtes Foto aus dem November 1918.",
    bild:"bilder/scheidemann.jpg", hoch:true,
-   loesung:"Philipp Scheidemann ruft am 9. November 1918 die Republik aus",
-   erklaerung:"Vom Reichstagsgebäude in Berlin ruft <b>Philipp Scheidemann (MSPD)</b> die „Deutsche Republik“ aus. Kurz zuvor war die Abdankung des Kaisers verkündet worden, der Krieg war verloren. Ob das Foto genau diesen Moment zeigt, gilt allerdings als unsicher.",
+   loesung:"Philipp Scheidemann (MSPD) ruft am 9. November 1918 die Republik aus",
+   erklaerung:"Vom Reichstagsgebäude in Berlin ruft <b>Philipp Scheidemann (MSPD)</b> die „Deutsche Republik“ aus. Kurz danach ruft <b>Karl Liebknecht</b> (Spartakusgruppe) die „freie sozialistische Republik“ aus. Damit ist offen: Parlament oder Räte? Ob das Foto genau diesen Moment zeigt, gilt allerdings als unsicher.",
    credit:"Foto: Erich Greiser, " + WC("Ausrufung_Republik_Scheidemann.jpg") + ", gemeinfrei" },
 
- { typ:"quiz", frage:"Nur etwa zwei Stunden nach Scheidemann ruft ein anderer Politiker vom Berliner Schloss die „freie sozialistische Republik“ aus. Wer?",
-   optionen:["Friedrich Ebert","Karl Liebknecht","Gustav Stresemann","Kaiser Wilhelm II."], richtig:1,
-   erklaerung:"<b>Karl Liebknecht</b> (Spartakusgruppe) wollte eine <b>Räterepublik</b>. Die MSPD wollte eine <b>parlamentarische Demokratie</b>. Der Rätekongress entschied sich im Dezember 1918 für Wahlen zur Nationalversammlung." },
+ { typ:"quiz", frage:"MSPD oder USPD? Welche Staatsform wollte die MSPD um Friedrich Ebert 1918/19?",
+   optionen:["Eine Räterepublik nach sowjetischem Vorbild","Eine parlamentarische Demokratie mit einer gewählten Nationalversammlung","Die Rückkehr zur Monarchie","Eine Militärdiktatur der Obersten Heeresleitung"], richtig:1,
+   erklaerung:"Die <b>MSPD</b> wollte schnell Wahlen zu einer <b>Nationalversammlung</b>. Die <b>USPD</b> wollte die Räte stärker beteiligen, die Spartakusgruppe eine Räterepublik. Im Januar 1919 schlugen Regierung und Freikorps den <b>Spartakusaufstand</b> blutig nieder." },
 
- { typ:"schaetz", frage:"Am 19. Januar 1919 durften Frauen zum ersten Mal in ganz Deutschland wählen. Wie viele Frauen zogen in die Nationalversammlung ein?",
-   wert:37, einheit:"Frauen", hinweis:"Tipp: Die Nationalversammlung hatte insgesamt 423 Abgeordnete.",
-   erklaerung:"<b>37 von 423</b> Abgeordneten waren Frauen – knapp 9 Prozent. Die Frauen nutzten ihr neues Recht: Ihre Wahlbeteiligung lag bei über 80 Prozent." },
+ { typ:"quiz", frage:"Der Reichspräsident wurde oft „Ersatzkaiser“ genannt. Warum?",
+   optionen:["Er war immer ein Mitglied der Kaiserfamilie","Er wurde vom Reichstag gewählt und war von ihm abhängig","Er wurde direkt vom Volk gewählt und hatte sehr viel Macht","Er hatte nur repräsentative Aufgaben, wie ein König"], richtig:2,
+   erklaerung:"Der Reichspräsident wurde für <b>sieben Jahre direkt vom Volk</b> gewählt. Er ernannte den Kanzler, mit <b>Art. 25</b> konnte er den Reichstag auflösen, mit <b>Art. 48</b> Notverordnungen erlassen. Damit hatte er eine sehr starke Stellung – ein Risiko der Verfassung." },
 
- { typ:"aufdecken", frage:"Was zeigt dieses Gemälde?", hinweis:"Tipp: Der Saal ist voller Spiegel.",
-   bild:"bilder/versailles.jpg", hoch:true,
-   loesung:"Die Unterzeichnung des Versailler Vertrags am 28. Juni 1919",
-   erklaerung:"Im <b>Spiegelsaal von Versailles</b> unterschreiben zwei deutsche Vertreter den Friedensvertrag. An den Verhandlungen war Deutschland nicht beteiligt. Gegner der Republik nannten den Vertrag deshalb ein „Diktat“. Übrigens: Im selben Saal war 1871 das Deutsche Kaiserreich gegründet worden.",
-   credit:"Gemälde: William Orpen, 1919, " + WC("William_Orpen_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors.jpg") + ", gemeinfrei" },
+ { typ:"quiz", frage:"„Eine Demokratie ohne Demokraten?“ Welche Parteien bildeten die „Weimarer Koalition“, die die Republik trug?",
+   optionen:["SPD, Zentrum und DDP","KPD, USPD und SPD","NSDAP, DNVP und DVP","DVP, DNVP und Zentrum"], richtig:0,
+   erklaerung:"<b>SPD, Zentrum und DDP</b> standen hinter der Republik. 1919 bekamen sie zusammen rund drei Viertel der Stimmen, schon <b>1920 verloren sie ihre Mehrheit</b> – und gewannen sie nie wieder zurück. DNVP, KPD und später die NSDAP lehnten die Republik ab." },
 
- { typ:"schaetz", frage:"1921 legten die Siegermächte fest, wie viel Deutschland als Reparationen zahlen sollte. Wie viele Milliarden Goldmark waren es?",
+ { typ:"schaetz", frage:"Versailler Vertrag, Artikel 160: Wie viele Soldaten durfte das deutsche Heer höchstens haben?",
+   wert:100000, einheit:"Mann (mit Offizieren)", hinweis:"Schätzt eine Zahl!",
+   erklaerung:"Höchstens <b>100.000 Mann</b>, nur Berufssoldaten. Die allgemeine Wehrpflicht wurde abgeschafft (Art. 173), Luftstreitkräfte waren verboten (Art. 198)." },
+
+ { typ:"schaetz", frage:"1921 wurde die Höhe der Reparationen festgelegt. Wie viele Milliarden Goldmark sollte Deutschland zahlen?",
    wert:132, einheit:"Milliarden Goldmark", hinweis:"Schätzt eine Zahl in Milliarden!",
-   erklaerung:"<b>132 Milliarden Goldmark</b> (Londoner Zahlungsplan). Tatsächlich gezahlt hat Deutschland deutlich weniger. Der Dawes-Plan (1924) und der Young-Plan (1929) veränderten die Zahlungen, 1932 wurden sie praktisch beendet." },
+   erklaerung:"<b>132 Milliarden Goldmark</b>, zu zahlen in Devisen und Sachlieferungen wie Kohle und Holz. Weil Deutschland 1922 zu wenig lieferte, besetzten französische und belgische Truppen im Januar 1923 das <b>Ruhrgebiet</b>." },
 
- { typ:"quiz", frage:"„Im Felde unbesiegt“: Demokraten und Linke in der Heimat hätten dem Heer „in den Rücken gestochen“. Wie nennt man diese Lüge?",
-   optionen:["Kriegsschuldartikel","Erfüllungspolitik","Dolchstoßlegende","Novemberrevolution"], richtig:2,
-   erklaerung:"Die <b>Dolchstoßlegende</b> war falsch: Die Oberste Heeresleitung hatte selbst einen Waffenstillstand gefordert, weil der Krieg militärisch verloren war. Die Legende machte die Politiker der Republik zu Sündenböcken („Novemberverbrecher“)." },
-
- { typ:"aufdecken", frage:"Was macht dieser Mann – und warum?", hinweis:"Das Foto stammt aus dem Jahr 1923.",
-   bild:"bilder/inflation.jpg", hoch:true,
-   loesung:"Er tapeziert mit Geldscheinen: die Hyperinflation 1923",
-   erklaerung:"1923 war das Papiergeld weniger wert als Tapete. Der Staat hatte den Krieg und dann den <b>Ruhrkampf</b> mit neu gedrucktem Geld bezahlt. Ersparnisse waren wertlos. Erst die <b>Rentenmark</b> im November 1923 beendete die Inflation.",
-   credit:"Foto: Georg Pahl, Bundesarchiv, Bild 102-00104, " + WC("Bundesarchiv_Bild_102-00104,_Inflation,_Tapezieren_mit_Geldscheinen.jpg") + ", CC BY-SA 3.0 de" },
-
- { typ:"schaetz", frage:"November 1923: Wie viel Mark musste man für einen einzigen US-Dollar bezahlen?",
+ { typ:"schaetz", frage:"Hyperinflation, November 1923: Wie viel Mark musste man für einen einzigen US-Dollar bezahlen?",
    bild:"bilder/geldschein.jpg", credit:"Reichsbanknote über 5 Billionen Mark, 1923, " + WC("GER-130-Reichsbanknote-5_Trillion_Mark_(1923).jpg") + ", gemeinfrei",
    wert:4.2, komma:1, einheit:"Billionen Mark", hinweis:"Tipp: Auf diesem Geldschein steht „5 Billionen Mark“.",
-   erklaerung:"Am 20. November 1923 kostete ein Dollar <b>4.200.000.000.000 Mark</b>. Zum Vergleich: 1914 waren es <b>4,20 Mark</b>." },
+   erklaerung:"Am 20. November 1923 kostete ein Dollar <b>4.200.000.000.000 Mark</b>. 1914 waren es <b>4,20 Mark</b>. Wer Ersparnisse hatte, verlor fast alles – das trifft vor allem den Mittelstand." },
 
- { typ:"quiz", frage:"9. November 1923: Hitler versucht mit einem Putsch, die Macht an sich zu reißen. In welcher Stadt?",
-   optionen:["Berlin","Weimar","München","Nürnberg"], richtig:2,
-   erklaerung:"Die Polizei stoppte den Marsch an der Feldherrnhalle in <b>München</b>. Hitler wurde zu fünf Jahren Festungshaft verurteilt, kam aber schon im Dezember 1924 frei. Danach wollte er die Macht auf legalem Weg erreichen: über Wahlen." },
+ { typ:"quiz", frage:"Der Hitlerputsch im November 1923 scheiterte. Was änderte Hitler danach an seiner Taktik?",
+   optionen:["Er plante sofort den nächsten Putsch","Er wollte die Macht jetzt auf „legalem Weg“ erobern: über Wahlen","Er ging ins Ausland und gab die Politik auf","Er schloss ein Bündnis mit der KPD"], richtig:1,
+   erklaerung:"Hitler wurde zu fünf Jahren Haft verurteilt, kam aber schon im Dezember 1924 frei. Danach setzte er auf die <b>Legalitätstaktik</b>: Macht über Wahlen – um dann den Staat umzubauen." },
 
- { typ:"aufdecken", frage:"Wer ist das?", hinweis:"Tipp: Er bekam 1926 den Friedensnobelpreis.",
-   bild:"bilder/stresemann.jpg", hoch:true,
-   loesung:"Gustav Stresemann (DVP)",
-   erklaerung:"1923 Reichskanzler, danach bis 1929 <b>Außenminister</b>. Er beendete den Ruhrkampf und brachte Deutschland zurück in die Weltpolitik: <b>Locarno 1925</b>, <b>Völkerbund 1926</b>. Er starb im Oktober 1929 – drei Wochen vor dem Börsenkrach in New York.",
-   credit:"Foto: Bundesarchiv, Bild 146-1989-040-27, " + WC("Bundesarchiv_Bild_146-1989-040-27,_Gustav_Stresemann.jpg") + ", CC BY-SA 3.0 de" },
+ { typ:"aufdecken", frage:"Was passiert hier?", hinweis:"Das Foto kennt ihr aus der Stunde zur Weltwirtschaftskrise.",
+   bild:"bilder/bankenkrach.jpg",
+   loesung:"Andrang auf die Berliner Sparkasse im Juli 1931 (Bankenkrise)",
+   erklaerung:"Die Sparkasse konnte am 13. Juli 1931 kein Geld mehr auszahlen. Die Menschen wollten ihr Erspartes retten. Die Krise traf Deutschland besonders hart, weil die Wirtschaft an <b>kurzfristigen Krediten aus den USA</b> hing – und die wurden nach dem Börsencrash abgezogen.",
+   credit:"Foto: Georg Pahl, Bundesarchiv, Bild 102-12023, " + WC("Bundesarchiv_Bild_102-12023,_Berlin,_Bankenkrach,_Andrang_bei_der_Sparkasse.jpg") + ", CC BY-SA 3.0 de" },
 
- { typ:"quiz", frage:"Berlin, Juli 1931: Menschen drängen sich vor einer Sparkasse. Warum traf die Weltwirtschaftskrise Deutschland besonders hart?",
-   bild:"bilder/bankenkrach.jpg", credit:"Foto: Georg Pahl, Bundesarchiv, Bild 102-12023, " + WC("Bundesarchiv_Bild_102-12023,_Berlin,_Bankenkrach,_Andrang_bei_der_Sparkasse.jpg") + ", CC BY-SA 3.0 de",
-   optionen:["Die Wirtschaft hing an kurzfristigen Krediten aus den USA – die wurden abgezogen","Deutschland hatte keine eigene Industrie","Die Rentenmark wurde 1929 abgeschafft","Der Versailler Vertrag verbot jeden Handel mit dem Ausland"], richtig:0,
-   erklaerung:"Nach dem Börsenkrach im Oktober 1929 holten US-Banken ihr Geld zurück. Firmen und Banken gingen pleite, im Juli 1931 kam es zur <b>Bankenkrise</b>. Viele Menschen wollten ihr Erspartes retten." },
+ { typ:"aufdecken", frage:"Was steht auf dem Schild?", hinweis:"Auch dieses Foto kennt ihr aus der Stunde zur Weltwirtschaftskrise.",
+   bild:"bilder/arbeit-jeder-art.jpg", hoch:true,
+   loesung:"„Ich suche Arbeit jeder Art!“",
+   erklaerung:"Ein Arbeitsloser bietet sich auf der Straße an. Viele Menschen verloren nicht nur ihr Einkommen, sondern auch ihre Hoffnung. Die Frage aus der Stunde: Wie verändert so eine Lage das <b>Vertrauen in die Republik</b> – und wofür werden Menschen empfänglich?",
+   credit:"Foto, um 1930. Quelle 10 der Quellensammlung zur Weltwirtschaftskrise" },
 
  { typ:"schaetz", frage:"Wie viele Menschen waren Anfang 1932 in Deutschland offiziell arbeitslos gemeldet?",
    wert:6.1, komma:1, einheit:"Millionen", hinweis:"Schätzt eine Zahl in Millionen!",
-   erklaerung:"Im Februar 1932 waren rund <b>6,1 Millionen</b> Menschen arbeitslos gemeldet. Die tatsächliche Zahl war noch höher, weil sich viele nicht mehr meldeten. Viele Familien lebten in großer Armut." },
+   erklaerung:"Im Februar 1932 waren rund <b>6,1 Millionen</b> Menschen arbeitslos gemeldet. Die tatsächliche Zahl war noch höher, weil sich viele nicht mehr meldeten." },
 
- { typ:"quiz", frage:"Ab 1930 hatte Reichskanzler Heinrich Brüning keine Mehrheit im Reichstag. Wie regierte er trotzdem?",
-   optionen:["Mit einem Ermächtigungsgesetz","Mit Notverordnungen des Reichspräsidenten nach Artikel 48","Mit Volksentscheiden","Mit Beschlüssen der Arbeiter- und Soldatenräte"], richtig:1,
-   erklaerung:"Die <b>Präsidialkabinette</b> regierten mit <b>Notverordnungen (Art. 48)</b>. Wenn der Reichstag widersprach, löste der Reichspräsident ihn auf (<b>Art. 25</b>). 1930 gab es noch 98 Gesetze und 5 Notverordnungen, 1932 nur noch 5 Gesetze, aber 66 Notverordnungen." },
+ { typ:"quiz", frage:"Regieren ohne Parlament: Wie ließ Hindenburg ab 1930 die Regierung Brüning ohne Mehrheit im Reichstag regieren?",
+   optionen:["Mit einem Ermächtigungsgesetz","Mit Volksentscheiden","Mit Notverordnungen (Art. 48) und Auflösung des Reichstags (Art. 25)","Mit Beschlüssen der Arbeiter- und Soldatenräte"], richtig:2,
+   erklaerung:"Wollte der Reichstag eine Notverordnung aufheben, wurde er aufgelöst. So entstanden die <b>Präsidialkabinette</b>: Die Regierung hing nicht mehr vom Parlament ab, sondern vom Reichspräsidenten. Formal war das verfassungsgemäß – praktisch wurde das Parlament ausgeschaltet. Nach einer Auflösung musste spätestens nach <b>60 Tagen</b> neu gewählt werden." },
+
+ { typ:"aufdecken", frage:"Was will der Zeichner mit dieser Karikatur zeigen?", hinweis:"Mit dieser Karikatur habt ihr die Stunde zur NSDAP begonnen.",
+   bild:"bilder/karikatur-firmenschild.jpg", hoch:true,
+   loesung:"„Das Firmenschild“: Die NSDAP zeigt jedem das Schild, das er sehen will",
+   erklaerung:"Vor den Arbeitern („Proleten“) ist Hitler die „sozialistische Arbeiter-Partei“, vor den „zahlungsfähigen Kreisen“ die „nationale deutsche Partei“. Die NSDAP machte <b>widersprüchliche Versprechen an verschiedene Gruppen</b>. Passt dazu eher „Protestpartei“ oder „Volkspartei“?",
+   credit:"Karikatur: Jacobus Belsen, „Das Firmenschild“, Simplicissimus" },
 
  { typ:"schaetz", frage:"Reichstagswahl im Juli 1932: Wie viel Prozent der Stimmen bekam die NSDAP?",
    wert:37.3, komma:1, einheit:"Prozent", hinweis:"Schätzt eine Prozentzahl!",
-   erklaerung:"Mit <b>37,3 Prozent</b> wurde die NSDAP stärkste Partei – eine Mehrheit hatte sie aber nie. Im November 1932 verlor sie Stimmen (33,1 Prozent). NSDAP und KPD hatten zusammen mehr als die Hälfte der Sitze und konnten so jede Mehrheit im Reichstag blockieren." },
+   erklaerung:"Mit <b>37,3 Prozent</b> wurde die NSDAP stärkste Partei, eine Mehrheit hatte sie in freien Wahlen aber nie. Im November 1932 verlor sie Stimmen (33,1 Prozent). Überdurchschnittlich wählten sie Mittelschichten, Protestanten und Menschen auf dem Land." },
 
  { typ:"aufdecken", frage:"Finale: Wer ist das?", hinweis:"Tipp: Ohne ihn wäre Hitler am 30. Januar 1933 nicht Reichskanzler geworden.",
    bild:"bilder/hindenburg.jpg", hoch:true,
    loesung:"Reichspräsident Paul von Hindenburg",
-   erklaerung:"Hindenburg <b>ernannte Hitler am 30. Januar 1933</b> zum Reichskanzler. Hitler wurde nicht vom Reichstag gewählt. Eine kleine Gruppe um Franz von Papen glaubte, Hitler „einrahmen“ und kontrollieren zu können. Das war eine Fehleinschätzung mit schweren Folgen – und es gab Alternativen.",
+   erklaerung:"Hindenburg <b>ernannte Hitler am 30. Januar 1933</b> zum Reichskanzler. Die Konservativen wollten Hitler „einrahmen“: Die NSDAP bekam nur 3 von 11 Ministerposten. Vizekanzler Papen meinte: „In zwei Monaten haben wir Hitler in die Ecke gedrückt, dass er quietscht.“ <b>Acht Wochen später</b> war die Demokratie zerstört.",
    credit:"Foto: Bundesarchiv, Bild 183-R17289, " + WC("Bundesarchiv_Bild_183-R17289,_Paul_v._Hindenburg.jpg") + ", CC BY-SA 3.0 de" }
 ];
 
