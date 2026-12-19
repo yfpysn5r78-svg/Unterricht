@@ -1,6 +1,6 @@
 name: Upload zu Hetzner
 
-# Kopiert bei jedem Push auf main alle Lernseiten und die Server-Schnittstelle (api/) per FTPS
+# Kopiert bei jedem Push auf main alle Lernseiten und die Server-Schnittstelle (api/) per SFTP
 # in public_html/ auf dem Hetzner-Webhosting. Die Zugangsdaten kommen ausschließlich aus den
 # Repository-Secrets; api/_config.php wird nur hier erzeugt und liegt nie im Repository.
 
@@ -40,21 +40,22 @@ jobs:
           print("api/_config.php erzeugt")
           PY
 
-      - name: Per FTPS zu Hetzner hochladen
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          server-dir: public_html/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            **/__pycache__/**
-            **/*.py
-            CLAUDE.md
-            werkzeuge/passwoerter.json
-            werkzeuge/raumcodes.json
+      - name: Per SFTP zu Hetzner hochladen
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp > /dev/null
+          mkdir -p ~/.ssh
+          ssh-keyscan -t ed25519 "$FTP_SERVER" > ~/.ssh/known_hosts 2>/dev/null
+          # Server-Schlüssel prüfen (Fingerprint aus konsoleH → (S)FTP/SSH)
+          ssh-keygen -lf ~/.ssh/known_hosts | grep -q "SHA256:FnAuBCH2YCm2Mv3ntMI0YpuQ/AD85M/XabjyygLBK30" \
+            || { echo "SFTP-Server-Schlüssel stimmt nicht – Upload abgebrochen"; exit 1; }
+          lftp --env-password -u "$FTP_USERNAME" "sftp://$FTP_SERVER" -e "
+            set net:max-retries 3; set net:timeout 30;
+            mirror --reverse --delete --parallel=4 --verbose=1 \
+              -x '(^|/)\.git' -x '^\.github/' -x '__pycache__/' -x '\.py$' -x '^CLAUDE\.md$' \
+              -x '^werkzeuge/(passwoerter|raumcodes)\.json$' -x '^\.ftp-deploy-sync-state\.json$' \
+              ./ public_html/;
+            quit"
