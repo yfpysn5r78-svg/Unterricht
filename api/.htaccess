@@ -1,0 +1,6 @@
+Options -Indexes
+
+# Konfiguration und interne Dateien (beginnen mit _) nie ausliefern
+<FilesMatch "^_">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,60 @@
+name: Upload zu Hetzner
+
+# Kopiert bei jedem Push auf main alle Lernseiten und die Server-Schnittstelle (api/) per FTPS
+# in public_html/ auf dem Hetzner-Webhosting. Die Zugangsdaten kommen ausschließlich aus den
+# Repository-Secrets; api/_config.php wird nur hier erzeugt und liegt nie im Repository.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: hetzner-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Server-Konfiguration aus Secrets erzeugen
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          LEHRER_CODE: ${{ secrets.LEHRER_CODE }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os
+          keys = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD", "LEHRER_CODE"]
+          cfg = {k: os.environ.get(k, "") for k in keys}
+          missing = [k for k, v in cfg.items() if not v]
+          if missing:
+              raise SystemExit("Fehlende Secrets: " + ", ".join(missing))
+          blob = base64.b64encode(json.dumps(cfg).encode("utf-8")).decode("ascii")
+          with open("api/_config.php", "w", encoding="utf-8") as f:
+              f.write("<?php\nreturn json_decode(base64_decode('" + blob + "'), true);\n")
+          print("api/_config.php erzeugt")
+          PY
+
+      - name: Per FTPS zu Hetzner hochladen
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          server-dir: public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            **/__pycache__/**
+            **/*.py
+            CLAUDE.md
+            werkzeuge/passwoerter.json
+            werkzeuge/raumcodes.json
