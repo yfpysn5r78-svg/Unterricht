@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.2">
+<meta name="version" content="3.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Das große Börsen-Weihnachtsquiz · v2.2</title>
+<title>Das große Börsen-Weihnachtsquiz · v3.0</title>
 <meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss WPWA Klasse 10: 20 Runden (jeweils leicht oder schwer) zur Reihe Verantwortliches finanzielles Handeln – Quiz, Schätzfragen und Reihenfolge (Sparen/Konsum, magisches Dreieck, Aktie, Börsengang BikeBoost, Kursbildung, Bärenmarkt, Klumpenrisiko, Greenwashing, feindliche Übernahme, Wechselkurs, neue Euro-Scheine). Mit Bilderrätseln (NYSE, Bulle und Bär, Dollar, neues Euro-Design). Weihnachtsdesign mit fallenden Schneeflocken.">
 <style>
   :root{
@@ -155,6 +155,14 @@
   @media (max-width:800px){.bildzeile{grid-template-columns:1fr}.wahl{flex-direction:column}}
   @media (prefers-reduced-motion:reduce){.flocke,.birne,.emoji,.fragezeichen{animation:none!important}}
   @media (max-width:800px){.optionen{grid-template-columns:1fr}body{overflow:auto}.buehne{height:auto;min-height:100vh}}
+  /* Solo-Modus (iPad, ?solo) */
+  .solo-punkte{font-weight:800;color:var(--gold);margin-left:8px}
+  .tippzeile{display:flex;gap:12px;justify-content:center;align-items:center;margin:18px 0;flex-wrap:wrap}
+  .tippzeile input{font:inherit;font-size:clamp(22px,2.4vw,34px);width:min(320px,80vw);padding:10px 14px;border-radius:12px;border:3px solid var(--gold);background:rgba(0,0,0,.25);color:inherit;text-align:center}
+  .sbtn.gold{background:var(--gold);color:#2a1a00}
+  .solo .opt.gewaehlt.falsch{opacity:1;border-color:var(--bad);background:rgba(255,107,122,.18)}
+  .solo-ergebnis{font-size:clamp(20px,2vw,30px);font-weight:800;margin:10px 0 0}
+  .solo-ergebnis.gut{color:var(--ok)} .solo-ergebnis.schlecht{color:var(--bad)}
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
 <script id="lernschutz">
@@ -362,9 +370,9 @@
 <div class="lichter" id="lichter" aria-hidden="true"></div>
 
 <div class="kopf">
-  <span class="titel">🎄 Börsen-Weihnachtsquiz</span><span class="version-nr">v2.2</span>
+  <span class="titel">🎄 Börsen-Weihnachtsquiz</span><span class="version-nr">v3.0</span>
   <span>· WPWA 10</span>
-  <span class="platz"></span>
+  <span class="platz"></span><span class="solo-punkte hide" id="soloPunkte"></span>
   <div class="punkte" id="punkte"></div>
   <button class="kbtn" id="btnSchnee" title="Schnee an/aus">❄️</button>
   <button class="kbtn" id="btnVoll" title="Vollbild">⛶</button>
@@ -380,6 +388,7 @@
   <button class="sbtn gruen" id="btnWeiter">Weiter →</button>
 </div>
 
+<script src="../../../werkzeuge/lernstand-server.js"></script>
 <script>
 /* ---------------- Fragen: jede Runde hat eine leichte und eine schwere Frage ---------------- */
 const NYSE_BILD = {bild:"bilder/nyse.jpg",
@@ -543,6 +552,24 @@ const zustand = RUNDEN.map(() => ({stufe:null, offen:false, wahl:null, reihe:[],
 const $ = s => document.querySelector(s);
 const folie = $("#folie");
 
+/* ---------------- Solo-Modus (iPad): Link mit ?solo – jeder spielt allein, mit Punkten und Spaß-Ranking ---------------- */
+const SOLO = new URLSearchParams(location.search).has("solo");
+const PUNKTWERT = {leicht:10, schwer:20};
+let gesamt = 0;
+function aufgabeId(i){ return "r" + (i+1) + "-" + zustand[i].stufe; }
+function soloPunkteZeigen(){
+  if(!SOLO) return;
+  const el = $("#soloPunkte"); el.classList.remove("hide"); el.textContent = "⭐ " + gesamt + " Punkte";
+}
+function vergib(i, punkte, richtig, antwort){
+  const z = zustand[i], id = aufgabeId(i);
+  z.punkte = punkte; z.richtig = richtig; gesamt += punkte;
+  LernstandServer.punkte(gesamt);
+  if(richtig) LernstandServer.geloest(id);
+  else { LernstandServer.falsch(id, antwort); Lernschutz.falsch("frage"); }
+  soloPunkteZeigen();
+}
+
 function mische(n){
   let a = [...Array(n).keys()], ok = false;
   while(!ok){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} ok = a[0]!==0; }
@@ -566,6 +593,13 @@ function zeige(){
   $("#btnAufloesen").classList.toggle("hide", !istFrage || !z.stufe || z.offen);
   $("#btnWeiter").classList.toggle("hide", pos >= RUNDEN.length);
   $("#btnWeiter").textContent = pos < 0 ? "Los geht's! 🎅" : (pos === RUNDEN.length-1 ? "Zum Abschluss 🎄" : "Weiter →");
+  if(SOLO){
+    const fq = istFrage && z.stufe ? RUNDEN[pos][z.stufe] : null;
+    $("#btnAufloesen").textContent = "Prüfen ✓";
+    $("#btnAufloesen").classList.toggle("hide", !fq || z.offen || fq.typ !== "reihe" || z.reihe.length !== fq.karten.length);
+    if(istFrage && !z.offen) $("#btnWeiter").classList.add("hide");
+    if(pos >= RUNDEN.length) LernstandServer.station("Fertig 🎉");
+  }
 
   if(pos < 0){ folie.innerHTML = startHTML(); return; }
   if(pos >= RUNDEN.length){ folie.innerHTML = endeHTML(); return; }
@@ -573,9 +607,14 @@ function zeige(){
     folie.querySelectorAll("[data-stufe]").forEach(b => b.onclick = () => waehle(b.dataset.stufe)); return; }
 
   const f = RUNDEN[pos][z.stufe];
+  if(SOLO && !z.offen && !z.gestartet){
+    z.gestartet = true;
+    LernstandServer.station("Frage " + (pos+1));
+    LernstandServer.start(aufgabeId(pos), {typ: f.bild ? "bild-quiz" : f.typ});
+  }
   let h = `<div class="zeile"><span class="nummer">Frage ${pos+1} von ${RUNDEN.length}</span><span class="typ ${f.typ}">${typName(f)}</span>
            <span class="stufe ${z.stufe}">${z.stufe==="leicht" ? "🟢 Leicht" : "🔴 Schwer"}</span>
-           ${z.offen ? "" : `<button class="wechsel" id="btnWechsel">↺ andere Stufe</button>`}</div>
+           ${z.offen || SOLO ? "" : `<button class="wechsel" id="btnWechsel">↺ andere Stufe</button>`}</div>
            <h2 class="frage">${f.frage}</h2>`;
   let inhalt = "";
   if(f.typ === "quiz"){
@@ -589,14 +628,16 @@ function zeige(){
   }
   if(f.typ === "schaetz"){
     inhalt += `<p class="hinweis">${f.hinweis}</p>`;
+    if(SOLO && !z.offen) inhalt += `<div class="tippzeile"><input id="tipp" type="number" inputmode="decimal" step="any" placeholder="Dein Tipp" aria-label="Dein Tipp"><button class="sbtn gold" id="btnTipp">Tipp abgeben</button></div>`;
     inhalt += z.offen
       ? `<div class="schaetzbox offen"><div class="zahl" id="zahl">0</div><div class="einheit">${f.einheit}</div></div>`
       : `<div class="schaetzbox"><div class="fragezeichen">?</div></div>`;
+    if(SOLO && z.offen && z.tipp != null) inhalt += `<p class="hinweis">Dein Tipp: <b>${zahlText(f, z.tipp)}</b> ${f.einheit}</p>`;
   }
   if(f.typ === "reihe"){
     if(!z.mischung) z.mischung = mische(f.karten.length);
     const folge = z.offen ? f.karten.map((_,i)=>i) : z.mischung;
-    if(!z.offen) inhalt += `<p class="hinweis">Klickt die Karten in der Reihenfolge an, die die Klasse vorschlägt.</p>`;
+    if(!z.offen) inhalt += `<p class="hinweis">${SOLO ? "Tippe die Karten in der richtigen Reihenfolge an. Dann: Prüfen ✓" : "Klickt die Karten in der Reihenfolge an, die die Klasse vorschlägt."}</p>`;
     inhalt += `<div class="karten">` + folge.map(i=>{
       const vorschlag = z.reihe.indexOf(i);
       let k = "karte" + (vorschlag>=0 ? " belegt" : "") + (z.offen ? " loesung" : "");
@@ -609,6 +650,9 @@ function zeige(){
   if(f.bild){
     h += `<div class="bildzeile"><figure class="bildrahmen"><img src="${f.bild}" alt="Bild zur Frage"><figcaption>${f.credit}</figcaption></figure><div class="bildinhalt">${inhalt}</div></div>`;
   } else h += inhalt;
+  if(SOLO && z.offen && z.punkte != null){
+    h += `<p class="solo-ergebnis ${z.punkte > 0 ? "gut" : "schlecht"}">${z.punkte > 0 ? (z.richtig && z.punkte === PUNKTWERT[z.stufe] ? "Richtig! " : "Knapp dran! ") + "+" + z.punkte + " Punkte" : "Leider nicht richtig – 0 Punkte"}</p>`;
+  }
   if(z.offen){
     h += `<div class="erklaerung">💡 ${f.erklaerung}${f.quelle ? `<div class="quelle">${f.quelle}</div>` : ""}</div>`;
   }
@@ -617,7 +661,28 @@ function zeige(){
   const w = $("#btnWechsel");
   if(w) w.onclick = () => { z.stufe = null; z.wahl = null; z.reihe = []; z.mischung = null; zeige(); };
   if(f.typ === "quiz" && !z.offen){
-    folie.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i=+b.dataset.i; z.wahl = (z.wahl===i ? null : i); zeige(); });
+    folie.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const i = +b.dataset.i;
+      if(SOLO){
+        z.wahl = i;
+        const ok = i === f.richtig;
+        vergib(pos, ok ? PUNKTWERT[z.stufe] : 0, ok, f.optionen[i]);
+        z.offen = true; zeige(); return;
+      }
+      z.wahl = (z.wahl===i ? null : i); zeige();
+    });
+  }
+  if(SOLO && f.typ === "schaetz" && !z.offen){
+    const feld = $("#tipp");
+    $("#btnTipp").onclick = () => {
+      const v = parseFloat(String(feld.value).replace(",", "."));
+      if(!isFinite(v)){ feld.focus(); return; }
+      z.tipp = v;
+      const abw = Math.abs(v - f.wert) / Math.abs(f.wert);
+      const p = abw <= 0.10 ? PUNKTWERT[z.stufe] : (abw <= 0.25 ? PUNKTWERT[z.stufe] / 2 : 0);
+      vergib(pos, p, abw <= 0.25, String(v));
+      aufloesen();
+    };
   }
   if(f.typ === "reihe" && !z.offen){
     folie.querySelectorAll(".karte").forEach(b => b.onclick = () => {
@@ -632,7 +697,7 @@ function wahlHTML(){
   return `<div class="gross">
     <div class="nummer">Frage ${pos+1} von ${RUNDEN.length}</div>
     <h1 class="wahltitel">Leicht oder schwer?</h1>
-    <p>Die Klasse entscheidet!</p>
+    <p>${SOLO ? "Du entscheidest! 🟢 Leicht = 10 Punkte · 🔴 Schwer = 20 Punkte" : "Die Klasse entscheidet!"}</p>
     <div class="wahl">
       <button class="wahlbtn leicht" data-stufe="leicht"><span class="gross-emoji">🟢</span>Leicht<small>Taste 1</small></button>
       <button class="wahlbtn schwer" data-stufe="schwer"><span class="gross-emoji">🔴</span>Schwer<small>Taste 2</small></button>
@@ -648,15 +713,16 @@ function startHTML(){
   return `<div class="gross">
     <div class="emoji">🎅📈</div>
     <h1>Das große<br><span class="gold">Börsen-Weihnachtsquiz</span></h1>
-    <p>${RUNDEN.length} Fragen zu allem, was wir seit dem Sommer gelernt haben. Vor jeder Frage entscheidet ihr: leicht oder schwer?</p>
+    <p>${SOLO ? `${RUNDEN.length} Fragen zu allem, was wir seit dem Sommer gelernt haben. Du spielst allein. Vor jeder Frage entscheidest du: leicht (10 Punkte) oder schwer (20 Punkte)?` : `${RUNDEN.length} Fragen zu allem, was wir seit dem Sommer gelernt haben. Vor jeder Frage entscheidet ihr: leicht oder schwer?`}</p>
     <div class="legende"><span class="typ quiz">❓ Quiz</span><span class="typ schaetz">🤔 Schätzfrage</span><span class="typ reihe">🔢 Reihenfolge</span><span class="typ bild">🖼️ Bilderrätsel</span></div>
-    <p class="tasten">Tastatur: <kbd>→</kbd> weiter · <kbd>←</kbd> zurück · <kbd>1</kbd> leicht · <kbd>2</kbd> schwer · <kbd>Enter</kbd> auflösen · <kbd>F</kbd> Vollbild</p>
+    <p class="tasten${SOLO ? " hide" : ""}">Tastatur: <kbd>→</kbd> weiter · <kbd>←</kbd> zurück · <kbd>1</kbd> leicht · <kbd>2</kbd> schwer · <kbd>Enter</kbd> auflösen · <kbd>F</kbd> Vollbild</p>
   </div>`;
 }
 function endeHTML(){
   return `<div class="gross">
     <div class="emoji">🎄🎁</div>
     <h1>Frohe Weihnachten<br><span class="gold">und einen guten Rutsch!</span></h1>
+    ${SOLO ? `<p class="solo-ergebnis gut">⭐ Du hast ${gesamt} Punkte gesammelt!</p>` : ""}
     <p>Euer Depot macht übrigens keine Ferien: Das Planspiel Börse läuft noch bis zum 25. Januar 2027.</p>
     <p>Kurs für 2027: 📈 steigend!</p>
     <p class="tasten">Noch Zeit? 🎮 <a href="03_weihnachtsspiele.html" style="color:var(--gold)">Zu den Weihnachts-Börsenspielen</a></p>
@@ -672,6 +738,13 @@ function aufloesen(){
   if(pos < 0 || pos >= RUNDEN.length) return;
   const z = zustand[pos], f = frageVon(pos);
   if(!f || z.offen) return;
+  if(SOLO){
+    if(f.typ === "reihe"){
+      if(z.reihe.length !== f.karten.length) return;
+      const ok = z.reihe.every((k,i) => k === i);
+      vergib(pos, ok ? PUNKTWERT[z.stufe] : 0, ok, "Reihenfolge " + z.reihe.map(k => k+1).join("-"));
+    } else if(f.typ !== "schaetz" || z.tipp == null) return;   // Quiz: Auflösen nur durch eine Antwort
+  }
   z.offen = true;
   zeige();
   if(f.typ === "schaetz"){
@@ -684,7 +757,10 @@ function aufloesen(){
     requestAnimationFrame(schritt);
   }
 }
-function weiter(){ if(pos < RUNDEN.length){ pos++; zeige(); } }
+function weiter(){
+  if(SOLO && pos >= 0 && pos < RUNDEN.length && !zustand[pos].offen) return;
+  if(pos < RUNDEN.length){ pos++; zeige(); if(SOLO && pos >= RUNDEN.length) LernstandServer.rang(); }
+}
 function zurueck(){ if(pos > -1){ pos--; zeige(); } }
 
 $("#btnWeiter").onclick = weiter;
@@ -697,6 +773,10 @@ function vollbild(){
 }
 $("#btnVoll").onclick = vollbild;
 document.addEventListener("keydown", e => {
+  if(e.target && e.target.tagName === "INPUT"){
+    if(e.key === "Enter"){ e.preventDefault(); const b = $("#btnTipp"); if(b) b.click(); }
+    return;
+  }
   if(e.key === "ArrowRight" || e.key === "PageDown" || e.key === " "){ e.preventDefault(); weiter(); }
   else if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); zurueck(); }
   else if(e.key === "Enter"){ e.preventDefault(); aufloesen(); }
@@ -723,11 +803,22 @@ document.addEventListener("keydown", e => {
   for(let i=0;i<28;i++){ const b=document.createElement("span"); b.className="birne"; l.appendChild(b); }
 })();
 
+if(SOLO){
+  document.body.classList.add("solo");
+  LernstandServer.einrichten({ ranking: true, fach: "Wirtschaft", jahrgang: "10" });
+  LernstandServer.station("Start");
+  soloPunkteZeigen();
+}
 zeige();
 </script>
 <script>
-/* Lernschutz: Beamer-Quiz ohne Schülereingaben – die Lehrkraft löst auf, es gibt keine bewerteten Antworten. */
-Lernschutz.einrichten({ aufgaben: [] });
+/* Lernschutz: Im Beamer-Modus gibt es keine Schülereingaben (die Lehrkraft löst auf).
+   Im Solo-Modus (?solo) zählen die Antwort-Knöpfe und „Tipp abgeben“ als Antworten. */
+Lernschutz.einrichten(SOLO ? {
+  aktiv: () => !document.querySelector(".lss-modal"),
+  aufgaben: [{ id: "frage", bereich: "#folie", antwort: ".opt, #btnTipp",
+               schluessel: () => pos + "-" + ((zustand[pos] && zustand[pos].stufe) || "") }]
+} : { aufgaben: [] });
 </script>
 </body>
 </html>

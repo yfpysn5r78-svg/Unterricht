@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lernstand live (Test)</title>
+<style>
+  :root{--bg:#f3f4f6;--karte:#fff;--text:#1d1d1d;--muted:#5f6368;--linie:#d7dbe0;--akzent:#2c3e63;--ok:#1f8a4c;--bad:#c0392b;--gold:#d4a017}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+  header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--akzent);color:#fff;flex-wrap:wrap}
+  header h1{font-size:19px;margin:0}
+  header .status{font-size:13px;opacity:.85}
+  header nav{margin-left:auto;display:flex;gap:6px}
+  header nav button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:8px;padding:6px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
+  header nav button.an{background:#fff;color:var(--akzent);border-color:#fff}
+  main{padding:18px 20px;max-width:1400px;margin:0 auto}
+  .karte{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .karte h2{font-size:16px;margin:0 0 10px}
+  .raster{display:grid;grid-template-columns:320px 1fr;gap:16px}
+  @media (max-width:900px){.raster{grid-template-columns:1fr}}
+  .rechts{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  .rechts .breit{grid-column:1/-1}
+  @media (max-width:1100px){.rechts{grid-template-columns:1fr}}
+  .umg{display:block;width:100%;text-align:left;border:1px solid var(--linie);background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer;font:inherit;color:inherit}
+  .umg.an{border:2px solid var(--akzent);background:#eef2f9}
+  .umg b{display:block}
+  .umg small{color:var(--muted)}
+  .punkt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px}
+  .punkt.aus{background:#b0b4ba}
+  .kpis{display:flex;gap:12px;flex-wrap:wrap}
+  .kpi{flex:1;min-width:120px;border:1px solid var(--linie);border-radius:10px;padding:10px 12px}
+  .kpi .z{font-size:28px;font-weight:800}
+  .kpi .l{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--linie);vertical-align:middle}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  td.z{text-align:right;font-variant-numeric:tabular-nums}
+  .balken{height:10px;background:#e5e7eb;border-radius:5px;overflow:hidden;min-width:80px}
+  .balken i{display:block;height:100%;background:var(--akzent)}
+  .balken.quote i{background:var(--ok)}
+  .leer{color:var(--muted);font-style:italic}
+  .knopf{background:var(--akzent);color:#fff;border:none;border-radius:10px;padding:10px 16px;font:700 15px system-ui,sans-serif;cursor:pointer}
+  .knopf.gold{background:var(--gold);color:#2a1a00}
+  .knopf:disabled{opacity:.45;cursor:default}
+  .zeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  select,input[type=password],input[type=text]{font:inherit;padding:8px 10px;border:1px solid var(--linie);border-radius:8px}
+  .login{max-width:420px;margin:60px auto}
+  .login label{display:block;margin:10px 0 4px;font-weight:600}
+  .login input{width:100%}
+  .fehler{color:var(--bad);font-weight:600}
+  .inaktiv td{color:var(--muted)}
+  .hide{display:none!important}
+  /* Aufdecken */
+  .buehne{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#2c3e63,#0f1626);color:#fff;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px}
+  .buehne h2{font-size:clamp(28px,4vw,56px);margin:0}
+  .podest{display:flex;align-items:flex-end;gap:clamp(10px,3vw,40px)}
+  .stufe{width:clamp(140px,20vw,280px);text-align:center}
+  .stufe .name{font-size:clamp(18px,2.4vw,34px);font-weight:800;min-height:2.6em;display:flex;align-items:flex-end;justify-content:center;padding:0 6px}
+  .stufe .name.verdeckt{color:transparent;text-shadow:0 0 18px rgba(255,255,255,.7)}
+  .stufe .sockel{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(28px,4vw,60px);font-weight:900}
+  .stufe .sockel small{font-size:clamp(14px,1.4vw,20px);font-weight:600;opacity:.85}
+  .p1 .sockel{height:clamp(160px,26vh,300px);border-color:var(--gold)}
+  .p2 .sockel{height:clamp(120px,19vh,220px)}
+  .p3 .sockel{height:clamp(90px,14vh,160px)}
+  .buehne .steuer{display:flex;gap:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📊 Lernstand live <small style="font-weight:400;opacity:.8">(Test)</small></h1>
+  <span class="status" id="status"></span>
+  <nav class="hide" id="nav">
+    <button type="button" data-tab="live" class="an">Live</button>
+    <button type="button" data-tab="insights">Insights</button>
+    <button type="button" id="abmelden">Abmelden</button>
+  </nav>
+</header>
+
+<main>
+  <section class="karte login" id="login">
+    <h2>Anmelden</h2>
+    <p>Gib den Lehrer-Code ein, den du bei GitHub als <code>LEHRER_CODE</code> hinterlegt hast.</p>
+    <label for="code">Lehrer-Code</label>
+    <input type="password" id="code" autocomplete="current-password">
+    <label style="font-weight:400"><input type="checkbox" id="merken"> Auf diesem Gerät merken</label>
+    <p class="fehler hide" id="loginFehler"></p>
+    <button type="button" class="knopf" id="anmelden">Anmelden</button>
+  </section>
+
+  <section class="hide" id="live">
+    <div class="raster">
+      <div class="karte">
+        <h2>Lernumgebungen</h2>
+        <div id="umgebungen"><p class="leer">Noch keine Daten.</p></div>
+      </div>
+      <div class="rechts" id="detail">
+        <div class="karte breit"><p class="leer">Links eine Lernumgebung auswählen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hide" id="insights">
+    <div class="karte" style="margin-bottom:16px">
+      <div class="zeile">
+        <h2 style="margin:0">Insights – dauerhafte, anonyme Auswertung</h2>
+        <select id="insUmg"><option value="">Alle Lernumgebungen</option></select>
+      </div>
+    </div>
+    <div class="karte" style="margin-bottom:16px">
+      <h2>Nach Aufgabentyp</h2>
+      <div id="insTyp"></div>
+    </div>
+    <div class="karte">
+      <h2>Nach Aufgabe</h2>
+      <div id="insAuf"></div>
+    </div>
+  </section>
+</main>
+
+<div class="buehne hide" id="buehne">
+  <h2>🏆 Die Top 3</h2>
+  <div class="podest">
+    <div class="stufe p2"><div class="name verdeckt" id="n2">?</div><div class="sockel">2<small id="pk2"></small></div></div>
+    <div class="stufe p1"><div class="name verdeckt" id="n1">?</div><div class="sockel">1<small id="pk1"></small></div></div>
+    <div class="stufe p3"><div class="name verdeckt" id="n3">?</div><div class="sockel">3<small id="pk3"></small></div></div>
+  </div>
+  <div class="steuer">
+    <button type="button" class="knopf gold" id="aufdecken">Platz 3 aufdecken</button>
+    <button type="button" class="knopf" id="schliessen">Schließen</button>
+  </div>
+</div>
+
+<script>
+const API = "/api/index.php";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let CODE = "";
+let auswahl = null;           // {umgebung, kurs}
+let tab = "live";
+let timer = null;
+let letzteLive = null;
+
+function codeLaden(){ try { return localStorage.getItem("lslive-code") || sessionStorage.getItem("lslive-code") || ""; } catch(e){ return ""; } }
+function codeSpeichern(c, dauerhaft){
+  try { sessionStorage.setItem("lslive-code", c); if(dauerhaft) localStorage.setItem("lslive-code", c); } catch(e){}
+}
+function abmelden(){
+  try { localStorage.removeItem("lslive-code"); sessionStorage.removeItem("lslive-code"); } catch(e){}
+  location.reload();
+}
+
+async function holen(aktion, params){
+  const q = new URLSearchParams({a: aktion, ...(params || {})});
+  const r = await fetch(API + "?" + q, {headers: {"X-Lehrer-Code": CODE}, cache: "no-store"});
+  const d = await r.json().catch(() => ({ok:false, fehler:"Antwort unlesbar"}));
+  if(r.status === 403) throw new Error("code");
+  if(!d.ok) throw new Error(d.fehler || "Fehler");
+  return d;
+}
+
+function umgName(u){
+  const teile = u.split("/"), datei = (teile.pop() || "").replace(/\.html$/, "").replace(/^\d+_/, "").replace(/-/g, " ");
+  return {titel: datei.charAt(0).toUpperCase() + datei.slice(1), pfad: teile.join(" / ")};
+}
+function aufName(a){
+  const m = /^r(\d+)-(leicht|schwer)$/.exec(a);
+  return m ? `Frage ${m[1]} <small>(${m[2]})</small>` : esc(a);
+}
+function zeit(ms){
+  if(ms == null) return "–";
+  const s = Math.round(ms / 1000);
+  return s < 60 ? s + " s" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " min";
+}
+function prozent(x){ return x == null ? "–" : Math.round(x * 100) + " %"; }
+function balken(anteil, klasse){ const p = Math.max(0, Math.min(100, Math.round((anteil || 0) * 100))); return `<div class="balken ${klasse || ""}"><i style="width:${p}%"></i></div>`; }
+
+/* ---------------- Live ---------------- */
+async function live(){
+  try {
+    const p = auswahl ? {umgebung: auswahl.umgebung, ...(auswahl.kurs ? {kurs: auswahl.kurs} : {})} : {};
+    const d = await holen("live", p);
+    letzteLive = d;
+    $("#status").textContent = "aktualisiert " + new Date().toLocaleTimeString("de-DE");
+    zeichneUmgebungen(d.umgebungen);
+    if(auswahl) zeichneDetail(d);
+  } catch(e){
+    if(e.message === "code"){ abmelden(); return; }
+    $("#status").textContent = "⚠ " + e.message;
+  }
+}
+
+function zeichneUmgebungen(liste){
+  const el = $("#umgebungen");
+  if(!liste.length){ el.innerHTML = `<p class="leer">Noch keine Daten. Sobald jemand eine Lernumgebung mit Tracking öffnet, erscheint sie hier.</p>`; return; }
+  el.innerHTML = liste.map(u => {
+    const n = umgName(u.umgebung), an = auswahl && auswahl.umgebung === u.umgebung && auswahl.kurs === u.kurs;
+    return `<button type="button" class="umg${an ? " an" : ""}" data-u="${esc(u.umgebung)}" data-k="${esc(u.kurs)}">
+      <b><span class="punkt${u.aktiv ? "" : " aus"}"></span>${esc(n.titel)}${u.kurs ? " · " + esc(u.kurs) : ""}</b>
+      <small>${esc(n.pfad)}<br>${u.aktiv} aktiv · ${u.gesamt} heute</small></button>`;
+  }).join("");
+  el.querySelectorAll(".umg").forEach(b => b.onclick = () => { auswahl = {umgebung: b.dataset.u, kurs: b.dataset.k}; live(); });
+}
+
+function zeichneDetail(d){
+  const u = (d.umgebungen || []).find(x => x.umgebung === auswahl.umgebung && x.kurs === auswahl.kurs) || {aktiv:0, gesamt:0};
+  const n = umgName(auswahl.umgebung);
+  const st = d.stationen || [], rk = d.ranking || [], au = d.aufgaben || [];
+  const maxSt = Math.max(1, ...st.map(s => +s.n));
+  const geloestSumme = au.reduce((a, x) => a + x.geloest, 0), fehlerSumme = au.reduce((a, x) => a + x.fehler, 0);
+  $("#detail").innerHTML = `
+    <div class="karte breit">
+      <div class="zeile"><h2 style="margin:0">${esc(n.titel)}${auswahl.kurs ? " · " + esc(auswahl.kurs) : ""}</h2>
+        <button type="button" class="knopf gold" id="top3" ${rk.length ? "" : "disabled"}>🏆 Top 3 aufdecken</button></div>
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi"><div class="z">${u.aktiv}</div><div class="l">gerade aktiv</div></div>
+        <div class="kpi"><div class="z">${u.gesamt}</div><div class="l">Sitzungen heute</div></div>
+        <div class="kpi"><div class="z">${geloestSumme}</div><div class="l">Aufgaben gelöst</div></div>
+        <div class="kpi"><div class="z">${fehlerSumme}</div><div class="l">Fehlversuche</div></div>
+      </div>
+    </div>
+    <div class="karte">
+      <h2>Wo sind die Schüler gerade?</h2>
+      ${st.length ? `<table>${st.map(s => `<tr><td>${esc(s.station)}</td><td style="width:45%">${balken(s.n / maxSt)}</td><td class="z">${s.n}</td></tr>`).join("")}</table>` : `<p class="leer">Gerade niemand aktiv.</p>`}
+    </div>
+    <div class="karte">
+      <h2>Ranking (Tiernamen)</h2>
+      ${rk.length ? `<table><tr><th>#</th><th>Name</th><th class="z">Punkte</th><th class="z">gelöst</th></tr>
+        ${rk.map((r, i) => `<tr class="${r.aktiv ? "" : "inaktiv"}"><td>${i + 1}</td><td>${esc(r.name)}</td><td class="z">${r.punkte}</td><td class="z">${r.geloest}</td></tr>`).join("")}</table>`
+        : `<p class="leer">Noch niemand im Ranking.</p>`}
+    </div>
+    <div class="karte breit">
+      <h2>Aufgaben heute – wo hakt es?</h2>
+      ${au.length ? `<table><tr><th>Aufgabe</th><th class="z">gestartet</th><th class="z">gelöst</th><th class="z">Fehlversuche</th><th>Lösungsquote</th></tr>
+        ${au.map(a => { const q = a.starts ? a.geloest / a.starts : 0;
+          return `<tr><td>${aufName(a.aufgabe)}</td><td class="z">${a.starts}</td><td class="z">${a.geloest}</td><td class="z">${a.fehler}</td><td>${balken(q, "quote")} <small>${prozent(a.starts ? q : null)}</small></td></tr>`; }).join("")}</table>`
+        : `<p class="leer">Noch keine Aufgaben bearbeitet.</p>`}
+    </div>`;
+  $("#top3").onclick = () => buehneOeffnen(rk.slice(0, 3));
+}
+
+/* ---------------- Top 3 aufdecken ---------------- */
+let podium = [], aufgedeckt = 0;
+function buehneOeffnen(top){
+  podium = top; aufgedeckt = 0;
+  [1, 2, 3].forEach(i => { const e = $("#n" + i); e.textContent = top[i - 1] ? "?" : "–"; e.classList.add("verdeckt"); $("#pk" + i).textContent = ""; });
+  $("#aufdecken").disabled = false;
+  $("#aufdecken").textContent = "Platz " + Math.min(3, top.length) + " aufdecken";
+  $("#buehne").classList.remove("hide");
+}
+$("#aufdecken").onclick = () => {
+  const platz = Math.min(3, podium.length) - aufgedeckt;
+  if(platz < 1) return;
+  const r = podium[platz - 1], e = $("#n" + platz);
+  e.textContent = r.name; e.classList.remove("verdeckt");
+  $("#pk" + platz).textContent = r.punkte + " Punkte";
+  aufgedeckt++;
+  const naechster = platz - 1;
+  if(naechster < 1){ $("#aufdecken").textContent = "🎉 Glückwunsch!"; $("#aufdecken").disabled = true; }
+  else $("#aufdecken").textContent = "Platz " + naechster + " aufdecken";
+};
+$("#schliessen").onclick = () => $("#buehne").classList.add("hide");
+document.addEventListener("keydown", e => { if(e.key === "Escape") $("#buehne").classList.add("hide"); });
+
+/* ---------------- Insights ---------------- */
+async function insights(){
+  try {
+    const u = $("#insUmg").value;
+    const d = await holen("insights", u ? {umgebung: u} : {});
+    const umgs = [...new Set((letzteLive?.umgebungen || []).map(x => x.umgebung).concat(d.aufgaben.map(a => a.umgebung)))];
+    const sel = $("#insUmg"), alt = sel.value;
+    sel.innerHTML = `<option value="">Alle Lernumgebungen</option>` + umgs.map(x => `<option value="${esc(x)}">${esc(umgName(x).titel)} – ${esc(umgName(x).pfad)}</option>`).join("");
+    sel.value = alt;
+    const A = d.aufgaben;
+    // nach Typ
+    const typen = {};
+    A.forEach(a => { const t = a.typ || "ohne Typ"; (typen[t] ||= {starts:0, geloest:0, fehler:0, abbrueche:0, n:0}); const x = typen[t];
+      x.starts += a.starts; x.geloest += a.geloest; x.fehler += a.fehler; x.abbrueche += a.abbrueche; x.n++; });
+    const tz = Object.entries(typen).sort((a, b) => (a[1].geloest / (a[1].starts || 1)) - (b[1].geloest / (b[1].starts || 1)));
+    $("#insTyp").innerHTML = tz.length ? `<table><tr><th>Typ</th><th class="z">Aufgaben</th><th class="z">Versuche</th><th>Lösungsquote</th><th class="z">Fehler je Lösung</th><th class="z">Abbrüche</th></tr>
+      ${tz.map(([t, x]) => { const q = x.starts ? x.geloest / x.starts : null;
+        return `<tr><td>${esc(t)}</td><td class="z">${x.n}</td><td class="z">${x.starts}</td><td>${balken(q, "quote")} <small>${prozent(q)}</small></td><td class="z">${x.geloest ? (x.fehler / x.geloest).toFixed(2) : "–"}</td><td class="z">${x.abbrueche}</td></tr>`; }).join("")}</table>`
+      : `<p class="leer">Noch keine Daten.</p>`;
+    // nach Aufgabe (schwerste zuerst)
+    const sortiert = [...A].sort((a, b) => (a.loesungsquote ?? 2) - (b.loesungsquote ?? 2));
+    $("#insAuf").innerHTML = sortiert.length ? `<table><tr><th>Aufgabe</th><th>Lernumgebung</th><th>Typ</th><th class="z">Versuche</th><th>Lösungsquote</th><th class="z">Fehler je Lösung</th><th class="z">Zeit (Median)</th><th class="z">Abbrüche</th><th>Häufigste falsche Antwort</th></tr>
+      ${sortiert.map(a => `<tr><td>${aufName(a.aufgabe)}</td><td><small>${esc(umgName(a.umgebung).titel)}</small></td><td>${esc(a.typ)}</td><td class="z">${a.starts}</td>
+        <td>${balken(a.loesungsquote, "quote")} <small>${prozent(a.loesungsquote)}</small></td><td class="z">${a.fehler_pro_loesung ?? "–"}</td>
+        <td class="z">${zeit(a.median_ms)}</td><td class="z">${a.abbrueche}</td>
+        <td><small>${(a.haeufigste_falsch || []).map(f => esc(f.antwort) + " (" + f.anzahl + "×)").join("<br>") || "–"}</small></td></tr>`).join("")}</table>`
+      : `<p class="leer">Noch keine Daten.</p>`;
+    $("#status").textContent = "Insights geladen " + new Date().toLocaleTimeString("de-DE");
+  } catch(e){
+    if(e.message === "code"){ abmelden(); return; }
+    $("#status").textContent = "⚠ " + e.message;
+  }
+}
+$("#insUmg").onchange = insights;
+
+/* ---------------- Steuerung ---------------- */
+function zeigeTab(t){
+  tab = t;
+  document.querySelectorAll("nav [data-tab]").forEach(b => b.classList.toggle("an", b.dataset.tab === t));
+  $("#live").classList.toggle("hide", t !== "live");
+  $("#insights").classList.toggle("hide", t !== "insights");
+  clearInterval(timer);
+  if(t === "live"){ live(); timer = setInterval(live, 5000); } else insights();
+}
+document.querySelectorAll("nav [data-tab]").forEach(b => b.onclick = () => zeigeTab(b.dataset.tab));
+$("#abmelden").onclick = abmelden;
+
+async function anmelden(code, merken){
+  CODE = code;
+  try {
+    await holen("live", {});
+    codeSpeichern(code, merken);
+    $("#login").classList.add("hide"); $("#nav").classList.remove("hide");
+    zeigeTab("live");
+  } catch(e){
+    CODE = "";
+    const f = $("#loginFehler"); f.classList.remove("hide");
+    f.textContent = e.message === "code" ? "Der Code stimmt nicht." : "Server nicht erreichbar: " + e.message;
+  }
+}
+$("#anmelden").onclick = () => anmelden($("#code").value.trim(), $("#merken").checked);
+$("#code").addEventListener("keydown", e => { if(e.key === "Enter") $("#anmelden").click(); });
+const gespeichert = codeLaden();
+if(gespeichert) anmelden(gespeichert, false);
+</script>
+</body>
+</html>
