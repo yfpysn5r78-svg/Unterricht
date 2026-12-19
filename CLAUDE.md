@@ -51,6 +51,7 @@ Beispiel: `geschichte/13/nationalsozialismus/ns-vokabeln.html`.
 
 ## Hetzner-Server (seit 19.12.2026)
 - Jeder Push auf `main` lädt das Repo per GitHub Action (`.github/workflows/hetzner-upload.yml`) per SFTP nach `public_html/` auf dem Hetzner-Webhosting (Domain `mued-edu.de`). GitHub Pages läuft vorerst parallel weiter.
-- `api/index.php` = Lernstand-Server (Live-Ranking mit Tiernamen, Lehrer-Insights). Datenbank MariaDB. Rohdaten werden nach 12 h gelöscht, dauerhaft nur anonyme Summen je Aufgabe. Keine Namen, keine IP-Adressen speichern.
+- Die Übersicht (`index.html`) zeigt pro Seite ein Feld „Hetzner“ (Link öffnen/kopieren); die QR-Codes in `qr/` verlinken immer auf `https://mued-edu.de/…` (Konstante `HETZNER` in `build_index.py`).
+- `api/index.php` = Lernstand-Server (Live-Ranking mit Spielnamen, Lehrer-Insights). Schüler wählen aus drei freien Spielnamen (Adjektiv + Tier mit gleichem Anfangsbuchstaben, z. B. „Starker Stier“; Liste in `namenListe()`). Tracking-Baustein: `werkzeuge/lernstand-server.js`, Live-Testansicht: `werkzeuge/lernstand-live.html`. Datenbank MariaDB. Rohdaten werden nach 12 h gelöscht, dauerhaft nur anonyme Summen je Aufgabe. Keine Namen, keine IP-Adressen speichern.
 - Zugangsdaten nur als Repository-Secrets (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `LEHRER_CODE`). `api/_config.php` wird nur in der Action erzeugt – nie ins Repo committen, nie Passwörter in Dateien schreiben.
 - Der Datenbank-Nutzer der API (`DB_USER`, R/W) darf keine Tabellen anlegen oder ändern. Tabellen stehen in `api/_schema.sql` (wird nicht ausgeliefert); Änderungen am Schema über phpMyAdmin (konsoleH → MariaDB → Bearbeiten) mit dem Haupt-Nutzer ausführen.

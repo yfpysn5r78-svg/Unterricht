@@ -9,7 +9,8 @@
 
    Aufrufe (alle Antworten JSON):
    Schülerseiten (ohne Code):
-     POST ?a=start     {umgebung, kurs, ranking}                 -> {sid, name|null}
+     GET  ?a=namen&umgebung=...&kurs=...                         -> {namen: [3 freie Spielnamen]}
+     POST ?a=start     {umgebung, kurs, ranking, name?}          -> {sid, name|null}
      POST ?a=ereignis  {sid, aufgabe, art, ms?, antwort?, punkte?, station?, typ?, fach?, jahrgang?, afb?}
                        art: start | falsch | geloest | puls
      GET  ?a=rang&sid=...                                         -> {name, platz, von}
@@ -168,25 +169,57 @@ function lehrerPruefen(): void {
 
 const ID_MUSTER = '/^[A-Za-z0-9_.\/-]+$/';
 
-function tiername(string $umgebung, string $kurs): string {
-    $farben = [['Blau', 'blau'], ['Rot', 'rot'], ['Grün', 'grün'], ['Gelb', 'gelb'], ['Schwarz', 'schwarz'],
-               ['Weiß', 'weiß'], ['Grau', 'grau'], ['Braun', 'braun'], ['Golden', 'golden'], ['Silbern', 'silbern'],
-               ['Bunt', 'bunt'], ['Pink', 'pink']];
-    $tiere = [['Bär', 'm'], ['Fuchs', 'm'], ['Gecko', 'm'], ['Igel', 'm'], ['Luchs', 'm'], ['Panda', 'm'],
-              ['Pinguin', 'm'], ['Tiger', 'm'], ['Wal', 'm'], ['Dachs', 'm'], ['Biber', 'm'], ['Uhu', 'm'],
-              ['Eule', 'f'], ['Katze', 'f'], ['Robbe', 'f'], ['Ziege', 'f'], ['Möwe', 'f'], ['Qualle', 'f'],
-              ['Rentier', 'n'], ['Zebra', 'n'], ['Lama', 'n'], ['Känguru', 'n'], ['Faultier', 'n'], ['Erdmännchen', 'n']];
+/* Spielnamen: Adjektiv und Tier mit demselben Anfangsbuchstaben (z. B. „Starker Stier“, „Grüner Gecko“). */
+function namenListe(): array {
+    static $liste = null;
+    if ($liste !== null) return $liste;
+    $d = [
+        [['aktiv', 'aufmerksam', 'artig'], [['Affe', 'm'], ['Adler', 'm'], ['Ameise', 'f'], ['Alpaka', 'n']]],
+        [['bunt', 'bärtig', 'brav', 'blau'], [['Bär', 'm'], ['Biber', 'm'], ['Biene', 'f'], ['Büffel', 'm']]],
+        [['eifrig', 'emsig', 'elegant'], [['Eule', 'f'], ['Elefant', 'm'], ['Esel', 'm'], ['Erdmännchen', 'n'], ['Eichhörnchen', 'n']]],
+        [['flink', 'fröhlich', 'frech', 'freundlich'], [['Fuchs', 'm'], ['Falke', 'm'], ['Frosch', 'm'], ['Flamingo', 'm'], ['Faultier', 'n']]],
+        [['grün', 'gelb', 'gemütlich', 'gewitzt', 'golden'], [['Gecko', 'm'], ['Giraffe', 'f'], ['Gorilla', 'm'], ['Gans', 'f'], ['Gürteltier', 'n']]],
+        [['hungrig', 'heiter', 'hellwach'], [['Hase', 'm'], ['Hamster', 'm'], ['Hai', 'm'], ['Hummel', 'f'], ['Huhn', 'n']]],
+        [['klug', 'kühn', 'keck', 'kunterbunt'], [['Koala', 'm'], ['Känguru', 'n'], ['Katze', 'f'], ['Kranich', 'm'], ['Krake', 'm']]],
+        [['lustig', 'lässig', 'locker', 'listig'], [['Löwe', 'm'], ['Luchs', 'm'], ['Lama', 'n'], ['Libelle', 'f']]],
+        [['mutig', 'munter', 'mächtig'], [['Maulwurf', 'm'], ['Möwe', 'f'], ['Murmeltier', 'n'], ['Marder', 'm']]],
+        [['pfiffig', 'prächtig', 'putzig'], [['Pinguin', 'm'], ['Panda', 'm'], ['Papagei', 'm'], ['Pony', 'n']]],
+        [['rot', 'rasant', 'ruhig'], [['Rabe', 'm'], ['Robbe', 'f'], ['Rentier', 'n'], ['Reh', 'n']]],
+        [['stark', 'schlau', 'schnell', 'sanft', 'stolz'], [['Stier', 'm'], ['Seehund', 'm'], ['Schildkröte', 'f'], ['Schaf', 'n'], ['Schwan', 'm']]],
+        [['tapfer', 'toll', 'treu'], [['Tiger', 'm'], ['Tukan', 'm'], ['Taube', 'f'], ['Tapir', 'm']]],
+        [['wild', 'wach', 'witzig'], [['Wal', 'm'], ['Wolf', 'm'], ['Waschbär', 'm'], ['Wiesel', 'n']]],
+        [['zahm', 'zauberhaft', 'zackig'], [['Zebra', 'n'], ['Ziege', 'f'], ['Zaunkönig', 'm']]],
+    ];
     $endung = ['m' => 'er', 'f' => 'e', 'n' => 'es'];
+    $liste = [];
+    foreach ($d as [$adjektive, $tiere]) {
+        foreach ($adjektive as $a) {
+            foreach ($tiere as [$tier, $g]) $liste[] = ucfirst($a) . $endung[$g] . ' ' . $tier;
+        }
+    }
+    return $liste;
+}
+
+function vergebeneNamen(string $umgebung, string $kurs): array {
     $st = db()->prepare("SELECT name FROM ls_sitzung WHERE umgebung = ? AND kurs = ? AND name IS NOT NULL");
     $st->execute([$umgebung, $kurs]);
-    $vergeben = array_flip(array_column($st->fetchAll(), 'name'));
-    for ($i = 0; $i < 60; $i++) {
-        $f = $farben[random_int(0, count($farben) - 1)];
-        $t = $tiere[random_int(0, count($tiere) - 1)];
-        $name = $f[0] . $endung[$t[1]] . ' ' . $t[0];
-        if (!isset($vergeben[$name])) return $name;
+    return array_flip(array_column($st->fetchAll(), 'name'));
+}
+
+/* $anzahl freie Namen, möglichst mit verschiedenen Anfangsbuchstaben */
+function freieNamen(string $umgebung, string $kurs, int $anzahl): array {
+    $vergeben = vergebeneNamen($umgebung, $kurs);
+    $frei = array_values(array_filter(namenListe(), fn($n) => !isset($vergeben[$n])));
+    shuffle($frei);
+    $aus = []; $buchstaben = [];
+    foreach ($frei as $n) {
+        $b = mb_substr($n, 0, 1);
+        if (isset($buchstaben[$b])) continue;
+        $aus[] = $n; $buchstaben[$b] = true;
+        if (count($aus) >= $anzahl) return $aus;
     }
-    return 'Tier ' . random_int(100, 999);
+    foreach ($frei as $n) { if (!in_array($n, $aus, true)) $aus[] = $n; if (count($aus) >= $anzahl) break; }
+    return $aus;
 }
 
 $aktion = (string)($_GET['a'] ?? '');
@@ -203,15 +236,29 @@ try {
             }
             antwort(['ok' => true, 'datenbank' => true, 'php' => PHP_VERSION]);
 
+        case 'namen': {
+            $umgebung = text($_GET['umgebung'] ?? '', 160, ID_MUSTER);
+            if ($umgebung === '') fehler('umgebung fehlt');
+            $kurs = text($_GET['kurs'] ?? '', 20);
+            $namen = mitSchema(fn() => freieNamen($umgebung, $kurs, 3));
+            antwort(['ok' => true, 'namen' => $namen]);
+        }
+
         case 'start': {
             $d = eingabe();
             $umgebung = text($d['umgebung'] ?? '', 160, ID_MUSTER);
             if ($umgebung === '') fehler('umgebung fehlt');
             $kurs = text($d['kurs'] ?? '', 20);
             $ranking = !empty($d['ranking']);
+            $wunsch = text($d['name'] ?? '', 40);
             $sid = bin2hex(random_bytes(12));
-            $name = mitSchema(function () use ($umgebung, $kurs, $ranking, $sid) {
-                $name = $ranking ? tiername($umgebung, $kurs) : null;
+            $name = mitSchema(function () use ($umgebung, $kurs, $ranking, $wunsch, $sid) {
+                $name = null;
+                if ($ranking) {
+                    $vergeben = vergebeneNamen($umgebung, $kurs);
+                    if ($wunsch !== '' && in_array($wunsch, namenListe(), true) && !isset($vergeben[$wunsch])) $name = $wunsch;
+                    else $name = freieNamen($umgebung, $kurs, 1)[0] ?? ('Tier ' . random_int(100, 999));
+                }
                 db()->prepare("INSERT INTO ls_sitzung (sid, umgebung, kurs, name, ranking, erstellt, zuletzt)
                                VALUES (?, ?, ?, ?, ?, UTC_TIMESTAMP(), UTC_TIMESTAMP())")
                     ->execute([$sid, $umgebung, $kurs, $name, $ranking ? 1 : 0]);

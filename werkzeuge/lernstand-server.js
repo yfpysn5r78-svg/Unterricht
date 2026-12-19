@@ -81,6 +81,9 @@
       ".lss-knoepfe{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}" +
       ".lss-knoepfe button{flex:1;min-width:150px;padding:12px 14px;border-radius:10px;border:2px solid #1d1d1d;font:600 16px system-ui,sans-serif;cursor:pointer;background:#fff;color:#1d1d1d}" +
       ".lss-knoepfe button.lss-ja{background:#1d1d1d;color:#fff}" +
+      ".lss-namen{display:grid;gap:10px;margin:14px 0}" +
+      ".lss-name{padding:14px;border-radius:12px;border:2px solid #1d1d1d;background:#1d1d1d;color:#fff;font:700 19px system-ui,sans-serif;cursor:pointer}" +
+      ".lss-name:hover,.lss-name:focus{background:#fff;color:#1d1d1d;outline:3px solid #f5c451}" +
       ".lss-badge{position:fixed;left:12px;bottom:12px;z-index:9999;background:#fff;color:#1d1d1d;border:2px solid #1d1d1d;border-radius:999px;padding:6px 14px;font:600 14px system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.25)}";
     document.head.appendChild(s);
   }
@@ -103,28 +106,45 @@
     rangTimer = setInterval(rangAktualisieren, 15000);
   }
 
+  function holeNamen() {
+    return fetch(API + "?a=namen&umgebung=" + encodeURIComponent(umgebung) + "&kurs=" + encodeURIComponent(kurs))
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return (d && d.ok && d.namen) ? d.namen : []; })
+      .catch(function () { return []; });
+  }
+
+  /* Dialog: drei Spielnamen zur Auswahl oder ohne Ranking. Ergebnis: {ranking, name} */
   function frageRanking() {
-    return new Promise(function (fertig) {
-      stil();
-      var m = document.createElement("div");
-      m.className = "lss-modal";
-      m.innerHTML =
-        '<div class="lss-karte" role="dialog" aria-modal="true" aria-labelledby="lss-t">' +
-        '<h2 id="lss-t">🏆 Spaß-Ranking</h2>' +
-        "<p>Willst du beim Ranking mitmachen? Du bekommst einen <b>zufälligen Tiernamen</b>. Niemand sieht deinen echten Namen. Am Ende kannst du selbst entscheiden, ob du verrätst, wer du bist.</p>" +
-        '<p class="lss-klein">Gespeichert werden nur Spielname, Punkte und welche Aufgaben gelöst wurden – ohne deinen Namen. Auch ohne Ranking werden anonym Lösungsquoten gespeichert, damit deine Lehrkraft sieht, welche Aufgaben schwer sind. Nach 12 Stunden wird alles gelöscht.</p>' +
-        '<div class="lss-knoepfe"><button type="button" class="lss-ja">Mitmachen</button><button type="button" class="lss-nein">Ohne Ranking</button></div>' +
-        "</div>";
-      document.body.appendChild(m);
-      m.querySelector(".lss-ja").focus();
-      function wahl(ja) { m.remove(); fertig(ja); }
-      m.querySelector(".lss-ja").onclick = function () { wahl(true); };
-      m.querySelector(".lss-nein").onclick = function () { wahl(false); };
+    return holeNamen().then(function (namen) {
+      if (!namen.length) return { ranking: false, name: "" };
+      return new Promise(function (fertig) {
+        stil();
+        var m = document.createElement("div");
+        m.className = "lss-modal";
+        m.innerHTML =
+          '<div class="lss-karte" role="dialog" aria-modal="true" aria-labelledby="lss-t">' +
+          '<h2 id="lss-t">🏆 Spaß-Ranking</h2>' +
+          "<p>Wähle deinen <b>Spielnamen</b>. Niemand sieht deinen echten Namen. Am Ende entscheidest du selbst, ob du verrätst, wer du bist.</p>" +
+          '<div class="lss-namen"></div>' +
+          '<p class="lss-klein">Gespeichert werden nur Spielname, Punkte und welche Aufgaben gelöst wurden – ohne deinen Namen. Auch ohne Ranking werden anonym Lösungsquoten gespeichert, damit deine Lehrkraft sieht, welche Aufgaben schwer sind. Nach 12 Stunden wird alles gelöscht.</p>' +
+          '<div class="lss-knoepfe"><button type="button" class="lss-nein">Ohne Ranking mitspielen</button></div>' +
+          "</div>";
+        var box = m.querySelector(".lss-namen");
+        namen.forEach(function (n) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "lss-name"; b.textContent = n;
+          b.onclick = function () { m.remove(); fertig({ ranking: true, name: n }); };
+          box.appendChild(b);
+        });
+        m.querySelector(".lss-nein").onclick = function () { m.remove(); fertig({ ranking: false, name: "" }); };
+        document.body.appendChild(m);
+        box.querySelector("button").focus();
+      });
     });
   }
 
-  function verbinden(ranking) {
-    return post("start", { umgebung: umgebung, kurs: kurs, ranking: ranking }).then(function (r) {
+  function verbinden(wahl) {
+    return post("start", { umgebung: umgebung, kurs: kurs, ranking: !!wahl.ranking, name: wahl.name || "" }).then(function (r) {
       if (!r || !r.ok) throw new Error("start");
       sitzung = { sid: r.sid, name: r.name, ranking: !!r.name, t: Date.now() };
       speichern();
@@ -145,7 +165,7 @@
       sitzung = laden();
       if (sitzung) { zeigeBadge(); abarbeiten(); }
       else {
-        bereitPromise = (cfg.ranking ? frageRanking() : Promise.resolve(false))
+        bereitPromise = (cfg.ranking ? frageRanking() : Promise.resolve({ ranking: false, name: "" }))
           .then(verbinden).catch(function () { aktiv = false; warteschlange = []; });
       }
       pulsTimer = setInterval(function () { if (sitzung) senden({ art: "puls" }); }, 60000);

@@ -15,6 +15,7 @@ lernschutz_einbauen.alle(ROOT)
 import version_einbauen
 VERSION = version_einbauen.alle(ROOT)
 BASE = "https://yfpysn5r78-svg.github.io/Unterricht/"
+HETZNER = "https://mued-edu.de/"   # eigener Server (Hetzner); QR-Codes zeigen immer hierhin
 FAECHER = [("geschichte", "Geschichte"), ("wirtschaft", "Wirtschaft"), ("sozialwissenschaft", "Sozialwissenschaft"), ("testumgebung", "Testumgebung"), ("4-friends", "4 Friends")]
 IMMER_ZEIGEN = {"geschichte", "wirtschaft", "sozialwissenschaft", "4-friends"}  # auch ohne Seiten in der Übersicht anzeigen
 
@@ -26,6 +27,12 @@ PW = json.loads(PW_DATEI.read_text(encoding="utf-8")) if PW_DATEI.exists() else 
 def pw_html(f: Path) -> str:
     pw = PW.get(f.relative_to(ROOT).as_posix(), "–") or "\u00a0"
     return f'<span class="pw"><small>Passwort</small>{html.escape(pw)}</span>'
+
+
+def hz_html(f: Path) -> str:
+    url = HETZNER + urllib.parse.quote(f.relative_to(ROOT).as_posix())
+    return (f'<span class="hz"><small>Hetzner</small><a href="{url}" target="_blank" rel="noopener">öffnen</a>'
+            f'<button type="button" data-url="{url}" onclick="kopiereLink(this)">Link kopieren</button></span>')
 
 
 def version_html(f: Path) -> str:
@@ -60,7 +67,7 @@ def qr_png(f: Path) -> str:
     ziel = ROOT / "qr" / rel
     ziel.parent.mkdir(parents=True, exist_ok=True)
     q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=16, border=4)
-    q.add_data(BASE + urllib.parse.quote(f.relative_to(ROOT).as_posix()))
+    q.add_data(HETZNER + urllib.parse.quote(f.relative_to(ROOT).as_posix()))
     q.make(fit=True)
     q.make_image(fill_color="black", back_color="white").save(ziel)
     return urllib.parse.quote("qr/" + rel)
@@ -82,7 +89,7 @@ for ordner, fach in FAECHER:
         for f in lose:
             href = urllib.parse.quote(f.relative_to(ROOT).as_posix())
             teile.append(f'<li><a href="{href}">{html.escape(titel(f))}</a>'
-                         f'<button type="button" class="qr" data-qr="{qr_png(f)}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}{version_html(f)}</li>' + raum_html(f))
+                         f'<button type="button" class="qr" data-qr="{qr_png(f)}" onclick="kopiereQR(this)">QR kopieren</button>{hz_html(f)}{pw_html(f)}{version_html(f)}</li>' + raum_html(f))
         teile.append("</ul>")
         jahrgaenge.append("\n".join(teile))
     for jdir in sorted((d for d in fdir.iterdir() if d.is_dir()), key=lambda d: sortkey(d.name)):
@@ -101,7 +108,7 @@ for ordner, fach in FAECHER:
                 href = urllib.parse.quote(f.relative_to(ROOT).as_posix())
                 qr = qr_png(f)
                 teile.append(f'<li><a href="{href}">{html.escape(titel(f))}</a>'
-                             f'<button type="button" class="qr" data-qr="{qr}" onclick="kopiereQR(this)">QR kopieren</button>{pw_html(f)}{version_html(f)}</li>' + raum_html(f))
+                             f'<button type="button" class="qr" data-qr="{qr}" onclick="kopiereQR(this)">QR kopieren</button>{hz_html(f)}{pw_html(f)}{version_html(f)}</li>' + raum_html(f))
             teile.append("</ul>")
         teile.append("</details>")
         jahrgaenge.append("\n".join(teile))
@@ -139,8 +146,8 @@ seite = f"""<!DOCTYPE html>
   details.fach details.jg{{border-left:4px solid var(--fc);border-radius:8px;padding:2px 12px 6px;background:linear-gradient(90deg,var(--ft),transparent 60%)}}
   details.fach details.jg>summary h3,details.fach details.jg>summary:before{{color:var(--fc)}}
   details.fach .thema{{color:var(--fc)}}
-  details.fach li a{{border-left:6px solid var(--fc)}}
-  details.fach li a:after{{color:var(--fc)}}
+  details.fach li>a{{border-left:6px solid var(--fc)}}
+  details.fach li>a:after{{color:var(--fc)}}
   summary{{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}}
   summary::-webkit-details-marker{{display:none}}
   summary:before{{content:"▸";flex:none;width:1em;color:var(--leise);transition:transform .15s}}
@@ -154,19 +161,24 @@ seite = f"""<!DOCTYPE html>
   .thema{{font-size:15px;font-weight:700;color:var(--leise);text-transform:uppercase;letter-spacing:.03em;margin:8px 0 2px}}
   ul{{list-style:none;margin:0;padding:0}}
   li{{display:flex;gap:8px;align-items:stretch;margin:6px 0}}
-  li a{{flex:1;display:block;padding:10px 14px;margin:0;border:2px solid var(--fg);border-radius:10px;color:var(--fg);text-decoration:none;font-weight:600;background:var(--card)}}
-  li a:active,li a:hover{{background:var(--hover)}}
-  li a:after{{content:" →";color:var(--leise)}}
+  li>a{{flex:1;display:block;padding:10px 14px;margin:0;border:2px solid var(--fg);border-radius:10px;color:var(--fg);text-decoration:none;font-weight:600;background:var(--card)}}
+  li>a:active,li>a:hover{{background:var(--hover)}}
+  li>a:after{{content:" →";color:var(--leise)}}
   button.qr{{flex:none;font:inherit;font-size:15px;font-weight:700;padding:0 14px;border:2px solid var(--btnbg);border-radius:10px;background:var(--btnbg);color:var(--btnfg);cursor:pointer;min-width:130px}}
   button.qr.ok{{background:var(--card);color:var(--fg)}}
   .pw{{flex:none;width:150px;display:flex;flex-direction:column;justify-content:center;padding:4px 12px;border:2px dashed var(--strich);border-radius:10px;font-weight:700;font-size:16px;line-height:1.2}}
   .ver{{flex:none;width:82px;display:flex;flex-direction:column;justify-content:center;padding:4px 10px;border:2px solid var(--strich);border-radius:10px;font-weight:700;font-size:16px;line-height:1.2}}
+  .hz{{flex:none;width:150px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 10px;border:2px solid var(--strich);border-radius:10px;font-size:14px;line-height:1.2}}
+  .hz small{{font-size:12px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.03em}}
+  .hz a{{border:none;padding:0;margin:0;background:none;font-weight:700;display:inline;flex:none;color:var(--fg)}}
+  .hz a:after{{content:" ↗"}}
+  .hz button{{font:inherit;font-size:13px;font-weight:600;padding:0;border:none;background:none;color:var(--fg);text-decoration:underline;cursor:pointer;text-align:left}}
   .ver small{{font-size:12px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.03em}}
   li.raeume{{display:block;margin:-2px 0 10px;padding:6px 14px;border:2px dashed var(--strich);border-radius:10px;font-size:16px;color:var(--fg)}}
   li.raeume small{{font-size:12px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.03em;margin-right:4px}}
   .leer{{color:var(--leise);margin:8px 0 2px}}
   .pw small{{font-size:12px;font-weight:600;color:var(--leise);text-transform:uppercase;letter-spacing:.03em}}
-  @media(max-width:600px){{li{{flex-wrap:wrap}} li a{{flex-basis:100%}} .pw{{flex:1}} .ver{{flex:none}}}}
+  @media(max-width:600px){{li{{flex-wrap:wrap}} li>a{{flex-basis:100%}} .pw{{flex:1}} .ver{{flex:none}} .hz{{flex:1}}}}
 </style>
 </head>
 <body>
@@ -196,6 +208,12 @@ alle.forEach(function(d){{
   }});
 }});
 function alleAuf(auf){{ alle.forEach(function(d){{ d.open = auf; }}); }}
+function kopiereLink(btn){{
+  var url = btn.dataset.url;
+  function melde(t){{ btn.textContent = t; setTimeout(function(){{ btn.textContent = "Link kopieren"; }}, 2500); }}
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){{ melde("✓ kopiert"); }}, function(){{ prompt("Link:", url); }});
+  else prompt("Link:", url);
+}}
 function kopiereQR(btn){{
   var url = btn.dataset.qr;
   function melde(t){{ btn.textContent = t; btn.classList.add("ok");
