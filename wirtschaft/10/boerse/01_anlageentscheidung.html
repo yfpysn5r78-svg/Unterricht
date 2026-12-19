@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.1">
+<meta name="version" content="3.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Börse: Der Weg zur Anlageentscheidung · v2.1</title>
+<title>Börse: Der Weg zur Anlageentscheidung · v3.0</title>
 <meta name="claude:search" content="Digitale Lernumgebung (iPad, Einzelarbeit) für WPWA Klasse 10 im Börsen-Design: Einstiegsquiz zu Börse und Börsengang, dann Kompendium Basiswissen Börse Kapitel 3 (Notfall-Reserve, magisches Dreieck, Risiko-Regler, Kurstafel lesen, Fundamental- und technische Analyse), Lückentext, Reflexion zum Planspiel Börse, Bonus Rating, Nachhaltigkeit, Kosten. Texte umschaltbar auf einfache Sprache.">
 <style>
   :root{
@@ -1003,7 +1003,7 @@
 <!-- ===== Kopfzeile ===== -->
 <header class="topwrap">
   <div class="topbar">
-    <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title">Der Weg zur Anlageentscheidung</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v2.1</span></div>
+    <div class="tb-left"><button id="eyeBtn" class="eye" type="button" title="Lehrkraft: alle Aufgaben freischalten" aria-label="Alle Aufgaben freischalten">👁️</button><span class="subj">Wirtschaft</span><b class="tb-title">Der Weg zur Anlageentscheidung</b><span class="version-nr" style="font-size:.7em;font-weight:600;opacity:.75;margin-left:.45em;white-space:nowrap">v3.0</span></div>
     <div class="tb-prog"><div class="bar"><i id="bar"></i></div><div class="bar-txt" id="barTxt"></div></div>
     <div class="tb-right">
       <button class="quest" id="questBtn" type="button" aria-label="Was muss ich machen?"><span>?</span></button>
@@ -1274,6 +1274,7 @@ Beim nächsten Kauf achte ich darauf, dass ..., weil ...</textarea>
   </div>
 </div>
 
+<script src="../../../werkzeuge/lernstand-server.js"></script>
 <script>
 /* =====================================================================
    EINSTELLUNGEN FÜR DIE LEHRKRAFT
@@ -1431,20 +1432,30 @@ document.querySelectorAll(".tx").forEach(tx=>{
 const NEED=new Set(), DONE=new Set();
 let teacher=false;
 function need(k){NEED.add(k);}
-function done(task,k,item){if(DONE.has(k))return;DONE.add(k);window.Lernstand&&Lernstand.richtig(task,item);update();}
-function wrong(task,item,wahl){window.Lernschutz&&Lernschutz.falsch(task);window.Lernstand&&Lernstand.falsch(task,item,wahl);}
+function done(task,k,item){if(DONE.has(k))return;DONE.add(k);window.Lernstand&&Lernstand.richtig(task,item);srvGeloest(k);update();}
+function wrong(task,item,wahl,srv){window.Lernschutz&&Lernschutz.falsch(task);window.Lernstand&&Lernstand.falsch(task,item,wahl);if(srv)srvFalsch(srv.k,srv.text);}
+
+/* Server-Tracking (werkzeuge/lernstand-server.js): Spielnamen-Ranking + anonyme Insights.
+   Punkte: Teilaufgabe im ersten Versuch richtig = 10, sonst 5. Im Lehrkraft-Modus wird nichts gesendet. */
+const TYP={},VERSUCH={},GESTARTET=new Set();
+let srvPunkte=0;
+const srvId=k=>k.replace(":","-");
+function srvAn(){return window.LernstandServer&&!teacher&&!document.body.classList.contains("locked");}
+function srvStart(card){if(!srvAn())return;[...NEED].filter(k=>k.startsWith(card+":")&&!GESTARTET.has(k)).forEach(k=>{GESTARTET.add(k);LernstandServer.start(srvId(k),{typ:TYP[k]||""});});}
+function srvGeloest(k){if(!srvAn())return;srvPunkte+=VERSUCH[k]?5:10;LernstandServer.punkte(srvPunkte);LernstandServer.geloest(srvId(k));}
+function srvFalsch(k,text){if(!k)return;VERSUCH[k]=(VERSUCH[k]||0)+1;if(srvAn())LernstandServer.falsch(srvId(k),String(text||"").replace(/<[^>]*>/g,"").trim());}
 
 /* ---------- Kurzfragen ---------- */
 function addMC(parent,task,key,list){
   list.forEach((m,i)=>{
-    const k=task+":"+key+i;need(k);
+    const k=task+":"+key+i;need(k);TYP[k]=task==="c1"?"quiz":"multiple-choice";
     const d=document.createElement("div");d.className="mc"+(m[2]?" "+m[2]:"");
     d.innerHTML='<div class="q">'+m[0]+'</div><div class="opts">'+shuffle(m[1].map((o,j)=>o.concat(j))).map(o=>'<button type="button" data-ok="'+o[1]+'" data-o="'+o[3]+'"></button>').join("")+'</div><div class="fb"></div>';
     d.querySelectorAll("button").forEach(b=>{const o=m[1][+b.dataset.o];b.innerHTML=o[0];
       b.addEventListener("click",()=>{
         if(d.classList.contains("done")||b.classList.contains("wrong"))return;const fb=d.querySelector(".fb");
         if(b.dataset.ok==="1"){b.classList.add("right");d.classList.add("done");fb.className="fb show ok";fb.innerHTML="✓ "+o[2];done(task,k,key+i);}
-        else{b.classList.add("wrong");fb.className="fb show bad";fb.innerHTML="✗ "+o[2];wrong(task,key+i,b.dataset.o);}
+        else{b.classList.add("wrong");fb.className="fb show bad";fb.innerHTML="✗ "+o[2];wrong(task,key+i,b.dataset.o,{k:k,text:b.textContent});}
       });});
     parent.appendChild(d);
   });
@@ -1462,7 +1473,7 @@ function addDND(parent,name,cfg){
   const w=document.createElement("div");w.className="dnd";w.dataset.task=task;w.dataset.bad=cfg.bad;w.innerHTML=h;
   const pool=w.querySelector(".pool");
   shuffle(cfg.chips.map((c,i)=>c.concat(i))).forEach(c=>{
-    const k=task+":"+name+c[2];need(k);
+    const k=task+":"+name+c[2];need(k);TYP[k]=cfg.layout==="rank"?"reihenfolge":"zuordnung";
     const chip=document.createElement("div");chip.className="chip";chip.dataset.c=c[0];chip.dataset.k=k;chip.dataset.item=name+c[2];chip.innerHTML=c[1];
     pool.appendChild(chip);makeDraggable(chip);
   });
@@ -1476,7 +1487,7 @@ function addCloze(parent,cfg){
   const pool=w.querySelector(".pool");
   shuffle(words.map((wd,i)=>[wd,i]).concat(cfg.extra.map(x=>[x,-1]))).forEach(([wd,i])=>{
     const chip=document.createElement("div");chip.className="chip";chip.dataset.c=wd;chip.textContent=wd;
-    if(i>=0){const k=task+":l"+i;need(k);chip.dataset.k=k;chip.dataset.item="l"+i;}else{chip.dataset.item="x";}
+    if(i>=0){const k=task+":l"+i;need(k);TYP[k]="lueckentext";chip.dataset.k=k;chip.dataset.item="l"+i;}else{chip.dataset.item="x";}
     pool.appendChild(chip);makeDraggable(chip);
   });
   parent.appendChild(w);
@@ -1498,7 +1509,9 @@ function tryDrop(chip,slot){
   }else{
     slot.classList.remove("shake");void slot.offsetWidth;slot.classList.add("shake");setTimeout(()=>slot.classList.remove("shake"),450);
     fb.className="fb show bad";fb.innerHTML="✗ "+w.dataset.bad;
-    wrong(task,chip.dataset.item,slot.dataset.i||slot.dataset.want);
+    const ziel=slot.dataset.i!=null?task+":l"+slot.dataset.i:chip.dataset.k;
+    const zielText=slot.dataset.i!=null?chip.dataset.c:((slot.querySelector(".bh")||slot.parentElement.querySelector(".rl")||{}).textContent||slot.dataset.want);
+    wrong(task,chip.dataset.item,slot.dataset.i||slot.dataset.want,{k:ziel,text:zielText});
   }
 }
 function makeDraggable(chip){
@@ -1574,7 +1587,7 @@ addMC($("m-cost"),"c8","k",MC.cost);
 
 /* ---------- Reflexion ---------- */
 {
-  need("c7:r");
+  need("c7:r");TYP["c7:r"]="reflexion";
   const ta=$("reflTxt"),start=ta.value,fb=$("reflFb");
   try{const s=localStorage.getItem("an-refl");if(s)ta.value=s;}catch(e){}
   ta.addEventListener("input",()=>{try{localStorage.setItem("an-refl",ta.value);}catch(e){}});
@@ -1609,6 +1622,8 @@ function update(){
   if(all||teacher){$("fin").classList.remove("locked-card");$("c8").classList.remove("locked-card");}
   const b=solved("c8");$("c8").classList.toggle("solved",b);if(b&&window.Lernstand)Lernstand.erledigt("c8");
   if(all&&window.Lernstand)Lernstand.zeigen($("lsBox"));
+  CORE.concat("c8").forEach(x=>{if(!$(x).classList.contains("locked-card"))srvStart(x);});
+  if(srvAn()){const offen=CORE.find(x=>!solved(x));LernstandServer.station(offen?"Aufgabe "+(CORE.indexOf(offen)+1)+": "+TITEL[offen]:(b?"Fertig + Bonus ✓":"Fertig ✓"));}
   const t=$("teaser"),next=CORE.findIndex(x=>$(x).classList.contains("locked-card"));
   if(next>0){t.classList.remove("hide");t.innerHTML="🔒 <b>Aufgabe "+(next+1)+"</b> öffnet sich, sobald du Aufgabe "+next+" vollständig gelöst hast.";$(CORE[next-1]).after(t);}
   else t.classList.add("hide");
@@ -1654,14 +1669,15 @@ $("eyeBtn").addEventListener("click",function(){
   inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
   const chk=$("readChk"),sb=$("startBtn");
   chk.addEventListener("change",()=>{sb.disabled=!chk.checked;});
-  sb.addEventListener("click",()=>{if(!chk.checked)return;$("gateStart").hidden=true;document.body.classList.remove("locked");window.scrollTo(0,0);});
+  sb.addEventListener("click",()=>{if(!chk.checked)return;$("gateStart").hidden=true;document.body.classList.remove("locked");window.scrollTo(0,0);
+    if(window.LernstandServer&&!teacher){LernstandServer.einrichten({ranking:true,fach:"Wirtschaft",jahrgang:"10"});update();}});
 }
 </script>
 <script>
 /* Lernstand: Tracking + Feedback + QR-Code (werkzeuge/lernstand.js) */
 if(window.Lernstand)Lernstand.einrichten({
   seite:"an",
-  aktiv:()=>!document.body.classList.contains("locked")&&$("questBox").hidden,
+  aktiv:()=>!document.body.classList.contains("locked")&&$("questBox").hidden&&!document.querySelector(".lss-modal"),
   aufgaben:["c1","c2","c3","c4","c5","c6","c7","c8"].map(id=>({id,titel:TITEL[id],bereich:"#"+id,antworten:id!=="c7"})),
   katalog:()=>({quiz:QUIZ.map(q=>({text:q[0],optionen:q[1].map(o=>o[0]),richtig:0})),
     fragen:Object.fromEntries(Object.entries(MC).map(([k,l])=>[k,l.map(q=>({text:q[0],optionen:q[1].map(o=>o[0]),richtig:0}))])),
@@ -1670,7 +1686,7 @@ if(window.Lernstand)Lernstand.einrichten({
 });
 /* Lernschutz: Mindestzeit 20 s und Rate-Erkennung (werkzeuge/lernschutz.js) */
 if(window.Lernschutz)Lernschutz.einrichten({
-  aktiv:()=>!document.body.classList.contains("locked")&&$("questBox").hidden,
+  aktiv:()=>!document.body.classList.contains("locked")&&$("questBox").hidden&&!document.querySelector(".lss-modal"),
   aufgaben:["c1","c2","c3","c4","c5","c6","c8"].map(id=>({id,bereich:"#"+id,antwort:".mc button,.chip,.slot"})).concat([{id:"c7",bereich:"#c7",antwort:"#reflBtn"}])
 });
 </script>

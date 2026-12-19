@@ -287,7 +287,7 @@ try {
                 $punkte = isset($d['punkte']) ? max(0, min(1000000, (int)$d['punkte'])) : null;
                 $pdo->prepare("UPDATE ls_sitzung SET zuletzt = UTC_TIMESTAMP(),
                                  station = IF(? = '', station, ?),
-                                 punkte = IFNULL(?, punkte),
+                                 punkte = IFNULL(GREATEST(punkte, ?), punkte),   -- Punkte sinken nie (z. B. nach Neuladen der Seite)
                                  geloest = geloest + ?, fehler = fehler + ?
                                WHERE sid = ?")
                     ->execute([$station, $station, $punkte, $art === 'geloest' ? 1 : 0, $art === 'falsch' ? 1 : 0, $sid]);
