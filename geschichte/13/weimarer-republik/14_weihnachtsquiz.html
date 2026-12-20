@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="4.0">
+<meta name="version" content="4.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Das große Weimar-Weihnachtsquiz · v4.0</title>
+<title>Das große Weimar-Weihnachtsquiz · v4.1</title>
 <meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss Geschichte Q2 GK (Jg. 13): 15 Fragen zu den Stunden der Reihe Weimarer Republik – Quiz, Schätzfragen und Aufdeckfragen hinter 24 Adventstürchen (Scheidemann 9.11.1918, Andrang Sparkasse 1931, Ich suche Arbeit jeder Art mit Auswahl). Inhalte: gespaltene Arbeiterbewegung, politische Morde (Gumbel), Ersatzkaiser, Weimarer Koalition, Versailles Art. 160, Reparationen in heutigen Euro vs. BIP, Hyperinflation, Moderne der Zwanziger, Legalitätstaktik, Regieren ohne Parlament (Art. 25/48), Karikatur Das Firmenschild, Kabinett Hitler 3 von 11. Weihnachtsdesign.">
 <style>
   :root{
@@ -362,7 +362,7 @@
 <div class="lichter" id="lichter" aria-hidden="true"></div>
 
 <div class="kopf">
-  <span class="titel">🎄 Weimar-Weihnachtsquiz</span><span class="version-nr">v4.0</span>
+  <span class="titel">🎄 Weimar-Weihnachtsquiz</span><span class="version-nr">v4.1</span>
   <span>· Geschichte Q2</span>
   <span class="platz"></span>
   <div class="punkte" id="punkte"></div>
@@ -606,47 +606,78 @@ $("#btnWeiter").onclick = weiter;
 $("#btnZurueck").onclick = zurueck;
 $("#btnAufloesen").onclick = aufloesen;
 $("#btnTuer").onclick = zufallsTuer;
-/* ---------------- Musik: Weihnachtsschleife im 8-Bit-Klang (Web Audio, keine Datei) ---------------- */
+/* ---------------- Musik: Weihnachtslieder als Spieluhr/Glocken (Web Audio, keine Datei) ---------------- */
 const Musik = (function(){
   const N = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
   const hz = s => { const m = s.match(/^([A-G])(#?)(\d)$/); const n = N[m[1]] + (m[2]?1:0) + (+m[3]+1)*12; return 440*Math.pow(2,(n-69)/12); };
-  // [Ton, Schläge]; "-" = Pause
+  // Ton + Dauer (in Zähleinheiten); "-" = Pause. Alle Lieder gemeinfrei.
+  const JB_STROPHE = "G4 1 E5 1 D5 1 C5 1 G4 3 G4 .5 G4 .5 G4 1 E5 1 D5 1 C5 1 A4 4 A4 1 F5 1 E5 1 D5 1 B4 4 G5 1 G5 1 F5 1 D5 1 E5 4 G4 1 E5 1 D5 1 C5 1 G4 4 G4 1 E5 1 D5 1 C5 1 A4 3 A4 1 A4 1 F5 1 E5 1 D5 1 G5 1 G5 1 G5 1 G5 1 A5 1 G5 1 F5 1 D5 1 C5 2 G5 2";
+  const JB_REFRAIN = "E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 E5 1 D5 1 D5 1 E5 1 D5 2 G5 2 E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 G5 1 G5 1 F5 1 D5 1 C5 4";
+  const WW = "G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 3 - 1";
+  const SN = "G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 B4 3 C5 2 C5 1 G4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 F5 1.5 D5 .5 B4 1 C5 3 E5 3 C5 1 G4 1 E4 1 G4 1.5 F4 .5 D4 1 C4 6";
+  const DH = "G5 1.5 F5 .5 E5 1 D5 1 C5 1 D5 1 E5 1 C5 1 D5 .5 E5 .5 F5 .5 D5 .5 E5 1.5 D5 .5 C5 1 B4 1 C5 2 G5 1.5 F5 .5 E5 1 D5 1 C5 1 D5 1 E5 1 C5 1 D5 .5 E5 .5 F5 .5 D5 .5 E5 1.5 D5 .5 C5 1 B4 1 C5 2 D5 1.5 E5 .5 F5 1 D5 1 E5 1.5 F5 .5 G5 1 D5 1 E5 .5 F5 .5 G5 1 A5 .5 B5 .5 C6 1 B5 1 A5 1 G5 2 G5 1.5 F5 .5 E5 1 D5 1 C5 1 D5 1 E5 1 C5 1 A5 .5 A5 .5 A5 .5 A5 .5 G5 1.5 F5 .5 E5 1 D5 1 C5 2";
   const LIEDER = [
-    { tempo:150, melodie:"E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 E5 1 D5 1 D5 1 E5 1 D5 2 G5 2 E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 G5 1 G5 1 F5 1 D5 1 C5 4",
-      bass:"C3 4 C3 4 C3 4 C3 4 F3 4 C3 4 G3 4 G3 4 C3 4 C3 4 C3 4 C3 4 F3 4 C3 4 G3 4 C3 4" },
-    { tempo:170, melodie:"G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 3 - 1",
-      bass:"- 1 C3 3 F3 3 D3 3 G3 3 E3 3 F3 3 G3 3 C3 3 - 1" }
+    { tempo:150, schellen:true, melodie: JB_STROPHE+" "+JB_REFRAIN+" "+JB_REFRAIN,
+      bass:"C3 4 C3 4 C3 4 F3 4 F3 4 G3 4 G3 4 C3 4 C3 4 C3 4 C3 4 F3 4 F3 4 G3 4 G3 4 C3 4 " + ("C3 4 C3 4 C3 4 C3 4 F3 4 C3 4 G3 4 G3 4 C3 4 C3 4 C3 4 C3 4 F3 4 C3 4 G3 4 C3 4 ").repeat(2) },
+    { tempo:126, melodie: SN+" "+SN, bass:("C3 6 C3 6 G2 6 C3 6 F2 6 C3 6 F2 6 C3 6 G2 6 C3 6 G2 6 C3 6 ").repeat(2) },
+    { tempo:150, melodie: WW+" "+WW+" "+WW, bass:("- 1 C3 3 F3 3 D3 3 G3 3 E3 3 F3 3 G3 3 C3 3 - 1 ").repeat(3) },
+    { tempo:120, schellen:true, melodie: DH+" "+DH, bass:("C3 4 C3 4 G2 4 C3 4 C3 4 C3 4 G2 4 C3 4 G2 4 C3 4 C3 4 G2 4 C3 4 C3 4 F2 4 G2 2 C3 2 ").repeat(2) }
   ];
-  const teile = s => { const a = s.split(/\s+/), r = []; for(let i=0;i<a.length;i+=2) r.push([a[i], +a[i+1]]); return r; };
-  let ctx = null, master = null, laeuft = false, timer = null, liedNr = 0, toene = [];
-  function ton(f, start, dauer, typ, lautst){
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = typ; o.frequency.value = f;
-    g.gain.setValueAtTime(0, start);
-    g.gain.linearRampToValueAtTime(lautst, start + .01);
-    g.gain.setValueAtTime(lautst, start + dauer*.75);
-    g.gain.linearRampToValueAtTime(0, start + dauer*.95);
-    o.connect(g); g.connect(master); o.start(start); o.stop(start + dauer);
-    toene.push(o); o.onended = () => { toene = toene.filter(x => x !== o); };
+  const teile = s => { const a = s.trim().split(/\s+/), r = []; for(let i=0;i<a.length;i+=2) r.push([a[i], +a[i+1]]); return r; };
+  let ctx = null, master = null, hall = null, laeuft = false, timer = null, liedNr = 0, quellen = [];
+  function merke(q){ quellen.push(q); q.onended = () => { quellen = quellen.filter(x => x !== q); }; }
+  function hallErzeugen(){
+    const len = ctx.sampleRate * 2.2, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for(let c=0;c<2;c++){ const d = buf.getChannelData(c); for(let i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/len, 3); }
+    const k = ctx.createConvolver(); k.buffer = buf; return k;
   }
-  function spur(text, start, sek, typ, lautst){
-    let t = start;
-    teile(text).forEach(([n, b]) => { if(n !== "-") ton(hz(n), t, b*sek, typ, lautst); t += b*sek; });
-    return t;
+  // Spieluhr/Glocke: Grundton + Obertöne, weich ausklingend
+  function glocke(f, t, dauer, laut){
+    const g = ctx.createGain(), aus = t + Math.min(2.5, dauer + 1.2);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(laut, t + .005);
+    g.gain.exponentialRampToValueAtTime(.0005, aus);
+    g.connect(master);
+    [[1,1],[2,.32],[3,.1],[4.2,.05]].forEach(([m, a]) => {
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f*m; og.gain.value = a;
+      o.connect(og); og.connect(g); o.start(t); o.stop(aus); merke(o);
+    });
+  }
+  function bassTon(f, t, dauer){
+    const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    o.type = "triangle"; o.frequency.value = f; lp.type = "lowpass"; lp.frequency.value = 600;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .03);
+    g.gain.exponentialRampToValueAtTime(.01, t + dauer*.95);
+    o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t + dauer); merke(o);
+  }
+  let rauschen = null;
+  function schelle(t){
+    if(!rauschen){ const len = ctx.sampleRate*.2; rauschen = ctx.createBuffer(1, len, ctx.sampleRate); const d = rauschen.getChannelData(0); for(let i=0;i<len;i++) d[i] = Math.random()*2-1; }
+    const q = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+    q.buffer = rauschen; hp.type = "highpass"; hp.frequency.value = 7000;
+    g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .12);
+    q.connect(hp); hp.connect(g); g.connect(master); q.start(t); q.stop(t + .15); merke(q);
   }
   function spiele(){
     if(!laeuft) return;
-    const l = LIEDER[liedNr % LIEDER.length], sek = 60 / l.tempo, start = ctx.currentTime + .1;
-    const ende = Math.max(spur(l.melodie, start, sek, "square", .11), spur(l.bass, start, sek, "triangle", .2));
+    const l = LIEDER[liedNr % LIEDER.length], sek = 60 / l.tempo, start = ctx.currentTime + .15;
+    let t = start;
+    teile(l.melodie).forEach(([n, b]) => { if(n !== "-") glocke(hz(n), t, b*sek, .09); t += b*sek; });
+    const ende = t; t = start;
+    teile(l.bass).forEach(([n, b]) => { if(n !== "-") bassTon(hz(n), t, b*sek); t += b*sek; });
+    if(l.schellen) for(let s = start; s < ende; s += sek) schelle(s + sek/2);
     liedNr++;
-    timer = setTimeout(spiele, (ende - ctx.currentTime + .8) * 1000);
+    timer = setTimeout(spiele, (ende - ctx.currentTime + 1.5) * 1000);
   }
   return {
-    an(){ if(laeuft) return; ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      ctx.resume(); master = ctx.createGain(); master.gain.value = .5; master.connect(ctx.destination);
-      laeuft = true; spiele(); },
-    aus(){ laeuft = false; clearTimeout(timer); toene.forEach(o => { try{ o.stop(); }catch(e){} }); toene = [];
-      if(master){ master.disconnect(); master = null; } },
+    an(){ if(laeuft) return; ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+      const ausgang = ctx.createGain(); ausgang.gain.value = .8; ausgang.connect(ctx.destination);
+      master = ctx.createGain(); master.gain.value = 1;
+      hall = hallErzeugen(); const hallG = ctx.createGain(); hallG.gain.value = .35;
+      master.connect(ausgang); master.connect(hall); hall.connect(hallG); hallG.connect(ausgang);
+      master._aus = ausgang; laeuft = true; spiele(); },
+    aus(){ laeuft = false; clearTimeout(timer); quellen.forEach(q => { try{ q.stop(); }catch(e){} }); quellen = [];
+      if(master){ master._aus.disconnect(); master.disconnect(); master = null; } },
     get laeuft(){ return laeuft; }
   };
 })();
