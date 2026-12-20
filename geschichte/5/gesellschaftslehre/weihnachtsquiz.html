@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das große GL-Weihnachtsquiz · v1.0</title>
+<meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Halbjahresabschluss Gesellschaftslehre Klasse 5: 24 Fragen wie ein Adventskalender – Quiz, Schätzfragen und Meinungsfragen mit Diskussionsimpulsen. Inhalte: Was ist GL (Erdkunde, Geschichte, Politik), Archäologe, Historiker, Quellen, Zeitstrahl, Erdgeschichte, Kartenlegende, Himmelsrichtungen, Gemeinderat, Bürgermeister, Kommunalwahl ab 16, Mehrheit, Kämmerer, Schulträger, Kompromiss (Funpark Rohnstein), Jugendparlament, Jugendbeirat, Kinderrechte. Weihnachtsdesign.">
+<style>
+  :root{
+    --bg1:#0b1a33; --bg2:#14294d; --card:#18294a; --card2:#20345c;
+    --ink:#f4f7ff; --muted:#b6c3dc; --line:rgba(255,255,255,.18);
+    --red:#e0323f; --green:#1fa35c; --gold:#f5c451; --ok:#2fd27a; --bad:#ff6b7a;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(ellipse at 50% 0%,var(--bg2) 0%,var(--bg1) 65%,#060e1d 100%) fixed;
+    color:var(--ink);font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    overflow:hidden;user-select:none;-webkit-user-select:none;
+  }
+  .hide{display:none!important}
+
+  /* ---------- Schnee ---------- */
+  #schnee{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .flocke{position:absolute;top:-40px;color:#fff;opacity:.85;animation:fallen linear infinite;will-change:transform}
+  @keyframes fallen{
+    0%{transform:translate(0,-5vh) rotate(0deg)}
+    25%{transform:translate(18px,22vh) rotate(90deg)}
+    50%{transform:translate(-14px,50vh) rotate(180deg)}
+    75%{transform:translate(16px,78vh) rotate(270deg)}
+    100%{transform:translate(0,108vh) rotate(360deg)}
+  }
+  body.ohne-schnee #schnee{display:none}
+  .schneeboden{position:fixed;left:0;right:0;bottom:-30px;height:70px;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse 120px 50px at 8% 60%,#fff 98%,transparent 100%),
+               radial-gradient(ellipse 160px 55px at 30% 70%,#f2f6ff 98%,transparent 100%),
+               radial-gradient(ellipse 140px 50px at 55% 62%,#fff 98%,transparent 100%),
+               radial-gradient(ellipse 180px 60px at 80% 70%,#eef3ff 98%,transparent 100%),
+               radial-gradient(ellipse 120px 48px at 98% 60%,#fff 98%,transparent 100%);
+    opacity:.9}
+
+  /* ---------- Lichterkette ---------- */
+  .lichter{position:fixed;top:0;left:0;right:0;height:34px;z-index:5;pointer-events:none;display:flex;justify-content:space-around}
+  .lichter::before{content:"";position:absolute;left:0;right:0;top:6px;height:12px;border-bottom:2px solid #2b3a2e;border-radius:0 0 50% 50%/0 0 100% 100%}
+  .birne{width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:14px;position:relative;animation:blink 2.4s ease-in-out infinite}
+  .birne::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;background:#3b4a3e;border-radius:2px}
+  .birne:nth-child(4n+1){background:#ff4d5a;box-shadow:0 0 12px #ff4d5a}
+  .birne:nth-child(4n+2){background:#ffd166;box-shadow:0 0 12px #ffd166;animation-delay:.6s}
+  .birne:nth-child(4n+3){background:#3ddc84;box-shadow:0 0 12px #3ddc84;animation-delay:1.2s}
+  .birne:nth-child(4n+4){background:#58b4ff;box-shadow:0 0 12px #58b4ff;animation-delay:1.8s}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+
+  /* ---------- Kopfzeile ---------- */
+  .kopf{position:fixed;top:34px;left:0;right:0;z-index:6;display:flex;align-items:center;gap:14px;padding:8px 22px;font-size:17px;color:var(--muted)}
+  .kopf .titel{font-weight:700;color:var(--ink)}
+  .version-nr{font-size:13px;opacity:.7;margin-left:4px}
+  .kopf .platz{flex:1}
+  .punkte{display:flex;gap:6px}
+  .punkte span{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);display:inline-block}
+  .punkte span.fertig{background:var(--muted)}
+  .punkte span.jetzt{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+  .kbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:6px 12px;font-size:17px;cursor:pointer}
+  .kbtn:hover{background:var(--card2)}
+  .kbtn.an{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,196,81,.45)}
+  .kbtn.aus{opacity:.55}
+
+  /* ---------- Bühne ---------- */
+  .buehne{position:relative;z-index:3;height:100vh;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;align-items:center;padding:100px 4vw 96px}
+  .folie{width:min(1400px,100%);display:flex;flex-direction:column;gap:1.8vh}
+  .zeile{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .nummer{font-size:clamp(18px,1.6vw,26px);color:var(--muted);font-weight:600}
+  .typ{font-size:clamp(16px,1.4vw,22px);font-weight:700;padding:6px 16px;border-radius:999px;border:2px solid currentColor}
+  .typ.quiz{color:#ffd166}.typ.schaetz{color:#7cc8ff}.typ.aufdecken{color:#f2a8ff;border-style:dashed}.typ.meinung{color:#8ef0b8;border-style:dotted}
+  .frage{font-size:clamp(26px,min(3.2vw,5vh),52px);font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+  .hinweis{font-size:clamp(18px,1.6vw,26px);color:var(--muted);margin:0}
+  .rechts{margin-left:auto}
+
+  /* Quiz */
+  .optionen{display:grid;grid-template-columns:1fr 1fr;gap:2vh 1.6vw}
+  .opt{display:flex;align-items:center;gap:18px;background:var(--card);border:3px solid var(--line);border-radius:var(--radius);
+    padding:2.2vh 1.6vw;font-size:clamp(20px,min(2.2vw,3.8vh),36px);color:var(--ink);cursor:pointer;text-align:left;transition:.25s;font-family:inherit;min-height:12vh}
+  .opt:hover{background:var(--card2)}
+  .opt .bst{flex:none;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card2);border:2px solid var(--line)}
+  .opt.gewaehlt{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,196,81,.35)}
+  .opt.richtig{border-color:var(--ok);background:rgba(47,210,122,.22)}
+  .opt.richtig .bst{background:var(--ok);color:#05210f;border-color:var(--ok)}
+  .opt.falsch{opacity:.38}
+  .opt .zeichen{margin-left:auto;font-size:1.2em}
+
+  /* Schätzen */
+  .schaetzbox{display:flex;flex-direction:column;align-items:center;gap:1vh;background:var(--card);border:3px dashed var(--line);border-radius:var(--radius);padding:4vh 2vw;min-height:28vh;justify-content:center}
+  .schaetzbox .fragezeichen{font-size:clamp(70px,9vw,150px);font-weight:800;color:#7cc8ff;animation:wackel 2.5s ease-in-out infinite}
+  @keyframes wackel{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .schaetzbox .zahl{font-size:clamp(70px,9vw,150px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+  .schaetzbox .einheit{font-size:clamp(24px,2.4vw,40px);color:var(--ink);font-weight:700}
+  .schaetzbox.offen{border-style:solid;border-color:var(--gold)}
+
+  /* Erklärung */
+  .erklaerung{background:#2a3044;border-left:6px solid var(--gold);border-radius:12px;padding:1.6vh 1.4vw;font-size:clamp(17px,min(1.7vw,2.9vh),28px);line-height:1.38}
+  .erklaerung b{color:var(--gold)}
+  .quelle{font-size:clamp(13px,1vw,16px);color:var(--muted);margin-top:6px}
+  .diskussion{background:#22374f;border-left:6px dotted #8ef0b8;border-radius:12px;padding:1.6vh 1.4vw;font-size:clamp(17px,min(1.7vw,2.9vh),28px);line-height:1.38}
+  .diskussion b{color:#8ef0b8}
+  .loesungen{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw}
+  .loesungen.eins{grid-template-columns:1fr}
+  .meinungshinweis{font-size:clamp(18px,1.6vw,26px);color:#8ef0b8;margin:0;font-weight:700}
+
+  /* Bilder neben Quiz/Schätzfrage */
+  .bildzeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2vw;align-items:center}
+  .bildrahmen{margin:0;background:#fff;padding:10px 10px 6px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:rotate(-1deg)}
+  .bildrahmen img{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:6px;background:#eee}
+  .bildrahmen figcaption{font-size:clamp(10px,.8vw,13px);color:#555;padding-top:5px;line-height:1.3}
+  .bildrahmen figcaption a,.credit a{color:inherit}
+  .bildinhalt{display:flex;flex-direction:column;gap:1.4vh}
+  .optionen.einspaltig{grid-template-columns:1fr;gap:1.2vh}
+  .optionen.einspaltig .opt{min-height:0;padding:1.4vh 1.2vw;font-size:clamp(18px,min(1.7vw,3.1vh),28px)}
+  .bildinhalt .schaetzbox{min-height:20vh}
+  .mitTueren{grid-template-columns:auto minmax(0,1fr)}
+  .mitTueren .tuerrahmen img{max-height:54vh}
+  .mitTueren .tuerrahmen.klein img{max-height:30vh}
+
+  /* ---------- Aufdecken: Adventstürchen ---------- */
+  .tuerbox{display:flex;justify-content:center}
+  .tuerrahmen{position:relative;display:inline-block;background:#fff;padding:10px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .tuerrahmen img{display:block;max-width:min(1100px,88vw);max-height:58vh;border-radius:6px}
+  .tuerrahmen.klein img{max-height:30vh}
+  .tueren{position:absolute;inset:10px;display:grid;perspective:1400px}
+  .tuer{position:relative;border:none;padding:0;margin:0;cursor:pointer;font-family:inherit;
+    transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.3,1), opacity .7s ease .25s;
+    box-shadow:inset 0 0 0 2px #0b1a33}
+  .tuer:nth-child(4n+1),.tuer:nth-child(4n+4){background:repeating-linear-gradient(45deg,#b3202c 0 14px,#c9343f 14px 28px)}
+  .tuer:nth-child(4n+2),.tuer:nth-child(4n+3){background:repeating-linear-gradient(-45deg,#17703f 0 14px,#1f8a4f 14px 28px)}
+  .tuer::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(245,196,81,.75);border-radius:6px;pointer-events:none}
+  .tuer span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:clamp(18px,1.8vw,30px);color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+  .tuer span b{background:rgba(11,26,51,.55);border:2px solid var(--gold);border-radius:50%;width:1.9em;height:1.9em;display:grid;place-items:center}
+  .tuer:hover{filter:brightness(1.12)}
+  .tuer.offen{transform:rotateY(-105deg);opacity:0;pointer-events:none}
+  .loesung{text-align:center;font-size:clamp(24px,min(2.6vw,4.4vh),44px);font-weight:800;color:var(--gold);margin:0;text-wrap:balance}
+  .credit{font-size:clamp(10px,.8vw,13px);color:var(--muted);text-align:center}
+
+  /* Steuerung */
+  .steuer{position:fixed;bottom:16px;left:0;right:0;z-index:7;display:flex;justify-content:center;gap:14px}
+  .sbtn{font-family:inherit;font-size:clamp(18px,1.6vw,26px);font-weight:700;border:none;border-radius:14px;padding:12px 26px;cursor:pointer;color:#fff;background:#2c3e63;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .sbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .sbtn.rot{background:var(--red)} .sbtn.gruen{background:var(--green)} .sbtn.blau{background:#3d6ab8}
+  .sbtn[disabled]{opacity:.35;cursor:default}
+
+  /* Start / Ende */
+  .gross{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2.5vh}
+  .gross h1{font-size:clamp(44px,6vw,100px);margin:0;line-height:1.05;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+  .gross h1 .gold{color:var(--gold)}
+  .gross p{font-size:clamp(20px,2vw,32px);color:var(--muted);margin:0;max-width:1000px}
+  .emoji{font-size:clamp(70px,9vw,140px);line-height:1;animation:schweb 3s ease-in-out infinite}
+  @keyframes schweb{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .legende{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .tasten{font-size:clamp(14px,1.1vw,18px);color:var(--muted)}
+  kbd{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:inherit}
+
+  @media (max-width:800px){.loesungen{grid-template-columns:1fr}.bildzeile{grid-template-columns:1fr}.optionen{grid-template-columns:1fr}body{overflow:auto}.buehne{height:auto;min-height:100vh}}
+  @media (prefers-reduced-motion:reduce){.flocke,.birne,.emoji,.fragezeichen{animation:none!important}.tuer{transition:none}}
+</style>
+<!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
+<script id="lernschutz">
+/* Lernschutz – gemeinsamer Baustein für alle Lernseiten im Repository „Unterricht“.
+   Wird von werkzeuge/lernschutz_einbauen.py (läuft mit build_index.py) automatisch in jede Seite
+   eingesetzt. Nicht in den Seiten selbst bearbeiten, sondern nur hier.
+
+   1. Mindestzeit: Eine Aufgabe kann frühestens MINDESTZEIT ms, nachdem sie auf dem Bildschirm
+      erschienen ist, beantwortet werden. Frühere Antworten werden gesperrt (Pop-up „Nimm dir Zeit“).
+   2. Raten: RATEN_ANZAHL Fehlversuche innerhalb von RATEN_FENSTER ms lösen das Pop-up
+      „Hängst du fest?“ aus.
+   Zähler werden im Browser gespeichert (localStorage, Schlüssel „lernschutz|<Pfad>“).
+
+   Einbindung in einer Seite (am Ende, nach dem Seitenskript):
+     Lernschutz.einrichten({
+       aktiv: () => true,                // optional: false, solange z. B. ein Startbildschirm offen ist
+       aufgaben: [{
+         id: "t1",                       // Name der Aufgabe
+         bereich: "#t1",                 // Element mit Text + Aufgabe; die Zeit läuft, sobald es sichtbar ist
+         antwort: ".mc button",          // Bedienelemente, die als Antwort zählen (innerhalb von bereich)
+         schluessel: () => "t1-" + n     // optional: wechselt der Inhalt im selben Bereich (Schritte), neuer Schlüssel = neue Zeit
+       }]
+     });
+   Bei jeder falschen Antwort im Seitenskript:  Lernschutz.falsch("t1");
+*/
+(function () {
+  "use strict";
+  if (window.Lernschutz) return;
+
+  var MINDESTZEIT = 12000;
+  var RATEN_ANZAHL = 3;
+  var RATEN_FENSTER = 30000;
+  var GESPERRT = ".tlock,[hidden],[aria-hidden='true'],[inert]";
+
+  var cfg = { aktiv: function () { return true; }, aufgaben: [] };
+  var start = {};          // Schlüssel -> Zeitpunkt, ab dem die Aufgabe sichtbar war
+  var fehler = [];         // Zeitpunkte der letzten Fehlversuche
+  var letzteSperre = 0;
+  var pop = null, popTimer = null;
+  var SPEICHER = "lernschutz|" + location.pathname;
+
+  /* ---------- Speichern ---------- */
+  function lade() {
+    try { return JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { return {}; }
+  }
+  function vermerke(art, aufgabe) {
+    var d = lade();
+    d.zuSchnell = d.zuSchnell || 0; d.fehlversuche = d.fehlversuche || 0; d.ratenWarnungen = d.ratenWarnungen || 0;
+    if (art === "zuSchnell") d.zuSchnell++;
+    if (art === "falsch") d.fehlversuche++;
+    if (art === "raten") d.ratenWarnungen++;
+    d.verlauf = (d.verlauf || []).concat([{ t: new Date().toISOString(), art: art, aufgabe: aufgabe }]).slice(-300);
+    try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {}
+    if (window.Lernstand && window.Lernstand.lernschutz) window.Lernstand.lernschutz(art, aufgabe);
+  }
+
+  /* ---------- Sichtbarkeit ---------- */
+  function sichtbar(el) {
+    if (!el || !el.isConnected || el.closest(GESPERRT)) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    var drin = Math.min(r.bottom, h) - Math.max(r.top, 0);
+    return drin >= Math.min(r.height, h) * 0.3 && getComputedStyle(el).visibility !== "hidden";
+  }
+  function schluessel(a, el, i, anzahl) {
+    if (a.schluessel) { try { var k = a.schluessel(el); if (k != null) return a.id + "|" + k; } catch (e) {} }
+    return anzahl > 1 ? a.id + "|" + i : a.id;
+  }
+  function aktiv() { try { return cfg.aktiv() !== false; } catch (e) { return true; } }
+  function pruefeSichtbarkeit() {
+    if (!aktiv() || document.hidden) return;
+    var jetzt = Date.now();
+    cfg.aufgaben.forEach(function (a) {
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        var k = schluessel(a, els[i], i, els.length);
+        if (!start[k] && sichtbar(els[i])) start[k] = jetzt;
+      }
+    });
+  }
+
+  /* ---------- Antworten abfangen ---------- */
+  function finde(ziel) {
+    for (var n = 0; n < cfg.aufgaben.length; n++) {
+      var a = cfg.aufgaben[n];
+      var ctl = ziel.closest(a.antwort);
+      if (!ctl) continue;
+      var els = document.querySelectorAll(a.bereich);
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].contains(ctl)) return { a: a, k: schluessel(a, els[i], i, els.length) };
+      }
+    }
+    return null;
+  }
+  function abfangen(e) {
+    if (pop && pop.contains(e.target)) return;
+    if (!(e.target instanceof Element) || !aktiv()) return;
+    if (e.type === "keydown" && !(e.key === "Enter" && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
+    var f = finde(e.target);
+    if (!f) return;
+    if (!start[f.k]) start[f.k] = Date.now();
+    var rest = MINDESTZEIT - (Date.now() - start[f.k]);
+    if (rest <= 0) return;
+    e.stopImmediatePropagation();
+    // pointerdown nur stoppen (Wischen/Scrollen bleibt möglich), Pop-up erst beim Loslassen/Klick
+    if (e.type === "pointerdown") return;
+    e.preventDefault();
+    if (Date.now() - letzteSperre > 1500) vermerke("zuSchnell", f.a.id);
+    letzteSperre = Date.now();
+    if (!pop) zeigeZeit(f.k);
+  }
+
+  /* ---------- Pop-up ---------- */
+  function stil() {
+    if (document.getElementById("ls-stil")) return;
+    var s = document.createElement("style");
+    s.id = "ls-stil";
+    s.textContent =
+      "#ls-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
+      "#ls-pop .ls-box{background:#fff;color:#111;max-width:440px;width:100%;border:3px solid #111;border-radius:14px;padding:22px 22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center;animation:ls-in .18s ease-out}" +
+      "#ls-pop.ls-raten .ls-box{border-style:double;border-width:6px}" +
+      "#ls-pop .ls-sym{font-size:44px;line-height:1;margin-bottom:6px}" +
+      "#ls-pop h2{margin:0 0 10px;font-size:24px;font-weight:800;color:#111}" +
+      "#ls-pop p{margin:0 0 10px;font-size:17px;line-height:1.45;color:#111}" +
+      "#ls-pop .ls-hin{font-weight:700;border-top:2px dashed #111;padding-top:10px}" +
+      "#ls-pop .ls-zeit{font-size:15px;color:#444;font-variant-numeric:tabular-nums}" +
+      "#ls-pop button{margin-top:6px;font:inherit;font-size:17px;font-weight:700;padding:10px 26px;border-radius:10px;border:2px solid #111;background:#111;color:#fff;cursor:pointer}" +
+      "#ls-pop button:focus-visible{outline:3px solid #111;outline-offset:3px}" +
+      "@keyframes ls-in{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}";
+    document.head.appendChild(s);
+  }
+  function zeige(html, klasse) {
+    stil();
+    schliessen();
+    pop = document.createElement("div");
+    pop.id = "ls-pop";
+    if (klasse) pop.className = klasse;
+    pop.setAttribute("role", "alertdialog");
+    pop.setAttribute("aria-modal", "true");
+    pop.innerHTML = '<div class="ls-box">' + html + '<button type="button" class="ls-ok">Verstanden</button></div>';
+    document.body.appendChild(pop);
+    var b = pop.querySelector(".ls-ok");
+    b.addEventListener("click", schliessen);
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") schliessen(); });
+    try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); }
+  }
+  function schliessen() {
+    if (popTimer) { clearInterval(popTimer); popTimer = null; }
+    if (pop) { pop.remove(); pop = null; }
+  }
+  function zeigeZeit(k) {
+    zeige('<div class="ls-sym" aria-hidden="true">⏳</div><h2>Nimm dir Zeit!</h2>' +
+      "<p>Lies den Text genau, denk über die Frage nach und entscheide in Ruhe.</p>" +
+      '<p class="ls-zeit"></p>');
+    var z = pop.querySelector(".ls-zeit");
+    var tick = function () {
+      var s = Math.ceil((MINDESTZEIT - (Date.now() - start[k])) / 1000);
+      z.textContent = s > 0 ? "Du kannst in " + s + " Sekunde" + (s === 1 ? "" : "n") + " antworten." : "Du kannst jetzt antworten.";
+      if (s <= 0 && popTimer) { clearInterval(popTimer); popTimer = null; }
+    };
+    tick();
+    popTimer = setInterval(tick, 250);
+  }
+  function zeigeRaten() {
+    zeige('<div class="ls-sym" aria-hidden="true">🤔</div><h2>Hängst du fest?</h2>' +
+      "<p>Mehrere Versuche hintereinander waren nicht richtig. Lies noch einmal nach.</p>" +
+      '<p class="ls-hin">Wenn du nicht weiterkommst, frag deine Lehrkraft.</p>', "ls-raten");
+  }
+
+  /* ---------- Schnittstelle ---------- */
+  window.Lernschutz = {
+    einrichten: function (c) {
+      if (c && typeof c.aktiv === "function") cfg.aktiv = c.aktiv;
+      if (c && c.aufgaben) cfg.aufgaben = cfg.aufgaben.concat(c.aufgaben);
+      pruefeSichtbarkeit();
+    },
+    falsch: function (id) {
+      var jetzt = Date.now();
+      vermerke("falsch", id || "");
+      fehler = fehler.filter(function (t) { return jetzt - t < RATEN_FENSTER; });
+      fehler.push(jetzt);
+      if (fehler.length >= RATEN_ANZAHL) {
+        fehler = [];
+        vermerke("raten", id || "");
+        setTimeout(zeigeRaten, 350);
+      }
+    },
+    daten: lade
+  };
+
+  ["pointerdown", "pointerup", "click", "keydown", "dragstart"].forEach(function (t) {
+    document.addEventListener(t, abfangen, { capture: true, passive: false });
+  });
+  setInterval(pruefeSichtbarkeit, 250);
+  document.addEventListener("scroll", pruefeSichtbarkeit, { capture: true, passive: true });
+})();
+</script>
+<!-- LERNSCHUTZ:ENDE -->
+</head>
+<body>
+
+<div id="schnee" aria-hidden="true"></div>
+<div class="schneeboden" aria-hidden="true"></div>
+<div class="lichter" id="lichter" aria-hidden="true"></div>
+
+<div class="kopf">
+  <span class="titel">🎄 GL-Weihnachtsquiz</span><span class="version-nr">v1.0</span>
+  <span>· Gesellschaftslehre 5</span>
+  <span class="platz"></span>
+  <div class="punkte" id="punkte"></div>
+  <button class="kbtn" id="btnMusik" title="Weihnachtsmusik an/aus" aria-pressed="false">💽</button>
+  <button class="kbtn" id="btnSchnee" title="Schnee an/aus">❄️</button>
+  <button class="kbtn" id="btnVoll" title="Vollbild">⛶</button>
+</div>
+
+<main class="buehne">
+  <div class="folie" id="folie"></div>
+</main>
+
+<div class="steuer" id="steuer">
+  <button class="sbtn" id="btnZurueck">← Zurück</button>
+  <button class="sbtn blau" id="btnTuer">🎁 Türchen öffnen</button>
+  <button class="sbtn rot" id="btnAufloesen">Auflösen 🎁</button>
+  <button class="sbtn gruen" id="btnWeiter">Weiter →</button>
+</div>
+
+<script>
+/* ---------------- Fragen ---------------- */
+const FRAGEN = [
+ /* ---------- Was ist GL? ---------- */
+ { typ:"quiz", frage:"Gesellschaftslehre besteht aus drei Fächern. Welches Fach gehört NICHT dazu?",
+   optionen:["Erdkunde","Geschichte","Politik","Biologie"], richtig:3,
+   erklaerung:"GL = <b>Erdkunde + Geschichte + Politik</b>. Biologie gehört zu den Naturwissenschaften.",
+   diskussion:"Was haben die drei Fächer gemeinsam? Tipp: Es geht immer um Menschen und wie sie zusammenleben." },
+
+ { typ:"quiz", frage:"Thema Weihnachtsmarkt: Welche Frage ist eine Politik-Frage?",
+   optionen:["Seit wann gibt es Weihnachtsmärkte?","Wo in der Stadt liegt der Weihnachtsmarkt?","Wer erlaubt, dass der Weihnachtsmarkt stattfinden darf?","Wie schmecken gebrannte Mandeln?"], richtig:2,
+   erklaerung:"Die <b>Stadt</b> muss den Weihnachtsmarkt erlauben. Wer entscheidet und erlaubt – das ist eine Politik-Frage.",
+   diskussion:"Zu welchem Fach passen die Fragen A und B?" },
+
+ /* ---------- Geschichte ---------- */
+ { typ:"quiz", frage:"Was macht eine Archäologin?",
+   optionen:["Sie beobachtet die Sterne.","Sie gräbt Überreste aus früheren Zeiten aus und untersucht sie.","Sie baut neue Häuser.","Sie macht Gesetze."], richtig:1,
+   erklaerung:"Archäologinnen und Archäologen suchen im Boden nach <b>Überresten</b>: Scherben, Werkzeuge, Knochen oder Mauern.",
+   diskussion:"Was könnte eine Archäologin in 1000 Jahren unter unserem Schulhof finden?" },
+
+ { typ:"quiz", frage:"Was macht ein Historiker?",
+   optionen:["Er untersucht Quellen, um herauszufinden, wie es früher war.","Er erfindet Geschichten für Kinderbücher.","Er repariert alte Uhren.","Er sagt die Zukunft voraus."], richtig:0,
+   erklaerung:"Historikerinnen und Historiker werten <b>Quellen</b> aus, z. B. Briefe, Bilder, Urkunden oder Gegenstände.",
+   diskussion:"Ist ein Historiker eher ein Detektiv oder eher ein Erzähler? Begründet." },
+
+ { typ:"quiz", frage:"Welches dieser Dinge ist eine echte Quelle aus der Vergangenheit?",
+   optionen:["Ein Comic über Ritter von 2025","Ein Brief, den eure Uroma vor 80 Jahren geschrieben hat","Ein Kinofilm über die Steinzeit","Eine Geschichte, die ihr euch ausdenkt"], richtig:1,
+   erklaerung:"Eine <b>Quelle</b> stammt aus der Zeit, die man untersucht. Der Brief der Uroma erzählt direkt von früher.",
+   diskussion:"Kann euer Weihnachtsfoto von heute in 100 Jahren eine Quelle sein? Was könnte man darauf erkennen?" },
+
+ { typ:"quiz", frage:"Zeitstrahl: Was ist am längsten her?",
+   optionen:["500 v. Chr.","200 v. Chr.","100 n. Chr.","2010 n. Chr."], richtig:0,
+   erklaerung:"„v. Chr.“ heißt <b>vor Christi Geburt</b>. Hier gilt: Je größer die Zahl, desto länger ist es her.",
+   diskussion:"Wer kann an der Tafel zeigen, wo die vier Jahreszahlen auf einem Zeitstrahl liegen?" },
+
+ { typ:"schaetz", frage:"Wie alt ist unsere Erde ungefähr?",
+   wert:4.5, komma:1, einheit:"Milliarden Jahre", hinweis:"Schätzt eine Zahl in Milliarden Jahren!",
+   erklaerung:"Die Erde ist etwa <b>4,5 Milliarden Jahre</b> alt. Das ist eine 45 mit acht Nullen: 4.500.000.000 Jahre.",
+   diskussion:"Woher wissen Forscher so etwas, obwohl niemand dabei war?" },
+
+ { typ:"quiz", frage:"Stellt euch vor, die ganze Geschichte der Erde ist ein einziger Tag (24 Stunden). Wann tauchen die ersten Menschen auf?",
+   optionen:["Morgens um 8 Uhr","Mittags um 12 Uhr","Abends um 18 Uhr","In der letzten Minute vor Mitternacht"], richtig:3,
+   erklaerung:"Menschen gibt es erst seit kurzer Zeit. Auf der 24-Stunden-Uhr erscheinen sie erst in der <b>letzten Minute vor Mitternacht</b>.",
+   diskussion:"Was überrascht euch daran? Was bedeutet das für uns Menschen?" },
+
+ { typ:"meinung", frage:"Im Jahr 3026 findet ein Archäologe einen Plastik-Weihnachtsbaum mit Lichterkette. Was denkt er wohl?",
+   optionen:["Ein Baum für einen Baum-Gott!","Ein Spielzeug für Kinder.","Eine besondere Lampe.","Eure eigene Idee …"],
+   diskussion:"Was müsste der Archäologe noch finden, um zu verstehen, was Weihnachten ist? Welche <b>Quellen</b> würden ihm helfen?" },
+
+ /* ---------- Erdkunde ---------- */
+ { typ:"quiz", frage:"Was erklärt die Legende einer Karte?",
+   optionen:["Eine Sage über Ritter","Was die Zeichen und Farben auf der Karte bedeuten","Wer die Karte gemalt hat","Wie viel die Karte kostet"], richtig:1,
+   erklaerung:"Die <b>Legende</b> ist der „Schlüssel“ zur Karte. Dort steht, was jedes Zeichen bedeutet.",
+   diskussion:"Welche Zeichen bräuchtet ihr für eine Karte von eurem Stadtteil?" },
+
+ { typ:"quiz", frage:"Der Weihnachtsmann wohnt angeblich am Nordpol. In welche Himmelsrichtung muss er von uns aus fliegen, um nach Hause zu kommen?",
+   optionen:["Norden","Osten","Süden","Westen"], richtig:0,
+   erklaerung:"Der Nordpol liegt im <b>Norden</b>. Merksatz für die Himmelsrichtungen im Uhrzeigersinn: <b>N</b>ie <b>O</b>hne <b>S</b>eife <b>W</b>aschen.",
+   diskussion:"In welche Himmelsrichtung liegt von der Schule aus euer Zuhause?" },
+
+ /* ---------- Politik: Wer bestimmt in der Stadt? ---------- */
+ { typ:"quiz", frage:"Wer wählt den Gemeinderat (in Städten: Stadtrat)?",
+   optionen:["Die Bürgermeisterin","Die Lehrerinnen und Lehrer","Die Bürgerinnen und Bürger der Gemeinde","Der Bundeskanzler"], richtig:2,
+   erklaerung:"Die <b>Bürgerinnen und Bürger</b> wählen den Gemeinderat <b>alle 5 Jahre</b>. Er trifft sich im Rathaus, und die Sitzungen sind meist öffentlich.",
+   diskussion:"Warum wird nicht einmal für immer gewählt, sondern alle 5 Jahre neu?" },
+
+ { typ:"schaetz", frage:"Wie viele Mitglieder kann der Gemeinderat in großen Städten haben?",
+   wert:90, einheit:"Mitglieder", hinweis:"Tipp: In kleinen Gemeinden sind es mindestens 20.",
+   erklaerung:"In großen Städten sind es <b>bis zu 90 Mitglieder</b>.",
+   diskussion:"Warum braucht eine große Stadt mehr Ratsmitglieder als ein Dorf?" },
+
+ { typ:"quiz", frage:"Ab welchem Alter darf man in NRW den Gemeinderat bzw. Stadtrat wählen?",
+   optionen:["Ab 12 Jahren","Ab 16 Jahren","Ab 18 Jahren","Ab 21 Jahren"], richtig:1,
+   erklaerung:"Bei <b>Kommunalwahlen</b> in NRW darf man schon <b>ab 16 Jahren</b> wählen.",
+   diskussion:"Ist 16 ein gutes Alter? Oder sollten auch Kinder in eurem Alter wählen dürfen? Sammelt Gründe dafür und dagegen." },
+
+ { typ:"quiz", frage:"Wer ist Chef oder Chefin der Verwaltung im Rathaus?",
+   optionen:["Der Bürgermeister oder die Bürgermeisterin","Der Hausmeister","Der Polizeipräsident","Die Schulleiterin"], richtig:0,
+   erklaerung:"Die <b>Bürgermeisterin oder der Bürgermeister</b> leitet die Verwaltung, beruft die Ratssitzungen ein und vertritt die Gemeinde nach außen.",
+   diskussion:"Was würdet ihr als Erstes tun, wenn ihr einen Tag lang Bürgermeister wärt?" },
+
+ { typ:"quiz", frage:"Der Gemeinderat ist sich nicht einig. Wie wird dann entschieden?",
+   optionen:["Der Lauteste gewinnt.","Es wird abgestimmt: Die Mehrheit entscheidet.","Man wirft eine Münze.","Es wird gar nicht entschieden."], richtig:1,
+   erklaerung:"Im Gemeinderat wird abgestimmt. Es gilt die <b>Stimmenmehrheit</b>.",
+   diskussion:"Ist eine Mehrheitsentscheidung immer gerecht? Was ist mit denen, die verloren haben?" },
+
+ { typ:"quiz", frage:"Was macht die Kämmerin oder der Kämmerer einer Stadt?",
+   optionen:["Räumt die Kammern im Rathaus auf","Kümmert sich um das Geld der Stadt und den Haushaltsplan","Schmückt den Weihnachtsbaum vor dem Rathaus","Leitet die Feuerwehr"], richtig:1,
+   erklaerung:"Im <b>Haushaltsplan</b> steht, wie viel Geld die Stadt hat und wofür sie es ausgibt. Jeder Euro kann nur einmal ausgegeben werden.",
+   diskussion:"Was ist euch wichtiger: neue Spielplätze oder schönere Schultoiletten? Begründet." },
+
+ { typ:"quiz", frage:"Wer bezahlt das Schulgebäude unserer Schule?",
+   optionen:["Die Lehrerinnen und Lehrer","Die Eltern","Die Stadt","Der Weihnachtsmann"], richtig:2,
+   erklaerung:"Die <b>Stadt</b> ist für Schulgebäude, Tische und Tafeln zuständig. Die Lehrkräfte bezahlt das <b>Land NRW</b>.",
+   diskussion:"Was würdet ihr an unserer Schule verbessern, wenn die Stadt mehr Geld hätte?" },
+
+ { typ:"quiz", frage:"Funpark Rohnstein: Alle wollen etwas anderes. Was ist ein Kompromiss?",
+   optionen:["Einer bekommt alles, die anderen nichts.","Jede Seite gibt ein bisschen nach, damit alle etwas zufrieden sind.","Man streitet, bis einer aufgibt.","Man macht einfach gar nichts."], richtig:1,
+   erklaerung:"Bei einem <b>Kompromiss</b> bekommt niemand alles – aber alle bekommen etwas.",
+   diskussion:"Wo macht ihr zu Hause Kompromisse? Zum Beispiel an Weihnachten: Welcher Film läuft, was gibt es zu essen?" },
+
+ { typ:"meinung", frage:"Auf einer freien Wiese im Stadtteil ist nur Platz für EINE Sache. Was soll dort hin?",
+   optionen:["Ein Spielplatz für Kinder","Bänke und Schatten für Seniorinnen und Senioren","Ein Bolzplatz für Jugendliche","Parkplätze für die Geschäfte"],
+   diskussion:"Wer wäre mit eurer Wahl unzufrieden? Wie könnte ein <b>Kompromiss</b> aussehen?" },
+
+ /* ---------- Jugendliche mischen mit ---------- */
+ { typ:"quiz", frage:"In vielen Städten gibt es ein Jugendparlament (Jugendgemeinderat). Was darf es oft?",
+   optionen:["Gesetze für ganz Deutschland machen","Eigene Anträge in den Gemeinderat einbringen","Die Bürgermeisterin absetzen","Die Schulferien verlängern"], richtig:1,
+   erklaerung:"Das <b>Jugendparlament</b> darf oft eigene <b>Anträge</b> stellen. Entscheiden muss am Ende aber der Gemeinderat.",
+   diskussion:"Reicht es, wenn Jugendliche nur Vorschläge machen dürfen? Oder sollten sie mitentscheiden?" },
+
+ { typ:"quiz", frage:"Kristina aus dem Jugendbeirat sagt: Unser Jugendzentrum ist schwer umzusetzen. Warum?",
+   optionen:["Die Stadt hat kein Geld dafür.","Niemand hat Lust darauf.","Der Bürgermeister hat es verboten.","Es gibt in der Stadt schon zehn Jugendzentren."], richtig:0,
+   erklaerung:"Kristina sagt: <b>Es ist kein Geld da.</b> Ihr Jugendbeirat arbeitet schon seit über zwei Jahren an dem Projekt.",
+   diskussion:"Sollte Kristinas Gruppe aufgeben oder weitermachen? Was könnte sie noch tun?" },
+
+ { typ:"quiz", frage:"Welches Recht haben alle Kinder nach den Kinderrechten der Vereinten Nationen?",
+   optionen:["Ab 10 Jahren wählen","Ihre Meinung sagen und gehört werden","Selbst Bürgermeister werden","Nie mehr Hausaufgaben machen"], richtig:1,
+   erklaerung:"Kinder haben das Recht, bei Dingen, die sie betreffen, <b>ihre Meinung zu sagen</b>. Erwachsene müssen sie anhören und ernst nehmen.",
+   diskussion:"Wo dürft ihr eure Meinung schon sagen: zu Hause, in der Klasse, in der Stadt? Wo fehlt es noch?" },
+
+ { typ:"meinung", frage:"Finale: Ihr seid im Kinder- und Jugendparlament unserer Stadt. Was wäre euer erster Antrag?",
+   optionen:["Neuer Spielplatz oder Bolzplatz","Sicherer Schulweg","Treffpunkt oder Jugendzentrum","Eure eigene Idee …"],
+   diskussion:"Wer könnte gegen euren Antrag sein? Mit welchen Gründen könntet ihr den Gemeinderat überzeugen?" }
+];
+
+/* ---------------- Zustand ---------------- */
+const TUEREN = 24;
+let pos = -1;               // -1 = Start, FRAGEN.length = Ende
+const zustand = FRAGEN.map(() => ({offen:false, wahl:null, auf:new Set()}));
+const $ = s => document.querySelector(s);
+const folie = $("#folie");
+const BST = ["A","B","C","D"];
+const TYPNAME = {quiz:"❓ Quiz", schaetz:"🤔 Schätzfrage", aufdecken:"🎁 Aufdecken", meinung:"💬 Meinungsfrage"};
+// zufällige Reihenfolge der Türchennummern (wie beim Adventskalender)
+const NUMMERN = FRAGEN.map(() => { const a=[...Array(TUEREN).keys()].map(i=>i+1); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; });
+
+function zahlText(f, v){
+  return v.toLocaleString("de-DE",{minimumFractionDigits:f.komma||0, maximumFractionDigits:f.komma||0});
+}
+
+function optionenHTML(f,z){
+  const ok = i => Array.isArray(f.richtig) ? f.richtig.includes(i) : i === f.richtig;
+  return `<div class="optionen${f.bild ? " einspaltig" : ""}">` + f.optionen.map((o,i)=>{
+    let k = "opt";
+    if(z.wahl === i) k += " gewaehlt";
+    if(z.offen && f.richtig !== undefined) k += (ok(i) ? " richtig" : " falsch");
+    const zeichen = z.offen && f.richtig !== undefined && ok(i) ? "✓" : "";
+    return `<button class="${k}" data-i="${i}"><span class="bst">${BST[i]}</span><span>${o}</span><span class="zeichen">${zeichen}</span></button>`;
+  }).join("") + `</div>`;
+}
+
+/* ---------------- Anzeigen ---------------- */
+function zeige(){
+  punkteZeichnen();
+  const istFrage = pos >= 0 && pos < FRAGEN.length, z = istFrage ? zustand[pos] : null, f = istFrage ? FRAGEN[pos] : null;
+  $("#btnZurueck").disabled = pos < 0;
+  $("#btnAufloesen").classList.toggle("hide", !istFrage || z.offen);
+  $("#btnAufloesen").textContent = istFrage && f.typ === "meinung" ? "Diskutieren 💬" : "Auflösen 🎁";
+  $("#btnTuer").classList.toggle("hide", !istFrage || f.typ !== "aufdecken" || z.offen || z.auf.size >= TUEREN);
+  $("#btnWeiter").classList.toggle("hide", pos >= FRAGEN.length);
+  $("#btnWeiter").textContent = pos < 0 ? "Los geht's! 🎅" : (pos === FRAGEN.length-1 ? "Zum Abschluss 🎄" : "Weiter →");
+
+  if(pos < 0){ folie.innerHTML = startHTML(); return; }
+  if(pos >= FRAGEN.length){ folie.innerHTML = endeHTML(); return; }
+
+  let h = `<div class="zeile"><span class="nummer">Frage ${pos+1} von ${FRAGEN.length}</span><span class="typ ${f.typ}">${TYPNAME[f.typ]}</span>
+           ${f.typ==="aufdecken" && !z.offen ? `<span class="nummer rechts">Geöffnet: ${z.auf.size} von ${TUEREN}</span>` : ""}</div>
+           <h2 class="frage">${f.frage}</h2>`;
+
+  if(f.typ === "aufdecken"){
+    if(!z.offen && f.hinweis) h += `<p class="hinweis">${f.hinweis}</p>`;
+    const sp = f.hoch ? 4 : 6, ze = f.hoch ? 6 : 4;
+    const tueren = `<div class="tuerbox"><div class="tuerrahmen${z.offen?" klein":""}"><img src="${f.bild}" alt="verdecktes Bild">
+          <div class="tueren" style="grid-template-columns:repeat(${sp},1fr);grid-template-rows:repeat(${ze},1fr)">` +
+          NUMMERN[pos].map((n,i)=>`<button class="tuer${z.offen||z.auf.has(i)?" offen":""}" data-i="${i}" aria-label="Türchen ${n}"><span><b>${n}</b></span></button>`).join("") +
+          `</div></div></div>`;
+    if(f.optionen){
+      h += `<div class="bildzeile mitTueren">${tueren}<div class="bildinhalt">${optionenHTML(f,z)}</div></div>`;
+    } else h += tueren;
+    if(z.offen) h += `<p class="loesung">${f.loesung}</p><div class="erklaerung">💡 ${f.erklaerung}</div><div class="credit">${f.credit}</div>`;
+    folie.innerHTML = h;
+    folie.querySelectorAll(".tuer").forEach(t => t.onclick = () => oeffne(+t.dataset.i));
+    if(f.optionen && !z.offen) folie.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i=+b.dataset.i; z.wahl = (z.wahl===i ? null : i); zeige(); });
+    return;
+  }
+
+  let inhalt = "";
+  if(f.typ === "meinung"){
+    inhalt += `<p class="meinungshinweis">Hier gibt es kein Richtig oder Falsch – entscheidet euch und begründet!</p>`;
+  }
+  if(f.typ === "quiz" || f.typ === "meinung"){
+    inhalt += optionenHTML(f,z);
+  }
+  if(f.typ === "schaetz"){
+    inhalt += `<p class="hinweis">${f.hinweis}</p>`;
+    inhalt += z.offen
+      ? `<div class="schaetzbox offen"><div class="zahl" id="zahl">0</div><div class="einheit">${f.einheit}</div></div>`
+      : `<div class="schaetzbox"><div class="fragezeichen">?</div></div>`;
+  }
+  if(f.bild){
+    h += `<div class="bildzeile"><figure class="bildrahmen"><img src="${f.bild}" alt="Bild zur Frage"><figcaption>${f.credit}</figcaption></figure><div class="bildinhalt">${inhalt}</div></div>`;
+  } else h += inhalt;
+  if(z.offen){
+    const erk = f.erklaerung ? `<div class="erklaerung">💡 ${f.erklaerung}${f.quelle ? `<div class="quelle">${f.quelle}</div>` : ""}</div>` : "";
+    const dis = f.diskussion ? `<div class="diskussion"><b>💬 Sprecht darüber:</b> ${f.diskussion}</div>` : "";
+    h += `<div class="loesungen${erk && dis ? "" : " eins"}">${erk}${dis}</div>`;
+  }
+  folie.innerHTML = h;
+
+  if((f.typ === "quiz" || f.typ === "meinung") && !z.offen){
+    folie.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i=+b.dataset.i; z.wahl = (z.wahl===i ? null : i); zeige(); });
+  }
+}
+
+function startHTML(){
+  return `<div class="gross">
+    <div class="emoji">🎅🌍</div>
+    <h1>Das große<br><span class="gold">GL-Weihnachtsquiz</span></h1>
+    <p>${FRAGEN.length} Fragen – wie ein Adventskalender! Zu Erdkunde, Geschichte und Politik: von Archäologen bis zum Jugendparlament.</p>
+    <div class="legende"><span class="typ quiz">❓ Quiz</span><span class="typ schaetz">🤔 Schätzfrage</span><span class="typ meinung">💬 Meinungsfrage</span></div>
+    <p class="tasten">Überlegt zuerst: A, B, C oder D? Begründet eure Antwort – dann wird aufgelöst.</p>
+    <p class="tasten">Tastatur: <kbd>→</kbd> weiter · <kbd>←</kbd> zurück · <kbd>Enter</kbd> auflösen · <kbd>F</kbd> Vollbild</p>
+  </div>`;
+}
+function endeHTML(){
+  return `<div class="gross">
+    <div class="emoji">🎄🎁</div>
+    <h1>Frohe Weihnachten<br><span class="gold">und schöne Ferien!</span></h1>
+    <p>Danke fürs Mitraten und Mitdiskutieren, Klasse 5/1. Erholt euch gut!</p>
+  </div>`;
+}
+
+function punkteZeichnen(){
+  $("#punkte").innerHTML = FRAGEN.map((_,i)=>`<span class="${i===pos?"jetzt":(zustand[i].offen?"fertig":"")}"></span>`).join("");
+}
+
+/* ---------------- Türchen ---------------- */
+function oeffne(i){
+  if(pos < 0 || pos >= FRAGEN.length) return;
+  const z = zustand[pos];
+  if(z.offen || z.auf.has(i)) return;
+  z.auf.add(i);
+  // nur die Tür und den Zähler ändern, damit die Animation läuft
+  const t = folie.querySelector(`.tuer[data-i="${i}"]`);
+  if(t) t.classList.add("offen");
+  const zaehler = folie.querySelector(".nummer.rechts");
+  if(zaehler) zaehler.textContent = `Geöffnet: ${z.auf.size} von ${TUEREN}`;
+  if(z.auf.size >= TUEREN) $("#btnTuer").classList.add("hide");
+}
+function zufallsTuer(){
+  if(pos < 0 || pos >= FRAGEN.length || FRAGEN[pos].typ !== "aufdecken") return;
+  const z = zustand[pos]; if(z.offen) return;
+  const frei = [...Array(TUEREN).keys()].filter(i=>!z.auf.has(i)); if(!frei.length) return;
+  oeffne(frei[Math.floor(Math.random()*frei.length)]);
+}
+
+/* ---------------- Auflösen ---------------- */
+function aufloesen(){
+  if(pos < 0 || pos >= FRAGEN.length) return;
+  const z = zustand[pos], f = FRAGEN[pos];
+  if(z.offen) return;
+  z.offen = true;
+  zeige();
+  if(f.typ === "schaetz"){
+    const el = $("#zahl"), start = performance.now(), dauer = 1800;
+    const schritt = t => {
+      const p = Math.min(1,(t-start)/dauer), e = 1 - Math.pow(1-p,3);
+      el.textContent = zahlText(f, f.wert*e);
+      if(p < 1) requestAnimationFrame(schritt); else el.textContent = zahlText(f, f.wert);
+    };
+    requestAnimationFrame(schritt);
+  }
+}
+function weiter(){ if(pos < FRAGEN.length){ pos++; zeige(); } }
+function zurueck(){ if(pos > -1){ pos--; zeige(); } }
+
+$("#btnWeiter").onclick = weiter;
+$("#btnZurueck").onclick = zurueck;
+$("#btnAufloesen").onclick = aufloesen;
+$("#btnTuer").onclick = zufallsTuer;
+/* ---------------- Musik: Weihnachtslieder als Spieluhr/Glocken (Web Audio, keine Datei) ---------------- */
+const Musik = (function(){
+  const N = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const hz = s => { const m = s.match(/^([A-G])(#?)(\d)$/); const n = N[m[1]] + (m[2]?1:0) + (+m[3]+1)*12; return 440*Math.pow(2,(n-69)/12); };
+  // Ton + Dauer (in Zähleinheiten); "-" = Pause. Alle Lieder gemeinfrei.
+  const JB_STROPHE = "G4 1 E5 1 D5 1 C5 1 G4 3 G4 .5 G4 .5 G4 1 E5 1 D5 1 C5 1 A4 4 A4 1 F5 1 E5 1 D5 1 B4 4 G5 1 G5 1 F5 1 D5 1 E5 4 G4 1 E5 1 D5 1 C5 1 G4 4 G4 1 E5 1 D5 1 C5 1 A4 3 A4 1 A4 1 F5 1 E5 1 D5 1 G5 1 G5 1 G5 1 G5 1 A5 1 G5 1 F5 1 D5 1 C5 2 G5 2";
+  const JB_REFRAIN = "E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 E5 1 D5 1 D5 1 E5 1 D5 2 G5 2 E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 G5 1 G5 1 F5 1 D5 1 C5 4";
+  const WW = "G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 3 - 1";
+  const SN = "G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 B4 3 C5 2 C5 1 G4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 F5 1.5 D5 .5 B4 1 C5 3 E5 3 C5 1 G4 1 E4 1 G4 1.5 F4 .5 D4 1 C4 6";
+  const DH = "G5 1.5 F5 .5 E5 1 D5 1 C5 1 D5 1 E5 1 C5 1 D5 .5 E5 .5 F5 .5 D5 .5 E5 1.5 D5 .5 C5 1 B4 1 C5 2 G5 1.5 F5 .5 E5 1 D5 1 C5 1 D5 1 E5 1 C5 1 D5 .5 E5 .5 F5 .5 D5 .5 E5 1.5 D5 .5 C5 1 B4 1 C5 2 D5 1.5 E5 .5 F5 1 D5 1 E5 1.5 F5 .5 G5 1 D5 1 E5 .5 F5 .5 G5 1 A5 .5 B5 .5 C6 1 B5 1 A5 1 G5 2 G5 1.5 F5 .5 E5 1 D5 1 C5 1 D5 1 E5 1 C5 1 A5 .5 A5 .5 A5 .5 A5 .5 G5 1.5 F5 .5 E5 1 D5 1 C5 2";
+  const LIEDER = [
+    { tempo:150, schellen:true, melodie: JB_STROPHE+" "+JB_REFRAIN+" "+JB_REFRAIN,
+      bass:"C3 4 C3 4 C3 4 F3 4 F3 4 G3 4 G3 4 C3 4 C3 4 C3 4 C3 4 F3 4 F3 4 G3 4 G3 4 C3 4 " + ("C3 4 C3 4 C3 4 C3 4 F3 4 C3 4 G3 4 G3 4 C3 4 C3 4 C3 4 C3 4 F3 4 C3 4 G3 4 C3 4 ").repeat(2) },
+    { tempo:126, melodie: SN+" "+SN, bass:("C3 6 C3 6 G2 6 C3 6 F2 6 C3 6 F2 6 C3 6 G2 6 C3 6 G2 6 C3 6 ").repeat(2) },
+    { tempo:150, melodie: WW+" "+WW+" "+WW, bass:("- 1 C3 3 F3 3 D3 3 G3 3 E3 3 F3 3 G3 3 C3 3 - 1 ").repeat(3) },
+    { tempo:120, schellen:true, melodie: DH+" "+DH, bass:("C3 4 C3 4 G2 4 C3 4 C3 4 C3 4 G2 4 C3 4 G2 4 C3 4 C3 4 G2 4 C3 4 C3 4 F2 4 G2 2 C3 2 ").repeat(2) }
+  ];
+  const teile = s => { const a = s.trim().split(/\s+/), r = []; for(let i=0;i<a.length;i+=2) r.push([a[i], +a[i+1]]); return r; };
+  let ctx = null, master = null, hall = null, laeuft = false, timer = null, liedNr = 0, quellen = [];
+  function merke(q){ quellen.push(q); q.onended = () => { quellen = quellen.filter(x => x !== q); }; }
+  function hallErzeugen(){
+    const len = ctx.sampleRate * 2.2, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for(let c=0;c<2;c++){ const d = buf.getChannelData(c); for(let i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/len, 3); }
+    const k = ctx.createConvolver(); k.buffer = buf; return k;
+  }
+  // Spieluhr/Glocke: Grundton + Obertöne, weich ausklingend
+  function glocke(f, t, dauer, laut){
+    const g = ctx.createGain(), aus = t + Math.min(2.5, dauer + 1.2);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(laut, t + .005);
+    g.gain.exponentialRampToValueAtTime(.0005, aus);
+    g.connect(master);
+    [[1,1],[2,.32],[3,.1],[4.2,.05]].forEach(([m, a]) => {
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f*m; og.gain.value = a;
+      o.connect(og); og.connect(g); o.start(t); o.stop(aus); merke(o);
+    });
+  }
+  function bassTon(f, t, dauer){
+    const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    o.type = "triangle"; o.frequency.value = f; lp.type = "lowpass"; lp.frequency.value = 600;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .03);
+    g.gain.exponentialRampToValueAtTime(.01, t + dauer*.95);
+    o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t + dauer); merke(o);
+  }
+  let rauschen = null;
+  function schelle(t){
+    if(!rauschen){ const len = ctx.sampleRate*.2; rauschen = ctx.createBuffer(1, len, ctx.sampleRate); const d = rauschen.getChannelData(0); for(let i=0;i<len;i++) d[i] = Math.random()*2-1; }
+    const q = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+    q.buffer = rauschen; hp.type = "highpass"; hp.frequency.value = 7000;
+    g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .12);
+    q.connect(hp); hp.connect(g); g.connect(master); q.start(t); q.stop(t + .15); merke(q);
+  }
+  function spiele(){
+    if(!laeuft) return;
+    const l = LIEDER[liedNr % LIEDER.length], sek = 60 / l.tempo, start = ctx.currentTime + .15;
+    let t = start;
+    teile(l.melodie).forEach(([n, b]) => { if(n !== "-") glocke(hz(n), t, b*sek, .09); t += b*sek; });
+    const ende = t; t = start;
+    teile(l.bass).forEach(([n, b]) => { if(n !== "-") bassTon(hz(n), t, b*sek); t += b*sek; });
+    if(l.schellen) for(let s = start; s < ende; s += sek) schelle(s + sek/2);
+    liedNr++;
+    timer = setTimeout(spiele, (ende - ctx.currentTime + 1.5) * 1000);
+  }
+  return {
+    an(){ if(laeuft) return; ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+      const ausgang = ctx.createGain(); ausgang.gain.value = .8; ausgang.connect(ctx.destination);
+      master = ctx.createGain(); master.gain.value = 1;
+      hall = hallErzeugen(); const hallG = ctx.createGain(); hallG.gain.value = .35;
+      master.connect(ausgang); master.connect(hall); hall.connect(hallG); hallG.connect(ausgang);
+      master._aus = ausgang; laeuft = true; spiele(); },
+    aus(){ laeuft = false; clearTimeout(timer); quellen.forEach(q => { try{ q.stop(); }catch(e){} }); quellen = [];
+      if(master){ master._aus.disconnect(); master.disconnect(); master = null; } },
+    get laeuft(){ return laeuft; }
+  };
+})();
+$("#btnMusik").onclick = () => {
+  const b = $("#btnMusik");
+  if(Musik.laeuft) Musik.aus(); else Musik.an();
+  b.classList.toggle("an", Musik.laeuft);
+  b.setAttribute("aria-pressed", Musik.laeuft ? "true" : "false");
+};
+$("#btnSchnee").onclick = () => document.body.classList.toggle("ohne-schnee");
+function vollbild(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+  else document.exitFullscreen?.();
+}
+$("#btnVoll").onclick = vollbild;
+document.addEventListener("keydown", e => {
+  const aufdecken = pos >= 0 && pos < FRAGEN.length && FRAGEN[pos].typ === "aufdecken" && !zustand[pos].offen;
+  if(e.key === " " && aufdecken){ e.preventDefault(); zufallsTuer(); }
+  else if(e.key === "ArrowRight" || e.key === "PageDown" || e.key === " "){ e.preventDefault(); weiter(); }
+  else if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); zurueck(); }
+  else if(e.key === "Enter"){ e.preventDefault(); aufloesen(); }
+  else if(e.key === "f" || e.key === "F"){ vollbild(); }
+});
+
+/* ---------------- Schnee + Lichter ---------------- */
+(function(){
+  const s = $("#schnee"), zeichen = ["❄","•","•"];
+  for(let i=0;i<28;i++){
+    const d = document.createElement("div");
+    d.className = "flocke";
+    d.textContent = zeichen[i % zeichen.length];
+    d.style.left = (Math.random()*100) + "vw";
+    d.style.fontSize = (8 + Math.random()*10) + "px";
+    d.style.opacity = (.15 + Math.random()*.25).toFixed(2);
+    d.style.animationDuration = (16 + Math.random()*16) + "s";
+    d.style.animationDelay = (-Math.random()*20) + "s";
+    s.appendChild(d);
+  }
+  const l = $("#lichter");
+  for(let i=0;i<28;i++){ const b=document.createElement("span"); b.className="birne"; l.appendChild(b); }
+})();
+
+// Bilder vorladen
+FRAGEN.forEach(f => { if(f.bild){ const i = new Image(); i.src = f.bild; } });
+zeige();
+</script>
+<script>
+/* Lernschutz: Beamer-Quiz ohne Schülereingaben – die Lehrkraft löst auf, es gibt keine bewerteten Antworten. */
+Lernschutz.einrichten({ aufgaben: [] });
+</script>
+</body>
+</html>
