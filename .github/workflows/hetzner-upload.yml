@@ -3,6 +3,7 @@ name: Upload zu Hetzner
 # Kopiert bei jedem Push auf main alle Lernseiten und die Server-Schnittstelle (api/) per SFTP
 # in public_html/ auf dem Hetzner-Webhosting. Die Zugangsdaten kommen ausschließlich aus den
 # Repository-Secrets; api/_config.php wird nur hier erzeugt und liegt nie im Repository.
+# api/_daten/ (neue Seitennamen aus der Übersicht) entsteht nur auf dem Server und wird nie gelöscht.
 
 on:
   push:
@@ -57,5 +58,6 @@ jobs:
             mirror --reverse --delete --parallel=4 --verbose=1 \
               -x '(^|/)\.git' -x '^\.github/' -x '__pycache__/' -x '\.py$' -x '^CLAUDE\.md$' \
               -x '^werkzeuge/(passwoerter|raumcodes)\.json$' -x '^\.ftp-deploy-sync-state\.json$' \
+              -x '^api/_daten/' \
               ./ public_html/;
             quit"

@@ -40,6 +40,12 @@ Format X.Y (z. B. 3.1). Der Dateiname bleibt immer gleich (Links und QR-Codes bl
 4. Alles committen und pushen.
 5. Dem Nutzer die direkten Links zu den neuen Seiten nennen.
 
+## Übersicht: Änderungsdatum, Sortierung, Umbenennen (seit 20.12.2026)
+- Spalte „Geändert“: `build_index.py` (über `werkzeuge/aenderungen.py`) pflegt `werkzeuge/aenderungen.json`. Das Datum springt auf heute, wenn sich die Versionsnummer ändert (bei `4-friends/` der Inhalt). Daher Versionen immer hochzählen.
+- Innerhalb jedes Themas Standard „neueste oben“; Klick auf „Name“/„Geändert“ sortiert um (wie im Explorer, Einstellung bleibt im Browser).
+- ✎-Knopf je Seite: Daniel benennt Seiten direkt in der Übersicht um (Lehrer-Code). Namen liegen auf dem Server in `api/_daten/titel.json` (`api/?a=titel_liste|titel_setzen|titel_erledigt`, vom Upload ausgenommen). Die Action `titel-sync.yml` übernimmt sie stündlich in die Seiten (`werkzeuge/titel_uebernehmen.py`: `<title>`, sichtbarer Titel vor `version-nr` bzw. `LU.titel`, Version +0.1), pusht und startet den Upload. `4-friends/` bleibt unverändert (Name nur in der Übersicht).
+- Vor eigenen Titeländerungen an einer Seite prüfen, ob in der Übersicht ein neuer Name aussteht (sonst überschreibt ihn die Action).
+
 ## Gestaltungsstandard Nationalsozialismus (Vorgabe Daniel, 16.12.2026)
 Alle Seiten zum Thema Nationalsozialismus (z. B. `geschichte/13/nationalsozialismus/`) nutzen das Farbschema und Design von Kapitel A aus `05_ns-wirtschaftspolitik.html`:
 - Hintergrund `#d9d3c4`, Karten/Flächen `#fbf8f1`, Text `#1d1d1d`, gedämpfter Text `#5a5448`, Linien/Rahmen `#b8ae99` (2px)

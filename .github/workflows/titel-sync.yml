@@ -1,0 +1,73 @@
+name: Titel übernehmen
+
+# Holt die in der Übersicht (index.html) geänderten Seitennamen vom Hetzner-Server
+# (api/?a=titel_liste), schreibt sie in die Seiten (<title>, sichtbarer Titel, Version +0.1),
+# erneuert die Übersicht, pusht und startet den Upload zu Hetzner.
+# Danach werden die übernommenen Namen auf dem Server als erledigt gelöscht.
+# 4-friends/ bleibt unverändert (dort gilt der neue Name nur in der Übersicht).
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # stündlich
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: titel-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neue Namen vom Server holen
+        id: holen
+        run: |
+          curl -fsS --max-time 30 "https://mued-edu.de/api/?a=titel_liste" -o /tmp/titel.json
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          t = json.load(open("/tmp/titel.json")).get("titel") or {}
+          print("anzahl=%d" % sum(1 for p in t if not p.startswith("4-friends/")))
+          PY
+
+      - uses: actions/setup-python@v5
+        if: steps.holen.outputs.anzahl != '0'
+        with:
+          python-version: "3.12"
+
+      - name: In die Seiten übernehmen und Übersicht erneuern
+        if: steps.holen.outputs.anzahl != '0'
+        run: |
+          python3 werkzeuge/titel_uebernehmen.py /tmp/titel.json /tmp/erledigt.json
+          pip install -q qrcode pillow
+          python3 werkzeuge/build_index.py
+
+      - name: Committen, pushen, Upload starten
+        if: steps.holen.outputs.anzahl != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Neue Seitennamen aus der Übersicht übernommen"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            # Pushes mit dem Action-Token starten keine anderen Workflows – Upload daher direkt anstoßen
+            gh workflow run hetzner-upload.yml --ref main
+          fi
+
+      - name: Übernommene Namen auf dem Server als erledigt melden
+        if: steps.holen.outputs.anzahl != '0'
+        env:
+          LEHRER_CODE: ${{ secrets.LEHRER_CODE }}
+        run: |
+          curl -fsS --max-time 30 -X POST "https://mued-edu.de/api/?a=titel_erledigt" \
+            -H "Content-Type: application/json" -H "X-Lehrer-Code: $LEHRER_CODE" \
+            --data-binary @/tmp/erledigt.json -o /dev/null

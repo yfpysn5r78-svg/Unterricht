@@ -1,0 +1,58 @@
+{
+ "4-friends/vermoegensteuer-quellenraeume.html": {
+  "kennung": "h903528964a624e4e",
+  "datum": "2026-12-09"
+ },
+ "geschichte/13/nationalsozialismus/05_ns-wirtschaftspolitik.html": {
+  "kennung": "v1.0",
+  "datum": "2026-12-13"
+ },
+ "geschichte/13/nationalsozialismus/ns-vokabeln.html": {
+  "kennung": "v3.1",
+  "datum": "2026-12-16"
+ },
+ "geschichte/13/weimarer-republik/13_countdown_diktatur.html": {
+  "kennung": "v1.0",
+  "datum": "2026-12-10"
+ },
+ "geschichte/13/weimarer-republik/14_weihnachtsquiz.html": {
+  "kennung": "v4.1",
+  "datum": "2026-12-20"
+ },
+ "gesellschaftslehre/5/weihnachtsquiz.html": {
+  "kennung": "v2.0",
+  "datum": "2026-12-20"
+ },
+ "sozialwissenschaft/11/partizipation-und-demokratie/weihnachtsquiz.html": {
+  "kennung": "v1.0",
+  "datum": "2026-12-17"
+ },
+ "testumgebung/akte-walter-kemper.html": {
+  "kennung": "v1.0",
+  "datum": "2026-12-10"
+ },
+ "testumgebung/baukasten-muster.html": {
+  "kennung": "v4.0",
+  "datum": "2026-12-12"
+ },
+ "wirtschaft/10/boerse/01_anlageentscheidung.html": {
+  "kennung": "v3.0",
+  "datum": "2026-12-19"
+ },
+ "wirtschaft/10/boerse/02_weihnachtsquiz.html": {
+  "kennung": "v3.0",
+  "datum": "2026-12-19"
+ },
+ "wirtschaft/10/boerse/03_weihnachtsspiele.html": {
+  "kennung": "v1.0",
+  "datum": "2026-12-17"
+ },
+ "wirtschaft/9/arbeit/04_akteursraeume.html": {
+  "kennung": "v1.1",
+  "datum": "2026-12-10"
+ },
+ "wirtschaft/9/arbeit/05_talkshow-training.html": {
+  "kennung": "v16.15",
+  "datum": "2026-12-17"
+ }
+}

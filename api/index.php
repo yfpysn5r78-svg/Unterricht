@@ -17,6 +17,10 @@
    Lehrkraft (Header X-Lehrer-Code):
      GET  ?a=live[&umgebung=...][&kurs=...]                       -> aktive Umgebungen, Stationen, Ranking, Fehler
      GET  ?a=insights[&umgebung=...]                              -> dauerhafte Auswertung je Aufgabe
+   Übersicht (index.html) – neue Namen für Seiten, ohne Datenbank (Datei api/_daten/titel.json):
+     GET  ?a=titel_liste                                          -> {titel: {pfad: neuer Name}}
+     POST ?a=titel_setzen   {pfad, titel}        (Lehrer-Code)    -> leerer Titel = Eintrag löschen
+     POST ?a=titel_erledigt {eintraege:[{pfad, titel}]} (Lehrer-Code, GitHub Action nach Übernahme)
    Technik:
      GET  ?a=ping                                                 -> Datenbank erreichbar?
 */
@@ -223,6 +227,78 @@ function freieNamen(string $umgebung, string $kurs, int $anzahl): array {
 }
 
 $aktion = (string)($_GET['a'] ?? '');
+
+/* ---------- Neue Seitennamen aus der Übersicht (ohne Datenbank) ----------
+   Die Datei liegt in api/_daten/ (vom Upload ausgenommen, also bleibt sie bei jedem Push erhalten).
+   Die GitHub Action „Titel übernehmen“ schreibt die Namen in die Seiten und meldet sie dann als erledigt. */
+const TITEL_DATEI = __DIR__ . '/_daten/titel.json';
+
+function titelLaden(): array {
+    $d = is_file(TITEL_DATEI) ? json_decode((string)file_get_contents(TITEL_DATEI), true) : [];
+    return is_array($d) ? $d : [];
+}
+
+/* Liest, ändert und schreibt die Datei unter Sperre. */
+function titelAendern(callable $fn): array {
+    $dir = dirname(TITEL_DATEI);
+    if (!is_dir($dir)) {
+        if (!mkdir($dir, 0750, true)) fehler('Speicherordner fehlt', 500);
+        file_put_contents($dir . '/.htaccess', "Require all denied\n");
+    }
+    $h = fopen(TITEL_DATEI, 'c+');
+    if (!$h || !flock($h, LOCK_EX)) fehler('Speichern nicht möglich', 500);
+    $d = json_decode((string)stream_get_contents($h), true);
+    $d = $fn(is_array($d) ? $d : []);
+    ksort($d);
+    ftruncate($h, 0); rewind($h);
+    fwrite($h, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+    fflush($h); flock($h, LOCK_UN); fclose($h);
+    return $d;
+}
+
+function titelPfad($wert): string {
+    $p = text($wert, 160, '/^[a-z0-9][a-z0-9_.\/-]*\.html$/');
+    if ($p === '' || str_contains($p, '..') || $p === 'index.html' || !is_file(dirname(__DIR__) . '/' . $p)) fehler('Seite unbekannt');
+    return $p;
+}
+
+function titelText($wert): string {
+    return text(preg_replace('/[\x00-\x1F\x7F<>]+/u', ' ', (string)($wert ?? '')) ?? '', 120);
+}
+
+if (str_starts_with($aktion, 'titel_')) {
+    switch ($aktion) {
+        case 'titel_liste':
+            antwort(['ok' => true, 'titel' => (object)titelLaden()]);
+        case 'titel_setzen': {
+            lehrerPruefen();
+            $d = eingabe();
+            $pfad = titelPfad($d['pfad'] ?? '');
+            $titel = preg_replace('/\s+/u', ' ', titelText($d['titel'] ?? ''));
+            $alle = titelAendern(function (array $t) use ($pfad, $titel) {
+                if ($titel === '') unset($t[$pfad]); else $t[$pfad] = $titel;
+                return $t;
+            });
+            antwort(['ok' => true, 'titel' => (object)$alle]);
+        }
+        case 'titel_erledigt': {
+            lehrerPruefen();
+            $roh = json_decode((string)file_get_contents('php://input', false, null, 0, 65536), true);
+            $liste = is_array($roh['eintraege'] ?? null) ? $roh['eintraege'] : [];
+            $alle = titelAendern(function (array $t) use ($liste) {
+                foreach ($liste as $e) {
+                    $p = (string)($e['pfad'] ?? '');
+                    // nur löschen, wenn der Name seitdem nicht erneut geändert wurde
+                    if (isset($t[$p]) && $t[$p] === (string)($e['titel'] ?? '')) unset($t[$p]);
+                }
+                return $t;
+            });
+            antwort(['ok' => true, 'titel' => (object)$alle]);
+        }
+        default:
+            fehler('unbekannte Aktion', 404);
+    }
+}
 
 try {
     if (random_int(1, 50) === 1) mitSchema('aufraeumen');
