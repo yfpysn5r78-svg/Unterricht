@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.0">
+<meta name="version" content="3.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Das große Weimar-Weihnachtsquiz · v2.0</title>
-<meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss Geschichte Q2 GK (Jg. 13): 15 Fragen zu den Stunden der Reihe Weimarer Republik – Quiz, Schätzfragen und Aufdeckfragen mit Bildern hinter 24 Adventstürchen (Scheidemann 9.11.1918, Andrang Sparkasse 1931, Ich suche Arbeit jeder Art, Karikatur Das Firmenschild, Hindenburg). Inhalte: MSPD/USPD, Verfassung (Ersatzkaiser), Weimarer Koalition, Versailles Art. 160, Reparationen, Hyperinflation, Legalitätstaktik, Weltwirtschaftskrise, Regieren ohne Parlament (Art. 25/48), NSDAP-Wahl 1932, 30. Januar 1933. Weihnachtsdesign.">
+<title>Das große Weimar-Weihnachtsquiz · v3.0</title>
+<meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Jahresabschluss Geschichte Q2 GK (Jg. 13): 15 Fragen zu den Stunden der Reihe Weimarer Republik – Quiz, Schätzfragen und Aufdeckfragen hinter 24 Adventstürchen (Scheidemann 9.11.1918, Andrang Sparkasse 1931, Ich suche Arbeit jeder Art mit Auswahl). Inhalte: gespaltene Arbeiterbewegung, politische Morde (Gumbel), Ersatzkaiser, Weimarer Koalition, Versailles Art. 160, Reparationen in heutigen Euro vs. BIP, Hyperinflation, Moderne der Zwanziger, Legalitätstaktik, Regieren ohne Parlament (Art. 25/48), Karikatur Das Firmenschild, Kabinett Hitler 3 von 11. Weihnachtsdesign.">
 <style>
   :root{
     --bg1:#0b1a33; --bg2:#14294d; --card:#18294a; --card2:#20345c;
@@ -110,6 +110,9 @@
   .optionen.einspaltig{grid-template-columns:1fr;gap:1.2vh}
   .optionen.einspaltig .opt{min-height:0;padding:1.4vh 1.2vw;font-size:clamp(18px,min(1.7vw,3.1vh),28px)}
   .bildinhalt .schaetzbox{min-height:20vh}
+  .mitTueren{grid-template-columns:auto minmax(0,1fr)}
+  .mitTueren .tuerrahmen img{max-height:54vh}
+  .mitTueren .tuerrahmen.klein img{max-height:30vh}
 
   /* ---------- Aufdecken: Adventstürchen ---------- */
   .tuerbox{display:flex;justify-content:center}
@@ -357,7 +360,7 @@
 <div class="lichter" id="lichter" aria-hidden="true"></div>
 
 <div class="kopf">
-  <span class="titel">🎄 Weimar-Weihnachtsquiz</span><span class="version-nr">v2.0</span>
+  <span class="titel">🎄 Weimar-Weihnachtsquiz</span><span class="version-nr">v3.0</span>
   <span>· Geschichte Q2</span>
   <span class="platz"></span>
   <div class="punkte" id="punkte"></div>
@@ -382,14 +385,19 @@ const WC = t => `<a href="https://commons.wikimedia.org/wiki/File:${t}" target="
 
 const FRAGEN = [
  { typ:"aufdecken", frage:"Was passiert hier?", hinweis:"Hinter den Türchen versteckt sich ein berühmtes Foto aus dem November 1918.",
-   bild:"bilder/scheidemann.jpg", hoch:true,
+   bild:"bilder/scheidemann.jpg",
    loesung:"Philipp Scheidemann (MSPD) ruft am 9. November 1918 die Republik aus",
    erklaerung:"Vom Reichstagsgebäude in Berlin ruft <b>Philipp Scheidemann (MSPD)</b> die „Deutsche Republik“ aus. Kurz danach ruft <b>Karl Liebknecht</b> (Spartakusgruppe) die „freie sozialistische Republik“ aus. Damit ist offen: Parlament oder Räte? Ob das Foto genau diesen Moment zeigt, gilt allerdings als unsicher.",
-   credit:"Foto: Erich Greiser, " + WC("Ausrufung_Republik_Scheidemann.jpg") + ", gemeinfrei" },
+   credit:"Foto: Philipp Scheidemann am Fenster des Reichstagsgebäudes, Berlin 1918" },
 
- { typ:"quiz", frage:"MSPD oder USPD? Welche Staatsform wollte die MSPD um Friedrich Ebert 1918/19?",
-   optionen:["Eine Räterepublik nach sowjetischem Vorbild","Eine parlamentarische Demokratie mit einer gewählten Nationalversammlung","Die Rückkehr zur Monarchie","Eine Militärdiktatur der Obersten Heeresleitung"], richtig:1,
-   erklaerung:"Die <b>MSPD</b> wollte schnell Wahlen zu einer <b>Nationalversammlung</b>. Die <b>USPD</b> wollte die Räte stärker beteiligen, die Spartakusgruppe eine Räterepublik. Im Januar 1919 schlugen Regierung und Freikorps den <b>Spartakusaufstand</b> blutig nieder." },
+ { typ:"quiz", frage:"Die Arbeiterbewegung war in der Weimarer Republik gespalten. Welche Zuordnung stimmt?",
+   optionen:["SPD stützt die Republik – KPD bekämpft sie","KPD stützt die Republik – SPD bekämpft sie","SPD und KPD stützen gemeinsam die Republik","SPD und KPD lehnen beide die Republik ab"], richtig:0,
+   erklaerung:"Die <b>SPD</b> trug die Republik, die <b>KPD</b> wollte eine Räterepublik nach sowjetischem Vorbild. Im Januar 1919 ließ die SPD-geführte Regierung den <b>Spartakusaufstand</b> mit Freikorps niederschlagen, Rosa Luxemburg und Karl Liebknecht wurden ermordet. Seitdem waren SPD und KPD tief verfeindet – später beschimpfte die KPD die SPD sogar als „Sozialfaschisten“." },
+
+ { typ:"schaetz", frage:"Der Statistiker Emil Julius Gumbel zählte die politischen Morde von 1919 bis 1922. Wie viele Morde begingen rechtsradikale Täter, z. B. aus den Freikorps?",
+   wert:354, einheit:"Morde von rechts", hinweis:"Tipp: Linke Täter begingen im selben Zeitraum 22 Morde.",
+   erklaerung:"<b>354 Morde von rechts</b>, darunter an Rosa Luxemburg, Karl Liebknecht, Matthias Erzberger und Walther Rathenau. Die Justiz war dabei <b>auf dem rechten Auge blind</b>: Für einen Mord von rechts gab es im Durchschnitt etwa <b>4 Monate</b> Haft, für einen Mord von links etwa <b>15 Jahre</b>.",
+   quelle:"Zahlen nach Emil Julius Gumbel, „Vier Jahre politischer Mord“, 1922" },
 
  { typ:"quiz", frage:"Der Reichspräsident wurde oft „Ersatzkaiser“ genannt. Warum?",
    optionen:["Er war immer ein Mitglied der Kaiserfamilie","Er wurde vom Reichstag gewählt und war von ihm abhängig","Er wurde direkt vom Volk gewählt und hatte sehr viel Macht","Er hatte nur repräsentative Aufgaben, wie ein König"], richtig:2,
@@ -403,18 +411,23 @@ const FRAGEN = [
    wert:100000, einheit:"Mann (mit Offizieren)", hinweis:"Schätzt eine Zahl!",
    erklaerung:"Höchstens <b>100.000 Mann</b>, nur Berufssoldaten. Die allgemeine Wehrpflicht wurde abgeschafft (Art. 173), Luftstreitkräfte waren verboten (Art. 198)." },
 
- { typ:"schaetz", frage:"1921 wurde die Höhe der Reparationen festgelegt. Wie viele Milliarden Goldmark sollte Deutschland zahlen?",
-   wert:132, einheit:"Milliarden Goldmark", hinweis:"Schätzt eine Zahl in Milliarden!",
-   erklaerung:"<b>132 Milliarden Goldmark</b>, zu zahlen in Devisen und Sachlieferungen wie Kohle und Holz. Weil Deutschland 1922 zu wenig lieferte, besetzten französische und belgische Truppen im Januar 1923 das <b>Ruhrgebiet</b>." },
+ { typ:"schaetz", frage:"1921 wurden die Reparationen auf 132 Milliarden Goldmark festgelegt. Wie viel wäre das heute ungefähr in Euro?",
+   wert:530, einheit:"Milliarden Euro", hinweis:"Schätzt einen Betrag in Milliarden Euro!",
+   erklaerung:"Heute rund <b>530 Milliarden Euro</b>. Das <b>Bruttoinlandsprodukt (BIP)</b> ist der Wert aller Waren und Dienstleistungen, die ein Land in einem Jahr herstellt. 2025 lag es in Deutschland bei rund <b>4,5 Billionen Euro</b> – heute wäre die Summe also etwa ein Achtel davon. Damals war sie aber <b>mehr als doppelt so hoch wie die gesamte Wirtschaftsleistung eines Jahres</b> vor dem Krieg. Gezahlt wurden bis 1932 rund 20 Milliarden Goldmark.",
+   quelle:"Umrechnung über die Inflation (ca. 605 Mrd. US-Dollar, Wikipedia „World War I reparations“); BIP: Statistisches Bundesamt. Andere Rechenwege ergeben andere Werte." },
 
  { typ:"schaetz", frage:"Hyperinflation, November 1923: Wie viel Mark musste man für einen einzigen US-Dollar bezahlen?",
    bild:"bilder/geldschein.jpg", credit:"Reichsbanknote über 5 Billionen Mark, 1923, " + WC("GER-130-Reichsbanknote-5_Trillion_Mark_(1923).jpg") + ", gemeinfrei",
    wert:4.2, komma:1, einheit:"Billionen Mark", hinweis:"Tipp: Auf diesem Geldschein steht „5 Billionen Mark“.",
-   erklaerung:"Am 20. November 1923 kostete ein Dollar <b>4.200.000.000.000 Mark</b>. 1914 waren es <b>4,20 Mark</b>. Wer Ersparnisse hatte, verlor fast alles – das trifft vor allem den Mittelstand." },
+   erklaerung:"Am 20. November 1923 kostete ein Dollar <b>4.200.000.000.000 Mark</b>. 1914 waren es <b>4,20 Mark</b>. Wer Ersparnisse hatte, verlor fast alles – das traf vor allem den Mittelstand." },
+
+ { typ:"quiz", frage:"Moderne Zwanziger: Drei Dinge gab es in der Weimarer Republik wirklich. Was gab es NICHT?",
+   optionen:["Eine der ersten Verkehrsampeln Europas am Potsdamer Platz in Berlin","Eine Zeitschrift für lesbische Frauen","Ein Institut, das für die Rechte homosexueller Menschen kämpfte","Ehefrauen durften ohne Erlaubnis ihres Mannes jede Arbeit annehmen"], richtig:3,
+   erklaerung:"Die Ampel (1924), die Zeitschrift <b>„Die Freundin“</b> (ab 1924) und Magnus Hirschfelds <b>„Institut für Sexualwissenschaft“</b> (1919) gab es wirklich. Berlin war mit über vier Millionen Menschen die drittgrößte Stadt der Welt. Aber: Nach dem Gesetz konnte ein Ehemann die Arbeitsstelle seiner Frau <b>kündigen</b> – das galt noch bis 1957. Die Moderne hatte Grenzen." },
 
  { typ:"quiz", frage:"Der Hitlerputsch im November 1923 scheiterte. Was änderte Hitler danach an seiner Taktik?",
-   optionen:["Er plante sofort den nächsten Putsch","Er wollte die Macht jetzt auf „legalem Weg“ erobern: über Wahlen","Er ging ins Ausland und gab die Politik auf","Er schloss ein Bündnis mit der KPD"], richtig:1,
-   erklaerung:"Hitler wurde zu fünf Jahren Haft verurteilt, kam aber schon im Dezember 1924 frei. Danach setzte er auf die <b>Legalitätstaktik</b>: Macht über Wahlen – um dann den Staat umzubauen." },
+   optionen:["Er plante sofort den nächsten Putsch","Er wollte die Macht jetzt auf „legalem Weg“ erobern: über Wahlen","Er ging ins Ausland und gab die Politik auf","Er schloss ein Bündnis mit der KPD, um die Republik von rechts und links zu bekämpfen („Hufeisen-Taktik“)"], richtig:1,
+   erklaerung:"Hitler wurde zu fünf Jahren Haft verurteilt, kam aber schon im Dezember 1924 frei. Danach setzte er auf die <b>Legalitätstaktik</b>: Macht über Wahlen – um dann den Staat umzubauen. Ein Bündnis mit der KPD gab es nie, beide Parteien waren verfeindet. Im Reichstag blockierten NSDAP und KPD ab 1932 aber gemeinsam jede Mehrheit." },
 
  { typ:"aufdecken", frage:"Was passiert hier?", hinweis:"Das Foto kennt ihr aus der Stunde zur Weltwirtschaftskrise.",
    bild:"bilder/bankenkrach.jpg",
@@ -422,35 +435,25 @@ const FRAGEN = [
    erklaerung:"Die Sparkasse konnte am 13. Juli 1931 kein Geld mehr auszahlen. Die Menschen wollten ihr Erspartes retten. Die Krise traf Deutschland besonders hart, weil die Wirtschaft an <b>kurzfristigen Krediten aus den USA</b> hing – und die wurden nach dem Börsencrash abgezogen.",
    credit:"Foto: Georg Pahl, Bundesarchiv, Bild 102-12023, " + WC("Bundesarchiv_Bild_102-12023,_Berlin,_Bankenkrach,_Andrang_bei_der_Sparkasse.jpg") + ", CC BY-SA 3.0 de" },
 
- { typ:"aufdecken", frage:"Was steht auf dem Schild?", hinweis:"Auch dieses Foto kennt ihr aus der Stunde zur Weltwirtschaftskrise.",
+ { typ:"aufdecken", frage:"Für welches Ereignis steht dieses Bild?", hinweis:"Öffnet die Türchen und entscheidet euch!",
    bild:"bilder/arbeit-jeder-art.jpg", hoch:true,
-   loesung:"„Ich suche Arbeit jeder Art!“",
-   erklaerung:"Ein Arbeitsloser bietet sich auf der Straße an. Viele Menschen verloren nicht nur ihr Einkommen, sondern auch ihre Hoffnung. Die Frage aus der Stunde: Wie verändert so eine Lage das <b>Vertrauen in die Republik</b> – und wofür werden Menschen empfänglich?",
+   optionen:["Krise 1929","Phase der Hyperinflation 1923","Arbeitslosigkeit vor der Machtübernahme der NS"], richtig:[0,2],
+   loesung:"„Ich suche Arbeit jeder Art!“ – Weltwirtschaftskrise, um 1930",
+   erklaerung:"<b>A und C stimmen beide:</b> Das Foto entstand um 1930 in der Weltwirtschaftskrise, die Massenarbeitslosigkeit dauerte bis 1933. <b>1923 passt nicht:</b> Damals hatten die meisten Menschen Arbeit, aber ihr Geld war nichts mehr wert.",
    credit:"Foto, um 1930. Quelle 10 der Quellensammlung zur Weltwirtschaftskrise" },
 
- { typ:"schaetz", frage:"Wie viele Menschen waren Anfang 1932 in Deutschland offiziell arbeitslos gemeldet?",
-   wert:6.1, komma:1, einheit:"Millionen", hinweis:"Schätzt eine Zahl in Millionen!",
-   erklaerung:"Im Februar 1932 waren rund <b>6,1 Millionen</b> Menschen arbeitslos gemeldet. Die tatsächliche Zahl war noch höher, weil sich viele nicht mehr meldeten." },
-
  { typ:"quiz", frage:"Regieren ohne Parlament: Wie ließ Hindenburg ab 1930 die Regierung Brüning ohne Mehrheit im Reichstag regieren?",
-   optionen:["Mit einem Ermächtigungsgesetz","Mit Volksentscheiden","Mit Notverordnungen (Art. 48) und Auflösung des Reichstags (Art. 25)","Mit Beschlüssen der Arbeiter- und Soldatenräte"], richtig:2,
-   erklaerung:"Wollte der Reichstag eine Notverordnung aufheben, wurde er aufgelöst. So entstanden die <b>Präsidialkabinette</b>: Die Regierung hing nicht mehr vom Parlament ab, sondern vom Reichspräsidenten. Formal war das verfassungsgemäß – praktisch wurde das Parlament ausgeschaltet. Nach einer Auflösung musste spätestens nach <b>60 Tagen</b> neu gewählt werden." },
+   optionen:["Brüning brachte ein Ermächtigungsgesetz ein, mit dem er selbst regieren konnte","Mit Volksentscheiden","Mit Notverordnungen (Art. 48) und Auflösung des Reichstags (Art. 25)","Mit Beschlüssen der Arbeiter- und Soldatenräte"], richtig:2,
+   erklaerung:"Wollte der Reichstag eine Notverordnung aufheben, wurde er aufgelöst. So entstanden die <b>Präsidialkabinette</b>: Die Regierung hing nicht mehr vom Parlament ab, sondern vom Reichspräsidenten. Formal war das verfassungsgemäß – praktisch wurde das Parlament ausgeschaltet. Ein Ermächtigungsgesetz gab es erst 1933 unter Hitler." },
 
- { typ:"aufdecken", frage:"Was will der Zeichner mit dieser Karikatur zeigen?", hinweis:"Mit dieser Karikatur habt ihr die Stunde zur NSDAP begonnen.",
-   bild:"bilder/karikatur-firmenschild.jpg", hoch:true,
-   loesung:"„Das Firmenschild“: Die NSDAP zeigt jedem das Schild, das er sehen will",
-   erklaerung:"Vor den Arbeitern („Proleten“) ist Hitler die „sozialistische Arbeiter-Partei“, vor den „zahlungsfähigen Kreisen“ die „nationale deutsche Partei“. Die NSDAP machte <b>widersprüchliche Versprechen an verschiedene Gruppen</b>. Passt dazu eher „Protestpartei“ oder „Volkspartei“?",
-   credit:"Karikatur: Jacobus Belsen, „Das Firmenschild“, Simplicissimus" },
+ { typ:"quiz", frage:"Was will der Zeichner mit dieser Karikatur zeigen?",
+   bild:"bilder/karikatur-firmenschild.jpg", credit:"Karikatur: Jacobus Belsen, „Das Firmenschild“, Simplicissimus",
+   optionen:["Die NSDAP zeigt jedem Publikum das Schild, das es sehen will","Die NSDAP war eine reine Arbeiterpartei","Hitler wollte die Unternehmer enteignen","Arbeiter und Unternehmer lehnten die NSDAP gemeinsam ab"], richtig:0,
+   erklaerung:"Vor den Arbeitern („Proleten“) ist Hitler die „sozialistische Arbeiter-Partei“, vor den „zahlungsfähigen Kreisen“ die „nationale deutsche Partei“. Die NSDAP machte <b>widersprüchliche Versprechen an verschiedene Gruppen</b>. Passt dazu eher „Protestpartei“ oder „Volkspartei“?" },
 
- { typ:"schaetz", frage:"Reichstagswahl im Juli 1932: Wie viel Prozent der Stimmen bekam die NSDAP?",
-   wert:37.3, komma:1, einheit:"Prozent", hinweis:"Schätzt eine Prozentzahl!",
-   erklaerung:"Mit <b>37,3 Prozent</b> wurde die NSDAP stärkste Partei, eine Mehrheit hatte sie in freien Wahlen aber nie. Im November 1932 verlor sie Stimmen (33,1 Prozent). Überdurchschnittlich wählten sie Mittelschichten, Protestanten und Menschen auf dem Land." },
-
- { typ:"aufdecken", frage:"Finale: Wer ist das?", hinweis:"Tipp: Ohne ihn wäre Hitler am 30. Januar 1933 nicht Reichskanzler geworden.",
-   bild:"bilder/hindenburg.jpg", hoch:true,
-   loesung:"Reichspräsident Paul von Hindenburg",
-   erklaerung:"Hindenburg <b>ernannte Hitler am 30. Januar 1933</b> zum Reichskanzler. Die Konservativen wollten Hitler „einrahmen“: Die NSDAP bekam nur 3 von 11 Ministerposten. Vizekanzler Papen meinte: „In zwei Monaten haben wir Hitler in die Ecke gedrückt, dass er quietscht.“ <b>Acht Wochen später</b> war die Demokratie zerstört.",
-   credit:"Foto: Bundesarchiv, Bild 183-R17289, " + WC("Bundesarchiv_Bild_183-R17289,_Paul_v._Hindenburg.jpg") + ", CC BY-SA 3.0 de" }
+ { typ:"schaetz", frage:"Finale: 30. Januar 1933, Hitler wird Reichskanzler. Wie viele der elf Posten in seiner Regierung bekam die NSDAP?",
+   wert:3, einheit:"von 11 Posten", hinweis:"Schätzt eine Zahl zwischen 1 und 11!",
+   erklaerung:"Nur <b>3 von 11</b>. Die Konservativen um Hindenburg und Papen wollten Hitler so „einrahmen“. Vizekanzler Papen meinte: „In zwei Monaten haben wir Hitler in die Ecke gedrückt, dass er quietscht.“ <b>Acht Wochen später</b> war die Demokratie zerstört – das war eine folgenschwere Fehleinschätzung." }
 ];
 
 /* ---------------- Zustand ---------------- */
@@ -466,6 +469,17 @@ const NUMMERN = FRAGEN.map(() => { const a=[...Array(TUEREN).keys()].map(i=>i+1)
 
 function zahlText(f, v){
   return v.toLocaleString("de-DE",{minimumFractionDigits:f.komma||0, maximumFractionDigits:f.komma||0});
+}
+
+function optionenHTML(f,z){
+  const ok = i => Array.isArray(f.richtig) ? f.richtig.includes(i) : i === f.richtig;
+  return `<div class="optionen${f.bild ? " einspaltig" : ""}">` + f.optionen.map((o,i)=>{
+    let k = "opt";
+    if(z.wahl === i) k += " gewaehlt";
+    if(z.offen) k += (ok(i) ? " richtig" : " falsch");
+    const zeichen = z.offen && ok(i) ? "✓" : "";
+    return `<button class="${k}" data-i="${i}"><span class="bst">${BST[i]}</span><span>${o}</span><span class="zeichen">${zeichen}</span></button>`;
+  }).join("") + `</div>`;
 }
 
 /* ---------------- Anzeigen ---------------- */
@@ -488,25 +502,23 @@ function zeige(){
   if(f.typ === "aufdecken"){
     if(!z.offen && f.hinweis) h += `<p class="hinweis">${f.hinweis}</p>`;
     const sp = f.hoch ? 4 : 6, ze = f.hoch ? 6 : 4;
-    h += `<div class="tuerbox"><div class="tuerrahmen${z.offen?" klein":""}"><img src="${f.bild}" alt="verdecktes Bild">
+    const tueren = `<div class="tuerbox"><div class="tuerrahmen${z.offen?" klein":""}"><img src="${f.bild}" alt="verdecktes Bild">
           <div class="tueren" style="grid-template-columns:repeat(${sp},1fr);grid-template-rows:repeat(${ze},1fr)">` +
           NUMMERN[pos].map((n,i)=>`<button class="tuer${z.offen||z.auf.has(i)?" offen":""}" data-i="${i}" aria-label="Türchen ${n}"><span><b>${n}</b></span></button>`).join("") +
           `</div></div></div>`;
+    if(f.optionen){
+      h += `<div class="bildzeile mitTueren">${tueren}<div class="bildinhalt">${optionenHTML(f,z)}</div></div>`;
+    } else h += tueren;
     if(z.offen) h += `<p class="loesung">${f.loesung}</p><div class="erklaerung">💡 ${f.erklaerung}</div><div class="credit">${f.credit}</div>`;
     folie.innerHTML = h;
     folie.querySelectorAll(".tuer").forEach(t => t.onclick = () => oeffne(+t.dataset.i));
+    if(f.optionen && !z.offen) folie.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i=+b.dataset.i; z.wahl = (z.wahl===i ? null : i); zeige(); });
     return;
   }
 
   let inhalt = "";
   if(f.typ === "quiz"){
-    inhalt += `<div class="optionen${f.bild ? " einspaltig" : ""}">` + f.optionen.map((o,i)=>{
-      let k = "opt";
-      if(z.wahl === i) k += " gewaehlt";
-      if(z.offen) k += (i === f.richtig ? " richtig" : " falsch");
-      const zeichen = z.offen && i === f.richtig ? "✓" : "";
-      return `<button class="${k}" data-i="${i}"><span class="bst">${BST[i]}</span><span>${o}</span><span class="zeichen">${zeichen}</span></button>`;
-    }).join("") + `</div>`;
+    inhalt += optionenHTML(f,z);
   }
   if(f.typ === "schaetz"){
     inhalt += `<p class="hinweis">${f.hinweis}</p>`;
