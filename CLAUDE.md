@@ -4,7 +4,7 @@ Interaktive HTML-Lernseiten, veröffentlicht über GitHub Pages:
 https://yfpysn5r78-svg.github.io/Unterricht/
 
 ## Ordnerstruktur
-- `geschichte/5` … `geschichte/13`, `sozialwissenschaft/11` … `/13`, `wirtschaft/9`, `wirtschaft/10`, `testumgebung/`, `4-friends/` (Material von Freunden)
+- `gesellschaftslehre/5` … (GL, Sek I), `geschichte/5` … `geschichte/13`, `sozialwissenschaft/11` … `/13`, `wirtschaft/9`, `wirtschaft/10`, `testumgebung/`, `4-friends/` (Material von Freunden)
 - Jahrgangsordner heißen nur nach der Zahl (`13`, nicht `klasse-13`).
 - Darunter Themenordner, klein und mit Bindestrich (`weimarer-republik`, `arbeit`).
 - Dateinamen klein, ohne Leerzeichen.

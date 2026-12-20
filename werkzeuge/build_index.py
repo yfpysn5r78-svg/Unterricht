@@ -16,8 +16,8 @@ import version_einbauen
 VERSION = version_einbauen.alle(ROOT)
 BASE = "https://yfpysn5r78-svg.github.io/Unterricht/"
 HETZNER = "https://mued-edu.de/"   # eigener Server (Hetzner); QR-Codes zeigen immer hierhin
-FAECHER = [("geschichte", "Geschichte"), ("wirtschaft", "Wirtschaft"), ("sozialwissenschaft", "Sozialwissenschaft"), ("testumgebung", "Testumgebung"), ("4-friends", "4 Friends")]
-IMMER_ZEIGEN = {"geschichte", "wirtschaft", "sozialwissenschaft", "4-friends"}  # auch ohne Seiten in der Übersicht anzeigen
+FAECHER = [("gesellschaftslehre", "Gesellschaftslehre"), ("geschichte", "Geschichte"), ("wirtschaft", "Wirtschaft"), ("sozialwissenschaft", "Sozialwissenschaft"), ("testumgebung", "Testumgebung"), ("4-friends", "4 Friends")]
+IMMER_ZEIGEN = {"gesellschaftslehre", "geschichte", "wirtschaft", "sozialwissenschaft", "4-friends"}  # auch ohne Seiten in der Übersicht anzeigen
 
 
 PW_DATEI = ROOT / "werkzeuge" / "passwoerter.json"
@@ -135,9 +135,11 @@ seite = f"""<!DOCTYPE html>
   details.fach{{background:var(--card);border:1px solid var(--rand);border-radius:14px;padding:12px 22px;margin-bottom:18px}}
   /* Fachfarben */
   details.fach{{--fc:var(--fg);--ft:transparent;border-left:8px solid var(--fc)}}
+  details.f-gesellschaftslehre{{--fc:#2b8a3e;--ft:#ebfbee}}
   details.f-geschichte{{--fc:#d9480f;--ft:#fff4e6}}
   details.f-wirtschaft{{--fc:#1864ab;--ft:#e7f5ff}}
   details.f-sozialwissenschaft{{--fc:#6f42c1;--ft:#f3f0ff}}
+  html.dunkel details.f-gesellschaftslehre{{--fc:#69db7c;--ft:#16301c}}
   html.dunkel details.f-geschichte{{--fc:#ff922b;--ft:#3a2414}}
   html.dunkel details.f-wirtschaft{{--fc:#4dabf7;--ft:#14283a}}
   html.dunkel details.f-sozialwissenschaft{{--fc:#b197fc;--ft:#2a2140}}
