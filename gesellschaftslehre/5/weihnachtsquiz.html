@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.0">
+<meta name="version" content="2.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Das große GL-Weihnachtsquiz · v1.0</title>
-<meta name="claude:search" content="Weihnachtsquiz für den Beamer (ganze Klasse, ohne Punkte) zum Halbjahresabschluss Gesellschaftslehre Klasse 5: 24 Fragen wie ein Adventskalender – Quiz, Schätzfragen und Meinungsfragen mit Diskussionsimpulsen. Inhalte: Was ist GL (Erdkunde, Geschichte, Politik), Archäologe, Historiker, Quellen, Zeitstrahl, Erdgeschichte, Kartenlegende, Himmelsrichtungen, Gemeinderat, Bürgermeister, Kommunalwahl ab 16, Mehrheit, Kämmerer, Schulträger, Kompromiss (Funpark Rohnstein), Jugendparlament, Jugendbeirat, Kinderrechte. Weihnachtsdesign.">
+<title>GL-Adventskalender-Quiz · v2.0</title>
+<meta name="claude:search" content="Weihnachtsquiz als Adventskalender für den Beamer (ganze Klasse, ohne Punkte) zum Halbjahresabschluss Gesellschaftslehre Klasse 5: 24 Türchen, die Klasse wählt, welches geöffnet wird. Fragetypen: Quiz, Richtig oder falsch, Emoji-Rätsel, Bild aufdecken (Rathaus, Wahl, Ausgrabung), Schätzfragen, Meinungsfragen mit Diskussionsimpulsen. Inhalte: Was ist GL (Erdkunde, Geschichte, Politik), Archäologe, Historiker, Quellen, Zeitstrahl, Erdgeschichte, Kartenlegende, Himmelsrichtungen, Gemeinderat, Bürgermeister, Kommunalwahl ab 16, Mehrheit, Kämmerer, Schulträger, Kompromiss (Funpark Rohnstein), Jugendparlament, Jugendbeirat, Kinderrechte. Weihnachtsdesign.">
 <style>
   :root{
     --bg1:#0b1a33; --bg2:#14294d; --card:#18294a; --card2:#20345c;
@@ -160,6 +160,33 @@
 
   @media (max-width:800px){.loesungen{grid-template-columns:1fr}.bildzeile{grid-template-columns:1fr}.optionen{grid-template-columns:1fr}body{overflow:auto}.buehne{height:auto;min-height:100vh}}
   @media (prefers-reduced-motion:reduce){.flocke,.birne,.emoji,.fragezeichen{animation:none!important}.tuer{transition:none}}
+
+  .buehne{padding:86px 4vw 84px}
+  .gross{gap:1.8vh}.gross .emoji{font-size:clamp(50px,min(9vw,12vh),140px)}.gross h1{font-size:clamp(40px,min(6vw,10vh),100px)}
+  .typ.wahr{color:#ff9db0}.typ.raetsel{color:#ffb86b;border-style:dashed}
+  /* ---------- Kalender ---------- */
+  .kalender{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:1.4vh 1vw;width:min(1400px,100%);height:calc(100vh - 300px);min-height:300px;perspective:1600px}
+  .ktuer{position:relative;border:none;border-radius:14px;cursor:pointer;font-family:inherit;padding:0;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:transform .25s}
+  .ktuer:nth-child(4n+1),.ktuer:nth-child(4n+4){background:repeating-linear-gradient(45deg,#b3202c 0 16px,#c9343f 16px 32px)}
+  .ktuer:nth-child(4n+2),.ktuer:nth-child(4n+3){background:repeating-linear-gradient(-45deg,#17703f 0 16px,#1f8a4f 16px 32px)}
+  .ktuer::before{content:"";position:absolute;inset:7px;border:2px dashed rgba(245,196,81,.8);border-radius:9px;pointer-events:none}
+  .ktuer b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,min(3.4vw,6vh),58px);font-weight:800;color:#fff;text-shadow:0 3px 6px rgba(0,0,0,.5)}
+  .ktuer b span{background:rgba(11,26,51,.55);border:3px solid var(--gold);border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center}
+  .ktuer:hover{transform:scale(1.04);filter:brightness(1.1)}
+  .ktuer.geht-auf{transform:rotateY(-80deg);transform-origin:left center;transition:transform .6s ease-in}
+  .ktuer.erledigt{background:#14223f!important;border:3px dashed var(--line);box-shadow:none}
+  .ktuer.erledigt::before{display:none}
+  .ktuer.erledigt b{color:var(--muted);font-size:clamp(20px,min(2.2vw,4vh),36px);text-shadow:none;flex-direction:column}
+  .ktuer.erledigt b small{display:block;font-size:.6em;margin-top:.2em}
+  .kalkopf{width:min(1400px,100%);display:flex;align-items:center;gap:14px;margin-bottom:1.6vh}
+  .kalkopf h2{margin:0;font-size:clamp(24px,2.6vw,42px)}
+  .kalkopf p{margin:0 0 0 auto;font-size:clamp(16px,1.4vw,22px);color:var(--muted)}
+  .emojizeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2vw;align-items:stretch}
+  .emojibox{display:flex;justify-content:center;align-items:center;background:var(--card);border:3px dashed #ffb86b;border-radius:var(--radius);padding:2vh 1vw;font-size:clamp(44px,min(5.5vw,11vh),110px);white-space:nowrap}
+  .mitTueren .tuerrahmen.klein img,.tuerrahmen.klein img{max-height:24vh}
+  .loesung{font-size:clamp(22px,min(2.2vw,3.8vh),38px)}
+  .wahrwahl{grid-template-columns:1fr 1fr}
+  .wahrwahl .opt{justify-content:center;font-size:clamp(26px,min(3vw,5vh),48px);font-weight:800;min-height:14vh}
 </style>
 <!-- LERNSCHUTZ:START (automatisch, nicht bearbeiten) -->
 <script id="lernschutz">
@@ -367,7 +394,7 @@
 <div class="lichter" id="lichter" aria-hidden="true"></div>
 
 <div class="kopf">
-  <span class="titel">🎄 GL-Weihnachtsquiz</span><span class="version-nr">v1.0</span>
+  <span class="titel">🎄 GL-Adventskalender-Quiz</span><span class="version-nr">v2.0</span>
   <span>· Gesellschaftslehre 5</span>
   <span class="platz"></span>
   <div class="punkte" id="punkte"></div>
@@ -381,256 +408,281 @@
 </main>
 
 <div class="steuer" id="steuer">
-  <button class="sbtn" id="btnZurueck">← Zurück</button>
+  <button class="sbtn" id="btnKalender">🗓️ Zum Kalender</button>
   <button class="sbtn blau" id="btnTuer">🎁 Türchen öffnen</button>
   <button class="sbtn rot" id="btnAufloesen">Auflösen 🎁</button>
-  <button class="sbtn gruen" id="btnWeiter">Weiter →</button>
+  <button class="sbtn gruen" id="btnStart">Los geht's! 🎅</button>
+  <button class="sbtn gruen" id="btnEnde">Zum Abschluss 🎄</button>
 </div>
 
 <script>
 /* ---------------- Fragen ---------------- */
 const FRAGEN = [
- /* ---------- Was ist GL? ---------- */
- { typ:"quiz", frage:"Gesellschaftslehre besteht aus drei Fächern. Welches Fach gehört NICHT dazu?",
+ /* 1 */ { typ:"quiz", frage:"Gesellschaftslehre besteht aus drei Fächern. Welches Fach gehört NICHT dazu?",
    optionen:["Erdkunde","Geschichte","Politik","Biologie"], richtig:3,
    erklaerung:"GL = <b>Erdkunde + Geschichte + Politik</b>. Biologie gehört zu den Naturwissenschaften.",
    diskussion:"Was haben die drei Fächer gemeinsam? Tipp: Es geht immer um Menschen und wie sie zusammenleben." },
 
- { typ:"quiz", frage:"Thema Weihnachtsmarkt: Welche Frage ist eine Politik-Frage?",
+ /* 2 */ { typ:"quiz", frage:"Thema Weihnachtsmarkt: Welche Frage ist eine Politik-Frage?",
    optionen:["Seit wann gibt es Weihnachtsmärkte?","Wo in der Stadt liegt der Weihnachtsmarkt?","Wer erlaubt, dass der Weihnachtsmarkt stattfinden darf?","Wie schmecken gebrannte Mandeln?"], richtig:2,
    erklaerung:"Die <b>Stadt</b> muss den Weihnachtsmarkt erlauben. Wer entscheidet und erlaubt – das ist eine Politik-Frage.",
    diskussion:"Zu welchem Fach passen die Fragen A und B?" },
 
- /* ---------- Geschichte ---------- */
- { typ:"quiz", frage:"Was macht eine Archäologin?",
-   optionen:["Sie beobachtet die Sterne.","Sie gräbt Überreste aus früheren Zeiten aus und untersucht sie.","Sie baut neue Häuser.","Sie macht Gesetze."], richtig:1,
-   erklaerung:"Archäologinnen und Archäologen suchen im Boden nach <b>Überresten</b>: Scherben, Werkzeuge, Knochen oder Mauern.",
-   diskussion:"Was könnte eine Archäologin in 1000 Jahren unter unserem Schulhof finden?" },
+ /* 3 */ { typ:"aufdecken", frage:"Was passiert hier?", hinweis:"Öffnet die Türchen! Wer das Bild zuerst erkennt, meldet sich.",
+   bild:"bilder/ausgrabung.svg",
+   optionen:["Archäologen bei einer Ausgrabung","Bauarbeiter bauen einen Keller","Kinder spielen im Sandkasten"], richtig:0,
+   loesung:"Eine Ausgrabung: Archäologen suchen nach Überresten",
+   erklaerung:"Archäologen graben vorsichtig Schicht für Schicht und finden <b>Überreste</b>: Scherben, Knochen, Werkzeuge.",
+   diskussion:"Was könnte eine Archäologin in 1000 Jahren unter unserem Schulhof finden?",
+   credit:"Zeichnung: eigene Darstellung" },
 
- { typ:"quiz", frage:"Was macht ein Historiker?",
-   optionen:["Er untersucht Quellen, um herauszufinden, wie es früher war.","Er erfindet Geschichten für Kinderbücher.","Er repariert alte Uhren.","Er sagt die Zukunft voraus."], richtig:0,
-   erklaerung:"Historikerinnen und Historiker werten <b>Quellen</b> aus, z. B. Briefe, Bilder, Urkunden oder Gegenstände.",
+ /* 4 */ { typ:"wahr", frage:"Archäologinnen und Archäologen graben Dinosaurierknochen aus.",
+   richtig:1,
+   erklaerung:"<b>Falsch!</b> Archäologen erforschen die Geschichte der <b>Menschen</b>. Dinosaurier lebten viele Millionen Jahre vor den ersten Menschen. Ihre Knochen untersuchen <b>Paläontologen</b>.",
+   diskussion:"Warum verwechseln viele Menschen Archäologen und Paläontologen?" },
+
+ /* 5 */ { typ:"raetsel", frage:"Welcher Beruf steckt in diesen Emojis?", emoji:"📜 + 🔍 + ⏳",
+   optionen:["Historiker/in","Uhrmacher/in","Detektiv/in","Bibliothekar/in"], richtig:0,
+   erklaerung:"Eine <b>Historikerin</b> untersucht alte Quellen (📜) ganz genau (🔍), um herauszufinden, wie es früher war (⏳).",
    diskussion:"Ist ein Historiker eher ein Detektiv oder eher ein Erzähler? Begründet." },
 
- { typ:"quiz", frage:"Welches dieser Dinge ist eine echte Quelle aus der Vergangenheit?",
+ /* 6 */ { typ:"quiz", frage:"Welches dieser Dinge ist eine echte Quelle aus der Vergangenheit?",
    optionen:["Ein Comic über Ritter von 2025","Ein Brief, den eure Uroma vor 80 Jahren geschrieben hat","Ein Kinofilm über die Steinzeit","Eine Geschichte, die ihr euch ausdenkt"], richtig:1,
    erklaerung:"Eine <b>Quelle</b> stammt aus der Zeit, die man untersucht. Der Brief der Uroma erzählt direkt von früher.",
    diskussion:"Kann euer Weihnachtsfoto von heute in 100 Jahren eine Quelle sein? Was könnte man darauf erkennen?" },
 
- { typ:"quiz", frage:"Zeitstrahl: Was ist am längsten her?",
+ /* 7 */ { typ:"quiz", frage:"Zeitstrahl: Was ist am längsten her?",
    optionen:["500 v. Chr.","200 v. Chr.","100 n. Chr.","2010 n. Chr."], richtig:0,
    erklaerung:"„v. Chr.“ heißt <b>vor Christi Geburt</b>. Hier gilt: Je größer die Zahl, desto länger ist es her.",
    diskussion:"Wer kann an der Tafel zeigen, wo die vier Jahreszahlen auf einem Zeitstrahl liegen?" },
 
- { typ:"schaetz", frage:"Wie alt ist unsere Erde ungefähr?",
+ /* 8 */ { typ:"schaetz", frage:"Wie alt ist unsere Erde ungefähr?",
    wert:4.5, komma:1, einheit:"Milliarden Jahre", hinweis:"Schätzt eine Zahl in Milliarden Jahren!",
-   erklaerung:"Die Erde ist etwa <b>4,5 Milliarden Jahre</b> alt. Das ist eine 45 mit acht Nullen: 4.500.000.000 Jahre.",
+   erklaerung:"Die Erde ist etwa <b>4,5 Milliarden Jahre</b> alt. Menschen gibt es erst seit sehr kurzer Zeit.",
    diskussion:"Woher wissen Forscher so etwas, obwohl niemand dabei war?" },
 
- { typ:"quiz", frage:"Stellt euch vor, die ganze Geschichte der Erde ist ein einziger Tag (24 Stunden). Wann tauchen die ersten Menschen auf?",
-   optionen:["Morgens um 8 Uhr","Mittags um 12 Uhr","Abends um 18 Uhr","In der letzten Minute vor Mitternacht"], richtig:3,
-   erklaerung:"Menschen gibt es erst seit kurzer Zeit. Auf der 24-Stunden-Uhr erscheinen sie erst in der <b>letzten Minute vor Mitternacht</b>.",
-   diskussion:"Was überrascht euch daran? Was bedeutet das für uns Menschen?" },
-
- { typ:"meinung", frage:"Im Jahr 3026 findet ein Archäologe einen Plastik-Weihnachtsbaum mit Lichterkette. Was denkt er wohl?",
+ /* 9 */ { typ:"meinung", frage:"Im Jahr 3026 findet ein Archäologe einen Plastik-Weihnachtsbaum mit Lichterkette. Was denkt er wohl?",
    optionen:["Ein Baum für einen Baum-Gott!","Ein Spielzeug für Kinder.","Eine besondere Lampe.","Eure eigene Idee …"],
    diskussion:"Was müsste der Archäologe noch finden, um zu verstehen, was Weihnachten ist? Welche <b>Quellen</b> würden ihm helfen?" },
 
- /* ---------- Erdkunde ---------- */
- { typ:"quiz", frage:"Was erklärt die Legende einer Karte?",
-   optionen:["Eine Sage über Ritter","Was die Zeichen und Farben auf der Karte bedeuten","Wer die Karte gemalt hat","Wie viel die Karte kostet"], richtig:1,
-   erklaerung:"Die <b>Legende</b> ist der „Schlüssel“ zur Karte. Dort steht, was jedes Zeichen bedeutet.",
+ /* 10 */ { typ:"raetsel", frage:"Welcher Begriff aus der Erdkunde ist gemeint?", emoji:"🗺️ + 🔑",
+   optionen:["Die Legende","Die Schatzkarte","Der Maßstab","Der Kompass"], richtig:0,
+   erklaerung:"Die <b>Legende</b> ist der „Schlüssel“ zur Karte. Dort steht, was jedes Zeichen und jede Farbe bedeutet.",
    diskussion:"Welche Zeichen bräuchtet ihr für eine Karte von eurem Stadtteil?" },
 
- { typ:"quiz", frage:"Der Weihnachtsmann wohnt angeblich am Nordpol. In welche Himmelsrichtung muss er von uns aus fliegen, um nach Hause zu kommen?",
+ /* 11 */ { typ:"quiz", frage:"Der Weihnachtsmann wohnt angeblich am Nordpol. In welche Himmelsrichtung fliegt er von uns aus nach Hause?",
    optionen:["Norden","Osten","Süden","Westen"], richtig:0,
    erklaerung:"Der Nordpol liegt im <b>Norden</b>. Merksatz für die Himmelsrichtungen im Uhrzeigersinn: <b>N</b>ie <b>O</b>hne <b>S</b>eife <b>W</b>aschen.",
    diskussion:"In welche Himmelsrichtung liegt von der Schule aus euer Zuhause?" },
 
- /* ---------- Politik: Wer bestimmt in der Stadt? ---------- */
- { typ:"quiz", frage:"Wer wählt den Gemeinderat (in Städten: Stadtrat)?",
-   optionen:["Die Bürgermeisterin","Die Lehrerinnen und Lehrer","Die Bürgerinnen und Bürger der Gemeinde","Der Bundeskanzler"], richtig:2,
-   erklaerung:"Die <b>Bürgerinnen und Bürger</b> wählen den Gemeinderat <b>alle 5 Jahre</b>. Er trifft sich im Rathaus, und die Sitzungen sind meist öffentlich.",
-   diskussion:"Warum wird nicht einmal für immer gewählt, sondern alle 5 Jahre neu?" },
+ /* 12 */ { typ:"aufdecken", frage:"Welches Gebäude ist das?", hinweis:"Öffnet die Türchen! Jede Stadt hat so ein Gebäude.",
+   bild:"bilder/rathaus.svg",
+   optionen:["Ein Rathaus","Eine Kirche","Ein Bahnhof"], richtig:0,
+   loesung:"Das Rathaus",
+   erklaerung:"Im <b>Rathaus</b> trifft sich der <b>Gemeinderat</b>. Hier arbeitet auch die <b>Bürgermeisterin oder der Bürgermeister</b>.",
+   diskussion:"Die Ratssitzungen sind öffentlich. Warum ist das wichtig?",
+   credit:"Zeichnung: eigene Darstellung" },
 
- { typ:"schaetz", frage:"Wie viele Mitglieder kann der Gemeinderat in großen Städten haben?",
+ /* 13 */ { typ:"aufdecken", frage:"Was passiert hier?", hinweis:"Öffnet die Türchen!",
+   bild:"bilder/wahl.svg",
+   loesung:"Eine Wahl!",
+   erklaerung:"Die Bürgerinnen und Bürger <b>wählen</b> den Gemeinderat und die Bürgermeisterin oder den Bürgermeister – <b>alle 5 Jahre</b>. Hinter der Wand der Wahlkabine kreuzt man geheim an.",
+   diskussion:"Warum ist die Wahl geheim? Was wäre, wenn alle sehen könnten, was ihr ankreuzt?",
+   credit:"Zeichnung: eigene Darstellung" },
+
+ /* 14 */ { typ:"schaetz", frage:"Wie viele Mitglieder kann der Gemeinderat in großen Städten haben?",
    wert:90, einheit:"Mitglieder", hinweis:"Tipp: In kleinen Gemeinden sind es mindestens 20.",
    erklaerung:"In großen Städten sind es <b>bis zu 90 Mitglieder</b>.",
    diskussion:"Warum braucht eine große Stadt mehr Ratsmitglieder als ein Dorf?" },
 
- { typ:"quiz", frage:"Ab welchem Alter darf man in NRW den Gemeinderat bzw. Stadtrat wählen?",
+ /* 15 */ { typ:"quiz", frage:"Ab welchem Alter darf man in NRW den Gemeinderat bzw. Stadtrat wählen?",
    optionen:["Ab 12 Jahren","Ab 16 Jahren","Ab 18 Jahren","Ab 21 Jahren"], richtig:1,
    erklaerung:"Bei <b>Kommunalwahlen</b> in NRW darf man schon <b>ab 16 Jahren</b> wählen.",
    diskussion:"Ist 16 ein gutes Alter? Oder sollten auch Kinder in eurem Alter wählen dürfen? Sammelt Gründe dafür und dagegen." },
 
- { typ:"quiz", frage:"Wer ist Chef oder Chefin der Verwaltung im Rathaus?",
-   optionen:["Der Bürgermeister oder die Bürgermeisterin","Der Hausmeister","Der Polizeipräsident","Die Schulleiterin"], richtig:0,
-   erklaerung:"Die <b>Bürgermeisterin oder der Bürgermeister</b> leitet die Verwaltung, beruft die Ratssitzungen ein und vertritt die Gemeinde nach außen.",
+ /* 16 */ { typ:"wahr", frage:"Die Bürgermeisterin oder der Bürgermeister leitet die Verwaltung im Rathaus.",
+   richtig:0,
+   erklaerung:"<b>Richtig!</b> Die Bürgermeisterin oder der Bürgermeister ist Chef der <b>Verwaltung</b>, beruft die Ratssitzungen ein und vertritt die Gemeinde nach außen.",
    diskussion:"Was würdet ihr als Erstes tun, wenn ihr einen Tag lang Bürgermeister wärt?" },
 
- { typ:"quiz", frage:"Der Gemeinderat ist sich nicht einig. Wie wird dann entschieden?",
-   optionen:["Der Lauteste gewinnt.","Es wird abgestimmt: Die Mehrheit entscheidet.","Man wirft eine Münze.","Es wird gar nicht entschieden."], richtig:1,
-   erklaerung:"Im Gemeinderat wird abgestimmt. Es gilt die <b>Stimmenmehrheit</b>.",
-   diskussion:"Ist eine Mehrheitsentscheidung immer gerecht? Was ist mit denen, die verloren haben?" },
+ /* 17 */ { typ:"raetsel", frage:"Wer ist gemeint?", emoji:"💶 + 📒 + 🏛️",
+   optionen:["Die Kämmerin / der Kämmerer","Der Hausmeister","Ein Bankräuber","Die Bäckerin"], richtig:0,
+   erklaerung:"Die <b>Kämmerin</b> kümmert sich um das Geld der Stadt und den <b>Haushaltsplan</b>: Darin steht, wofür die Stadt Geld ausgibt.",
+   diskussion:"Jeder Euro kann nur einmal ausgegeben werden. Was ist euch wichtiger: neue Spielplätze oder schönere Schultoiletten?" },
 
- { typ:"quiz", frage:"Was macht die Kämmerin oder der Kämmerer einer Stadt?",
-   optionen:["Räumt die Kammern im Rathaus auf","Kümmert sich um das Geld der Stadt und den Haushaltsplan","Schmückt den Weihnachtsbaum vor dem Rathaus","Leitet die Feuerwehr"], richtig:1,
-   erklaerung:"Im <b>Haushaltsplan</b> steht, wie viel Geld die Stadt hat und wofür sie es ausgibt. Jeder Euro kann nur einmal ausgegeben werden.",
-   diskussion:"Was ist euch wichtiger: neue Spielplätze oder schönere Schultoiletten? Begründet." },
-
- { typ:"quiz", frage:"Wer bezahlt das Schulgebäude unserer Schule?",
+ /* 18 */ { typ:"quiz", frage:"Wer bezahlt das Schulgebäude unserer Schule?",
    optionen:["Die Lehrerinnen und Lehrer","Die Eltern","Die Stadt","Der Weihnachtsmann"], richtig:2,
    erklaerung:"Die <b>Stadt</b> ist für Schulgebäude, Tische und Tafeln zuständig. Die Lehrkräfte bezahlt das <b>Land NRW</b>.",
    diskussion:"Was würdet ihr an unserer Schule verbessern, wenn die Stadt mehr Geld hätte?" },
 
- { typ:"quiz", frage:"Funpark Rohnstein: Alle wollen etwas anderes. Was ist ein Kompromiss?",
+ /* 19 */ { typ:"quiz", frage:"Funpark Rohnstein: Alle wollen etwas anderes. Was ist ein Kompromiss?",
    optionen:["Einer bekommt alles, die anderen nichts.","Jede Seite gibt ein bisschen nach, damit alle etwas zufrieden sind.","Man streitet, bis einer aufgibt.","Man macht einfach gar nichts."], richtig:1,
    erklaerung:"Bei einem <b>Kompromiss</b> bekommt niemand alles – aber alle bekommen etwas.",
    diskussion:"Wo macht ihr zu Hause Kompromisse? Zum Beispiel an Weihnachten: Welcher Film läuft, was gibt es zu essen?" },
 
- { typ:"meinung", frage:"Auf einer freien Wiese im Stadtteil ist nur Platz für EINE Sache. Was soll dort hin?",
+ /* 20 */ { typ:"meinung", frage:"Auf einer freien Wiese im Stadtteil ist nur Platz für EINE Sache. Was soll dort hin?",
    optionen:["Ein Spielplatz für Kinder","Bänke und Schatten für Seniorinnen und Senioren","Ein Bolzplatz für Jugendliche","Parkplätze für die Geschäfte"],
    diskussion:"Wer wäre mit eurer Wahl unzufrieden? Wie könnte ein <b>Kompromiss</b> aussehen?" },
 
- /* ---------- Jugendliche mischen mit ---------- */
- { typ:"quiz", frage:"In vielen Städten gibt es ein Jugendparlament (Jugendgemeinderat). Was darf es oft?",
-   optionen:["Gesetze für ganz Deutschland machen","Eigene Anträge in den Gemeinderat einbringen","Die Bürgermeisterin absetzen","Die Schulferien verlängern"], richtig:1,
-   erklaerung:"Das <b>Jugendparlament</b> darf oft eigene <b>Anträge</b> stellen. Entscheiden muss am Ende aber der Gemeinderat.",
+ /* 21 */ { typ:"wahr", frage:"Ein Jugendparlament darf ganz allein entscheiden, dass in der Stadt ein neuer Bolzplatz gebaut wird.",
+   richtig:1,
+   erklaerung:"<b>Falsch!</b> Das Jugendparlament darf oft eigene <b>Anträge</b> in den Gemeinderat einbringen. Entscheiden muss am Ende aber der <b>Gemeinderat</b>.",
    diskussion:"Reicht es, wenn Jugendliche nur Vorschläge machen dürfen? Oder sollten sie mitentscheiden?" },
 
- { typ:"quiz", frage:"Kristina aus dem Jugendbeirat sagt: Unser Jugendzentrum ist schwer umzusetzen. Warum?",
+ /* 22 */ { typ:"quiz", frage:"Kristina aus dem Jugendbeirat sagt: Unser Jugendzentrum ist schwer umzusetzen. Warum?",
    optionen:["Die Stadt hat kein Geld dafür.","Niemand hat Lust darauf.","Der Bürgermeister hat es verboten.","Es gibt in der Stadt schon zehn Jugendzentren."], richtig:0,
    erklaerung:"Kristina sagt: <b>Es ist kein Geld da.</b> Ihr Jugendbeirat arbeitet schon seit über zwei Jahren an dem Projekt.",
    diskussion:"Sollte Kristinas Gruppe aufgeben oder weitermachen? Was könnte sie noch tun?" },
 
- { typ:"quiz", frage:"Welches Recht haben alle Kinder nach den Kinderrechten der Vereinten Nationen?",
+ /* 23 */ { typ:"quiz", frage:"Welches Recht haben alle Kinder nach den Kinderrechten der Vereinten Nationen?",
    optionen:["Ab 10 Jahren wählen","Ihre Meinung sagen und gehört werden","Selbst Bürgermeister werden","Nie mehr Hausaufgaben machen"], richtig:1,
    erklaerung:"Kinder haben das Recht, bei Dingen, die sie betreffen, <b>ihre Meinung zu sagen</b>. Erwachsene müssen sie anhören und ernst nehmen.",
    diskussion:"Wo dürft ihr eure Meinung schon sagen: zu Hause, in der Klasse, in der Stadt? Wo fehlt es noch?" },
 
- { typ:"meinung", frage:"Finale: Ihr seid im Kinder- und Jugendparlament unserer Stadt. Was wäre euer erster Antrag?",
+ /* 24 */ { typ:"meinung", frage:"Ihr seid im Kinder- und Jugendparlament unserer Stadt. Was wäre euer erster Antrag?",
    optionen:["Neuer Spielplatz oder Bolzplatz","Sicherer Schulweg","Treffpunkt oder Jugendzentrum","Eure eigene Idee …"],
    diskussion:"Wer könnte gegen euren Antrag sein? Mit welchen Gründen könntet ihr den Gemeinderat überzeugen?" }
 ];
 
 /* ---------------- Zustand ---------------- */
-const TUEREN = 24;
-let pos = -1;               // -1 = Start, FRAGEN.length = Ende
-const zustand = FRAGEN.map(() => ({offen:false, wahl:null, auf:new Set()}));
+const TUEREN = 24;            // Türchen beim Bild-Aufdecken
+let ansicht = "start";        // start | kalender | frage | ende
+let pos = -1;                 // aktuelle Frage
+const zustand = FRAGEN.map(() => ({offen:false, wahl:null, auf:new Set(), besucht:false}));
 const $ = s => document.querySelector(s);
 const folie = $("#folie");
 const BST = ["A","B","C","D"];
-const TYPNAME = {quiz:"❓ Quiz", schaetz:"🤔 Schätzfrage", aufdecken:"🎁 Aufdecken", meinung:"💬 Meinungsfrage"};
-// zufällige Reihenfolge der Türchennummern (wie beim Adventskalender)
-const NUMMERN = FRAGEN.map(() => { const a=[...Array(TUEREN).keys()].map(i=>i+1); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; });
+const TYPNAME = {quiz:"❓ Quiz", schaetz:"🤔 Schätzfrage", aufdecken:"🎁 Bild aufdecken", meinung:"💬 Meinungsfrage", wahr:"✅ Richtig oder falsch?", raetsel:"😀 Emoji-Rätsel"};
+const mische = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+// Anordnung der Kalendertürchen (zufällig, wie beim echten Adventskalender)
+const ANORDNUNG = mische([...Array(FRAGEN.length).keys()]);
+const NUMMERN = FRAGEN.map(() => mische([...Array(TUEREN).keys()].map(i=>i+1)));
 
 function zahlText(f, v){
   return v.toLocaleString("de-DE",{minimumFractionDigits:f.komma||0, maximumFractionDigits:f.komma||0});
 }
+function hatLoesung(f){ return f.richtig !== undefined; }
 
-function optionenHTML(f,z){
+function optionenHTML(f,z,extra){
   const ok = i => Array.isArray(f.richtig) ? f.richtig.includes(i) : i === f.richtig;
-  return `<div class="optionen${f.bild ? " einspaltig" : ""}">` + f.optionen.map((o,i)=>{
+  const opts = f.typ === "wahr" ? ["✔ Richtig","✘ Falsch"] : f.optionen;
+  return `<div class="optionen${extra||""}">` + opts.map((o,i)=>{
     let k = "opt";
     if(z.wahl === i) k += " gewaehlt";
-    if(z.offen && f.richtig !== undefined) k += (ok(i) ? " richtig" : " falsch");
-    const zeichen = z.offen && f.richtig !== undefined && ok(i) ? "✓" : "";
-    return `<button class="${k}" data-i="${i}"><span class="bst">${BST[i]}</span><span>${o}</span><span class="zeichen">${zeichen}</span></button>`;
+    if(z.offen && hatLoesung(f)) k += (ok(i) ? " richtig" : " falsch");
+    const zeichen = z.offen && hatLoesung(f) && ok(i) ? "✓" : "";
+    const bst = f.typ === "wahr" ? "" : `<span class="bst">${BST[i]}</span>`;
+    return `<button class="${k}" data-i="${i}">${bst}<span>${o}</span><span class="zeichen">${zeichen}</span></button>`;
   }).join("") + `</div>`;
+}
+function loesungenHTML(f){
+  const erk = f.erklaerung ? `<div class="erklaerung">💡 ${f.erklaerung}${f.quelle ? `<div class="quelle">${f.quelle}</div>` : ""}</div>` : "";
+  const dis = f.diskussion ? `<div class="diskussion"><b>💬 Sprecht darüber:</b> ${f.diskussion}</div>` : "";
+  return `<div class="loesungen${erk && dis ? "" : " eins"}">${erk}${dis}</div>`;
+}
+function wahlKlicks(z){
+  folie.querySelectorAll(".opt").forEach(b => b.onclick = () => { if(z.offen) return; const i=+b.dataset.i; z.wahl = (z.wahl===i ? null : i); zeige(); });
 }
 
 /* ---------------- Anzeigen ---------------- */
-function zeige(){
-  punkteZeichnen();
-  const istFrage = pos >= 0 && pos < FRAGEN.length, z = istFrage ? zustand[pos] : null, f = istFrage ? FRAGEN[pos] : null;
-  $("#btnZurueck").disabled = pos < 0;
+function knoepfe(){
+  const istFrage = ansicht === "frage", f = istFrage ? FRAGEN[pos] : null, z = istFrage ? zustand[pos] : null;
+  const alleFertig = zustand.every(z => z.offen);
+  $("#btnStart").classList.toggle("hide", ansicht !== "start");
+  $("#btnKalender").classList.toggle("hide", !(istFrage || ansicht === "ende"));
   $("#btnAufloesen").classList.toggle("hide", !istFrage || z.offen);
   $("#btnAufloesen").textContent = istFrage && f.typ === "meinung" ? "Diskutieren 💬" : "Auflösen 🎁";
   $("#btnTuer").classList.toggle("hide", !istFrage || f.typ !== "aufdecken" || z.offen || z.auf.size >= TUEREN);
-  $("#btnWeiter").classList.toggle("hide", pos >= FRAGEN.length);
-  $("#btnWeiter").textContent = pos < 0 ? "Los geht's! 🎅" : (pos === FRAGEN.length-1 ? "Zum Abschluss 🎄" : "Weiter →");
+  $("#btnEnde").classList.toggle("hide", !(ansicht === "kalender" && alleFertig));
+}
+function punkteZeichnen(){
+  $("#punkte").innerHTML = FRAGEN.map((_,i)=>`<span class="${ansicht==="frage" && i===pos?"jetzt":(zustand[i].offen?"fertig":"")}"></span>`).join("");
+}
 
-  if(pos < 0){ folie.innerHTML = startHTML(); return; }
-  if(pos >= FRAGEN.length){ folie.innerHTML = endeHTML(); return; }
+function zeige(){
+  punkteZeichnen(); knoepfe();
+  if(ansicht === "start"){ folie.innerHTML = startHTML(); return; }
+  if(ansicht === "ende"){ folie.innerHTML = endeHTML(); return; }
+  if(ansicht === "kalender"){ folie.innerHTML = kalenderHTML(); folie.querySelectorAll(".ktuer").forEach(t => t.onclick = () => oeffneFrage(+t.dataset.i, t)); return; }
 
-  let h = `<div class="zeile"><span class="nummer">Frage ${pos+1} von ${FRAGEN.length}</span><span class="typ ${f.typ}">${TYPNAME[f.typ]}</span>
+  const f = FRAGEN[pos], z = zustand[pos];
+  let h = `<div class="zeile"><span class="nummer">Türchen ${pos+1}</span><span class="typ ${f.typ}">${TYPNAME[f.typ]}</span>
            ${f.typ==="aufdecken" && !z.offen ? `<span class="nummer rechts">Geöffnet: ${z.auf.size} von ${TUEREN}</span>` : ""}</div>
            <h2 class="frage">${f.frage}</h2>`;
 
   if(f.typ === "aufdecken"){
     if(!z.offen && f.hinweis) h += `<p class="hinweis">${f.hinweis}</p>`;
-    const sp = f.hoch ? 4 : 6, ze = f.hoch ? 6 : 4;
     const tueren = `<div class="tuerbox"><div class="tuerrahmen${z.offen?" klein":""}"><img src="${f.bild}" alt="verdecktes Bild">
-          <div class="tueren" style="grid-template-columns:repeat(${sp},1fr);grid-template-rows:repeat(${ze},1fr)">` +
+          <div class="tueren" style="grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)">` +
           NUMMERN[pos].map((n,i)=>`<button class="tuer${z.offen||z.auf.has(i)?" offen":""}" data-i="${i}" aria-label="Türchen ${n}"><span><b>${n}</b></span></button>`).join("") +
           `</div></div></div>`;
-    if(f.optionen){
-      h += `<div class="bildzeile mitTueren">${tueren}<div class="bildinhalt">${optionenHTML(f,z)}</div></div>`;
-    } else h += tueren;
-    if(z.offen) h += `<p class="loesung">${f.loesung}</p><div class="erklaerung">💡 ${f.erklaerung}</div><div class="credit">${f.credit}</div>`;
+    if(f.optionen) h += `<div class="bildzeile mitTueren">${tueren}<div class="bildinhalt">${optionenHTML(f,z," einspaltig")}</div></div>`;
+    else h += tueren;
+    if(z.offen) h += `<p class="loesung">${f.loesung}</p>` + loesungenHTML(f) + `<div class="credit">${f.credit||""}</div>`;
     folie.innerHTML = h;
     folie.querySelectorAll(".tuer").forEach(t => t.onclick = () => oeffne(+t.dataset.i));
-    if(f.optionen && !z.offen) folie.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i=+b.dataset.i; z.wahl = (z.wahl===i ? null : i); zeige(); });
+    wahlKlicks(z);
     return;
   }
 
-  let inhalt = "";
-  if(f.typ === "meinung"){
-    inhalt += `<p class="meinungshinweis">Hier gibt es kein Richtig oder Falsch – entscheidet euch und begründet!</p>`;
-  }
-  if(f.typ === "quiz" || f.typ === "meinung"){
-    inhalt += optionenHTML(f,z);
-  }
+
+  if(f.typ === "meinung") h += `<p class="meinungshinweis">Hier gibt es kein Richtig oder Falsch – entscheidet euch und begründet!</p>`;
+  if(f.typ === "raetsel") h += `<div class="emojizeile"><div class="emojibox">${f.emoji}</div>${optionenHTML(f,z," einspaltig")}</div>`;
+  if(f.typ === "quiz" || f.typ === "meinung") h += optionenHTML(f,z);
+  if(f.typ === "wahr") h += optionenHTML(f,z," wahrwahl");
   if(f.typ === "schaetz"){
-    inhalt += `<p class="hinweis">${f.hinweis}</p>`;
-    inhalt += z.offen
-      ? `<div class="schaetzbox offen"><div class="zahl" id="zahl">0</div><div class="einheit">${f.einheit}</div></div>`
+    h += `<p class="hinweis">${f.hinweis}</p>`;
+    h += z.offen
+      ? `<div class="schaetzbox offen"><div class="zahl" id="zahl">${zahlText(f,f.wert)}</div><div class="einheit">${f.einheit}</div></div>`
       : `<div class="schaetzbox"><div class="fragezeichen">?</div></div>`;
   }
-  if(f.bild){
-    h += `<div class="bildzeile"><figure class="bildrahmen"><img src="${f.bild}" alt="Bild zur Frage"><figcaption>${f.credit}</figcaption></figure><div class="bildinhalt">${inhalt}</div></div>`;
-  } else h += inhalt;
-  if(z.offen){
-    const erk = f.erklaerung ? `<div class="erklaerung">💡 ${f.erklaerung}${f.quelle ? `<div class="quelle">${f.quelle}</div>` : ""}</div>` : "";
-    const dis = f.diskussion ? `<div class="diskussion"><b>💬 Sprecht darüber:</b> ${f.diskussion}</div>` : "";
-    h += `<div class="loesungen${erk && dis ? "" : " eins"}">${erk}${dis}</div>`;
-  }
+  if(z.offen) h += loesungenHTML(f);
   folie.innerHTML = h;
-
-  if((f.typ === "quiz" || f.typ === "meinung") && !z.offen){
-    folie.querySelectorAll(".opt").forEach(b => b.onclick = () => { const i=+b.dataset.i; z.wahl = (z.wahl===i ? null : i); zeige(); });
-  }
+  wahlKlicks(z);
 }
 
+function kalenderHTML(){
+  const fertig = zustand.filter(z=>z.offen).length;
+  return `<div class="kalkopf"><h2>🗓️ Welches Türchen öffnen wir?</h2><p>${fertig} von ${FRAGEN.length} geschafft</p></div>
+    <div class="kalender">` + ANORDNUNG.map(i => {
+      const z = zustand[i];
+      if(z.offen) return `<button class="ktuer erledigt" data-i="${i}" title="Frage noch einmal ansehen"><b>${i+1}<small>✓ ${TYPNAME[FRAGEN[i].typ].split(" ")[0]}</small></b></button>`;
+      return `<button class="ktuer" data-i="${i}" aria-label="Türchen ${i+1}"><b><span>${i+1}</span></b></button>`;
+    }).join("") + `</div>`;
+}
 function startHTML(){
   return `<div class="gross">
-    <div class="emoji">🎅🌍</div>
-    <h1>Das große<br><span class="gold">GL-Weihnachtsquiz</span></h1>
-    <p>${FRAGEN.length} Fragen – wie ein Adventskalender! Zu Erdkunde, Geschichte und Politik: von Archäologen bis zum Jugendparlament.</p>
-    <div class="legende"><span class="typ quiz">❓ Quiz</span><span class="typ schaetz">🤔 Schätzfrage</span><span class="typ meinung">💬 Meinungsfrage</span></div>
-    <p class="tasten">Überlegt zuerst: A, B, C oder D? Begründet eure Antwort – dann wird aufgelöst.</p>
-    <p class="tasten">Tastatur: <kbd>→</kbd> weiter · <kbd>←</kbd> zurück · <kbd>Enter</kbd> auflösen · <kbd>F</kbd> Vollbild</p>
+    <div class="emoji">🎅🗓️</div>
+    <h1>Der große<br><span class="gold">GL-Adventskalender</span></h1>
+    <p>24 Türchen – hinter jedem steckt eine Frage zu Erdkunde, Geschichte und Politik. Ihr entscheidet, welches Türchen wir öffnen!</p>
+    <div class="legende"><span class="typ quiz">❓ Quiz</span><span class="typ wahr">✅ Richtig oder falsch?</span><span class="typ raetsel">😀 Emoji-Rätsel</span><span class="typ aufdecken">🎁 Bild aufdecken</span><span class="typ schaetz">🤔 Schätzfrage</span><span class="typ meinung">💬 Meinungsfrage</span></div>
+    <p class="tasten">Überlegt zuerst und begründet eure Antwort – dann wird aufgelöst.</p>
+    <p class="tasten"><kbd>Enter</kbd> auflösen · <kbd>Esc</kbd> Kalender · <kbd>Leertaste</kbd> Bild-Türchen · <kbd>F</kbd> Vollbild</p>
   </div>`;
 }
 function endeHTML(){
   return `<div class="gross">
     <div class="emoji">🎄🎁</div>
     <h1>Frohe Weihnachten<br><span class="gold">und schöne Ferien!</span></h1>
-    <p>Danke fürs Mitraten und Mitdiskutieren, Klasse 5/1. Erholt euch gut!</p>
+    <p>Alle 24 Türchen sind offen. Danke fürs Mitraten und Mitdiskutieren, Klasse 5/1!</p>
   </div>`;
 }
 
-function punkteZeichnen(){
-  $("#punkte").innerHTML = FRAGEN.map((_,i)=>`<span class="${i===pos?"jetzt":(zustand[i].offen?"fertig":"")}"></span>`).join("");
+/* ---------------- Navigation ---------------- */
+function oeffneFrage(i, el){
+  if(el && !zustand[i].offen){
+    el.classList.add("geht-auf");
+    setTimeout(() => { pos = i; ansicht = "frage"; zeige(); }, 550);
+  } else { pos = i; ansicht = "frage"; zeige(); }
 }
+function zumKalender(){ if(ansicht === "frage" || ansicht === "ende"){ ansicht = "kalender"; zeige(); } }
 
-/* ---------------- Türchen ---------------- */
+/* ---------------- Bild-Türchen ---------------- */
 function oeffne(i){
-  if(pos < 0 || pos >= FRAGEN.length) return;
+  if(ansicht !== "frage") return;
   const z = zustand[pos];
   if(z.offen || z.auf.has(i)) return;
   z.auf.add(i);
-  // nur die Tür und den Zähler ändern, damit die Animation läuft
   const t = folie.querySelector(`.tuer[data-i="${i}"]`);
   if(t) t.classList.add("offen");
   const zaehler = folie.querySelector(".nummer.rechts");
@@ -638,7 +690,7 @@ function oeffne(i){
   if(z.auf.size >= TUEREN) $("#btnTuer").classList.add("hide");
 }
 function zufallsTuer(){
-  if(pos < 0 || pos >= FRAGEN.length || FRAGEN[pos].typ !== "aufdecken") return;
+  if(ansicht !== "frage" || FRAGEN[pos].typ !== "aufdecken") return;
   const z = zustand[pos]; if(z.offen) return;
   const frei = [...Array(TUEREN).keys()].filter(i=>!z.auf.has(i)); if(!frei.length) return;
   oeffne(frei[Math.floor(Math.random()*frei.length)]);
@@ -646,13 +698,14 @@ function zufallsTuer(){
 
 /* ---------------- Auflösen ---------------- */
 function aufloesen(){
-  if(pos < 0 || pos >= FRAGEN.length) return;
+  if(ansicht !== "frage") return;
   const z = zustand[pos], f = FRAGEN[pos];
   if(z.offen) return;
   z.offen = true;
   zeige();
   if(f.typ === "schaetz"){
     const el = $("#zahl"), start = performance.now(), dauer = 1800;
+    el.textContent = zahlText(f, 0);
     const schritt = t => {
       const p = Math.min(1,(t-start)/dauer), e = 1 - Math.pow(1-p,3);
       el.textContent = zahlText(f, f.wert*e);
@@ -661,13 +714,12 @@ function aufloesen(){
     requestAnimationFrame(schritt);
   }
 }
-function weiter(){ if(pos < FRAGEN.length){ pos++; zeige(); } }
-function zurueck(){ if(pos > -1){ pos--; zeige(); } }
 
-$("#btnWeiter").onclick = weiter;
-$("#btnZurueck").onclick = zurueck;
+$("#btnStart").onclick = () => { ansicht = "kalender"; zeige(); };
+$("#btnKalender").onclick = zumKalender;
 $("#btnAufloesen").onclick = aufloesen;
 $("#btnTuer").onclick = zufallsTuer;
+$("#btnEnde").onclick = () => { ansicht = "ende"; zeige(); };
 /* ---------------- Musik: Weihnachtslieder als Spieluhr/Glocken (Web Audio, keine Datei) ---------------- */
 const Musik = (function(){
   const N = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -756,11 +808,9 @@ function vollbild(){
 }
 $("#btnVoll").onclick = vollbild;
 document.addEventListener("keydown", e => {
-  const aufdecken = pos >= 0 && pos < FRAGEN.length && FRAGEN[pos].typ === "aufdecken" && !zustand[pos].offen;
-  if(e.key === " " && aufdecken){ e.preventDefault(); zufallsTuer(); }
-  else if(e.key === "ArrowRight" || e.key === "PageDown" || e.key === " "){ e.preventDefault(); weiter(); }
-  else if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); zurueck(); }
-  else if(e.key === "Enter"){ e.preventDefault(); aufloesen(); }
+  if(e.key === " " && ansicht === "frage"){ e.preventDefault(); zufallsTuer(); }
+  else if(e.key === "Escape" || e.key === "Backspace"){ e.preventDefault(); zumKalender(); }
+  else if(e.key === "Enter"){ e.preventDefault(); if(ansicht === "start"){ ansicht = "kalender"; zeige(); } else aufloesen(); }
   else if(e.key === "f" || e.key === "F"){ vollbild(); }
 });
 
@@ -782,7 +832,6 @@ document.addEventListener("keydown", e => {
   for(let i=0;i<28;i++){ const b=document.createElement("span"); b.className="birne"; l.appendChild(b); }
 })();
 
-// Bilder vorladen
 FRAGEN.forEach(f => { if(f.bild){ const i = new Image(); i.src = f.bild; } });
 zeige();
 </script>
