@@ -28,7 +28,11 @@ jobs:
       - name: Neue Namen vom Server holen
         id: holen
         run: |
-          curl -fsS --max-time 30 "https://mued-edu.de/api/?a=titel_liste" -o /tmp/titel.json
+          # Server nicht erreichbar (z. B. Domain noch nicht aktiv) -> nichts tun statt Fehlschlag
+          if ! curl -fsS --max-time 30 "https://mued-edu.de/api/?a=titel_liste" -o /tmp/titel.json; then
+            echo "::warning::mued-edu.de nicht erreichbar – Abgleich übersprungen"
+            echo "anzahl=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           t = json.load(open("/tmp/titel.json")).get("titel") or {}
