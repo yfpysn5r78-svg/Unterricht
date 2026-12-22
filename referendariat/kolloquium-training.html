@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.0">
+<meta name="version" content="2.0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kolloquium-Training · v1.0</title>
+<title>Kolloquium-Training · v2.0</title>
 <style>
 :root{color-scheme:light;--wand:#12504e;--wand2:#0c3b3a;--holz2:#96592c;--papier:#fbf7ec;--ink:#1d2423;--leise:#56615f;--akzent2:#b5341a;--stein:#d9d4c5;--linie:#cfc8b4}
 *{box-sizing:border-box;min-width:0}
@@ -76,6 +76,24 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
 .feld{margin-bottom:18px;max-width:680px}.feld label{display:block;font-weight:600}
 .feld textarea{width:100%;min-height:76px;padding:10px 12px;border:2px solid #8b938f;border-radius:8px;background:#fff;resize:vertical}
 .wieder{max-width:720px}
+.zurueck{display:block;min-height:44px;margin:-6px 0 12px;padding:6px 14px;border-color:#8b938f;font-size:15.5px}
+.hinweis{background:#fff;border:2px dashed var(--wand);border-radius:8px;padding:10px 14px;font-size:15.5px}
+.wege{position:relative;height:430px;max-width:820px;margin:6px 0 14px;border:2px solid #8a8676;border-radius:12px;background:#efe6cf;overflow:hidden}
+.wege svg{position:absolute;inset:0;width:100%;height:100%}
+.wege path{fill:none;stroke:#7d735b;stroke-width:4;stroke-dasharray:3 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.wege path.an{stroke:var(--akzent2);stroke-width:6;stroke-dasharray:none}
+.wege path.fern{stroke-width:3;stroke-dasharray:1 8;opacity:.4}
+.ort{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;border:0;background:none!important}
+.ort i{display:grid;place-items:center;width:64px;height:64px;border-radius:50% 46% 52% 44%;background:var(--stein);border:3px solid #6f6a58;box-shadow:0 5px 0 #6f6a58;font:700 44px/1 Rockwell,"Roboto Slab",Georgia,serif;transition:transform .15s}
+.ort:hover i{transform:translateY(-3px)}
+.ort.offen i{background:var(--wand);border-color:var(--wand2);box-shadow:0 5px 0 var(--wand2);color:#fff;padding-bottom:22px}
+.ort.an i{background:var(--akzent2);border-color:#7f2210;box-shadow:0 5px 0 #7f2210}
+.ort span{position:absolute;top:75px;left:50%;transform:translateX(-50%);width:max-content;max-width:112px;background:var(--papier);border:1px solid #8a8676;border-radius:6px;padding:2px 6px;font-size:14px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.ort.an span{border:2px solid var(--akzent2)}
+.hier{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:80%;text-align:center;background:var(--wand2);color:#fff;border-radius:10px;padding:6px 16px;font-weight:700;line-height:1.2}
+.hier small{display:block;font-size:14px;font-weight:500;color:#cfe0dd}
+#weg{max-width:820px;margin-bottom:18px;scroll-margin:80px}
+@media(min-width:760px){.ort span{max-width:150px}}
 .phasen{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 16px}
 .phasen li{flex:1;display:flex;gap:10px;align-items:center;padding:7px 12px;border:2px solid var(--linie);border-radius:8px;color:var(--leise);line-height:1.2}
 .phasen b{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;font-size:15px}
@@ -287,8 +305,8 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
 </head>
 <body>
 <header id="kopf" hidden>
-  <div><small>Restzeit</small><div id="uhr"><span id="uhrT"></span></div></div>
-  <div class="bahn"><small>Kolloquium</small><div><i id="balken"></i></div></div>
+  <div><small>Fiktive Restzeit</small><div id="uhr"><span id="uhrT"></span></div></div>
+  <div class="bahn"><small>Gespielte 60 Minuten Kolloquium</small><div><i id="balken"></i></div></div>
   <button id="pause">Pause</button><button id="ende" style="margin-left:0">Beenden</button>
 </header>
 <svg id="szene" viewBox="310 40 580 280" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
@@ -323,48 +341,48 @@ const T = (id, feld, titel, impulse, karten, wege, info, offen) => THEMEN.push({
 T("het", "U", "Umgang mit Heterogenität",
 ["Sie haben mehrfach gesagt, dass das Leistungsgefälle in Ihren Lerngruppen sehr groß ist. Wie begegnen Sie dieser Heterogenität in Planung und Durchführung von Unterricht?",
  ["In einer Erarbeitungsphase sind einige nach wenigen Minuten fertig, andere kommen kaum in die Aufgabe hinein. Wie reagieren Sie, und wie begründen Sie das?", [0,2,3,5]]],
-[["T","Recht auf Differenz","Herbart spricht von der „Verschiedenheit der Köpfe“. Nach von Hentig heißt Recht auf Gleichheit auch Recht auf Differenz. Dauerhafter Gleichschritt lässt sich didaktisch nicht rechtfertigen.","Wie begründen Sie, dass nicht alle dasselbe tun?","93"],
- ["T","Matthäusprinzip","Wer viel weiß, lernt leichter dazu. Ohne Steuerung öffnet sich die Schere zwischen Starken und Schwachen, besonders in autonomen Gruppen.","Was passiert, wenn Sie heterogene Gruppen einfach selbstständig arbeiten lassen?","76"],
- ["P","Fundamentum und Additum","Grundlegende Aufgaben für alle, weiterführende als Pflicht oder Wahl. Dazu gestufte Hilfen, zwischen denen die Lernenden wählen.","Was genau bekommen die Schnellen, was die Langsamen?","94"],
- ["P","Lerntempoduett","Wer mit ähnlichem Tempo fertig ist, tauscht sich aus. Für schnelle Paare sind Zeitpuffer einzuplanen.","Wie vermeiden Sie Leerlauf bei den Schnellen?","98"],
- ["R","Recht auf individuelle Förderung","§ 1 Abs. 1 SchulG NRW gibt jedem jungen Menschen ein Recht auf Bildung, Erziehung und individuelle Förderung.","Ist Differenzierung für Sie Kür oder Pflicht?","§ 1 SchulG NRW"],
- ["K","Offenheit überfordert manche","Offener Unterricht nützt eher Leistungsstärkeren. Schwächere und Unkonzentrierte brauchen mehr Struktur und Lenkung.","Brauchen schwächere Lernende eher offenen oder eher gelenkten Unterricht?","77"]],
+[["T","Recht auf Differenz","Ich gehe davon aus, dass meine Lernenden verschieden sind und nicht alle zur selben Zeit dasselbe lernen können. Schon Herbart sprach von der „Verschiedenheit der Köpfe“. Gleich behandeln heißt für mich deshalb nicht, dass alle dasselbe tun, sondern dass jeder das bekommt, was ihn weiterbringt.","Wie begründen Sie, dass nicht alle dasselbe tun?","93"],
+ ["T","Matthäusprinzip","Wer schon viel weiß, lernt leichter dazu, und wer wenig weiß, fällt eher zurück. Das nennt man Matthäusprinzip: Wer hat, dem wird gegeben. Wenn ich nicht gegensteuere, wird der Abstand in der Klasse also größer, gerade in sehr selbstständigen Phasen.","Was passiert, wenn Sie heterogene Gruppen einfach selbstständig arbeiten lassen?","76"],
+ ["P","Fundamentum und Additum","Ich plane einen Grundteil, das Fundamentum, den alle schaffen sollen, und weiterführende Aufgaben, das Additum. Dazu lege ich gestufte Hilfen bereit, und die Lernenden entscheiden selbst, ob sie eine brauchen.","Was genau bekommen die Schnellen, was die Langsamen?","94"],
+ ["P","Lerntempoduett","Wer fertig ist, trifft sich mit jemandem, der ungefähr gleich schnell war, und vergleicht die Ergebnisse. Das ist das Lerntempoduett. So warten die Schnellen nicht, und die Langsamen kommen nicht unter Druck. Für die schnellen Paare plane ich eine Zusatzaufgabe ein.","Wie vermeiden Sie Leerlauf bei den Schnellen?","98"],
+ ["R","Recht auf individuelle Förderung","Differenzierung ist für mich keine Kür. § 1 Schulgesetz gibt jedem jungen Menschen ein Recht auf individuelle Förderung. Ich muss also begründen können, wie ich in meinem Unterricht darauf eingehe.","Ist Differenzierung für Sie Kür oder Pflicht?","§ 1 SchulG NRW"],
+ ["K","Offenheit überfordert manche","Offener Unterricht hilft nicht automatisch allen. Starke kommen damit oft gut zurecht, Schwächere verlieren leichter den Überblick. Deshalb gebe ich ihnen klarere Schritte und mehr Anleitung und öffne den Unterricht nach und nach.","Brauchen schwächere Lernende eher offenen oder eher gelenkten Unterricht?","77"]],
 [["dia","Gestufte Hilfen","In meiner Klasse … habe ich vor der Reihe kurz den Lernstand erhoben. Danach wusste ich, wer welche Hilfe braucht.","Wie sind Sie bei dieser Erhebung des Lernstands vorgegangen?"],
- ["ent","Individuelle Förderung","An unserer Schule gibt es dafür …. Das haben wir im Kollegium weiterentwickelt, weil …","Wie kam es denn zu dieser Entwicklung an Ihrer Schule?"],
+ ["ent","Individuelle Förderung","An unserer Schule gibt es dafür … Das haben wir im Kollegium weiterentwickelt, weil …","Wie kam es denn zu dieser Entwicklung an Ihrer Schule?"],
  ["elt","Unterschiedliche Aufgaben","Als ich in … verschiedene Aufgaben verteilt habe, fragten Eltern nach, ob das gerecht ist. Darüber habe ich mit ihnen gesprochen.","Wie haben Sie dieses Gespräch mit den Eltern geführt?"],
  ["beg","Die Schnellen","Eine Schülerin war in … ständig vor allen anderen fertig. Mehr Aufgaben haben nicht geholfen, also habe ich …","Welche Möglichkeiten sehen Sie denn für so leistungsstarke Kinder?"]], "unterricht");
 
 T("bin", "U", "Formen der Binnendifferenzierung",
 ["Welche Formen von Binnendifferenzierung kennen Sie, beziehungsweise haben Sie schon erfolgreich eingesetzt?",
  "Warum und wie differenzieren Sie innerhalb einer Lerngruppe?"],
-[["P","Nach Umfang und Niveau","Zusatzaufgaben für Schnelle, Aufgaben auf verschiedenen Stufen: Reproduktion, Reorganisation, Transfer.","Wie unterscheiden sich Ihre Aufgabenniveaus?","94, 314"],
- ["P","Nach Hilfen","Gestufte Unterstützung, zum Beispiel Lückentext, Wortschatzhilfe oder keine Hilfe. Alle arbeiten am selben Gegenstand.","Wie helfen Sie, ohne die Aufgabe zu entwerten?","94"],
- ["P","Nach Interesse und Zugang","Die Lernenden wählen den Gegenstand, an dem sie eine Methode üben, oder den Lernweg.","Wo dürfen Lernende bei Ihnen wirklich wählen?","314–315"],
- ["P","Offene und selbst gestellte Aufgaben","Mehrere Lösungswege sind erwünscht. Lernende erfinden eigene Aufgaben und ordnen sie nach Schwierigkeit.","Wie differenzieren Sie ohne drei verschiedene Arbeitsblätter?","94"],
- ["T","Kooperatives Lernen","Think – Pair – Share verbindet Einzel-, Partner- und Gruppenarbeit und sichert individuelle Verantwortung (Green, Weidner).","Welche Rolle spielt Kooperation beim Differenzieren?","95"],
- ["K","Voraussetzungen","Nötig sind Wissensrahmen und Methodenbasis der Klasse sowie Diagnosefähigkeit der Lehrkraft. Darum stufenweise einführen.","Warum scheitert Binnendifferenzierung manchmal?","93"]],
+[["P","Nach Umfang und Niveau","Ich kann nach Menge oder nach Schwierigkeit differenzieren. Beim Niveau denke ich in drei Stufen: etwas wiedergeben, etwas neu ordnen, etwas auf einen neuen Fall übertragen. Wichtig ist mir, dass die schwerere Aufgabe wirklich anspruchsvoller ist und nicht nur länger.","Wie unterscheiden sich Ihre Aufgabenniveaus?","94, 314"],
+ ["P","Nach Hilfen","Alle arbeiten am selben Material, aber mit unterschiedlich viel Hilfe, zum Beispiel mit Wortliste, Satzanfängen oder Lückentext. So bleibt das Ziel für alle gleich, und wir können am Ende gemeinsam darüber sprechen.","Wie helfen Sie, ohne die Aufgabe zu entwerten?","94"],
+ ["P","Nach Interesse und Zugang","Man kann auch nach Interesse differenzieren. Die Lernenden wählen dann zum Beispiel das Fallbeispiel selbst, üben daran aber alle dieselbe Methode. Das kostet mich wenig Vorbereitung und bringt viel Motivation.","Wo dürfen Lernende bei Ihnen wirklich wählen?","314–315"],
+ ["P","Offene und selbst gestellte Aufgaben","Bei offenen Aufgaben gibt es mehrere Lösungswege, und jeder steigt auf seinem Niveau ein. Ich lasse die Lernenden auch eigene Aufgaben erfinden und nach Schwierigkeit ordnen. So brauche ich nicht drei verschiedene Arbeitsblätter.","Wie differenzieren Sie ohne drei verschiedene Arbeitsblätter?","94"],
+ ["T","Kooperatives Lernen","Bei Think, Pair, Share denkt erst jeder allein nach, dann tauscht man sich zu zweit aus, dann in der Gruppe oder Klasse. So muss sich jeder selbst Gedanken machen, und auch Unsichere haben etwas, das sie sagen können.","Welche Rolle spielt Kooperation beim Differenzieren?","95"],
+ ["K","Voraussetzungen","Binnendifferenzierung klappt nur, wenn die Klasse Methoden kennt und selbstständig arbeiten kann und wenn ich weiß, wer was braucht. Deshalb fange ich klein an, etwa mit einer Wahlaufgabe, und steigere das langsam.","Warum scheitert Binnendifferenzierung manchmal?","93"]],
 [["lb","Aufgaben auf mehreren Niveaus","In … durften alle ihr Niveau selbst wählen. Schwierig wurde es, als ich die Ergebnisse bewerten musste.","Wie haben Sie die Leistungen dann bewertet?"],
  ["grup","Kooperatives Lernen","In der Reihe zu … habe ich mit arbeitsteiligen Gruppen differenziert. Eine Gruppe lief gut, bei einer anderen musste ich …","Woran lag es, dass eine Gruppe funktioniert hat und die andere nicht?"],
  ["abs","Material teilen","Differenziertes Material allein zu erstellen, schafft niemand. In der Fachschaft … teilen wir es und haben uns dabei auch über Anforderungen verständigt.","Wie weit gehen diese Absprachen in Ihrer Fachschaft?"]], "beispiel");
 
 T("beg", "U", "Leistungsstarke fördern",
 ["Welche Angebote gibt es denn für die guten Schülerinnen und Schüler?"],
-[["P","Drehtürmodell","Einzelne nehmen in ihrem starken Fach am Unterricht einer höheren Klasse teil. Ein Lernvertrag regelt, wie Versäumtes nachgeholt wird.","Was tun Sie, wenn Binnendifferenzierung nicht mehr reicht?","316"],
- ["P","Herausfordern im Unterricht","Lehraufgaben übernehmen, lautes Denken als Expertenmodell, anspruchsvollere statt bloß mehr Aufgaben.","Bekommen die Starken bei Ihnen einfach mehr vom Gleichen?","269, 314"],
- ["P","Angebote außerhalb des Fachunterrichts","Akademien, Wettbewerbe, Arbeitsgemeinschaften und Exkursionen. In Einzelfällen Springen, am besten mit Schnupperphase.","Wann halten Sie Überspringen für sinnvoll?","318"],
- ["T","Begabung ist dynamisch","Begabung ist keine feste Größe, sondern entfaltet sich im Wechselspiel von Anlage und Umwelt.","Was verstehen Sie überhaupt unter Begabung?","264–265"],
- ["K","Hochbegabung bleibt oft unerkannt","Unterforderung zeigt sich als Störung, Rückzug oder psychosomatische Beschwerden. Die Diagnose gehört in Fachhände.","Woran erkennen Sie ein unterfordertes Kind?","268, 308"]],
-[["ent","Förderangebote","An meiner Schule gibt es für die Starken …. Ich habe mitbekommen, wie so ein Angebot entsteht und woran es hängt.","Woran hängt es denn, ob so ein Angebot an einer Schule gelingt?"],
+[["P","Drehtürmodell","Beim Drehtürmodell verlässt ein Kind stundenweise den eigenen Unterricht und nimmt zum Beispiel in seinem starken Fach in einer höheren Klasse teil. In einem Lernvertrag halten wir fest, wie es den verpassten Stoff nachholt.","Was tun Sie, wenn Binnendifferenzierung nicht mehr reicht?","316"],
+ ["P","Herausfordern im Unterricht","Leistungsstarke brauchen nicht mehr vom Gleichen, sondern andere Aufgaben. Ich lasse sie zum Beispiel etwas erklären, ein Problem laut durchdenken oder eine kniffligere Frage untersuchen.","Bekommen die Starken bei Ihnen einfach mehr vom Gleichen?","269, 314"],
+ ["P","Angebote außerhalb des Fachunterrichts","Im Unterricht allein kann ich nicht alles auffangen. Deshalb weise ich auf Wettbewerbe, AGs oder Schülerakademien hin. Beim Überspringen einer Klasse finde ich eine Schnupperphase sinnvoll, damit das Kind es erst ausprobieren kann.","Wann halten Sie Überspringen für sinnvoll?","318"],
+ ["T","Begabung ist dynamisch","Begabung ist für mich nichts Festes, das man hat oder nicht hat. Anlagen entwickeln sich erst, wenn die Umgebung sie anregt. Deshalb sage ich nicht „Der ist halt unbegabt“, sondern frage, welche Anregung fehlt.","Was verstehen Sie überhaupt unter Begabung?","264–265"],
+ ["K","Hochbegabung bleibt oft unerkannt","Hochbegabte fallen nicht immer durch gute Noten auf. Manche stören, ziehen sich zurück oder haben Bauchschmerzen, weil sie sich langweilen. Wenn ich so etwas vermute, spreche ich es an, die Diagnose überlasse ich aber Fachleuten.","Woran erkennen Sie ein unterfordertes Kind?","268, 308"]],
+[["ent","Förderangebote","An meiner Schule gibt es für die Starken … Ich habe mitbekommen, wie so ein Angebot entsteht und woran es hängt.","Woran hängt es denn, ob so ein Angebot an einer Schule gelingt?"],
  ["klas","Unterforderung","Ein Schüler in … galt als Störer. Als er eine anspruchsvollere Aufgabe bekam, war Ruhe.","Wie gehen Sie sonst mit Unruhe in Ihren Lerngruppen um?"],
  ["elt","Springen oder Drehtür","Bei einem Kind stand die Frage im Raum, ob es … soll. Die Eltern hatten dazu eine klare Vorstellung, wir zunächst eine andere.","Wie sind Sie mit den Eltern zu einer Lösung gekommen?"]], "unterricht");
 
 T("dia", "U", "Diagnose",
 ["Bevor Sie differenzieren, müssen Sie ja erst einmal feststellen, wer stärker oder schwächer ist. Wie finden Sie das eigentlich heraus?"],
-[["T","Stärken und Ursachen, nicht nur Defizite","Diagnose entdeckt Fähigkeiten und fragt nach Hintergründen von Schwierigkeiten. Sie dient immer der Förderung.","Wozu diagnostizieren Sie, wenn nicht zur Benotung?","304"],
- ["T","Status und Verlauf","Zustandsdiagnostik erfasst den aktuellen Stand, Verlaufsdiagnostik fragt, was den Lernprozess hemmt oder stützt.","Was unterscheidet Ihre Diagnose von einem Test?","305"],
- ["P","Vier Phasen","Wahrnehmen, verstehen, entscheiden, überprüfen. Der Prozess verläuft spiralförmig, Lernende sind beteiligt.","Was folgt bei Ihnen auf die Diagnose?","309–310"],
- ["P","Instrumente","Kompetenzcheck vor der Klassenarbeit, dialogischer Diagnosebogen, Lernvereinbarung mit wenigen, überprüfbaren Schritten.","Welches Instrument haben Sie selbst eingesetzt?","310–312"],
- ["K","Momentaufnahme statt Etikett","Auch Diagnosen unterliegen Beobachtungsfehlern. Sie dürfen Lernende nicht auf eine Rolle festlegen.","Wie verhindern Sie, dass Diagnose stigmatisiert?","305, 307"]],
+[["T","Stärken und Ursachen, nicht nur Defizite","Ich diagnostiziere, um zu fördern, nicht um zu benoten. Deshalb frage ich zuerst, was jemand schon kann, und dann, woran es bei den Schwierigkeiten liegt. Erst mit der Ursache weiß ich, welche Hilfe passt.","Wozu diagnostizieren Sie, wenn nicht zur Benotung?","304"],
+ ["T","Status und Verlauf","Man unterscheidet zwei Blickrichtungen: Die Zustandsdiagnostik zeigt, was jemand gerade kann. Die Verlaufsdiagnostik zeigt, wie sich jemand entwickelt und was beim Lernen hilft oder bremst. Für die Förderung ist mir der Verlauf wichtiger.","Was unterscheidet Ihre Diagnose von einem Test?","305"],
+ ["P","Vier Phasen","Ich gehe in vier Schritten vor: Ich beobachte, ich versuche zu verstehen, ich entscheide mich für eine Förderung, und ich prüfe, ob sie geholfen hat. Danach beginnt es von vorn. Die Lernenden beziehe ich dabei ein.","Was folgt bei Ihnen auf die Diagnose?","309–310"],
+ ["P","Instrumente","Vor einer Klassenarbeit nutze ich gern einen Kompetenzcheck. Die Lernenden schätzen selbst ein, was sie schon können, und bekommen passende Übungen. Mit Einzelnen schließe ich eine Lernvereinbarung mit wenigen, überprüfbaren Schritten.","Welches Instrument haben Sie selbst eingesetzt?","310–312"],
+ ["K","Momentaufnahme statt Etikett","Eine Diagnose ist immer nur eine Momentaufnahme, und ich kann mich irren. Deshalb vermeide ich feste Etiketten wie „der Schwache“ und überprüfe meine Einschätzung regelmäßig.","Wie verhindern Sie, dass Diagnose stigmatisiert?","305, 307"]],
 [["bin","Was folgt auf die Diagnose","Nach dem Kompetenzcheck in … habe ich die Aufgaben für die nächste Stunde umgestellt, und zwar so: …","Welche Formen der Differenzierung haben sich dabei bewährt?"],
  ["gre","Grenzen der eigenen Diagnose","Bei einem Schüler in … kam ich nicht weiter, weil hinter den Schwierigkeiten mehr steckte. Ich habe dann … angesprochen.","Wo stoßen Sie als Lehrkraft an Ihre Grenzen?"],
  ["fall","Austausch über einzelne Lernende","In der Klassenkonferenz haben wir über … gesprochen, und jede Lehrkraft hatte etwas anderes beobachtet. Dieser Austausch hat mir geholfen.","Tauschen Sie sich über solche Fälle auch in fester Form aus?"]], "beispiel");
@@ -372,11 +390,11 @@ T("dia", "U", "Diagnose",
 T("ziel", "U", "Ziele und Kompetenzen",
 ["Sie formulieren ja für jede Stunde Unterrichtsziele. In welchem Verhältnis stehen die Stundenziele zu den im Kernlehrplan fixierten Kompetenzen?",
  ["Kompetenzorientierung oder Bildung: Ist das ein Widerspruch?", [1,3,4]]],
-[["T","Vom Lehrplan zur Stunde","Kompetenzen sind langfristige Lernergebnisse. Jahresplanung, Reihe und Einzelstunde konkretisieren sie, das Stundenziel ist ein überprüfbarer Teilschritt.","Kann man eine Kompetenz in einer Stunde erreichen?","37–40"],
- ["T","Output statt Stoff","Nach PISA zählt, was Lernende können, nicht was dran war. Das richtet sich gegen „träges Wissen“.","Was hat sich durch die Kompetenzorientierung geändert?","37–38"],
- ["P","Vom Ergebnis her planen","Ziel mit Operator formulieren, Aufgabe und Sicherung darauf abstimmen, am Ende prüfen, woran man das Gelingen erkennt.","Woran erkennen Sie, dass Ihr Stundenziel erreicht ist?","40, 74"],
- ["T","Klafkis Didaktische Analyse","Gegenwarts-, Zukunfts- und exemplarische Bedeutung, Sachstruktur, Zugänglichkeit. So begründe ich, warum ein Inhalt lohnt.","Warum sollen die Lernenden gerade das lernen?","44"],
- ["K","Kritik an der Kompetenzorientierung","Vorgeworfen werden Verengung, Ökonomisierung und eine Inflation der Kompetenzen. Bildung bleibt als Maßstab nötig.","Geht vor lauter Kompetenzen die Bildung verloren?","38, 46–47"]],
+[["T","Vom Lehrplan zur Stunde","Der Kernlehrplan sagt, was die Lernenden am Ende einer längeren Zeit können sollen. In einer Stunde kann ich eine Kompetenz nicht vollständig erreichen. Mein Stundenziel ist ein kleiner Schritt dahin, den ich am Ende auch überprüfen kann.","Kann man eine Kompetenz in einer Stunde erreichen?","37–40"],
+ ["T","Output statt Stoff","Früher stand im Lehrplan vor allem, welcher Stoff dran ist. Seit PISA steht im Vordergrund, was die Lernenden am Ende können. Dahinter steckt die Kritik am „trägen Wissen“, also an Wissen, das man hat, aber nicht anwenden kann.","Was hat sich durch die Kompetenzorientierung geändert?","37–38"],
+ ["P","Vom Ergebnis her planen","Ich plane vom Ende her: Was sollen die Lernenden nach der Stunde können, und woran sehe ich das? Danach wähle ich die Aufgabe und die Sicherung aus. Ein genauer Operator hilft mir, das Ziel klar zu formulieren.","Woran erkennen Sie, dass Ihr Stundenziel erreicht ist?","40, 74"],
+ ["T","Klafkis Didaktische Analyse","Mit Klafki frage ich mich: Warum lohnt sich dieses Thema für meine Klasse heute und für ihre Zukunft? Wofür steht es als Beispiel? Und wie bekommen sie Zugang dazu? Wenn ich darauf keine Antwort habe, stimmt etwas an der Auswahl nicht.","Warum sollen die Lernenden gerade das lernen?","44"],
+ ["K","Kritik an der Kompetenzorientierung","Kritisiert wird, dass Kompetenzen Schule auf Messbares und Nützliches verengen. Das nehme ich ernst. Für mich ist es aber kein Widerspruch: Kompetenzen zeigen, was jemand kann, und Bildung fragt, wozu das gut ist.","Geht vor lauter Kompetenzen die Bildung verloren?","38, 46–47"]],
 [["abs","Vom Lehrplan zur Stunde","In der Fachkonferenz … haben wir den schulinternen Lehrplan überarbeitet und diskutiert, was am Ende wirklich gekonnt werden soll.","Haben Sie sich dort auch auf gemeinsame Maßstäbe geeinigt?"],
  ["klau","Überprüfbare Ziele","Vor der Klausur in … habe ich meine Stundenziele neben die Aufgaben gelegt und gemerkt, dass …","Wie gehen Sie denn bei der Erstellung einer Klausur vor?"],
  ["fach","Bildung als Maßstab","In meiner Reihe zu … ging es mir nicht nur um das Können, sondern auch um eine Haltung, nämlich …","Welchen Erziehungsauftrag sehen Sie in Ihrem Fach?"]], "beispiel");
@@ -384,25 +402,25 @@ T("ziel", "U", "Ziele und Kompetenzen",
 T("mod", "U", "Didaktische Modelle",
 ["Welches didaktische Modell nutzen Sie für Ihre Planung, und warum nicht nur eines?",
  "Was ist ein didaktisches Modell, und welchen Nutzen haben Modelle für Ihre Unterrichtspraxis?"],
-[["T","Denkbrillen","Modelle ordnen Komplexität für Analyse und Planung. Sie sind keine Rezepte, sondern der rationale Kern späterer Routinen.","Planen Sie im Alltag wirklich mit einem Modell?","36–37"],
- ["T","Berliner Modell","Vier Entscheidungsfelder (Intentionen, Themen, Methoden, Medien) und zwei Bedingungsfelder. Prinzipien: Interdependenz, Variabilität, Kontrollierbarkeit.","Wie zeigt sich Interdependenz in Ihrer Planung?","34–35"],
- ["T","Klafki","Bildung ist der Maßstab, Ziele und Inhalte haben Vorrang. Leitideen: exemplarisches Prinzip, Selbstbestimmung, Mitbestimmung, Solidarität.","Was meint Klafki mit kategorialer Bildung?","41–46"],
- ["T","Handlungsorientierung nach Meyer","Ein vereinbartes Handlungsprodukt leitet den Prozess, Kopf- und Handarbeit sind ausgewogen. Sie ersetzt den Lehrgang nicht.","Wo liegen die Grenzen handlungsorientierten Unterrichts?","49–54"],
- ["T","Konstruktivistische Didaktik","Lernen ist individuelle Konstruktion, Vorwissen und Fehler werden ernst genommen. Kritik: „Die Sache der Schule ist die Sache“ (Terhart).","Ist dann jede Schülerantwort richtig?","55–62"],
- ["K","Kein Modell genügt","Je starrer ein Modell angewendet wird, desto mehr Nebenwirkungen (Weinert). Instruktion, Beteiligung und Aneignung gehören zusammen.","Warum entscheiden Sie sich nicht für ein Modell?","64–66"]],
+[["T","Denkbrillen","Didaktische Modelle sind für mich wie Brillen: Jede lässt mich etwas anderes an meinem Unterricht sehen. Sie sind keine Rezepte, sondern helfen mir, Entscheidungen zu begründen. Im Alltag habe ich vieles davon schon als Routine im Kopf.","Planen Sie im Alltag wirklich mit einem Modell?","36–37"],
+ ["T","Berliner Modell","Beim Berliner Modell entscheide ich über Ziele, Inhalte, Methoden und Medien und schaue mir vorher die Voraussetzungen der Klasse an. Interdependenz heißt: Alles hängt zusammen. Wenn ich die Methode ändere, muss ich auch prüfen, ob das Ziel noch passt.","Wie zeigt sich Interdependenz in Ihrer Planung?","34–35"],
+ ["T","Klafki","Für Klafki geht es im Unterricht um Bildung, also darum, dass junge Menschen selbst bestimmen, mitbestimmen und solidarisch handeln können. Deshalb kommt zuerst die Frage, was sich zu lernen lohnt, und erst dann die Methode. Ich wähle Beispiele, an denen man etwas Allgemeines versteht.","Was meint Klafki mit kategorialer Bildung?","41–46"],
+ ["T","Handlungsorientierung nach Meyer","Bei der Handlungsorientierung nach Hilbert Meyer steht am Ende ein Produkt, auf das wir uns vorher geeinigt haben, zum Beispiel eine Ausstellung. Kopf und Hand arbeiten zusammen. Das ersetzt für mich aber nicht, dass ich manches auch gezielt erkläre.","Wo liegen die Grenzen handlungsorientierten Unterrichts?","49–54"],
+ ["T","Konstruktivistische Didaktik","Der Konstruktivismus sagt: Wissen kann ich nicht einfach übertragen, jeder baut es sich selbst auf. Deshalb knüpfe ich am Vorwissen an und nutze Fehler. Das heißt aber nicht, dass jede Antwort richtig ist. Die Sache bleibt der Maßstab.","Ist dann jede Schülerantwort richtig?","55–62"],
+ ["K","Kein Modell genügt","Ich lege mich nicht auf ein Modell fest, weil jedes etwas ausblendet. Mal muss ich anleiten, mal beteiligen, mal selbst arbeiten lassen. Ich nehme das Modell, das mir bei der jeweiligen Frage am meisten hilft.","Warum entscheiden Sie sich nicht für ein Modell?","64–66"]],
 [["prof","Anwendung in der Planung","Am Anfang habe ich lange Entwürfe nach Modell geschrieben. Inzwischen frage ich zuerst … und plane dadurch anders.","Wie hat sich Ihre Planung im Lauf der Ausbildung verändert?",[2,3,4]],
- ["meth","Handlungsorientierung","In … habe ich eine Reihe mit einem Handlungsprodukt geplant, nämlich …. Zwischendurch musste ich doch wieder stärker lenken.","Wie viel Lenkung braucht Unterricht aus Ihrer Sicht?",[0,1,3,4]],
+ ["meth","Handlungsorientierung","In … habe ich eine Reihe mit einem Handlungsprodukt geplant, nämlich … Zwischendurch musste ich doch wieder stärker lenken.","Wie viel Lenkung braucht Unterricht aus Ihrer Sicht?",[0,1,3,4]],
  ["refl","Modell als Auswertungshilfe","Nach einer misslungenen Stunde zu … hat mir das Modell geholfen zu erkennen, dass … nicht zusammenpasste.","Wie werten Sie Ihren Unterricht sonst aus?"]], "beispiel");
 
 T("meth", "U", "Methodenwahl und Lenkung",
 [["Eine Kollegin sagt: „Frontalunterricht ist veraltet, den mache ich nicht mehr.“ Wie nehmen Sie Stellung?", [0,1,3,4]],
  ["Instruktion oder Selbststeuerung: Wie viel Lenkung braucht guter Unterricht?", [0,1,3,4]],
  ["In einer Prüfungsstunde möchte man viel zeigen. Wie viele Methodenwechsel sind sinnvoll?", [0,2,4]]],
-[["T","Mythos der besten Methode","Keine Methode ist grundsätzlich überlegen. Entscheidend sind Kombination und Abfolge, also die „Orchestrierung“.","Gibt es die beste Unterrichtsmethode?","76"],
- ["T","Direkte Instruktion","Zugleich lehrergesteuert und schülerorientiert, mit klaren Zielen, Übung und Rückmeldung. Bei Hattie wirksam (d = 0,59).","Ist direkte Instruktion nicht einfach Frontalunterricht?","76–82"],
- ["T","Methodentiefe vor Methodenvielfalt","Meyer hält die Tiefe für wichtiger als die Vielfalt. Jeder Wechsel braucht eine didaktische Funktion.","Warum haben Sie in Ihrer Stunde nicht öfter gewechselt?","78"],
- ["P","Frontalunterricht verbessern und reduzieren","Geeignet zum Orientieren, Darstellen, Sichern und Koordinieren. Seine Dauerpräsenz ist begründungspflichtig.","Wann ist Frontalunterricht für Sie die richtige Wahl?","79–82"],
- ["K","Methoden sind nicht neutral","Sie prägen Aneignung und soziales Lernen mit. Deshalb begründe ich sie aus Ziel, Sache und Lernvoraussetzungen.","Wählen Sie zuerst die Methode oder zuerst das Ziel?","71, 75"]],
+[["T","Mythos der besten Methode","Die beste Methode gibt es nicht. Entscheidend ist, dass sie zum Ziel, zum Thema und zur Klasse passt und dass die Phasen gut aufeinander aufbauen. Man spricht auch von der Orchestrierung des Unterrichts.","Gibt es die beste Unterrichtsmethode?","76"],
+ ["T","Direkte Instruktion","Direkte Instruktion heißt: Ich mache das Ziel klar, erkläre und zeige etwas, lasse üben und gebe Rückmeldung. Ich steuere also stark, habe aber die Lernenden ständig im Blick. Das ist mehr als ein Vortrag und nach Hattie sehr wirksam.","Ist direkte Instruktion nicht einfach Frontalunterricht?","76–82"],
+ ["T","Methodentiefe vor Methodenvielfalt","Mir ist wichtiger, eine Methode gründlich zu nutzen, als oft zu wechseln. Meyer nennt das Methodentiefe. Jeder Wechsel muss einen Zweck haben, denn er kostet Zeit und Aufmerksamkeit.","Warum haben Sie in Ihrer Stunde nicht öfter gewechselt?","78"],
+ ["P","Frontalunterricht verbessern und reduzieren","Frontalunterricht ist nicht veraltet. Ich nutze ihn, wenn ich einen Überblick geben, etwas erklären oder Ergebnisse sichern will. Problematisch wird es erst, wenn er die ganze Stunde füllt. Dann muss ich das gut begründen können.","Wann ist Frontalunterricht für Sie die richtige Wahl?","79–82"],
+ ["K","Methoden sind nicht neutral","Mit der Methode entscheide ich auch, was nebenbei gelernt wird. In der Gruppe lernt man zum Beispiel, sich abzustimmen, im Vortrag das Zuhören. Deshalb frage ich zuerst nach Ziel und Lerngruppe und wähle erst dann die Methode.","Wählen Sie zuerst die Methode oder zuerst das Ziel?","71, 75"]],
 [["gesp","Frontalphasen","In … habe ich eine Erarbeitung im Plenum gemacht, obwohl Gruppenarbeit geplant war. Das Gespräch lief erst zäh, dann habe ich …","Woran lag es, dass das Gespräch zunächst nicht in Gang kam?",[0,1,2,4]],
  ["refl","Methodentiefe","In einer Stunde zu … hatte ich vier Wechsel geplant. In der Nachbesprechung wurde mir klar, dass zwei gereicht hätten.","Was nehmen Sie aus solchen Nachbesprechungen mit?"],
  ["klas","Offene Phasen","In der Klasse … habe ich offene Phasen erst nach und nach eingeführt, weil die Routinen fehlten. Begonnen habe ich mit …","Welche Routinen haben Sie in dieser Klasse aufgebaut?"],
@@ -412,11 +430,11 @@ T("grup", "U", "Gruppenarbeit",
 [["Die Gruppenarbeit wirkt lebhaft, die Präsentationen sind aber dürftig, und die übrigen Gruppen hören kaum zu. Wo liegen die Ursachen, und was ändern Sie?", [0,1,3]],
  "Welche Bedingungen muss Gruppenarbeit erfüllen, damit sie gelingt?",
  ["Eine Gruppe streitet sich zu Beginn und lehnt die Aufgabe ab. Wie verhalten Sie sich?", [0,2,4]]],
-[["P","Gute Aufgabe","Sie ist nur durch Kooperation sinnvoll lösbar, mit klaren Vorgaben zu Inhalt, Arbeitsweise, Zeit und Präsentation. Vage Aufträge heißen „Pädagogik der leeren Hand“.","Woran erkennt man einen guten Gruppenauftrag?","100–103"],
- ["T","Verantwortungsdiffusion","Je größer die Gruppe, desto mehr Trittbrettfahren. Dagegen helfen drei bis sechs Personen und vorgeschaltete Einzelarbeit.","Was machen Sie mit denen, die sich ausruhen?","100–101"],
- ["T","Phasen nach Tuckman","Forming, Storming, Norming, Performing, Informing. Konflikte am Anfang sind normal, nicht vorschnell abbrechen.","Wann greifen Sie in einen Gruppenkonflikt ein?","101–102"],
- ["P","Auswertung sichern","Ohne Auswertung droht die „Verpuffungsfalle“. Höraufträge, Raster, Marktplatz oder eine übergreifende Frage helfen.","Wie bringen Sie die anderen zum Zuhören?","102–103"],
- ["P","Lehrerrolle","Arrangieren, dann zurückhaltend beobachten und nur auf Bedarf helfen, am Ende die Auswertung moderieren.","Was tun Sie, während die Gruppen arbeiten?","100–103"]],
+[["P","Gute Aufgabe","Eine Gruppenaufgabe ist gut, wenn man die Gruppe wirklich braucht, um sie zu lösen. Ich sage klar, was zu tun ist, wie viel Zeit bleibt und wie präsentiert wird. Nur „Diskutiert mal über …“ reicht nicht.","Woran erkennt man einen guten Gruppenauftrag?","100–103"],
+ ["T","Verantwortungsdiffusion","Je größer die Gruppe, desto eher verlässt sich einer auf den anderen. Das nennt man Verantwortungsdiffusion. Deshalb bilde ich Gruppen von drei bis sechs Personen und lasse am Anfang jeden erst einmal allein arbeiten.","Was machen Sie mit denen, die sich ausruhen?","100–101"],
+ ["T","Phasen nach Tuckman","Gruppen durchlaufen nach Tuckman Phasen: Sie finden sich, geraten aneinander, einigen sich auf Regeln und arbeiten dann erst richtig gut. Streit am Anfang ist also normal. Ich breche deshalb nicht gleich ab, sondern helfe, sich zu einigen.","Wann greifen Sie in einen Gruppenkonflikt ein?","101–102"],
+ ["P","Auswertung sichern","Wenn die Ergebnisse nur vorgestellt und dann abgehakt werden, verpufft die Arbeit. Deshalb bekommen die Zuhörenden einen Auftrag, oder wir führen alles unter einer gemeinsamen Frage zusammen. Ein Marktplatz ist auch eine gute Möglichkeit.","Wie bringen Sie die anderen zum Zuhören?","102–103"],
+ ["P","Lehrerrolle","Vor der Gruppenarbeit bereite ich alles gut vor, dann halte ich mich zurück. Ich beobachte und helfe, wenn jemand fragt oder eine Gruppe wirklich feststeckt. Am Ende moderiere ich die Auswertung.","Was tun Sie, während die Gruppen arbeiten?","100–103"]],
 [["grun","Trittbrettfahren","In … hat eine Schülerin fast alles allein gemacht. Bei der Bewertung wollte ich das nicht einfach übergehen und habe …","Wie kommen Sie bei Gruppenarbeiten zu Einzelnoten?"],
  ["klas","Konflikte in der Gruppe","In … gerieten zwei Schüler aneinander. Daraus haben wir im Klassenrat eine Regel für Gruppenarbeit gemacht.","Wie sorgen Sie insgesamt für ein gutes Miteinander in der Klasse?"],
  ["self","Auswertung","Bei den Präsentationen zu … haben sich die Gruppen gegenseitig Rückmeldung gegeben. Das lief besser, als ich erwartet hatte.","Lassen Sie Schülerinnen und Schüler sich auch gegenseitig bewerten?"]], "beispiel");
@@ -424,11 +442,11 @@ T("grup", "U", "Gruppenarbeit",
 T("gesp", "U", "Unterrichtsgespräch",
 [["Ihr Unterrichtsgespräch gerät ins Stocken: Die Lernenden raten, Sie formulieren die Frage immer wieder um. Was ist passiert, und welche Alternativen haben Sie?", [0,1,2,4]],
  ["Im Unterrichtsgespräch melden sich immer dieselben wenigen. Was folgt daraus für Ihre Unterrichtsgestaltung?", [2,3,4]]],
-[["T","Drei Gesprächsformen","Fragend-gelenkt, entwickelnd, Kreisgespräch. Sie unterscheiden sich in Lenkung, Fragetechnik und Rolle der Lehrkraft.","Was meinen Sie genau, wenn Sie Unterrichtsgespräch sagen?","86–93"],
- ["K","Kritik am fragend-gelenkten Verfahren","Ratespiel, „mündlicher Lückentext“, Stau bei der Suche nach dem einen Begriff. Berechtigt ist es bei eindeutigen Wissensinhalten.","Warum raten Ihre Lernenden, statt zu denken?","87–89"],
- ["P","Gute Fragen","Drei bis fünf sichtbare Leitfragen, eindeutig formuliert, keine Stapelfragen, genug Wartezeit. Beiträge an die Gruppe zurückgeben.","Wie lange warten Sie nach einer Frage?","86–91"],
- ["P","Alle beteiligen","Vor dem Plenum Murmelphase, Partnerinterview, Think – Pair – Share oder Kartenabfrage.","Wie erreichen Sie die Stillen?","92, 95, 98"],
- ["P","Lieber selbst erklären","Fehlt Wissen, hilft ein kurzer Lehrervortrag: lebendig, kurz, gegliedert. Meyer rät, mehr zu sagen und zu zeigen, weniger zu fragen.","Wann ist ein Lehrervortrag besser als ein Gespräch?","83–85"]],
+[["T","Drei Gesprächsformen","Unterrichtsgespräch ist nicht gleich Unterrichtsgespräch. Beim fragend-gelenkten Gespräch steuere ich stark. Beim entwickelnden Gespräch denken wir gemeinsam ein Problem durch. Im Kreisgespräch tauschen sich die Lernenden aus, und ich halte mich zurück.","Was meinen Sie genau, wenn Sie Unterrichtsgespräch sagen?","86–93"],
+ ["K","Kritik am fragend-gelenkten Verfahren","Wenn ich auf einen bestimmten Begriff hinauswill, fangen die Lernenden an zu raten. Das ist dann ein mündlicher Lückentext und kein Nachdenken. Sinnvoll ist enges Fragen nur, wenn ich eindeutiges Wissen abrufen will.","Warum raten Ihre Lernenden, statt zu denken?","87–89"],
+ ["P","Gute Fragen","Ich bereite wenige, klare Leitfragen vor und stelle immer nur eine auf einmal. Danach warte ich wirklich ab, auch wenn es kurz still ist. Antworten gebe ich an die Klasse weiter, statt jede selbst zu kommentieren.","Wie lange warten Sie nach einer Frage?","86–91"],
+ ["P","Alle beteiligen","Wenn sich immer dieselben melden, baue ich vorher eine kurze Murmelphase oder Partnerarbeit ein. Dann hat jeder schon etwas formuliert, und auch die Stillen trauen sich eher.","Wie erreichen Sie die Stillen?","92, 95, 98"],
+ ["P","Lieber selbst erklären","Wenn der Klasse das Wissen fehlt, bringt Fragen nichts. Dann erkläre ich es lieber selbst, kurz, anschaulich und gut gegliedert. Das ist ehrlicher und schneller als langes Raten.","Wann ist ein Lehrervortrag besser als ein Gespräch?","83–85"]],
 [["refl","Redeanteil","Ich habe eine Kollegin gebeten, in … meinen Redeanteil zu beobachten. Das Ergebnis hat mich überrascht: …","Nutzen Sie solche Rückmeldungen regelmäßig?"],
  ["lb","Die Stillen","In … gibt es eine Schülerin, die sich kaum meldet, schriftlich aber stark ist. Mit ihr habe ich vereinbart, dass …","Wie bewerten Sie denn die mündliche Leistung?"],
  ["mot","Angst vor Fehlern","In … haben sich viele erst gemeldet, als ich vorher eine Partnerphase eingebaut habe. Ich glaube, es ging um Sicherheit.","Wie stärken Sie die Motivation solcher Schülerinnen und Schüler?"]], "beispiel");
@@ -437,25 +455,25 @@ T("qual", "U", "Guter Unterricht",
 [["Was macht guten Unterricht aus? Welche Merkmale wirken am stärksten?", [0,1,2,3,5]],
  ["Sie bezeichnen Ihren Unterricht als kognitiv aktivierend. Woran kann man das in Ihrer Stunde erkennen?", [0,2,4]],
  ["Was verstehen Sie unter lernwirksamem Feedback, und wie setzen Sie es um?", [3,6]]],
-[["T","Meyer und Helmke","Beide nennen zehn Merkmale, darunter Struktur, Klassenführung, Klima, Klarheit, Aktivierung und Umgang mit Heterogenität.","Welches Merkmal ist Ihnen am wichtigsten, und warum?","77"],
- ["T","Struktur und echte Lernzeit","Diese beiden wirken am stärksten. Schwächen hier lassen sich kaum durch anderes ausgleichen.","Wie viel echte Lernzeit hatte Ihre letzte Stunde?","77"],
- ["T","Drei Basisdimensionen","Kognitive Aktivierung, Lernunterstützung und effiziente Klassenführung (Kunter/Baumert).","Was unterscheidet äußere Aktivität von Denkleistung?","66"],
- ["T","Hattie und Feedback","Die Lehrperson zählt, Feedback gehört zu den wirksamsten Faktoren (d = 0,73). Leitfragen: Wohin? Wie komme ich voran? Was folgt?","Wie sieht Feedback bei Ihnen konkret aus?","78"],
- ["P","Sicherung ist mehr als Abschreiben","Rückbezug auf die Ausgangsfrage, Bündelung durch die Lernenden, Transfer und kurze Überprüfung.","Wie sichern Sie, dass etwas hängen bleibt?","46, 74, 77"],
- ["K","Fast-Food-Hattie","Einzelwerte ohne Zusammenhang führen in die Irre. Merkmallisten sind Orientierung, keine Checkliste.","Sollte man Freiarbeit streichen, weil Hattie kaum Effekte findet?","78–79"],
- ["P","Feedback lernwirksam machen","Konkret, am Ziel orientiert und mit einem nächsten Schritt. Danach braucht es Zeit zum Überarbeiten. Lob oder eine Note allein sind noch kein Feedback.","Was passiert bei Ihnen nach einer Rückmeldung?","ergänzt"]],
+[["T","Meyer und Helmke","Meyer und Helmke haben Merkmale guten Unterrichts zusammengestellt, zum Beispiel klare Struktur, gutes Klima, Aktivierung und Umgang mit Unterschieden. Ich nutze sie nicht zum Abhaken, sondern um zu überlegen, woran ich gerade arbeiten will.","Welches Merkmal ist Ihnen am wichtigsten, und warum?","77"],
+ ["T","Struktur und echte Lernzeit","Am stärksten wirken klare Struktur und echte Lernzeit, also die Zeit, in der wirklich gelernt und nicht organisiert wird. Deshalb achte ich auf einen pünktlichen Beginn, klare Aufträge und kurze Übergänge.","Wie viel echte Lernzeit hatte Ihre letzte Stunde?","77"],
+ ["T","Drei Basisdimensionen","Man kann guten Unterricht auf drei Punkte bringen: Die Lernenden müssen wirklich nachdenken, sie werden dabei unterstützt, und die Klasse ist gut geführt. Beschäftigt sein reicht nicht. Eine Stunde kann lebhaft sein, ohne dass jemand nachdenkt.","Was unterscheidet äußere Aktivität von Denkleistung?","66"],
+ ["T","Hattie und Feedback","Nach Hattie gehört Feedback zu dem, was am stärksten wirkt. Drei Fragen helfen mir dabei: Wo willst du hin? Wo stehst du gerade? Was ist dein nächster Schritt?","Wie sieht Feedback bei Ihnen konkret aus?","78"],
+ ["P","Sicherung ist mehr als Abschreiben","Sicherung heißt für mich nicht, das Tafelbild abzuschreiben. Wir gehen zur Ausgangsfrage zurück, die Lernenden fassen selbst zusammen, und sie wenden es kurz an. Erst dann weiß ich, ob etwas angekommen ist.","Wie sichern Sie, dass etwas hängen bleibt?","46, 74, 77"],
+ ["K","Fast-Food-Hattie","Einzelne Werte aus der Hattie-Studie darf man nicht aus dem Zusammenhang reißen. Freiarbeit ist nicht schlecht, nur weil ihr Durchschnittswert niedrig ist. Es kommt darauf an, wie gut sie gemacht ist.","Sollte man Freiarbeit streichen, weil Hattie kaum Effekte findet?","78–79"],
+ ["P","Feedback lernwirksam machen","Gutes Feedback ist konkret, bezieht sich auf das Ziel und nennt einen nächsten Schritt. Danach gebe ich Zeit zum Überarbeiten, sonst bleibt es folgenlos. „Gut gemacht“ oder nur eine Note ist für mich noch kein Feedback.","Was passiert bei Ihnen nach einer Rückmeldung?","ergänzt"]],
 [["refl","Merkmale guten Unterrichts","Ich habe aus den Merkmalen einen kurzen Rückmeldebogen für … gemacht. Die Klasse fand vor allem …","Welche Folgen hatte diese Rückmeldung für Ihren Unterricht?"],
  ["klas","Echte Lernzeit","In … gingen anfangs die ersten zehn Minuten verloren. Seit ich den Stundenbeginn ritualisiert habe, …","Was gehört für Sie noch zu einer guten Klassenführung?"],
- ["ent","Unterricht gemeinsam verbessern","In unserer Schule arbeiten wir gerade an …. Dafür hospitieren wir gegenseitig, und ich war bei … dabei.","Ist das für Sie schon Schulentwicklung?",[0,1,2,4]]], "beispiel");
+ ["ent","Unterricht gemeinsam verbessern","In unserer Schule arbeiten wir gerade an … Dafür hospitieren wir gegenseitig, und ich war bei … dabei.","Ist das für Sie schon Schulentwicklung?",[0,1,2,4]]], "beispiel");
 
 T("refl", "U", "Eigenen Unterricht überprüfen",
 ["Haben Sie Erfahrungen im Alltag damit, Ihre eigene Unterrichtsqualität zu überprüfen, und welche Folgen hat das für Sie?",
  "Wie bewerten Sie eine eigene Stunde, ohne sich nur auf Ihr Gefühl zu verlassen?"],
-[["P","Rückmeldung der Lernenden","Kurze Fragebögen, Zielscheibe oder Gespräch. Wichtig ist, die Ergebnisse mit der Klasse zu besprechen und etwas zu ändern.","Was haben Sie nach einer Schülerrückmeldung verändert?","313, 595"],
- ["P","Hospitation und Video","Vorher einen Fokus vereinbaren, danach partnerschaftlich auswerten. Video zeigt etwa die eigene Sprechzeit.","Wer sieht Ihren Unterricht außer der Fachleitung?","30–31, Seminarpapier System Schule"],
- ["T","Kriterien statt Gefühl","Merkmale guten Unterrichts in beobachtbare Indikatoren übersetzen und Gelingenskriterien vorab festlegen.","Woran machen Sie fest, dass eine Stunde gut war?","22–23, 40, 77"],
- ["T","Wahrnehmungsfehler auch bei sich selbst","Halo-, Primacy- und Recency-Effekt verzerren die Erinnerung. Beobachtung, Deutung und Bewertung trennen.","Wie objektiv ist Ihr Blick auf den eigenen Unterricht?","13–14, 26–27"],
- ["P","Folgen ziehen","Eine konkrete, begründete Alternative für die nächste Stunde formulieren und erneut überprüfen.","Welche Alternative hätten Sie heute gewählt?","30–31, 40"]],
+[["P","Rückmeldung der Lernenden","Ich frage die Klasse mit einem kurzen Bogen oder einer Zielscheibe, wie sie den Unterricht erlebt. Wichtig ist, dass ich die Ergebnisse mit ihr bespreche und danach wirklich etwas ändere. Sonst nimmt das niemand ernst.","Was haben Sie nach einer Schülerrückmeldung verändert?","313, 595"],
+ ["P","Hospitation und Video","Ich lasse mich von Kolleginnen und Kollegen besuchen und nenne vorher einen Schwerpunkt, zum Beispiel meine Impulse. Auch ein Video hilft. Da sieht man oft erst, wie viel man selbst redet.","Wer sieht Ihren Unterricht außer der Fachleitung?","30–31, Seminarpapier System Schule"],
+ ["T","Kriterien statt Gefühl","Mein Bauchgefühl reicht nicht, um eine Stunde zu beurteilen. Deshalb überlege ich vorher, woran ich merke, dass sie gelungen ist, zum Beispiel: Alle können am Ende zwei Gründe nennen. Das kann ich dann überprüfen.","Woran machen Sie fest, dass eine Stunde gut war?","22–23, 40, 77"],
+ ["T","Wahrnehmungsfehler auch bei sich selbst","Auch den eigenen Unterricht sieht man verzerrt. Oft bleibt nur der Schluss hängen, oder ein Störer überstrahlt die ganze Stunde. Deshalb trenne ich: Was habe ich gesehen, wie deute ich es, und wie bewerte ich es?","Wie objektiv ist Ihr Blick auf den eigenen Unterricht?","13–14, 26–27"],
+ ["P","Folgen ziehen","Reflexion bringt nur etwas, wenn daraus eine Änderung folgt. Ich nehme mir für die nächste Stunde eine konkrete Sache vor und prüfe danach, ob sie geholfen hat.","Welche Alternative hätten Sie heute gewählt?","30–31, 40"]],
 [["fall","Kollegialer Blick","Nach einer schwierigen Stunde in … habe ich das nicht allein ausgewertet, sondern mit anderen Referendaren besprochen.","Haben Sie dabei auch mit kollegialer Fallberatung gearbeitet?"],
  ["prof","Folgen für die Planung","Aus der Rückmeldung der Klasse … habe ich mir ein Ziel für das Halbjahr gesetzt: …","Was macht für Sie eine professionelle Lehrkraft aus?"],
  ["ges","Umgang mit Misserfolg","Früher habe ich misslungene Stunden lange mit nach Hause genommen. Heute hilft mir, dass ich …","Wie schützen Sie sich sonst vor Überlastung?"]], "beispiel");
@@ -463,11 +481,11 @@ T("refl", "U", "Eigenen Unterricht überprüfen",
 T("mot", "U", "Lernmotivation",
 [["*Ist es überhaupt Ihre Aufgabe, Schülerinnen und Schüler zu motivieren?", [0,1,2,3]],
  ["*Eine Schülerin sagt: „Das kann ich sowieso nicht.“ Was steckt dahinter, und was tun Sie?", [0,2,4]]],
-[["T","Drei Grundbedürfnisse","Kompetenzerleben, Selbstbestimmung und soziale Einbindung tragen eine dauerhafte, selbstbestimmte Lernmotivation.","Wie erfüllt Ihr Unterricht diese Bedürfnisse?","292, 295"],
- ["T","Intrinsisch und extrinsisch","Extrinsisch heißt, aus zweckdienlichen Gründen zu lernen. Verinnerlichte äußere Gründe können ebenfalls selbstbestimmt sein.","Sind Noten als Motivation legitim?","292"],
- ["P","Passung","Aufgaben etwas über dem aktuellen Können, Erfolgschancen etwa bei 60 bis 80 Prozent (Zone der nächsten Entwicklung).","Wie schwer darf eine Aufgabe sein?","293"],
- ["P","Kognitive Konflikte","Überraschende Beobachtungen wecken Fragen. Kurzfristige Anreize ersetzen aber keinen guten Unterricht.","Reicht ein motivierender Einstieg?","293–295"],
- ["T","Misserfolgsängstlichkeit","Wer Misserfolg erwartet, meidet Herausforderungen. Schlechte Noten trotz Lernens können Hilflosigkeit erzeugen.","Was sagen Sie jemandem, der trotz Lernens scheitert?","294, 296"]],
+[["T","Drei Grundbedürfnisse","Menschen lernen gern, wenn drei Dinge stimmen: Sie merken, dass sie etwas können, sie dürfen mitentscheiden, und sie gehören dazu. Danach richte ich mich, zum Beispiel mit schaffbaren Aufgaben, Wahlmöglichkeiten und Partnerarbeit.","Wie erfüllt Ihr Unterricht diese Bedürfnisse?","292, 295"],
+ ["T","Intrinsisch und extrinsisch","Intrinsisch motiviert ist, wer aus Interesse lernt. Extrinsisch motiviert ist, wer für ein Ziel lernt, etwa einen Abschluss. Das ist nicht schlechter. Wer den Abschluss selbst will, lernt trotzdem selbstbestimmt.","Sind Noten als Motivation legitim?","292"],
+ ["P","Passung","Eine Aufgabe motiviert, wenn sie etwas schwerer ist als das, was man schon kann, aber zu schaffen bleibt. Als Faustregel gilt eine Erfolgschance von 60 bis 80 Prozent. Wygotski nennt das die Zone der nächsten Entwicklung.","Wie schwer darf eine Aufgabe sein?","293"],
+ ["P","Kognitive Konflikte","Ich steige gern mit etwas ein, das nicht zusammenpasst oder überrascht. Dann wollen die Lernenden wissen, wie das sein kann. Ein guter Einstieg reicht aber nicht, der Rest der Stunde muss die Frage auch beantworten.","Reicht ein motivierender Einstieg?","293–295"],
+ ["T","Misserfolgsängstlichkeit","Wer oft gescheitert ist, traut sich nichts mehr zu und versucht es gar nicht erst. Hinter „Das kann ich nicht“ steckt oft Angst vor dem nächsten Misserfolg. Ich gebe dann kleine Schritte und zeige genau, was schon gelungen ist.","Was sagen Sie jemandem, der trotz Lernens scheitert?","294, 296"]],
 [["lul","Angst vor Noten","In … fragte ein Schüler bei jeder Aufgabe, ob sie benotet wird. Seitdem kündige ich an, wann bewertet wird und wann nicht.","Kann man Lernen und Bewerten im Alltag überhaupt trennen?"],
  ["norm","Fortschritt sichtbar machen","Einer Schülerin in … habe ich ihre Arbeit vom Halbjahresbeginn danebengelegt. Der Fortschritt war für sie wichtiger als die Note.","Darf dieser Fortschritt denn auch in die Note einfließen?"],
  ["elt","Wenn jemand aufgibt","Bei einem Schüler in … habe ich früh zu Hause angerufen, und zwar mit etwas Positivem. Das hat viel verändert.","Wie gestalten Sie Gespräche mit Eltern?"]], "beispiel");
@@ -476,82 +494,82 @@ T("mot", "U", "Lernmotivation",
 /* ---------- Leisten ---------- */
 T("lb", "L", "Leistungsbewertung",
 ["Sie haben den Begriff Noten gerade schon genannt. Schildern Sie uns doch, wie Sie bei der Leistungsbewertung vorgehen und was Sie dabei beachten müssen."],
-[["T","Funktionen von Noten","Berechtigung und Auslese, Sozialisierung, Rückmeldung, Bericht an die Eltern, Anreiz und Disziplinierung.","Wozu gibt es eigentlich Noten?","322–324"],
- ["R","§ 48 SchulG NRW","Bewertung gibt Aufschluss über den Lernstand und ist Grundlage der Förderung. Grundlage sind „Schriftliche Arbeiten“ und „Sonstige Leistungen im Unterricht“.","Auf welcher Rechtsgrundlage bewerten Sie?","§ 48 SchulG NRW"],
- ["P","Transparenz","Kriterien und Gewichtung zu Beginn des Schuljahres offenlegen, auf Wunsch den Leistungsstand mitteilen (§ 44 SchulG).","Wissen Ihre Lernenden, wie ihre Note entsteht?","332, § 44 SchulG NRW"],
- ["P","Mündliche Leistung","Eigenständiger Bereich, nicht zum Auf- und Abrunden da. Kontinuierlich notieren, Qualität vor Quantität.","Wie bewerten Sie Stille?","337–340"],
- ["K","Scheingenauigkeit","Noten bilden nur eine Rangfolge. Durchschnitte täuschen Genauigkeit vor, im Zweifel zählt die pädagogische Verantwortung.","Wie kommt bei Ihnen aus 2,5 eine Zeugnisnote?","329"]],
-[["abs","Transparente Kriterien","In unserer Fachkonferenz … wurde beschlossen, dass …. Das steht jetzt im Leistungskonzept, und ich erkläre es meinen Klassen am Schuljahresbeginn.","Wie stellen Sie sicher, dass sich im Fach alle daran halten?"],
+[["T","Funktionen von Noten","Noten haben mehrere Aufgaben gleichzeitig: Sie geben Rückmeldung, informieren die Eltern, sollen anspornen und entscheiden über Abschlüsse. Das passt nicht immer zusammen. Deshalb sage ich den Lernenden offen, was eine Note aussagt und was nicht.","Wozu gibt es eigentlich Noten?","322–324"],
+ ["R","§ 48 SchulG NRW","Grundlage ist § 48 Schulgesetz. Noten sollen zeigen, wo jemand im Lernen steht, und die Grundlage für weitere Förderung sein. Ich bewerte schriftliche Arbeiten und die sonstigen Leistungen im Unterricht.","Auf welcher Rechtsgrundlage bewerten Sie?","§ 48 SchulG NRW"],
+ ["P","Transparenz","Am Anfang des Schuljahres erkläre ich, was ich bewerte und wie es zählt. Die Lernenden können mich jederzeit nach ihrem Stand fragen. Dann überrascht am Ende niemanden die Note.","Wissen Ihre Lernenden, wie ihre Note entsteht?","332, § 44 SchulG NRW"],
+ ["P","Mündliche Leistung","Mündliche Leistung ist ein eigener Bereich und nicht dazu da, die schriftliche Note auf- oder abzurunden. Ich mache mir regelmäßig Notizen und achte darauf, wie gut ein Beitrag ist, nicht nur darauf, wie oft sich jemand meldet.","Wie bewerten Sie Stille?","337–340"],
+ ["K","Scheingenauigkeit","Aus lauter Einzelnoten einen Schnitt von 2,47 zu berechnen, wirkt genau, ist es aber nicht. Noten sagen nur, was besser oder schlechter ist, die Abstände sind nicht gleich groß. Bei der Endnote entscheide ich deshalb pädagogisch und begründe das.","Wie kommt bei Ihnen aus 2,5 eine Zeugnisnote?","329"]],
+[["abs","Transparente Kriterien","In unserer Fachkonferenz … wurde beschlossen, dass … Das steht jetzt im Leistungskonzept, und ich erkläre es meinen Klassen am Schuljahresbeginn.","Wie stellen Sie sicher, dass sich im Fach alle daran halten?"],
  ["feh","Eigene Unsicherheit","Bei meinen ersten Arbeiten in … habe ich gemerkt, dass ich gegen Ende des Stapels strenger wurde. Seitdem korrigiere ich aufgabenweise.","Welche Fehler können bei der Bewertung noch passieren?"],
- ["elt","Gespräch über Noten","Am Elternsprechtag ging es um eine Drei in …. Geholfen hat, dass ich meine Aufzeichnungen und Kriterien zeigen konnte.","Wie bereiten Sie sich auf solche Elterngespräche vor?"],
+ ["elt","Gespräch über Noten","Am Elternsprechtag ging es um eine Drei in … Geholfen hat, dass ich meine Aufzeichnungen und Kriterien zeigen konnte.","Wie bereiten Sie sich auf solche Elterngespräche vor?"],
  ["grun","Eigene Klasse","In meiner Klasse … haben wir gerade eine Gruppenarbeit zu … abgeschlossen. Da musste ich mir genau überlegen, wie ich bewerte.","Wie sind Sie dort zu Einzelnoten gekommen?"]], "leistung");
 
 T("feh", "L", "Beurteilungsfehler",
 ["*Welche Fehler können Ihnen bei der Leistungsbewertung unterlaufen?",
  ["Welche Wahrnehmungsfehler können in einer Prüfungs- oder Besuchssituation wirken? Nennen Sie ein Beispiel.", [0,1,3,4]]],
-[["T","Halo-Effekt","Ein auffälliges Merkmal überstrahlt andere, zum Beispiel Sprachgewandtheit oder eine schöne Handschrift.","Wer profitiert bei mündlichen Noten vom Halo-Effekt?","331, 339"],
- ["T","Milde- und Strenge-Effekt","Stabile Tendenz, durchgängig zu gut oder zu streng zu urteilen. Verwandt ist die Tendenz zur Mitte.","Sind Sie eher ein milder oder ein strenger Beurteiler?","305, 331"],
- ["T","Logischer Fehler","Aus einem Merkmal wird auf ein anderes geschlossen: „Wer in Mathe gut ist, ist auch in Latein gut.“","Wie unterscheiden sich logischer Fehler und Halo-Effekt?","331"],
- ["T","Vorinformation und Sympathie","Wissen über Person, Elternhaus oder frühere Noten beeinflusst nachweislich die Korrektur.","Lesen Sie die Arbeit eines Einserkandidaten anders?","330–331"],
- ["T","Reihenfolgeeffekte","Der erste oder letzte Eindruck prägt das Urteil, der Maßstab verschiebt sich im Lauf der Korrektur.","Ist die letzte Arbeit im Stapel genauso bewertet wie die erste?","14, 332, 335"],
- ["P","Gegenmittel","Erwartungshorizont, aufgabenweise korrigieren, Reihenfolge wechseln, Namen verdecken, Austausch im Kollegium.","Was tun Sie konkret gegen diese Fehler?","335"]],
+[["T","Halo-Effekt","Beim Halo-Effekt überstrahlt ein Merkmal alles andere. Wenn sich jemand gut ausdrückt, halte ich den Beitrag schnell auch fachlich für gut. Deshalb frage ich mich: Was hat die Person inhaltlich wirklich gesagt?","Wer profitiert bei mündlichen Noten vom Halo-Effekt?","331, 339"],
+ ["T","Milde- und Strenge-Effekt","Manche bewerten durchgehend zu freundlich, andere durchgehend zu streng. Wieder andere geben fast nur mittlere Noten, um nichts falsch zu machen. Das merkt man selbst kaum, deshalb vergleiche ich mich mit anderen.","Sind Sie eher ein milder oder ein strenger Beurteiler?","305, 331"],
+ ["T","Logischer Fehler","Beim logischen Fehler schließe ich von einer Fähigkeit auf eine andere, nur weil es naheliegt: Wer in Mathe gut ist, wird auch in Latein gut sein. Das kann stimmen, muss es aber nicht. Ich bewerte deshalb nur, was ich wirklich gesehen habe.","Wie unterscheiden sich logischer Fehler und Halo-Effekt?","331"],
+ ["T","Vorinformation und Sympathie","Was ich vorher über jemanden weiß, beeinflusst mich: alte Noten, das Elternhaus oder ob ich die Person mag. Bei einem Einserkandidaten übersehe ich Fehler leichter. Deshalb verdecke ich beim Korrigieren gern die Namen.","Lesen Sie die Arbeit eines Einserkandidaten anders?","330–331"],
+ ["T","Reihenfolgeeffekte","Die Reihenfolge spielt mit hinein. Nach einer sehr guten Arbeit wirkt eine mittlere schwächer, als sie ist. Und beim zwanzigsten Heft bin ich vielleicht strenger als beim ersten.","Ist die letzte Arbeit im Stapel genauso bewertet wie die erste?","14, 332, 335"],
+ ["P","Gegenmittel","Ganz vermeiden kann man solche Fehler nicht, aber man kann vorbeugen. Ich korrigiere mit Erwartungshorizont und Aufgabe für Aufgabe, wechsle die Reihenfolge und zeige strittige Arbeiten einer Kollegin oder einem Kollegen.","Was tun Sie konkret gegen diese Fehler?","335"]],
 [["abs","Austausch im Fach","Mit einem Kollegen habe ich in … drei Arbeiten getauscht und verglichen. Bei einer lagen wir weit auseinander.","Wie kommen Sie im Kollegium zu vergleichbaren Noten?"],
  ["klau","Aufgabenweise korrigieren","Bei der letzten Klausur in … habe ich die Namen verdeckt und jede Aufgabe in einem Zug korrigiert.","Wie gehen Sie bei einer Klausur insgesamt vor?"],
  ["dia","Vom Vorurteil zur Beobachtung","Über einen Schüler in … hatte ich vorab viel gehört. Meine eigenen Notizen zeigten nach einigen Wochen ein anderes Bild.","Wie stellen Sie fest, was ein Schüler wirklich kann?"]]);
 
 T("norm", "L", "Bezugsnormen und Gütekriterien",
 ["*Zwei Lernende haben dieselbe Punktzahl, einer hat sich stark verbessert, der andere nachgelassen. Bekommen beide dieselbe Note?"],
-[["T","Soziale Bezugsnorm","Vergleich mit der Lerngruppe. Macht Rangplätze sichtbar, verdeckt aber Lernfortschritt und hängt von der Klasse ab.","Was spricht gegen eine Verteilung nach Gauß?","324–325"],
- ["T","Individuelle Bezugsnorm","Vergleich mit der eigenen früheren Leistung. Macht Fortschritt sichtbar und motiviert, taugt aber kaum für Berechtigungen.","Darf sich Anstrengung in der Note niederschlagen?","325"],
- ["T","Kriteriale Bezugsnorm","Vergleich mit dem Lernziel. Sie passt am besten zu Kompetenzorientierung und Erwartungshorizont.","Welche Bezugsnorm ist für Ihre Noten maßgeblich?","326"],
- ["T","Objektivität","Verschiedene Beurteilende kommen zum gleichen Ergebnis. Dafür braucht es präzise Kriterien und Punktverteilung.","Würde Ihre Kollegin dieselbe Note geben?","326–327"],
- ["T","Reliabilität und Validität","Reliabel heißt: genau gemessen, etwa durch mehrere unabhängige Aufgaben. Valide heißt: Es wird geprüft, was unterrichtet wurde.","Prüft Ihre Klausur wirklich, was sie prüfen soll?","327–328"],
- ["K","Gerechtigkeit ist nicht Objektivität","Alle gleich zu behandeln schafft nur formale Gerechtigkeit. Zwischen Fördern und Auslesen bleibt eine Spannung.","Sind Ihre Noten gerecht?","345"]],
+[["T","Soziale Bezugsnorm","Bei der sozialen Bezugsnorm vergleiche ich mit der Klasse. Das zeigt, wer besser oder schlechter ist, aber nicht, ob jemand etwas dazugelernt hat. Außerdem hängt die Note dann davon ab, in welcher Klasse man sitzt.","Was spricht gegen eine Verteilung nach Gauß?","324–325"],
+ ["T","Individuelle Bezugsnorm","Bei der individuellen Bezugsnorm vergleiche ich jemanden mit sich selbst: Was konntest du vor zwei Monaten, was kannst du heute? Das motiviert gerade Schwächere. Für Abschlüsse reicht es aber nicht, deshalb nutze ich es vor allem in der Rückmeldung.","Darf sich Anstrengung in der Note niederschlagen?","325"],
+ ["T","Kriteriale Bezugsnorm","Bei der kriterialen Bezugsnorm vergleiche ich mit dem Lernziel: Wurde das erreicht, was verlangt war? Danach richte ich meine Noten vor allem, weil es zum Erwartungshorizont passt und alle dieselbe Chance haben.","Welche Bezugsnorm ist für Ihre Noten maßgeblich?","326"],
+ ["T","Objektivität","Objektiv ist eine Bewertung, wenn andere Lehrkräfte zum gleichen Ergebnis kämen. Das schaffe ich nie ganz, aber mit einem klaren Erwartungshorizont und festen Punkten komme ich näher heran.","Würde Ihre Kollegin dieselbe Note geben?","326–327"],
+ ["T","Reliabilität und Validität","Reliabel heißt zuverlässig: Das Ergebnis hängt nicht vom Zufall ab, zum Beispiel weil es mehrere Aufgaben gibt. Valide heißt gültig: Ich prüfe wirklich das, was ich prüfen will und was wir geübt haben.","Prüft Ihre Klausur wirklich, was sie prüfen soll?","327–328"],
+ ["K","Gerechtigkeit ist nicht Objektivität","Wenn alle dieselbe Aufgabe unter denselben Bedingungen bekommen, ist das noch nicht automatisch gerecht, denn die Voraussetzungen sind verschieden. Diesen Widerspruch kann ich nicht auflösen, aber ich kann offen damit umgehen und zusätzlich fördern.","Sind Ihre Noten gerecht?","345"]],
 [["mot","Individueller Fortschritt","Ein Schüler in … hat sich von … auf … verbessert. In der Rückmeldung habe ich genau das hervorgehoben.","Welche Wirkung hatte das auf seine Motivation?",[0,1,2,4]],
  ["fun","Gerechtigkeit","In … haben Schülerinnen und Schüler mit mir darüber diskutiert, ob Noten gerecht sind. Ich fand ihre Argumente gut, besonders …","Kann Schule überhaupt gerecht sein, wenn sie auslesen muss?"],
  ["klau","Erwartungshorizont","Für die Klausur in … habe ich den Erwartungshorizont vorher einer Kollegin gezeigt. Zwei Punkte waren unklar formuliert.","Wie sieht Ihr Weg von der Reihe bis zur Klausur aus?"]]);
 
 T("grun", "L", "Gruppenarbeit bewerten",
 ["Sie müssen ja Einzelnoten geben. Wie gehen Sie denn da bei Gruppenarbeiten vor?"],
-[["R","Keine Kollektivnoten","Noten dokumentieren die persönliche Leistung. Auch bei gemeinsamer Arbeit ist die individuelle Leistung zu bewerten.","Darf eine Gruppe eine gemeinsame Note bekommen?","345"],
- ["P","Prozess, Präsentation, Produkt","Drei Bereiche getrennt bewerten und die Gewichtung vorher bekannt geben.","Was genau bewerten Sie an einer Gruppenarbeit?","342–344"],
- ["P","Individuelles sichtbar machen","Zuständigkeiten festlegen, Arbeitsprozessberichte, individuelle Teilaufgaben, Nachfragen in der Präsentation.","Wie erkennen Sie, wer was beigetragen hat?","343, ergänzt"],
- ["P","Beobachtungsbögen","Wenige verhaltensnahe Kriterien, an den eigenen Unterricht angepasst und mit der Klasse besprochen.","Nach welchen Kriterien beobachten Sie?","343–344"],
- ["K","Lernphase nicht dauernd bewerten","Prozessbewertung verletzt leicht die Trennung von Lernen und Leisten. Beobachtung sollte vor allem der Beratung dienen.","Arbeiten Gruppen noch frei, wenn Sie ständig notieren?","345"]],
+[["R","Keine Kollektivnoten","Eine gemeinsame Note für alle geht nicht einfach so, denn eine Note muss die Leistung der einzelnen Person zeigen. Auch bei Gruppenarbeit brauche ich also etwas, das ich jedem einzeln zuordnen kann.","Darf eine Gruppe eine gemeinsame Note bekommen?","345"],
+ ["P","Prozess, Präsentation, Produkt","Ich schaue auf drei Dinge: Wie hat die Gruppe gearbeitet, wie hat sie präsentiert, und wie gut ist das Ergebnis? Was davon wie viel zählt, sage ich vorher.","Was genau bewerten Sie an einer Gruppenarbeit?","342–344"],
+ ["P","Individuelles sichtbar machen","Damit ich sehe, wer was gemacht hat, hat jeder einen eigenen Teil, für den er verantwortlich ist. Zusätzlich lasse ich ein kurzes Arbeitsprotokoll schreiben oder stelle bei der Präsentation gezielt Rückfragen.","Wie erkennen Sie, wer was beigetragen hat?","343, ergänzt"],
+ ["P","Beobachtungsbögen","Beim Herumgehen nutze ich einen Beobachtungsbogen mit wenigen, gut sichtbaren Kriterien, zum Beispiel „hört zu“ oder „bringt eigene Ideen ein“. Die Klasse kennt die Kriterien vorher.","Nach welchen Kriterien beobachten Sie?","343–344"],
+ ["K","Lernphase nicht dauernd bewerten","Wenn ich ständig mit dem Notizblock danebenstehe, traut sich niemand mehr, Fehler zu machen. Deshalb beobachte ich in der Arbeitsphase vor allem, um zu beraten, und sage klar an, wann ich bewerte.","Arbeiten Gruppen noch frei, wenn Sie ständig notieren?","345"]],
 [["self","Beiträge sichtbar machen","In … hat jedes Gruppenmitglied am Ende eingeschätzt, wer was beigetragen hat. Das deckte sich meist mit meinen Beobachtungen.","Wie zuverlässig finden Sie solche Einschätzungen der Klasse?"],
  ["grup","Gute Aufgabe als Voraussetzung","Die Bewertung gelang erst, als ich die Aufgabe geändert habe. Vorher ließ sie sich allein lösen, jetzt …","Was macht denn eine gute Gruppenaufgabe aus?"],
  ["lul","Beobachten ohne Druck","Als ich in … mit dem Bogen herumging, wurde es still. Ich habe dann offen gesagt, wann ich beobachte und wozu.","Müssen Sie denn immer die Brille der Leistungsbewertung aufhaben?"]], "beispiel");
 
 T("lul", "L", "Lernen und Leisten trennen",
 ["Eltern beklagen sich oft über Leistungsdruck. Müssen Sie denn immer die Brille der Leistungsbewertung aufhaben, sobald Sie den Klassenraum betreten?"],
-[["T","Lernsituationen","Hier sind Fehler erlaubt und nützlich. Wer ständig bewertet wird, verbirgt Unklarheiten und meidet Risiko.","Was lernen Ihre Lernenden aus Fehlern?","345"],
- ["T","Leistungssituationen","Hier soll Können gezeigt werden, angekündigt und nach bekannten Kriterien.","Woran merkt die Klasse, dass es jetzt zählt?","340, 345"],
- ["P","Transparent markieren","Phasen ansagen, Übungsphasen notenfrei halten, besondere Beiträge trotzdem würdigen.","Wie machen Sie die Trennung im Alltag sichtbar?","340, ergänzt"],
- ["P","Feedback statt Note","Rückmeldung zum Lernstand mit nächstem Schritt, etwa per Kompetenzcheck oder Diagnosebogen.","Wie geben Sie Rückmeldung ohne Note?","78, 311–312"],
- ["K","Ganz trennen geht nicht","„Sonstige Leistungen im Unterricht“ sind laut § 48 SchulG zu bewerten. Es bleibt ein Spannungsfeld.","Wie passt das zu Ihrer Pflicht, mündliche Noten zu geben?","§ 48 SchulG NRW"]],
+[["T","Lernsituationen","In Lernphasen darf man Fehler machen, denn daran lernt man. Wer sich ständig bewertet fühlt, fragt nicht nach und verbirgt, was er nicht verstanden hat. Deshalb setze ich in diesen Phasen die Bewertungsbrille bewusst ab.","Was lernen Ihre Lernenden aus Fehlern?","345"],
+ ["T","Leistungssituationen","In Leistungsphasen geht es darum, zu zeigen, was man kann. Die kündige ich an, und die Kriterien sind vorher bekannt. So wissen alle, woran sie sind.","Woran merkt die Klasse, dass es jetzt zählt?","340, 345"],
+ ["P","Transparent markieren","Ich sage ganz direkt: „Das ist jetzt eine Übung, die zählt nicht.“ Oder eben: „Das bewerte ich.“ Wer in einer Übungsphase etwas besonders Gutes beiträgt, bekommt dafür trotzdem Anerkennung.","Wie machen Sie die Trennung im Alltag sichtbar?","340, ergänzt"],
+ ["P","Feedback statt Note","In Lernphasen gebe ich Rückmeldung statt Noten: Das kannst du schon, das ist dein nächster Schritt. Das hilft mehr als eine Drei minus, weil man weiß, was man tun kann.","Wie geben Sie Rückmeldung ohne Note?","78, 311–312"],
+ ["K","Ganz trennen geht nicht","Ganz trennen lässt sich das nicht, denn auch die Mitarbeit im Unterricht muss ich laut Schulgesetz bewerten. Ich versuche deshalb, nicht jede Äußerung zu bewerten, sondern über einen längeren Zeitraum zu schauen.","Wie passt das zu Ihrer Pflicht, mündliche Noten zu geben?","§ 48 SchulG NRW"]],
 [["qual","Rückmeldung ohne Note","In … bekommen die Lernenden vor der Arbeit eine Rückmeldung ohne Note und Zeit zum Überarbeiten. Viele nutzen das.","Was macht eine Rückmeldung für Sie lernwirksam?",[3,6]],
  ["dia","Lernphasen nutzen","In notenfreien Phasen sehe ich in … oft mehr als in jeder Arbeit, zum Beispiel …","Wie halten Sie solche Beobachtungen fest?"],
  ["elt","Leistungsdruck","Eine Mutter erzählte mir, dass ihr Kind vor Arbeiten nicht schläft. Wir haben gemeinsam überlegt, was …","Wie sind Sie in diesem Gespräch vorgegangen?"]], "beispiel");
 
 T("abs", "L", "Vergleichbare Noten",
 ["Wie wird denn in Ihrer Schule ausgeschlossen, dass Sie mit der Notengebung in Ihrem Fach ganz anders umgehen als der Kollege oder die Kollegin in der Parallelklasse?"],
-[["R","Fachkonferenz","Sie legt nach § 70 SchulG Grundsätze der Leistungsbewertung fest, sie stehen im schulinternen Lehrplan.","Wer entscheidet über Bewertungsgrundsätze?","§ 70 SchulG NRW"],
- ["P","Gemeinsame Instrumente","Parallelarbeiten, gemeinsame Erwartungshorizonte und ausgetauschte Aufgaben erweitern den eigenen Maßstab.","Wann haben Sie zuletzt Arbeiten ausgetauscht?","330"],
- ["T","Klassenbezogener Maßstab","Die eigene Klasse ist eine zu kleine Vergleichsgruppe. Noten sind über Klassen hinweg nur begrenzt vergleichbar.","Ist eine Zwei bei Ihnen dasselbe wie nebenan?","329–330"],
- ["P","Äußere Orientierung","Zentrale Prüfungen, Lernstandserhebungen, Kernlehrpläne und Lehrwerke geben zusätzliche Maßstäbe.","Woran richten Sie Ihr Anforderungsniveau aus?","330, 335"],
- ["K","Ausschließen lässt es sich nicht","Der Ermessensspielraum bleibt, die Verantwortung liegt bei der unterrichtenden Lehrkraft. Absprachen begrenzen Unterschiede.","Wollen Sie überhaupt völlige Gleichheit?","322, 332"]],
-[["grem","Beschluss der Fachkonferenz","Auf unserer letzten Fachkonferenz in … wurde beschlossen, dass …. Das wurde danach in den schulinternen Lehrplan aufgenommen.","Welche Rolle spielen solche Konferenzen an Ihrer Schule?",[5,6,7,8]],
+[["R","Fachkonferenz","Die Grundsätze der Leistungsbewertung beschließt nach § 70 Schulgesetz die Fachkonferenz. Sie stehen im schulinternen Lehrplan, und daran halte ich mich. Ich entscheide also nicht allein, was wie viel zählt.","Wer entscheidet über Bewertungsgrundsätze?","§ 70 SchulG NRW"],
+ ["P","Gemeinsame Instrumente","Am meisten hilft es, wenn man gemeinsam arbeitet: dieselbe Klassenarbeit in Parallelklassen, ein gemeinsamer Erwartungshorizont, ein paar getauschte Hefte. Dann merkt man schnell, wo man unterschiedlich urteilt.","Wann haben Sie zuletzt Arbeiten ausgetauscht?","330"],
+ ["T","Klassenbezogener Maßstab","Wenn ich nur meine eigene Klasse kenne, wird sie unbewusst zu meinem Maßstab. Dann kann dieselbe Leistung nebenan eine andere Note bekommen. Deshalb brauche ich den Blick über die eigene Klasse hinaus.","Ist eine Zwei bei Ihnen dasselbe wie nebenan?","329–330"],
+ ["P","Äußere Orientierung","Neben den Absprachen an der Schule gibt es Maßstäbe von außen, zum Beispiel den Kernlehrplan, zentrale Prüfungen und Lernstandserhebungen. Daran sehe ich, ob mein Anspruch ungefähr stimmt.","Woran richten Sie Ihr Anforderungsniveau aus?","330, 335"],
+ ["K","Ausschließen lässt es sich nicht","Ganz ausschließen lassen sich Unterschiede nicht, denn ein Ermessensspielraum bleibt immer, und die Verantwortung für die Note liegt bei mir. Absprachen sorgen aber dafür, dass die Unterschiede klein und begründbar bleiben.","Wollen Sie überhaupt völlige Gleichheit?","322, 332"]],
+[["grem","Beschluss der Fachkonferenz","Auf unserer letzten Fachkonferenz in … wurde beschlossen, dass … Das wurde danach in den schulinternen Lehrplan aufgenommen.","Welche Rolle spielen solche Konferenzen an Ihrer Schule?",[5,6,7,8]],
  ["sl","Etwas Eigenes einbringen","Ich habe der Fachschaft einen Bewertungsbogen aus dem Seminar vorgestellt. Zwei Kolleginnen haben ihn übernommen und angepasst.","Können Sie als Neuling also auch andere beraten?"],
  ["feh","Unterschiedliche Urteile","Bei einer Parallelarbeit in … kam heraus, dass wir denselben Text verschieden bewerten. Der Grund war …","Wodurch entstehen solche Unterschiede?"]], "leistung");
 
 T("klau", "L", "Klausuren und Klassenarbeiten",
 ["Wie gehen Sie bei einer schriftlichen Lernerfolgskontrolle in der Oberstufe vor?"],
-[["P","Vom Unterricht her planen","Zentrale Ziele der Reihe bestimmen, passende Aufgaben wählen. Geprüft wird nur, was geübt wurde.","Wie stellen Sie sicher, dass die Klausur zum Unterricht passt?","328, 333"],
- ["P","Aufgaben mit Operatoren","Eindeutige Operatoren, alle Anforderungsbereiche, steigende Schwierigkeit, Punkte angeben, realistischer Umfang.","Wie verteilen Sie die Anforderungsbereiche?","333–334, ergänzt"],
- ["P","Vorbereitung transparent machen","Inhalte und Anforderungen rechtzeitig nennen, Aufgabenformate üben, Kompetenzcheck anbieten.","Was sagen Sie auf die Frage „Was kommt dran?“","311, 333"],
- ["P","Erwartungshorizont","Vor der Korrektur Kriterien und Punkte festlegen und bei unerwarteten guten Lösungen ergänzen.","Was tun Sie mit einer richtigen Lösung, die nicht vorgesehen war?","326, 335"],
- ["P","Rückgabe","Zeitnah, taktvoll und mit Besprechung. Typische Fehler klären und den nächsten Lernschritt zeigen.","Was passiert nach der Rückgabe?","337"],
- ["K","Wenn die Klausur misslingt","War sie zu schwer, trägt die Lehrkraft Verantwortung: Gewichtung prüfen, eine unlösbare Aufgabe nicht werten.","Die halbe Klausurgruppe ist unter ausreichend. Was nun?","336"]],
+[["P","Vom Unterricht her planen","Ich gehe vom Unterricht aus: Was waren die wichtigsten Ziele der Reihe, und welche Aufgabe prüft genau das? Es kommt nichts dran, was wir nicht geübt haben. Das gilt auch für das Aufgabenformat.","Wie stellen Sie sicher, dass die Klausur zum Unterricht passt?","328, 333"],
+ ["P","Aufgaben mit Operatoren","Jede Aufgabe hat einen klaren Operator, damit alle wissen, was zu tun ist. Ich fange leichter an, decke alle Anforderungsbereiche ab, also Wiedergeben, Anwenden und Beurteilen, und schreibe die Punkte dazu.","Wie verteilen Sie die Anforderungsbereiche?","333–334, ergänzt"],
+ ["P","Vorbereitung transparent machen","Ich sage rechtzeitig, was drankommt und welche Aufgabentypen es gibt, und wir üben sie vorher. Mit einem Kompetenzcheck sehen die Lernenden selbst, was sie noch wiederholen müssen.","Was sagen Sie auf die Frage „Was kommt dran?“","311, 333"],
+ ["P","Erwartungshorizont","Vor dem Korrigieren schreibe ich auf, was ich erwarte und wie viele Punkte es dafür gibt. Kommt eine gute Lösung, an die ich nicht gedacht habe, ergänze ich den Erwartungshorizont und schaue die anderen Arbeiten noch einmal durch.","Was tun Sie mit einer richtigen Lösung, die nicht vorgesehen war?","326, 335"],
+ ["P","Rückgabe","Ich gebe die Klausur möglichst bald zurück und stelle niemanden bloß. Typische Fehler besprechen wir gemeinsam, und jeder soll wissen, was sein nächster Schritt ist. Dann lernt man auch noch aus der Klausur.","Was passiert nach der Rückgabe?","337"],
+ ["K","Wenn die Klausur misslingt","Fällt eine Klausur sehr schlecht aus, frage ich zuerst nach meinem Anteil: War sie zu schwer, zu lang oder schlecht vorbereitet? Eine Aufgabe, die niemand lösen konnte, würde ich nicht werten.","Die halbe Klausurgruppe ist unter ausreichend. Was nun?","336"]],
 [["ziel","Prüfen, was geübt wurde","Beim Erstellen der Klausur in … fiel mir auf, dass eine Kompetenz aus dem Lehrplan im Unterricht zu kurz gekommen war.","In welchem Verhältnis stehen denn Ihre Stundenziele zu den Kompetenzen im Kernlehrplan?"],
  ["dia","Klausur als Rückmeldung","Nach der Klausur in … habe ich typische Fehler ausgewertet und die nächste Stunde danach geplant.","Nutzen Sie auch andere Wege, um Lernstände zu erheben?"],
  ["elt","Schlechtes Ergebnis","Nach einer Klausur mit vielen Defiziten meldeten sich Eltern. Ich konnte erklären, wie die Aufgaben mit dem Unterricht zusammenhängen.","Wie gehen Sie mit Kritik von Eltern um?"],
@@ -559,11 +577,11 @@ T("klau", "L", "Klausuren und Klassenarbeiten",
 
 T("self", "L", "Schüler bewerten sich gegenseitig",
 ["Wie beurteilen Sie das Szenario, wenn Schülerinnen und Schüler sich gegenseitig bewerten?"],
-[["T","Chancen","Kriterien werden verständlich, die Bewertung wird vielseitiger, Lernende übernehmen Verantwortung und üben Selbsteinschätzung.","Was lernen Schülerinnen und Schüler beim Bewerten?","343"],
- ["T","Kommunikative Validierung","Bewertung entsteht im Dialog, Sichtweisen werden abgeglichen. Das schützt vor einseitigen Urteilen.","Was machen Sie, wenn Selbst- und Fremdbild auseinandergehen?","343, 346"],
- ["P","Voraussetzungen","Gemeinsame Kriterien, eingeübte Feedbackregeln, Raster, Ich-Botschaften und vertrauensvolles Klima.","Wie bereiten Sie eine Klasse darauf vor?","343, ergänzt"],
- ["R","Die Note bleibt bei der Lehrkraft","Die Klasse darf beraten, aber nicht über Noten entscheiden. Die letzte Verantwortung liegt bei mir.","Darf die Klasse über eine Präsentationsnote abstimmen?","346"],
- ["K","Risiken","Freundschaft, Konkurrenz oder Bloßstellung verzerren Urteile. Fachliche Fehler können übersehen werden.","Wie schützen Sie unbeliebte Schülerinnen und Schüler?","ergänzt"]],
+[["T","Chancen","Wer andere einschätzt, muss die Kriterien wirklich verstanden haben. Das hilft dann auch bei der eigenen Arbeit. Außerdem übernehmen die Lernenden Verantwortung, und ich bekomme eine zweite Sicht.","Was lernen Schülerinnen und Schüler beim Bewerten?","343"],
+ ["T","Kommunikative Validierung","Man vergleicht verschiedene Einschätzungen und spricht darüber, bis man sie versteht. Der Fachbegriff dafür ist kommunikative Validierung. Wenn sich jemand ganz anders einschätzt als ich, ist genau das ein guter Gesprächsanlass.","Was machen Sie, wenn Selbst- und Fremdbild auseinandergehen?","343, 346"],
+ ["P","Voraussetzungen","Das klappt nur, wenn es vorher geübt wird: mit gemeinsamen Kriterien, einem einfachen Bogen und Feedbackregeln, zum Beispiel Ich-Botschaften. Und die Klasse muss sich gegenseitig vertrauen.","Wie bereiten Sie eine Klasse darauf vor?","343, ergänzt"],
+ ["R","Die Note bleibt bei der Lehrkraft","Die Klasse darf mir Rückmeldung geben, aber die Note vergebe ich. Eine Abstimmung über Noten gibt es bei mir nicht, denn die Verantwortung dafür kann ich nicht abgeben.","Darf die Klasse über eine Präsentationsnote abstimmen?","346"],
+ ["K","Risiken","Freunde bewerten Freunde oft besser, und Unbeliebte haben es schwer. Deshalb achte ich darauf, dass immer mit Kriterien begründet wird, und greife ein, wenn jemand bloßgestellt wird.","Wie schützen Sie unbeliebte Schülerinnen und Schüler?","ergänzt"]],
 [["klas","Vertrauensvolles Klima","In … haben wir Feedbackregeln erst an harmlosen Beispielen geübt. Bei der ersten echten Runde musste ich trotzdem einmal eingreifen, weil …","Wie bauen Sie so ein Klima in einer Klasse auf?"],
  ["qual","Feedback","Am meisten gelernt haben in … nicht die Bewerteten, sondern die Bewertenden. Danach waren ihre eigenen Texte besser.","Was verstehen Sie unter lernwirksamem Feedback?",[3,6]],
  ["fach","Verantwortung übernehmen","In meinem Fach passt das gut, weil Urteilsbildung dazugehört. In der Reihe zu … haben wir Kriterien sogar gemeinsam festgelegt.","Hat Ihr Fach also auch einen Erziehungsauftrag?"]], "beispiel");
@@ -573,105 +591,105 @@ T("self", "L", "Schüler bewerten sich gegenseitig",
 T("erz", "E", "Bildungs- und Erziehungsauftrag",
 ["Stellen Sie sich vor, ein Kollege flucht im Lehrerzimmer: „Ich bin doch gar nicht dazu da, die Schüler hier zu erziehen.“ Wie stehen Sie zu dieser Aussage?",
  ["Wie stehen denn Bildungs- und Erziehungsauftrag im Verhältnis zueinander?", [0,1,2,3]]],
-[["R","§ 2 SchulG NRW","Schule unterrichtet und erzieht auf Grundlage von Grundgesetz und Landesverfassung. Erziehen ist also Dienstpflicht.","Hat der Kollege recht?","Seminarpapier Erziehen"],
- ["R","Art. 6 und 7 GG","Elternrecht und staatlicher Erziehungsauftrag stehen gleichrangig nebeneinander. Schule erzieht eigenständig, aber nicht gegen die Eltern.","Was tun Sie, wenn Eltern andere Werte vertreten?","Seminarpapier Erziehen"],
- ["T","Erziehender Unterricht","Herbart kennt keinen Unterricht, der nicht erzieht. Bildung ist das Ziel, Erziehung der Weg dorthin.","Lassen sich Bildung und Erziehung trennen?","538"],
- ["T","Mündigkeit","Leitziel von Kant bis Adorno: selbstbestimmt und kritisch handeln. Roth unterscheidet Selbst-, Sozial- und Sachkompetenz.","Wozu erziehen Sie?","Seminarpapier Erziehen"],
- ["P","Den Kollegen ernst nehmen","Hinter dem Satz steckt oft Überlastung. Nachfragen, Unterstützung anbieten, auf gemeinsame Regeln verweisen.","Wie reagieren Sie im Lehrerzimmer konkret?","ergänzt"]],
+[["R","§ 2 SchulG NRW","Ich sehe das anders als der Kollege. Nach § 2 Schulgesetz soll Schule unterrichten und erziehen. Erziehung gehört also zu unserem Auftrag und ist keine freiwillige Zugabe.","Hat der Kollege recht?","Seminarpapier Erziehen"],
+ ["R","Art. 6 und 7 GG","Eltern haben nach Artikel 6 Grundgesetz das Recht und die Pflicht zu erziehen, der Staat hat nach Artikel 7 die Aufsicht über die Schule. Beides steht gleichrangig nebeneinander. Ich erziehe also mit eigenem Auftrag, aber möglichst mit den Eltern.","Was tun Sie, wenn Eltern andere Werte vertreten?","Seminarpapier Erziehen"],
+ ["T","Erziehender Unterricht","Trennen kann man das nicht. Schon Herbart sagte, es gibt keinen Unterricht, der nicht auch erzieht. Bildung ist für mich das Ziel, Erziehung der Weg dorthin. Wie ich mit einer falschen Antwort umgehe, erzieht zum Beispiel auch.","Lassen sich Bildung und Erziehung trennen?","538"],
+ ["T","Mündigkeit","Ziel der Erziehung ist für mich Mündigkeit: dass junge Menschen selbst denken, Verantwortung übernehmen und auch Nein sagen können. Nach Roth braucht man dafür drei Dinge: mit sich selbst, mit anderen und mit der Sache umgehen können.","Wozu erziehen Sie?","Seminarpapier Erziehen"],
+ ["P","Den Kollegen ernst nehmen","Ich würde den Kollegen nicht belehren. Hinter so einem Satz steckt oft, dass jemand erschöpft ist. Ich würde nachfragen, was passiert ist, und überlegen, wie wir uns im Team besser unterstützen können.","Wie reagieren Sie im Lehrerzimmer konkret?","ergänzt"]],
 [["esch","Gemeinsame Verantwortung","Das Thema kam bei uns auf einer Lehrerkonferenz auf, weil Regeln sehr verschieden gehandhabt wurden. Herausgekommen ist …","Wie wird mit dem Erziehungsauftrag an Ihrer Schule konkret umgegangen?"],
  ["ges","Der überlastete Kollege","Ich habe einen Kollegen erlebt, der so gesprochen hat. Im Gespräch wurde klar, dass er vor allem erschöpft war.","Wie kann man in diesem Beruf gesund bleiben?"],
  ["vor","Erziehung im Alltag","In meiner Klasse … merke ich, dass die Lernenden sehr genau beobachten, ob ich mich selbst an Regeln halte.","Welchen Stellenwert hat denn Ihre Vorbildfunktion?"]], "erziehung");
 
 T("vor", "E", "Vorbildfunktion",
 ["Welchen Stellenwert hat Ihre Vorbildfunktion im Rahmen des Erziehungsauftrags von Schule?"],
-[["T","Lernen am Modell","Nach Bandura wird Verhalten durch Beobachten gelernt, besonders bei Handlungsunsicherheit und positiv bewerteten Modellen.","Warum wirkt ein Vorbild überhaupt?","200–202"],
- ["T","Man ist immer Modell","Vorbild ist man auch ungewollt. Wer es zu deutlich darauf anlegt, löst eher Widerstand aus.","Wollen Sie überhaupt Vorbild sein?","203"],
- ["P","Coping Model","Ein Modell, das mit Schwierigkeiten kämpft, wirkt besser als ein perfektes. Eigene Fehler offen zugeben.","Was machen Sie, wenn Sie vor der Klasse einen Fehler machen?","202"],
- ["P","Regeln selbst einhalten","Pünktlichkeit, respektvoller Ton, kein Sarkasmus, eigene Gefühle regulieren.","Wo sind Sie zuletzt kein gutes Vorbild gewesen?","Seminarpapier Erziehen"],
- ["K","Grenzen","Familie, Gleichaltrige und Medien prägen stark mit. Vorbild sein ersetzt weder Regeln noch Gespräche.","Kommen Sie gegen soziale Medien an?","430, ergänzt"]],
+[["T","Lernen am Modell","Nach Bandura lernen Menschen viel durch Abgucken. Besonders wirkt das, wenn sie unsicher sind, wie sie sich verhalten sollen, und die andere Person schätzen. Deshalb achten Schülerinnen und Schüler genau darauf, was ich tue.","Warum wirkt ein Vorbild überhaupt?","200–202"],
+ ["T","Man ist immer Modell","Ich bin immer Vorbild, ob ich will oder nicht. Auch wenn ich zu spät komme oder genervt reagiere, lernt die Klasse daraus. Wer aber ständig betont, ein Vorbild zu sein, erreicht oft das Gegenteil.","Wollen Sie überhaupt Vorbild sein?","203"],
+ ["P","Coping Model","Ein perfektes Vorbild wirkt weniger als jemand, der auch einmal kämpft und dranbleibt. Wenn ich einen Fehler mache, sage ich das und zeige, wie ich damit umgehe. Das macht der Klasse Mut.","Was machen Sie, wenn Sie vor der Klasse einen Fehler machen?","202"],
+ ["P","Regeln selbst einhalten","Was ich verlange, muss ich selbst einhalten: pünktlich sein, zuhören, respektvoll sprechen. Sarkasmus vermeide ich. Und wenn ich merke, dass ich wütend werde, atme ich erst einmal durch.","Wo sind Sie zuletzt kein gutes Vorbild gewesen?","Seminarpapier Erziehen"],
+ ["K","Grenzen","Ich bin nicht das einzige Vorbild. Familie, Freunde und soziale Medien prägen mindestens genauso stark. Deshalb reicht Vorleben allein nicht, ich muss auch Regeln erklären und das Gespräch suchen.","Kommen Sie gegen soziale Medien an?","430, ergänzt"]],
 [["klas","Eigene Fehler zugeben","In … habe ich mich einmal im Ton vergriffen und mich am nächsten Tag vor der Klasse entschuldigt. Danach …","Wie wirkt sich das auf Ihre Klassenführung aus?"],
  ["esch","Vorbild als Kollegium","Bei uns gilt die Handyregel auch für Lehrkräfte. Darüber wurde lange diskutiert, am Ende …","Wie kommt Ihre Schule zu solchen gemeinsamen Regeln?"],
  ["rol","Privat und öffentlich","Ich treffe Schülerinnen und Schüler manchmal beim Einkaufen oder im Netz. Da frage ich mich, wo meine Rolle aufhört.","Wie gehen Sie mit den verschiedenen Erwartungen an Ihre Rolle um?"]], "beispiel");
 
 T("fach", "E", "Erziehung im eigenen Fach",
 ["Gibt es in Ihren Schulfächern spezielle Erziehungsaufträge?"],
-[["T","Demokratieerziehung","Querschnittsaufgabe aller Fächer. Beteiligung wird erlebt, etwa in Klassenrat, Debatte, Rollenspiel und Projekt.","Was trägt Ihr Fach zur Demokratiebildung bei?","Seminarpapier Erziehen"],
- ["R","Beutelsbacher Konsens","Überwältigungsverbot, Kontroversitätsgebot, Schülerorientierung. Werte vermitteln, ohne zu indoktrinieren.","Dürfen Sie im Unterricht Ihre Meinung sagen?","Seminarpapier Erziehen"],
- ["P","Medienerziehung","Orientierung am Medienkompetenzrahmen NRW. Risiken erkennen und Ich-Stärke aufbauen statt nur verbieten.","Wo kommt Medienerziehung in Ihrem Fach vor?","Seminarpapier Erziehen"],
- ["P","Soziales Lernen durch Sozialformen","Kooperative Formen fördern Empathie, Frustrationstoleranz und Teamfähigkeit, in jedem Fach.","Erziehen Sie auch, wenn Sie nur Fachinhalte unterrichten?","99, Seminarpapier Erziehen"],
- ["T","Schlüsselprobleme","Klafki verbindet Fachinhalte mit Fragen wie Frieden, Umwelt und Ungleichheit und zielt auf Mündigkeit.","Welches Thema Ihres Fachs erzieht am stärksten?","43–44"]],
+[["T","Demokratieerziehung","Demokratie lernt man vor allem, indem man sie erlebt. Das geht in jedem Fach, zum Beispiel mit einer Debatte, im Klassenrat oder wenn die Klasse bei einem Projekt wirklich mitentscheidet.","Was trägt Ihr Fach zur Demokratiebildung bei?","Seminarpapier Erziehen"],
+ ["R","Beutelsbacher Konsens","Ich orientiere mich am Beutelsbacher Konsens. Er sagt drei Dinge: Ich darf niemandem meine Meinung aufdrängen, was in der Gesellschaft umstritten ist, muss auch im Unterricht umstritten sein, und die Lernenden sollen ihre eigenen Interessen vertreten können.","Dürfen Sie im Unterricht Ihre Meinung sagen?","Seminarpapier Erziehen"],
+ ["P","Medienerziehung","Verbieten allein hilft bei Medien wenig. Ich möchte, dass die Lernenden Risiken erkennen und selbst gute Entscheidungen treffen. Der Medienkompetenzrahmen NRW gibt vor, was sie dafür können sollen, und jedes Fach trägt etwas dazu bei.","Wo kommt Medienerziehung in Ihrem Fach vor?","Seminarpapier Erziehen"],
+ ["P","Soziales Lernen durch Sozialformen","Auch wenn es nur um den Fachinhalt geht, lernen die Schülerinnen und Schüler nebenbei Soziales. In der Gruppe üben sie, zuzuhören, Rücksicht zu nehmen und auszuhalten, dass es nicht nach ihnen geht.","Erziehen Sie auch, wenn Sie nur Fachinhalte unterrichten?","99, Seminarpapier Erziehen"],
+ ["T","Schlüsselprobleme","Klafki spricht von Schlüsselproblemen. Das sind große Fragen, die alle betreffen, zum Beispiel Frieden, Umwelt oder soziale Ungleichheit. Wenn ich solche Fragen in meinem Fach aufgreife, lernen die Schülerinnen und Schüler auch, Stellung zu beziehen.","Welches Thema Ihres Fachs erzieht am stärksten?","43–44"]],
 [["esch","Demokratie erleben","In der Reihe zu … haben wir eine Debatte geführt und danach einen echten Vorschlag an die Schülervertretung gegeben.","Wo beteiligt Ihre Schule die Lernenden noch?"],
  ["meth","Kontroverse Themen","Bei … wurde es in … sehr emotional. Ich habe mich für eine stark strukturierte Methode entschieden, nämlich …","Wonach wählen Sie Ihre Methoden aus?",[0,3,4]],
  ["ent","Medienbildung","An unserer Schule wird gerade am Medienkonzept gearbeitet. Mein Fach übernimmt darin …","Wie läuft so eine Entwicklung an Ihrer Schule ab?"]], "beispiel");
 
 T("klas", "E", "Klassenführung",
 ["Sie übernehmen eine sehr unruhige Lerngruppe. Welche Entscheidungen treffen Sie zunächst?"],
-[["T","Kounin","Allgegenwärtigkeit, Überlappung, Schwung, Gruppenmobilisierung. Erfolg hängt weniger an Disziplinierung als an der täglichen Unterrichtsgestaltung.","Was macht erfolgreiche Klassenführung laut Forschung aus?","Seminarpapier Erziehen"],
- ["P","Regeln und Routinen","Wenige, positiv formulierte Regeln früh einführen, begründen, einüben und selbst einhalten.","Wer legt bei Ihnen die Klassenregeln fest?","Seminarpapier Erziehen"],
- ["P","Früh und nebenbei eingreifen","Blick, Geste, Nähe. Belangloses ignorieren, bei Bedarf kurz stoppen und zur Aufgabe zurückführen.","Was tun Sie bei der ersten kleinen Störung?","Seminarpapier Erziehen"],
- ["P","Straff beginnen, dann öffnen","Klare Struktur und hohe Lernzeit, danach schrittweise von Einzel- über Partner- zu Gruppenarbeit.","Lassen Sie eine unruhige Klasse in Gruppen arbeiten?","77, 93–94"],
- ["T","Beziehung und Klima","Autoritativer Stil: klare Regeln, Zugewandtheit, Mitbestimmung. Klassenrat und Teambuilding stärken die Gemeinschaft.","Wie verbinden Sie Führung und Nähe?","Seminarpapier Erziehen"]],
+[["T","Kounin","Kounin hat untersucht, was erfolgreiche Lehrkräfte anders machen. Sie bekommen mit, was in der ganzen Klasse passiert, machen mehreres gleichzeitig und halten den Unterricht im Fluss. Vorbeugen wirkt also stärker als Strafen.","Was macht erfolgreiche Klassenführung laut Forschung aus?","Seminarpapier Erziehen"],
+ ["P","Regeln und Routinen","In den ersten Stunden lege ich mit der Klasse wenige, positiv formulierte Regeln fest und übe Abläufe ein, zum Beispiel den Stundenbeginn. Ich erkläre, wozu eine Regel da ist, und halte mich selbst daran.","Wer legt bei Ihnen die Klassenregeln fest?","Seminarpapier Erziehen"],
+ ["P","Früh und nebenbei eingreifen","Kleine Störungen stoppe ich früh und möglichst ohne den Unterricht zu unterbrechen: ein Blick, eine Geste, ein paar Schritte in die Richtung. Manches übersehe ich auch bewusst. Hilft das nicht, sage ich kurz und klar, was ich erwarte.","Was tun Sie bei der ersten kleinen Störung?","Seminarpapier Erziehen"],
+ ["P","Straff beginnen, dann öffnen","In einer unruhigen Klasse beginne ich eng geführt, mit klarem Ablauf und viel Einzel- und Partnerarbeit. Wenn das sicher läuft, öffne ich Schritt für Schritt bis zur Gruppenarbeit.","Lassen Sie eine unruhige Klasse in Gruppen arbeiten?","77, 93–94"],
+ ["T","Beziehung und Klima","Ich möchte klar führen und trotzdem zugewandt sein. Man nennt das autoritativen Stil: Es gibt feste Regeln, aber ich höre zu und lasse mitbestimmen. Ein Klassenrat hilft, damit die Gruppe Probleme selbst löst.","Wie verbinden Sie Führung und Nähe?","Seminarpapier Erziehen"]],
 [["ein","Wenn Vorbeugen nicht reicht","In … hat ein Schüler trotz klarer Regeln immer wieder gestört. Ich habe zuerst das Gespräch gesucht, danach …","Welche erzieherischen Maßnahmen haben Sie noch zur Verfügung?"],
  ["fall","Unterstützung holen","Als ich in … nicht weiterkam, habe ich den Fall in unserer Gruppe im Seminar vorgestellt.","Wie läuft so eine Beratung unter Kolleginnen und Kollegen ab?"],
  ["ges","Belastung","Die Klasse … hat mich anfangs viel Kraft gekostet. Entlastet hat mich vor allem, dass …","Was tun Sie sonst, um gesund zu bleiben?"]], "beispiel");
 
 T("ein", "E", "Erzieherische Einwirkungen",
 ["Welche erzieherischen Maßnahmen gibt es denn, und wie sind Ihre Erfahrungen mit diesen?"],
-[["R","§ 53 Abs. 2 SchulG NRW","Unter anderem Gespräch, Ermahnung, Missbilligung, Nacharbeit nach Benachrichtigung der Eltern, Wiedergutmachung, zeitweise Wegnahme von Gegenständen. Die Liste ist nicht abschließend.","Was dürfen Sie als einzelne Lehrkraft?","§ 53 SchulG NRW, Stand 15.12.2026"],
- ["R","Neu seit 15.12.2026","Erzieherische Einwirkung ist jetzt auch die Überweisung in eine Parallelklasse bis zu einer Woche und der Ausschluss bis zum Ende des Tages. Was über den eigenen Unterricht hinausgeht, braucht die Zustimmung der Schulleitung.","Was hat sich im Schulgesetz gerade geändert?","GV. NRW. 2026 S. 926"],
- ["R","Verhältnismäßigkeit","Zweck ist geordneter Unterricht und Schutz, nicht Strafe. Es gilt das mildeste geeignete Mittel, Kollektivstrafen sind unzulässig.","Dürfen Sie die ganze Klasse nachsitzen lassen?","§ 53 Abs. 1 SchulG NRW"],
- ["P","Gespräch unter vier Augen","Erst verstehen, dann Lösungen suchen: beschreiben, klären, vereinbaren, überprüfen. Mit Ich-Botschaften arbeiten.","Wie führen Sie ein erzieherisches Gespräch?","Seminarpapier Erziehen"],
- ["P","Logische Folgen","Wiedergutmachung und Reflexion wirken nachhaltiger als sachfremde Strafen. Eltern bei wiederholtem Fehlverhalten informieren.","Was bringt eine Strafarbeit?","Seminarpapier Erziehen"]],
+[["R","§ 53 Abs. 2 SchulG NRW","Bei erzieherischen Einwirkungen habe ich viele Möglichkeiten: Gespräch, Ermahnung, Nacharbeit, wenn die Eltern vorher Bescheid wissen, Wiedergutmachung oder das Handy für eine Weile einsammeln. Die Liste in § 53 Absatz 2 ist nicht abschließend.","Was dürfen Sie als einzelne Lehrkraft?","§ 53 SchulG NRW, Stand 15.12.2026"],
+ ["R","Neu seit 15.12.2026","Seit dem 15. Dezember 2026 kann man jemanden auch als erzieherische Maßnahme bis zu eine Woche in eine Parallelklasse schicken oder bis zum Ende des Tages ausschließen. Sobald es über meinen eigenen Unterricht hinausgeht, brauche ich die Zustimmung der Schulleitung.","Was hat sich im Schulgesetz gerade geändert?","GV. NRW. 2026 S. 926"],
+ ["R","Verhältnismäßigkeit","Eine Maßnahme muss zum Vorfall passen und so mild wie möglich sein. Es geht nicht um Strafe, sondern darum, dass Unterricht möglich ist und alle geschützt sind. Die ganze Klasse für einen Einzelnen haften zu lassen, ist nicht erlaubt.","Dürfen Sie die ganze Klasse nachsitzen lassen?","§ 53 Abs. 1 SchulG NRW"],
+ ["P","Gespräch unter vier Augen","Ich spreche unter vier Augen und nicht vor der Klasse. Zuerst sage ich, was ich beobachtet habe, dann höre ich zu, und am Ende vereinbaren wir etwas Konkretes. Nach ein paar Tagen frage ich nach, ob es klappt.","Wie führen Sie ein erzieherisches Gespräch?","Seminarpapier Erziehen"],
+ ["P","Logische Folgen","Eine Folge soll mit dem Verhalten zu tun haben. Wer etwas beschmiert, macht es sauber, wer jemanden verletzt, überlegt sich eine Wiedergutmachung. Hundertmal einen Satz abschreiben bringt nichts. Wiederholt sich etwas, informiere ich die Eltern.","Was bringt eine Strafarbeit?","Seminarpapier Erziehen"]],
 [["elt","Eltern einbeziehen","Bei einem Schüler in … habe ich nach dem zweiten Vorfall zu Hause angerufen. Entscheidend war, wie ich das Gespräch begonnen habe.","Wie führen Sie ein solches Elterngespräch?"],
- ["esch","Einheitliches Vorgehen","Bei uns gibt es dafür ein abgestimmtes Verfahren, nämlich …. Das nimmt dem Einzelnen viel Druck.","Wie ist dieses Verfahren an Ihrer Schule entstanden?"],
+ ["esch","Einheitliches Vorgehen","Bei uns gibt es dafür ein abgestimmtes Verfahren, nämlich … Das nimmt dem Einzelnen viel Druck.","Wie ist dieses Verfahren an Ihrer Schule entstanden?"],
  ["klas","Vorbeugen","Nach einem Vorfall in … habe ich weniger an der Strafe gearbeitet als an der Sitzordnung und am Stundenbeginn.","Was gehört für Sie zu guter Klassenführung?"],
  ["ord","Wenn alles nichts hilft","In einem Fall an unserer Schule reichten Gespräche nicht mehr aus. Die Klassenleitung hat dann die Schulleitung eingeschaltet.","Welche Ordnungsmaßnahmen kommen dann in Betracht?"]], "erziehung");
 
 T("ord", "E", "Ordnungsmaßnahmen",
 ["Jetzt haben Sie den Begriff Ordnungsmaßnahmen genannt. Welche Ordnungsmaßnahmen gibt es denn?"],
-[["R","Der Katalog nach § 53 Abs. 3","Schriftlicher Verweis, Parallelklasse über eine Woche hinaus, Ausschluss bis zu vier Wochen, Androhung der Entlassung, Entlassung, Androhung und Verweisung von allen öffentlichen Schulen.","Nennen Sie die Maßnahmen von der mildesten zur schärfsten.","§ 53 SchulG NRW, Stand 15.12.2026"],
- ["R","Wer entscheidet?","Über Verweis, Parallelklasse und Ausschluss entscheidet die Schulleitung, über Entlassung und deren Androhung die Teilkonferenz.","Können Sie selbst einen Verweis erteilen?","§ 53 Abs. 6 und 7 SchulG NRW"],
- ["R","Anhörung","Vorher erhalten Schülerin oder Schüler und Eltern Gelegenheit zur Stellungnahme, in dringenden Fällen kann das nachgeholt werden.","Was ist verfahrensrechtlich zu beachten?","§ 53 Abs. 6 und 8 SchulG NRW"],
- ["R","Verwaltungsakt","Ordnungsmaßnahmen werden begründet bekannt gegeben, Widerspruch ist möglich. Bei Parallelklasse, Ausschluss und Entlassung hat er keine aufschiebende Wirkung.","Was können Eltern gegen die Maßnahme tun?","§ 53 Abs. 3 und 9 SchulG NRW"],
- ["R","Letztes Mittel","Nur zulässig, wenn erzieherische Einwirkungen nicht ausreichen. Eine starre Reihenfolge gibt es nicht, der Einzelfall zählt.","Muss man die Stufen der Reihe nach abarbeiten?","Seminarpapier Erziehen"],
- ["P","Pädagogisch rahmen","Gespräche, Dokumentation, Schulsozialarbeit und ein Plan für die Rückkehr gehören dazu.","Was ändert ein Ausschluss am Verhalten?","ergänzt"]],
+[["R","Der Katalog nach § 53 Abs. 3","Ordnungsmaßnahmen stehen in § 53 Absatz 3. Von mild bis scharf sind das: schriftlicher Verweis, Parallelklasse für mehr als eine Woche, Ausschluss bis zu vier Wochen, Androhung der Entlassung, Entlassung und als Letztes die Verweisung von allen öffentlichen Schulen, die ebenfalls erst angedroht wird.","Nennen Sie die Maßnahmen von der mildesten zur schärfsten.","§ 53 SchulG NRW, Stand 15.12.2026"],
+ ["R","Wer entscheidet?","Ich selbst kann keine Ordnungsmaßnahme verhängen, auch keinen schriftlichen Verweis. Über Verweis, Parallelklasse und Ausschluss entscheidet die Schulleitung. Geht es um die Entlassung, entscheidet eine Teilkonferenz.","Können Sie selbst einen Verweis erteilen?","§ 53 Abs. 6 und 7 SchulG NRW"],
+ ["R","Anhörung","Bevor entschieden wird, müssen der Schüler oder die Schülerin und die Eltern sich äußern können. Das nennt man Anhörung. Nur wenn es sehr dringend ist, kann man das nachholen.","Was ist verfahrensrechtlich zu beachten?","§ 53 Abs. 6 und 8 SchulG NRW"],
+ ["R","Verwaltungsakt","Eine Ordnungsmaßnahme ist ein Verwaltungsakt, also eine offizielle Entscheidung der Schule. Sie muss begründet werden, und Eltern können Widerspruch einlegen. Bei Parallelklasse, Ausschluss und Entlassung gilt die Maßnahme trotzdem erst einmal weiter.","Was können Eltern gegen die Maßnahme tun?","§ 53 Abs. 3 und 9 SchulG NRW"],
+ ["R","Letztes Mittel","Ordnungsmaßnahmen kommen erst infrage, wenn Gespräche und andere erzieherische Mittel nicht reichen. Man muss die Liste aber nicht Punkt für Punkt abarbeiten. Bei einem schweren Vorfall kann auch gleich eine schärfere Maßnahme angemessen sein.","Muss man die Stufen der Reihe nach abarbeiten?","Seminarpapier Erziehen"],
+ ["P","Pädagogisch rahmen","Ein Ausschluss allein ändert noch kein Verhalten. Deshalb überlege ich mit der Schulsozialarbeit, was dahintersteckt, dokumentiere alles und plane, wie die Rückkehr in die Klasse gelingen kann.","Was ändert ein Ausschluss am Verhalten?","ergänzt"]],
 [["lon","Klassenfahrt","Vor unserer Fahrt nach … haben wir im Team durchgespielt, was wir bei einem schweren Regelverstoß tun würden.","Dürften Sie einen Schüler dann am nächsten Tag nach Hause schicken?"],
  ["grem","Teilkonferenz","Ich habe mitbekommen, wie an unserer Schule eine Teilkonferenz vorbereitet wurde. Mir war vorher nicht klar, wie genau das geregelt ist.","Welche Gremien kennen Sie noch, und was tun sie?",[5,6,7,8]],
- ["gre","Was hinter dem Verhalten steckt","In einem Fall kam bei der Anhörung heraus, dass zu Hause …. Dann war die Schulsozialarbeit wichtiger als die Maßnahme.","Wo endet in solchen Fällen Ihre Zuständigkeit?"],
+ ["gre","Was hinter dem Verhalten steckt","In einem Fall kam bei der Anhörung heraus, dass zu Hause … Dann war die Schulsozialarbeit wichtiger als die Maßnahme.","Wo endet in solchen Fällen Ihre Zuständigkeit?"],
  ["ein","Milderes Mittel","Bei einem Vorfall in … stand ein Verweis im Raum. Wir haben uns stattdessen für eine Wiedergutmachung entschieden, weil …","Welche Erfahrungen haben Sie mit solchen erzieherischen Maßnahmen?"]]);
 
 T("lon", "E", "Regelverstoß auf Klassenfahrt",
 ["Sie begleiten eine Abschlussklasse nach London, und ein Schüler gießt in das Aquarium des Hostels eine Flasche Wodka. Dürfen Sie diesen Schüler direkt am nächsten Tag nach Hause schicken?"],
-[["R","Nicht allein","Der Ausschluss von einer Schulveranstaltung über den laufenden Tag hinaus ist eine Ordnungsmaßnahme. Darüber entscheidet die Schulleitung, nicht die begleitende Lehrkraft.","Wer trifft diese Entscheidung?","§ 53 Abs. 3 und 6 SchulG NRW"],
- ["R","Anhörung","Schüler und Eltern sind anzuhören. In dringenden Fällen kann das nachgeholt werden.","Reicht dafür ein Telefonat?","§ 53 Abs. 6 SchulG NRW"],
- ["R","Aufsicht bleibt","Schulfahrten sind Schulveranstaltungen, Umfang der Aufsicht nach Alter und Reife. Die Rückreise muss sicher organisiert und mit den Eltern geklärt sein.","Darf ein Minderjähriger allein zurückfliegen?","Richtlinien für Schulfahrten, ergänzt"],
- ["P","Sofort handeln","Sachverhalt klären, Tiere und Gäste schützen, Hostel informieren, Schulleitung anrufen, alles dokumentieren.","Was tun Sie in den ersten 30 Minuten?","ergänzt"],
- ["P","Verhältnismäßig bleiben","Mildere Mittel prüfen: Gespräch, Wiedergutmachung, Entschuldigung, Ausschluss von einem Programmpunkt.","Ist das Heimschicken angemessen?","§ 53 Abs. 1 SchulG NRW"],
- ["P","Vorbeugen","Regeln und Folgen vor der Fahrt schriftlich mit Eltern und Lernenden vereinbaren, auch Rückreise und Kosten.","Was hätten Sie vorher klären müssen?","ergänzt"]],
+[["R","Nicht allein","Allein darf ich das nicht entscheiden. Wenn jemand über den Tag hinaus von der Fahrt ausgeschlossen wird, ist das eine Ordnungsmaßnahme, und dafür ist die Schulleitung zuständig. Ich würde sie also noch am Abend anrufen.","Wer trifft diese Entscheidung?","§ 53 Abs. 3 und 6 SchulG NRW"],
+ ["R","Anhörung","Der Schüler muss sagen können, was passiert ist, und auch die Eltern müssen gehört werden. Auf einer Fahrt geht das am Telefon. Ist es sehr dringend, kann man die Anhörung nachholen.","Reicht dafür ein Telefonat?","§ 53 Abs. 6 SchulG NRW"],
+ ["R","Aufsicht bleibt","Auch wenn der Schüler nach Hause muss, bleibe ich für ihn verantwortlich. Ich schicke niemanden einfach zum Flughafen. Mit den Eltern kläre ich, wer ihn begleitet oder abholt, gerade wenn er minderjährig ist.","Darf ein Minderjähriger allein zurückfliegen?","Richtlinien für Schulfahrten, ergänzt"],
+ ["P","Sofort handeln","Zuerst würde ich dafür sorgen, dass niemand in Gefahr ist, und dem Hostel Bescheid sagen. Dann kläre ich, was genau passiert ist, rufe die Schulleitung an und schreibe alles auf.","Was tun Sie in den ersten 30 Minuten?","ergänzt"],
+ ["P","Verhältnismäßig bleiben","Heimschicken ist ein harter Schritt. Vorher prüfe ich, ob etwas Milderes reicht: eine Entschuldigung beim Hostel, den Schaden ersetzen oder ein Programmpunkt weniger. Es kommt auch darauf an, ob vorher schon etwas war.","Ist das Heimschicken angemessen?","§ 53 Abs. 1 SchulG NRW"],
+ ["P","Vorbeugen","Am besten klärt man das vor der Fahrt. Ich würde mit Eltern und Klasse schriftlich vereinbaren, welche Regeln gelten, was bei Alkohol passiert und wer eine vorzeitige Rückreise bezahlt.","Was hätten Sie vorher klären müssen?","ergänzt"]],
 [["elt","Anruf zu Hause","Auf unserer Fahrt nach … musste ich abends Eltern anrufen. Ich habe mir vorher drei Sätze notiert, und das hat geholfen.","Worauf achten Sie bei schwierigen Elterngesprächen?"],
  ["ord","Rechtliche Seite","Vor unserer Fahrt nach … haben wir mit der Schulleitung geklärt, wer im Ernstfall entscheidet und wen wir anrufen.","Welche Ordnungsmaßnahmen gäbe es denn überhaupt?"],
  ["vor","Regeln für alle","Auf der Fahrt nach … haben wir im Team besprochen, dass die Regel zum Alkohol auch für uns gilt.","Wie wichtig ist Ihnen Ihre Vorbildfunktion?"]]);
 
 T("esch", "E", "Erziehung als Aufgabe der ganzen Schule",
 ["Wie wird mit dem Erziehungsauftrag an Ihrer Schule konkret umgegangen?"],
-[["P","Gemeinsame Regeln","Schulordnung, Erziehungsvereinbarungen und einheitliches Handeln im Kollegium geben Verlässlichkeit.","Halten sich bei Ihnen alle an die gleichen Regeln?","Seminarpapier Erziehen, ergänzt"],
- ["P","Beteiligung","Klassenrat, Schülervertretung und Streitschlichtung lassen Verantwortung erleben.","Wo entscheiden Schülerinnen und Schüler wirklich mit?","Seminarpapier Erziehen"],
- ["P","Trainingsraum oder Auszeit","Wer stört, reflektiert mit Betreuung und vereinbart die Rückkehr. Das klappt nur mit fairen Regeln, nicht als Machtdemonstration.","Hilft ein Trainingsraum, oder schiebt er Probleme ab?","451"],
- ["P","Partner","Schulsozialarbeit, Eltern, Jugendhilfe und außerschulische Lernorte unterstützen.","Wen holen Sie dazu?","Seminarpapier Erziehen"],
- ["R","Schutzkonzept","Jede Schule erstellt ein Schutzkonzept gegen Gewalt und sexuellen Missbrauch, die Schulkonferenz stimmt zu.","Kennen Sie das Schutzkonzept Ihrer Schule?","§ 42 Abs. 6 SchulG NRW"]],
+[["P","Gemeinsame Regeln","Erziehung wirkt besser, wenn alle an einem Strang ziehen. Wenn eine Regel bei mir gilt und nebenan nicht, wird sie schnell unglaubwürdig. Deshalb finde ich gemeinsame Regeln im Kollegium so wichtig.","Halten sich bei Ihnen alle an die gleichen Regeln?","Seminarpapier Erziehen, ergänzt"],
+ ["P","Beteiligung","Schülerinnen und Schüler halten Regeln eher ein, wenn sie mitentschieden haben. Dafür gibt es zum Beispiel den Klassenrat, die Schülervertretung oder Streitschlichter. Wichtig ist, dass sie wirklich etwas entscheiden dürfen.","Wo entscheiden Schülerinnen und Schüler wirklich mit?","Seminarpapier Erziehen"],
+ ["P","Trainingsraum oder Auszeit","Beim Trainingsraum geht jemand, der stört, in einen eigenen Raum und überlegt dort mit einer Betreuungsperson, was schiefgelaufen ist und wie er zurückkommen kann. Das hilft nur, wenn die Regeln fair sind und es kein bloßes Rauswerfen ist.","Hilft ein Trainingsraum, oder schiebt er Probleme ab?","451"],
+ ["P","Partner","Ich muss Erziehung nicht allein leisten. An der Schule gibt es zum Beispiel die Schulsozialarbeit, außerhalb die Jugendhilfe. Und am wichtigsten sind die Eltern.","Wen holen Sie dazu?","Seminarpapier Erziehen"],
+ ["R","Schutzkonzept","Jede Schule in NRW braucht ein Schutzkonzept gegen Gewalt und sexuellen Missbrauch. Darin steht zum Beispiel, wen man bei einem Verdacht anspricht. Die Schulkonferenz muss zustimmen.","Kennen Sie das Schutzkonzept Ihrer Schule?","§ 42 Abs. 6 SchulG NRW"]],
 [["ent","Konzept entwickeln","Unser Erziehungskonzept wird gerade überarbeitet. Eine Arbeitsgruppe hat …, danach geht es in die Konferenzen.","Wie wird aus so einer Idee ein Beschluss, den alle mittragen?"],
- ["grem","Weg durch die Gremien","Auf unserer Lehrerkonferenz wurde beschlossen, dass …. Das ging dann an die Schulkonferenz, damit es ins Schulprogramm aufgenommen werden kann.","Wer entscheidet dabei eigentlich was?",[5,6,7,8]],
+ ["grem","Weg durch die Gremien","Auf unserer Lehrerkonferenz wurde beschlossen, dass … Das ging dann an die Schulkonferenz, damit es ins Schulprogramm aufgenommen werden kann.","Wer entscheidet dabei eigentlich was?",[5,6,7,8]],
  ["ber","Schulsozialarbeit","In … arbeite ich eng mit der Schulsozialarbeit zusammen. Einmal in der Woche sprechen wir über …","In welchen Situationen beraten Sie selbst?"]], "erziehung");
 
 
 /* ---------- Beraten ---------- */
 T("ber", "B", "Beratungsanlässe",
 ["Jetzt ist mehrfach das Wort „beraten“ gefallen. Mit welchen Beratungsanlässen werden Sie denn im System Schule konfrontiert?"],
-[["T","Drei Arten","Schullaufbahnberatung, psychosoziale Beratung und Systemberatung. Dazu kommt die Beratung in der Ausbildung.","Worin unterscheiden sich diese Beratungsarten?","349–350"],
- ["R","Pflicht zur Beratung","Lehrkräfte informieren und beraten Lernende und Eltern über Lernentwicklung und Leistungsstand.","Ist Beratung freiwillig?","§ 44 SchulG NRW"],
- ["P","Laufbahn","Kurswahl, Abschlüsse, Übergänge. Hier zählt aktuelles Wissen aus APO-S I und APO-GOSt, im Zweifel die Beratungslehrkraft fragen.","Welche Folgen hat die Kurswahl für den Abschluss?","349, Seminarpapier Beraten"],
- ["P","Nicht-direktiv oder lenkend","Nicht-direktiv, um Ursachen zu verstehen. Lenkend, wenn Strategien fehlen, etwa beim Lernen.","Wann geben Sie Ratschläge, wann nicht?","351–352"],
- ["K","Rollenkonflikt","Lehrkräfte beraten und bewerten zugleich und sind selbst Teil des Problems. Das muss man offen ansprechen.","Vertraut sich Ihnen jemand an, den Sie benoten?","349, ergänzt"]],
+[["T","Drei Arten","Ich denke an drei Arten von Beratung: zur Schullaufbahn, etwa bei der Kurswahl, bei persönlichen Problemen und in der Schule als Ganzes, zum Beispiel bei einem neuen Konzept. Am häufigsten berate ich ganz nebenbei nach der Stunde.","Worin unterscheiden sich diese Beratungsarten?","349–350"],
+ ["R","Pflicht zur Beratung","Beratung gehört zu meinen Aufgaben. Nach § 44 Schulgesetz haben Eltern und Lernende ein Recht darauf, über Lernentwicklung und Leistungsstand informiert und beraten zu werden.","Ist Beratung freiwillig?","§ 44 SchulG NRW"],
+ ["P","Laufbahn","Bei Fragen zu Kursen und Abschlüssen muss ich genau sein, denn eine falsche Auskunft kann Folgen haben. Ich schaue in die APO-S I oder die APO-GOSt oder verweise an die Beratungslehrkraft.","Welche Folgen hat die Kurswahl für den Abschluss?","349, Seminarpapier Beraten"],
+ ["P","Nicht-direktiv oder lenkend","Will ich erst verstehen, was los ist, höre ich vor allem zu und gebe keine Ratschläge. Das nennt man nicht-direktiv. Weiß jemand einfach nicht, wie er lernen soll, werde ich lenkender und schlage konkrete Schritte vor.","Wann geben Sie Ratschläge, wann nicht?","351–352"],
+ ["K","Rollenkonflikt","Ich berate und bewerte dieselben Personen. Das ist ein Rollenkonflikt, denn wer erzählt schon gern alles der Person, die Noten gibt. Ich spreche das offen an und biete auch andere Ansprechpersonen an.","Vertraut sich Ihnen jemand an, den Sie benoten?","349, ergänzt"]],
 [["elt","Elternsprechtag","Auf dem letzten Elternsprechtag hatte ich ein Gespräch, das ganz anders lief als geplant: …","Wie haben Sie in diesem Gespräch reagiert?"],
  ["dia","Lernberatung","Mit einer Schülerin aus … habe ich eine Lernvereinbarung geschlossen. Grundlage waren meine Beobachtungen aus …","Wie kommen Sie zu solchen Einschätzungen?"],
  ["gre","Vertrauliches","Nach einer Stunde blieb ein Schüler zurück und wollte mir etwas erzählen. Ich habe zugehört, aber auch gesagt, was ich nicht versprechen kann.","Wo liegen für Sie die Grenzen Ihrer Beratung?"],
@@ -679,46 +697,46 @@ T("ber", "B", "Beratungsanlässe",
 
 T("elt", "B", "Elterngespräche",
 ["*Eine Mutter möchte wissen, warum ihr Sohn in Ihrem Fach nicht bessere Noten nach Hause bringt. Wie führen Sie dieses Gespräch?"],
-[["T","Rogers","Drei Grundhaltungen: Wertschätzung, Empathie, Echtheit. Sie schaffen ein Klima, in dem Veränderung möglich wird.","Welche Haltung brauchen Sie im Gespräch?","362"],
- ["P","Aktives Zuhören","Inhalt paraphrasieren, Gefühle benennen, wenig fragen, keine schnellen Ratschläge.","Was sagen Sie auf einen Vorwurf?","359"],
- ["P","Zwei Phasen","Erst Exploration, dann Handlungsplanung für Eltern, Kind und Lehrkraft. Am Ende einen Folgetermin vereinbaren.","Wie strukturieren Sie das Gespräch?","363–364"],
- ["P","Vorbereitung","Informationen im Kollegium einholen, Noten und Arbeitsproben bereitlegen, auch Positives mitbringen.","Was haben Sie vor sich liegen?","362"],
- ["T","Vier Seiten einer Nachricht","Sachinhalt, Selbstkundgabe, Beziehung, Appell (Schulz von Thun). Hinter einem Vorwurf steht oft Sorge.","Was hören Sie in „Mein Sohn kommt bei Ihnen nicht dran“?","364–365"],
- ["K","Kein Bündnis gegen das Kind","Eigene Sorgen als Ich-Botschaft äußern, nicht gemeinsam klagen. Selektive Authentizität: echt sein, aber nicht alles sagen.","Dürfen Sie zeigen, dass Sie enttäuscht sind?","361"]],
+[["T","Rogers","Nach Rogers braucht ein gutes Gespräch drei Haltungen: Ich nehme die Person ernst, ich versuche, mich in sie hineinzuversetzen, und ich bin ehrlich. Dann wird aus einem Vorwurf eher ein gemeinsames Gespräch.","Welche Haltung brauchen Sie im Gespräch?","362"],
+ ["P","Aktives Zuhören","Beim aktiven Zuhören gebe ich in eigenen Worten wieder, was ich verstanden habe, auch das Gefühl dahinter: „Sie machen sich Sorgen, dass er den Anschluss verliert.“ Erst danach reden wir über Lösungen.","Was sagen Sie auf einen Vorwurf?","359"],
+ ["P","Zwei Phasen","Ich teile das Gespräch in zwei Teile. Zuerst klären wir, was los ist und wie jede Seite das sieht. Dann überlegen wir, was Eltern, Kind und ich konkret tun, und vereinbaren einen neuen Termin.","Wie strukturieren Sie das Gespräch?","363–364"],
+ ["P","Vorbereitung","Ich gehe nicht unvorbereitet hinein. Ich frage kurz im Kollegium nach, lege Noten und Arbeiten bereit und überlege mir auch etwas Positives, mit dem ich anfangen kann.","Was haben Sie vor sich liegen?","362"],
+ ["T","Vier Seiten einer Nachricht","Nach Schulz von Thun hat jede Aussage vier Seiten: Sache, Selbstkundgabe, Beziehung und Appell. „Mein Sohn kommt bei Ihnen nicht dran“ kann also auch heißen: „Ich mache mir Sorgen, bitte achten Sie auf ihn.“ Darauf gehe ich ein, statt mich zu verteidigen.","Was hören Sie in „Mein Sohn kommt bei Ihnen nicht dran“?","364–365"],
+ ["K","Kein Bündnis gegen das Kind","Ich passe auf, dass die Eltern und ich nicht gemeinsam über das Kind klagen. Ich darf sagen, dass mir etwas Sorgen macht, muss aber nicht alles aussprechen, was ich denke. Man nennt das selektive Authentizität: Ich bin ehrlich, wähle aber aus, was ich sage.","Dürfen Sie zeigen, dass Sie enttäuscht sind?","361"]],
 [["lb","Gespräch über Noten","Im Gespräch über die Note in … hat geholfen, dass ich Kriterien und Beispiele zeigen konnte. Die Mutter sagte danach …","Wie kommen Ihre Noten denn zustande?"],
  ["fall","Vorbereitung im Team","Vor einem schwierigen Gespräch habe ich mit einer Kollegin die ersten Minuten durchgespielt.","Nutzen Sie den Rat von Kollegen auch in anderen Fällen?"],
- ["esch","Erziehungspartnerschaft","An unserer Schule gibt es für Eltern …. Dadurch lernt man sich kennen, bevor es Probleme gibt.","Welche Vereinbarungen gibt es bei Ihnen zwischen Schule und Elternhaus?"]], "beratung");
+ ["esch","Erziehungspartnerschaft","An unserer Schule gibt es für Eltern … Dadurch lernt man sich kennen, bevor es Probleme gibt.","Welche Vereinbarungen gibt es bei Ihnen zwischen Schule und Elternhaus?"]], "beratung");
 
 T("fall", "B", "Kollegiale Fallberatung",
 ["Jetzt haben Sie ja gerade gesagt, dass Sie sich im Kollegium auch untereinander beraten. Stichwort kollegiale Fallberatung: Haben Sie da Erfahrung mit?"],
-[["T","Was es ist","Eine Gruppe Gleichgestellter berät einen konkreten Fall nach festem Ablauf und ohne externe Leitung.","Was unterscheidet das vom Gespräch im Lehrerzimmer?","ergänzt"],
- ["P","Ablauf","Rollen verteilen, Fall schildern, Leitfrage klären, Ideen sammeln, Rückmeldung der fallgebenden Person, Abschluss.","Wie läuft eine Fallberatung ab?","ergänzt"],
- ["P","Rollen","Fallgebende, moderierende und beratende Personen. Die fallgebende Person hört beim Ideensammeln nur zu.","Warum darf die fallgebende Person nicht mitreden?","ergänzt"],
- ["T","Nutzen","Perspektivwechsel, Entlastung und mehr Handlungsmöglichkeiten. Sie fördert Reflexion statt Rezepte.","Was hat Ihnen eine Beratung gebracht?","ergänzt, Seminarpapier System Schule"],
- ["K","Grenzen","Braucht Vertrauen, Zeit und Verschwiegenheit. Fälle anonymisieren, bei schweren Problemen Fachleute oder Supervision nutzen.","Wann ist kollegiale Beratung nicht genug?","ergänzt"]],
-[["klas","Der eingebrachte Fall","Mein Fall handelte von der Klasse …. Mitgenommen habe ich die Idee, …, und die habe ich gleich ausprobiert.","Was hat sich dadurch in der Klasse verändert?",[1,2,4]],
+[["T","Was es ist","Bei der kollegialen Fallberatung stellt jemand einen Fall aus dem eigenen Alltag vor, und die anderen beraten nach einem festen Ablauf. Es gibt keine Leitung von außen. Anders als im Lehrerzimmer bleibt es dadurch nicht beim Jammern.","Was unterscheidet das vom Gespräch im Lehrerzimmer?","ergänzt"],
+ ["P","Ablauf","Zuerst werden Rollen verteilt, dann wird der Fall erzählt und eine Frage dazu formuliert. Danach sammeln die anderen Ideen. Am Ende sagt die Person, die den Fall eingebracht hat, was sie mitnimmt.","Wie läuft eine Fallberatung ab?","ergänzt"],
+ ["P","Rollen","Eine Person bringt den Fall ein, eine moderiert, die anderen beraten. Während die Ideen gesammelt werden, hört die Person mit dem Fall nur zu. So verteidigt sie sich nicht sofort, sondern denkt in Ruhe mit.","Warum darf die fallgebende Person nicht mitreden?","ergänzt"],
+ ["T","Nutzen","Mir hilft daran, dass andere etwas sehen, was ich übersehe. Oft merkt man auch, dass man mit dem Problem nicht allein ist. Man bekommt keine fertige Lösung, sondern mehrere Ideen zur Auswahl.","Was hat Ihnen eine Beratung gebracht?","ergänzt, Seminarpapier System Schule"],
+ ["K","Grenzen","Das klappt nur, wenn man sich vertraut und alles im Raum bleibt. Namen nenne ich nicht. Bei schweren Problemen, etwa wenn ein Kind gefährdet ist, reicht das nicht, dann brauche ich Fachleute.","Wann ist kollegiale Beratung nicht genug?","ergänzt"]],
+[["klas","Der eingebrachte Fall","Mein Fall handelte von der Klasse … Mitgenommen habe ich die Idee, …, und die habe ich gleich ausprobiert.","Was hat sich dadurch in der Klasse verändert?",[1,2,4]],
  ["ent","Feste Zeiten dafür","An unserer Schule wäre dafür in … Platz. Ich habe überlegt, wie man das fest einrichten könnte.","Wie würden Sie so eine Neuerung an Ihrer Schule anstoßen?",[1,2,5]],
  ["prof","Entlastung und Lernen","Erst durch die Beratung wurde mir klar, dass andere dieselben Probleme haben. Heute sehe ich das als Teil des Berufs.","Was gehört für Sie noch zur Professionalität?"]], "beispiel");
 
 T("sl", "B", "Schulleitung und Kollegium beraten",
 ["Können Sie sich Situationen vorstellen, in denen Sie auch Ihren Schulleiter beraten könnten?"],
-[["P","Eigene Expertise einbringen","Digitale Werkzeuge, neue fachdidaktische Ansätze, Studienprojekte. Neue im Kollegium bringen einen frischen Blick mit.","Was können Sie, was Ihre Schulleitung nicht kann?","595"],
- ["P","Über Gremien","Lehrerkonferenz, Fachkonferenz, Steuergruppe und Arbeitskreise sind Orte, an denen Rat gefragt ist.","Wo bringen Sie Ihre Idee ein?","Seminarpapier System Schule"],
- ["P","Rückmeldung aus der Praxis","Wie ein Konzept im Unterricht ankommt, weiß die Schulleitung oft nur durch das Kollegium.","Sagen Sie Ihrer Schulleitung auch Unangenehmes?","ergänzt"],
- ["T","Asymmetrie beachten","Beratung in einer Hierarchie ist komplementär. Es braucht Auftrag, passenden Zeitpunkt und sachliche Ich-Botschaften.","Wie beraten Sie jemanden, der Sie beurteilt?","350, ergänzt"],
- ["R","Verantwortung bleibt oben","Die Schulleitung trägt die Gesamtverantwortung und entscheidet. Ich berate, sie entscheidet.","Was tun Sie, wenn Ihr Rat nicht befolgt wird?","§ 59 SchulG NRW"]],
+[["P","Eigene Expertise einbringen","Ja, das kann ich mir vorstellen. Als Referendarin oder Referendar bringe ich aktuelles Wissen aus Studium und Seminar mit, zum Beispiel zu digitalen Werkzeugen. Außerdem fällt mir manches auf, was für andere längst normal ist.","Was können Sie, was Ihre Schulleitung nicht kann?","595"],
+ ["P","Über Gremien","Ich muss nicht direkt ins Büro der Schulleitung gehen. In der Fachkonferenz, der Lehrerkonferenz oder einer Arbeitsgruppe kann ich Vorschläge machen, und dort werden sie auch von anderen mitgetragen.","Wo bringen Sie Ihre Idee ein?","Seminarpapier System Schule"],
+ ["P","Rückmeldung aus der Praxis","Wie ein neues Konzept im Unterricht wirklich läuft, weiß die Schulleitung oft nur, wenn wir es ihr sagen. Deshalb gebe ich auch Rückmeldung, wenn etwas nicht funktioniert, sachlich und am besten mit einem Vorschlag.","Sagen Sie Ihrer Schulleitung auch Unangenehmes?","ergänzt"],
+ ["T","Asymmetrie beachten","Es ist kein Gespräch auf gleicher Ebene, denn die Schulleitung beurteilt mich auch. Deshalb achte ich auf den richtigen Moment und frage, ob mein Rat gewünscht ist. Ich spreche von meinen Beobachtungen, statt Vorwürfe zu machen.","Wie beraten Sie jemanden, der Sie beurteilt?","350, ergänzt"],
+ ["R","Verantwortung bleibt oben","Ich kann beraten, aber entscheiden muss die Schulleitung, denn sie trägt die Verantwortung für die Schule. Wenn sie meinem Rat nicht folgt, akzeptiere ich das und frage höchstens nach den Gründen.","Was tun Sie, wenn Ihr Rat nicht befolgt wird?","§ 59 SchulG NRW"]],
 [["ent","Eigene Expertise","Ich habe auf einer Fachkonferenz … vorgestellt. Danach bat mich die Schulleitung, das auch dem ganzen Kollegium zu zeigen.","Wie wird aus Ihrer Idee eine Veränderung für die Schule?"],
  ["rol","Beraten und beurteilt werden","Es war ein seltsames Gefühl, jemanden zu beraten, der auch mein Gutachten schreibt. Geholfen hat mir …","Wie gehen Sie mit solchen Rollenkonflikten um?"],
  ["grem","Der Weg in die Konferenz","Mein Vorschlag zu … kam über die Fachkonferenz in die Lehrerkonferenz. Dort wurde er so verändert: …","Welche Aufgaben haben diese Konferenzen?",[5,6,7,8]]], "schule");
 
 T("gre", "B", "Grenzen der Beratung und Kinderschutz",
 ["Sie haben Beratungsanlässe gegenüber Schülerinnen und Schülern erläutert. Gibt es dort Bereiche, in denen Sie in Ihrer Beratungskompetenz an Grenzen stoßen?"],
-[["K","Wo die Grenze liegt","Depression, Essstörung, Sucht, Gewalt, Suizidgedanken, komplexe Lernstörungen. Hier erkenne ich, höre zu und vermittle, aber ich therapiere nicht.","Woran merken Sie, dass Sie nicht weiterkommen?","319, ergänzt"],
- ["P","Innerschulische Hilfe","Beratungslehrkraft, Schulsozialarbeit, Sonderpädagogik, Klassenleitung und Schulleitung.","An wen wenden Sie sich zuerst?","318, 366"],
- ["P","Externe Hilfe","Schulpsychologische Beratungsstelle, Jugendamt, Fachberatungsstellen, Kinder- und Jugendtelefon 116 111.","Welche Stelle gibt es bei Ihnen vor Ort?","319, Seminarpapier Beraten"],
- ["R","Kinderschutz","Jedem Anschein von Vernachlässigung oder Misshandlung ist nachzugehen. Die Schule entscheidet rechtzeitig über die Einbeziehung des Jugendamts.","Eine Schülerin sagt, sie werde zu Hause geschlagen. Was tun Sie?","§ 42 Abs. 6 SchulG NRW"],
- ["P","Nichts versprechen","Keine absolute Verschwiegenheit zusagen. Ruhig bleiben, zuhören, dokumentieren, nicht allein entscheiden.","Was antworten Sie auf „Das bleibt aber unter uns“?","ergänzt"],
- ["T","Hilfe holen ist professionell","Sich beraten zu lassen ist kein Gesichtsverlust, sondern Teil der Kompetenz.","Fällt es Ihnen leicht, um Hilfe zu bitten?","367"]],
+[["K","Wo die Grenze liegt","Bei Themen wie Depression, Essstörung, Sucht oder Suizidgedanken stoße ich an meine Grenze. Ich kann zuhören, ernst nehmen und Hilfe vermitteln, aber ich bin keine Therapeutin und kein Therapeut.","Woran merken Sie, dass Sie nicht weiterkommen?","319, ergänzt"],
+ ["P","Innerschulische Hilfe","Ich hole mir zuerst Hilfe in der Schule, zum Beispiel bei der Beratungslehrkraft, der Schulsozialarbeit oder der Klassenleitung. Bei ernsten Fällen informiere ich immer auch die Schulleitung.","An wen wenden Sie sich zuerst?","318, 366"],
+ ["P","Externe Hilfe","Außerhalb der Schule gibt es zum Beispiel die Schulpsychologische Beratungsstelle, das Jugendamt und Fachberatungsstellen. Schülerinnen und Schülern kann ich auch die Nummer gegen Kummer nennen, die 116 111.","Welche Stelle gibt es bei Ihnen vor Ort?","319, Seminarpapier Beraten"],
+ ["R","Kinderschutz","Bei jedem Anzeichen, dass ein Kind vernachlässigt oder misshandelt wird, müssen wir als Schule handeln. Das steht in § 42 Schulgesetz. Ich notiere, was ich beobachtet habe, und spreche sofort mit der Schulleitung, die auch das Jugendamt einbezieht.","Eine Schülerin sagt, sie werde zu Hause geschlagen. Was tun Sie?","§ 42 Abs. 6 SchulG NRW"],
+ ["P","Nichts versprechen","Wenn mir jemand etwas nur unter der Bedingung erzählen will, dass ich schweige, verspreche ich das nicht. Ich sage ehrlich: „Wenn du in Gefahr bist, muss ich Hilfe holen. Aber ich sage dir vorher, was ich tue.“","Was antworten Sie auf „Das bleibt aber unter uns“?","ergänzt"],
+ ["T","Hilfe holen ist professionell","Hilfe zu holen ist für mich keine Schwäche. Wer seine Grenzen kennt, handelt professionell und schützt auch das Kind. Das gilt genauso, wenn ich selbst Rat brauche.","Fällt es Ihnen leicht, um Hilfe zu bitten?","367"]],
 [["esch","Schutzkonzept","An unserer Schule wird am Schutzkonzept gearbeitet. Ich weiß dadurch, wen ich im Ernstfall anspreche, nämlich …","Welche Vereinbarungen gibt es bei Ihnen sonst noch rund um Erziehung?"],
  ["ges","Sich abgrenzen","Ein Fall aus … hat mich lange beschäftigt. Gelernt habe ich, dass ich Verantwortung auch abgeben darf.","Wie sorgen Sie für Ihre eigene Gesundheit?"],
  ["rol","Zuständigkeit","Die Zusammenarbeit mit der Schulsozialarbeit hat mir gezeigt, was mein Auftrag ist und was nicht. Zum Beispiel …","Was gehört denn zu Ihrer Rolle als Lehrkraft?"]], "beratung");
@@ -727,35 +745,35 @@ T("gre", "B", "Grenzen der Beratung und Kinderschutz",
 /* ---------- System Schule ---------- */
 T("rol", "S", "Lehrerrolle und Erwartungen",
 ["*Eltern, Klasse, Kollegium und Seminar erwarten Verschiedenes von Ihnen. Wie gehen Sie damit um?"],
-[["T","Intra-Rollenkonflikt","Widersprüchliche Erwartungen an dieselbe Rolle, zum Beispiel will der Mentor etwas anderes als die Fachleitung.","Nennen Sie ein Beispiel aus Ihrem Referendariat.","Seminarpapier System Schule"],
- ["T","Inter-Rollenkonflikt","Konflikt zwischen zwei Rollen derselben Person, etwa Lehrende in der Schule und Lernende im Seminar.","Wo geraten Ihre Rollen aneinander?","Seminarpapier System Schule"],
- ["T","Role-making","Die Rolle nicht nur übernehmen, sondern gestalten. Rollendistanz und Ambiguitätstoleranz entlasten.","Was für eine Lehrkraft wollen Sie sein?","Seminarpapier System Schule"],
- ["R","Öffentliches Amt","Lehrkräfte unterrichten, erziehen, beraten, beurteilen, beaufsichtigen und betreuen. Sie sind an Recht und Gesetz gebunden.","Was unterscheidet Ihren Beruf von anderen?","§ 57 SchulG NRW"],
- ["K","Grenzen des Mandats","Wer für alles zuständig ist, verliert Professionalität. Besser rollenklar mit Fachleuten zusammenarbeiten.","Sind Sie auch Sozialarbeiter?","Seminarpapier System Schule"]],
+[["T","Intra-Rollenkonflikt","Von mir als Lehrkraft erwarten verschiedene Leute Verschiedenes: Die Mentorin möchte Ruhe in der Klasse, die Fachleitung offene Phasen. Das ist ein Intra-Rollenkonflikt, also ein Konflikt innerhalb einer Rolle. Ich spreche die Erwartungen an und begründe, wofür ich mich entscheide.","Nennen Sie ein Beispiel aus Ihrem Referendariat.","Seminarpapier System Schule"],
+ ["T","Inter-Rollenkonflikt","Im Referendariat habe ich mehrere Rollen gleichzeitig: In der Schule unterrichte und bewerte ich, im Seminar werde ich selbst bewertet. Wenn sich zwei Rollen in die Quere kommen, nennt man das Inter-Rollenkonflikt. Mir hilft es, mir klarzumachen, in welcher Rolle ich gerade bin.","Wo geraten Ihre Rollen aneinander?","Seminarpapier System Schule"],
+ ["T","Role-making","Ich muss die Lehrerrolle nicht einfach so übernehmen, wie andere sie vorleben, sondern kann sie selbst gestalten. Das nennt man Role-Making. Dazu gehört, einen Schritt zurückzutreten und mich zu fragen, was ich da gerade tue, also Rollendistanz. Und ich muss aushalten, dass ich es nicht allen recht machen kann, das ist Ambiguitätstoleranz.","Was für eine Lehrkraft wollen Sie sein?","Seminarpapier System Schule"],
+ ["R","Öffentliches Amt","Als Lehrkraft habe ich ein öffentliches Amt. Ich unterrichte, erziehe, berate, beurteile und beaufsichtige, und dabei bin ich an Gesetze gebunden. Ich kann also nicht einfach nach persönlichem Geschmack entscheiden.","Was unterscheidet Ihren Beruf von anderen?","§ 57 SchulG NRW"],
+ ["K","Grenzen des Mandats","Ich bin nicht für alles zuständig. Wenn ich versuche, auch noch Sozialarbeit und Therapie zu machen, mache ich am Ende nichts davon gut. Deshalb arbeite ich mit Fachleuten zusammen und sage klar, was meine Aufgabe ist.","Sind Sie auch Sozialarbeiter?","Seminarpapier System Schule"]],
 [["erz","Unterrichten und erziehen","Bei uns im Kollegium gibt es verschiedene Meinungen dazu, wie viel Erziehung unsere Aufgabe ist. Ich habe in … erlebt, dass …","Wie stehen für Sie Bildungs- und Erziehungsauftrag zueinander?",[0,1,2,3]],
  ["prof","Eigene Haltung","Zwischen Mentorin und Fachleitung musste ich in … eine eigene Linie finden. Entschieden habe ich mich für …, weil …","Was macht für Sie eine professionelle Lehrkraft aus?"],
  ["ges","Dauernde Erwartungen","Nachrichten von Eltern kamen anfangs auch am Wochenende. Inzwischen habe ich klar vereinbart, dass …","Welche Strategien haben Sie noch gegen Überlastung?"],
- ["elt","Erwartungen der Eltern","Ein Vater erwartete von mir, dass ich …. Ich habe erklärt, was Schule leisten kann und was nicht.","Wie ist dieses Gespräch verlaufen?"]], "beispiel");
+ ["elt","Erwartungen der Eltern","Ein Vater erwartete von mir, dass ich … Ich habe erklärt, was Schule leisten kann und was nicht.","Wie ist dieses Gespräch verlaufen?"]], "beispiel");
 
 T("prof", "S", "Professionalität",
 [["*Was macht Sie zu einer professionellen Lehrkraft?", [0,1,2,4]],
  ["Wie hat sich Ihre Unterrichtsplanung im Lauf der Ausbildung verändert?", [2,3,4]]],
-[["T","Strukturtheoretischer Ansatz","Lehrerhandeln steckt in unauflösbaren Antinomien, etwa Nähe und Distanz (Oevermann, Helsper).","Welche Antinomie erleben Sie am stärksten?","Seminarpapier System Schule"],
- ["T","Kompetenzorientierter Ansatz","Professionalität ist erlernbar: Wissen, Können und Motivation, beschreibbar in Standards (COACTIV, KMK).","Reicht Wissen, um gut zu unterrichten?","Seminarpapier System Schule"],
- ["T","Berufsbiografische Entwicklung","Professionalität ist nach Terhart eine lebenslange Entwicklungsaufgabe.","Was ist Ihre nächste Entwicklungsaufgabe?","Seminarpapier System Schule"],
- ["T","Von der Anfänger- zur Profi-Didaktik","Meyer beschreibt den Weg von Rezepten über die „Feiertagsdidaktik“ zu knapper, begründeter Planung.","Planen Sie heute anders als am Anfang?","37"],
- ["P","Konkret weiterlernen","Feedback einholen, hospitieren, fortbilden, kollegial beraten, eigene Ziele setzen und prüfen.","Was tun Sie nach dem Examen für Ihre Entwicklung?","Seminarpapier System Schule"]],
+[["T","Strukturtheoretischer Ansatz","Im Lehrerberuf gibt es Widersprüche, die man nicht auflösen kann. Ich soll zum Beispiel nah an den Lernenden sein und trotzdem Abstand halten. Man nennt das Antinomien. Professionell ist für mich, so einen Widerspruch zu erkennen und im Einzelfall gut abzuwägen.","Welche Antinomie erleben Sie am stärksten?","Seminarpapier System Schule"],
+ ["T","Kompetenzorientierter Ansatz","Man wird nicht als Lehrkraft geboren, man kann es lernen. Dafür brauche ich Fachwissen, Wissen darüber, wie man es vermittelt, und die Bereitschaft, an mir zu arbeiten. Das sagt der kompetenzorientierte Ansatz.","Reicht Wissen, um gut zu unterrichten?","Seminarpapier System Schule"],
+ ["T","Berufsbiografische Entwicklung","Ich bin nach dem Referendariat nicht fertig. Terhart sagt, Professionalität entwickelt sich über das ganze Berufsleben. Deshalb überlege ich mir immer, was mein nächster Entwicklungsschritt ist.","Was ist Ihre nächste Entwicklungsaufgabe?","Seminarpapier System Schule"],
+ ["T","Von der Anfänger- zur Profi-Didaktik","Am Anfang habe ich nach Rezepten gesucht und für Besuche Vorzeigestunden geplant, Meyer nennt das Feiertagsdidaktik. Inzwischen plane ich knapper und kann besser begründen, warum ich etwas so mache.","Planen Sie heute anders als am Anfang?","37"],
+ ["P","Konkret weiterlernen","Ich entwickle mich weiter, indem ich andere um Rückmeldung bitte, im Unterricht von Kolleginnen und Kollegen zuschaue und Fortbildungen besuche. Am besten klappt es mit einem kleinen, konkreten Ziel pro Halbjahr.","Was tun Sie nach dem Examen für Ihre Entwicklung?","Seminarpapier System Schule"]],
 [["refl","Rückmeldung einholen","In jedem Halbjahr lasse ich eine Klasse meinen Unterricht einschätzen. Zuletzt kam heraus, dass …","Was machen Sie mit diesen Ergebnissen?"],
  ["sl","Wissen weitergeben","Aus einer Fortbildung zu … habe ich Material mitgebracht und in der Fachschaft vorgestellt.","Beraten Sie auf diese Weise auch Ihre Schulleitung?"],
  ["mod","Planung verändert","Mein erster Entwurf hatte zwölf Seiten. Heute reicht mir eine Seite, weil ich weiß, welche Fragen entscheidend sind.","Welche didaktischen Modelle stehen dahinter?"]], "beispiel");
 
 T("ges", "S", "Belastung und Gesundheit",
 ["*Wie sorgen Sie dafür, dass Sie diesen Beruf auch in zwanzig Jahren noch gern ausüben?"],
-[["T","Vier Muster","Gesundheit, Schonung, Risikomuster A (Selbstüberforderung) und Risikomuster B (Resignation).","Welches Muster erkennen Sie bei sich?","Seminarpapier System Schule"],
- ["T","Belastungsfaktor Nummer eins","Laut Potsdamer Lehrerstudie ist es problematisches Schülerverhalten.","Was belastet Sie am meisten?","Seminarpapier System Schule"],
- ["T","Schutzfaktoren","Selbstwirksamkeit, emotionale Stabilität, Interesse am Beruf und eine proaktive Einstellung.","Was hält Sie gesund?","Seminarpapier System Schule"],
- ["P","Eigene Strategien","Arbeitszeit begrenzen, Routinen und Material teilen, Prioritäten setzen, Erholung fest einplanen.","Wann ist bei Ihnen Feierabend?","ergänzt"],
- ["P","Im Team entlasten","Hospitation, Fallberatung, Supervision und gemeinsame Planung.","Wer hilft Ihnen, wenn es zu viel wird?","Seminarpapier System Schule"]],
+[["T","Vier Muster","Forschende unterscheiden vier Typen im Umgang mit dem Beruf: gesund engagiert, sich schonend, sich überfordernd und ausgebrannt oder resigniert. Die letzten beiden sind Risikomuster. Mir hilft das, ehrlich zu schauen, wohin ich gerade neige.","Welches Muster erkennen Sie bei sich?","Seminarpapier System Schule"],
+ ["T","Belastungsfaktor Nummer eins","Am meisten belastet Lehrkräfte laut Potsdamer Studie schwieriges Verhalten von Schülerinnen und Schülern. Deshalb ist gute Klassenführung für mich auch Gesundheitsschutz.","Was belastet Sie am meisten?","Seminarpapier System Schule"],
+ ["T","Schutzfaktoren","Gesund hält mich vor allem das Gefühl, etwas bewirken zu können. Das nennt man Selbstwirksamkeit. Deshalb schaue ich bewusst auf das, was gelungen ist, und gehe Probleme früh an, statt sie auszusitzen.","Was hält Sie gesund?","Seminarpapier System Schule"],
+ ["P","Eigene Strategien","Der Beruf ist nie fertig, also muss ich selbst eine Grenze setzen. Ich lege Arbeitszeiten fest, tausche Material mit anderen und plane feste freie Zeiten ein. Nicht jede Stunde muss eine Vorzeigestunde sein.","Wann ist bei Ihnen Feierabend?","ergänzt"],
+ ["P","Im Team entlasten","Ich muss nicht alles allein tragen. Gemeinsam planen, sich gegenseitig besuchen oder einen Fall im Team besprechen entlastet sehr. Bei größeren Belastungen gibt es auch Supervision, also Beratung mit einer Leitung von außen.","Wer hilft Ihnen, wenn es zu viel wird?","Seminarpapier System Schule"]],
 [["fall","Entlastung im Team","Im Seminar haben wir eine feste Gruppe, die sich alle … Wochen trifft. Dort kann ich auch Misserfolge ansprechen.","Wie arbeiten Sie in dieser Gruppe?"],
  ["klas","Belastendes Verhalten","Am meisten Kraft kostet mich Unruhe. In … habe ich deshalb am Stundenbeginn gearbeitet und …","Welche Maßnahmen helfen Ihnen gegen Unruhe?"],
  ["ent","Gesunde Schule","Bei uns wurde in der Lehrerkonferenz über Entlastung gesprochen. Beschlossen wurde, dass …","Kann eine Schule sich in dieser Hinsicht wirklich verändern?",[0,1,2,5]]], "beispiel");
@@ -763,40 +781,40 @@ T("ges", "S", "Belastung und Gesundheit",
 T("ent", "S", "Schulentwicklung",
 [["*Warum sollte Sie als Berufseinsteiger oder Berufseinsteigerin Schulentwicklung interessieren?", [0,3,4]],
  ["*Wie bringt man in einer Schule eine Veränderung auf den Weg?", [0,1,2,5]]],
-[["T","Drei-Wege-Modell nach Rolff","Unterrichts-, Personal- und Organisationsentwicklung hängen zusammen. Wer eines ändert, bewegt die anderen mit.","Ist jede Unterrichtsänderung schon Schulentwicklung?","Seminarpapier System Schule"],
- ["P","Ablauf","Ist-Analyse, Zielfindung, Maßnahmen, Evaluation. Grundsatz: keine Maßnahme ohne Diagnose.","Wo fangen Sie an?","Seminarpapier System Schule"],
- ["P","Gelingensbedingungen","Breite Beteiligung, Unterstützung der Leitung, Steuergruppe, konstruktiver Umgang mit Widerstand.","Was machen Sie mit Kollegen, die nicht mitziehen?","Seminarpapier System Schule"],
- ["T","Leitbild, Profil, Programm","Das Leitbild beschreibt gemeinsame Ziele, das Profil gewachsene Schwerpunkte, das Schulprogramm die pädagogische Grundausrichtung.","Was steht in Ihrem Schulprogramm?","Seminarpapier System Schule"],
- ["P","Mitwirken im Referendariat","Curriculumarbeit, Evaluation und Schülerfeedback, Kooperation mit Partnern, soziales Lernen.","Woran haben Sie selbst mitgearbeitet?","595"],
- ["K","Von oben oder von unten?","Vorgaben sichern Standards, tragfähig wird Veränderung aber erst, wenn Betroffene zu Beteiligten werden.","Kann man Schulentwicklung verordnen?","Seminarpapier System Schule"]],
-[["grem","Vom Vorschlag zum Beschluss","Die Idee entstand in …. Auf der letzten Lehrerkonferenz wurde beschlossen, dass …, und die Schulkonferenz hat zugestimmt.","Wie war das denn auf der letzten Lehrerkonferenz?",[5,6,7]],
+[["T","Drei-Wege-Modell nach Rolff","Schule kann man an drei Stellen verändern: beim Unterricht, bei den Menschen und bei den Abläufen. Rolff sagt, diese drei Wege hängen zusammen. Wenn wir zum Beispiel mehr im Team unterrichten wollen, brauchen wir auch Fortbildung und einen passenden Stundenplan.","Ist jede Unterrichtsänderung schon Schulentwicklung?","Seminarpapier System Schule"],
+ ["P","Ablauf","Man schaut zuerst, wo die Schule steht, und einigt sich dann auf ein Ziel. Danach kommen konkrete Maßnahmen, und am Ende prüft man, ob es etwas gebracht hat. Wichtig ist, nicht einfach loszulegen, ohne das Problem zu kennen.","Wo fangen Sie an?","Seminarpapier System Schule"],
+ ["P","Gelingensbedingungen","Eine Veränderung gelingt, wenn viele mitmachen und die Schulleitung dahintersteht. Oft hilft eine Steuergruppe, also ein kleines Team, das den Prozess organisiert. Widerstand nehme ich ernst, denn dahinter steckt oft ein guter Einwand.","Was machen Sie mit Kollegen, die nicht mitziehen?","Seminarpapier System Schule"],
+ ["T","Leitbild, Profil, Programm","Das Leitbild sagt, wofür die Schule stehen will. Das Profil zeigt, worin sie besonders stark ist. Und das Schulprogramm legt fest, woran sie konkret arbeitet. Daran kann ich mich auch bei meinem Unterricht orientieren.","Was steht in Ihrem Schulprogramm?","Seminarpapier System Schule"],
+ ["P","Mitwirken im Referendariat","Auch im Referendariat kann ich mitwirken, zum Beispiel am schulinternen Lehrplan, bei einem Projekt mit Partnern von außen oder bei einer Befragung zum Unterricht. Man bringt neue Ideen mit und lernt die Schule als Ganzes kennen.","Woran haben Sie selbst mitgearbeitet?","595"],
+ ["K","Von oben oder von unten?","Manches muss von oben vorgegeben werden, damit an allen Schulen ähnliche Standards gelten. Wirklich getragen wird eine Veränderung aber erst, wenn die Beteiligten mitreden konnten. Man sagt: Betroffene zu Beteiligten machen.","Kann man Schulentwicklung verordnen?","Seminarpapier System Schule"]],
+[["grem","Vom Vorschlag zum Beschluss","Die Idee entstand in … Auf der letzten Lehrerkonferenz wurde beschlossen, dass …, und die Schulkonferenz hat zugestimmt.","Wie war das denn auf der letzten Lehrerkonferenz?",[5,6,7]],
  ["refl","Evaluation","Zu … haben wir eine Befragung gemacht. Die Ergebnisse waren nicht nur angenehm, vor allem bei …","Überprüfen Sie auch Ihren eigenen Unterricht so?"],
- ["esch","Pädagogisches Konzept","Ein Schwerpunkt in unserem Schulprogramm ist …. In meiner Klasse merkt man das daran, dass …","Wie setzt Ihre Schule ihren Erziehungsauftrag um?"]], "schule");
+ ["esch","Pädagogisches Konzept","Ein Schwerpunkt in unserem Schulprogramm ist … In meiner Klasse merkt man das daran, dass …","Wie setzt Ihre Schule ihren Erziehungsauftrag um?"]], "schule");
 
 T("grem", "S", "Gremien und Rechtsquellen",
 ["Erklären Sie die Begriffe APO-GOSt, BASS, Schulgesetz, ADO, APO-S I, Fachkonferenz, Lehrerkonferenz, Schulkonferenz und Schulpflegschaft, und ordnen Sie diese in Ihren beruflichen Alltag ein."],
-[["R","Schulgesetz (SchulG)","Landesgesetz zum gesamten Schulwesen in NRW: Auftrag der Schule, Rechte und Pflichten, Leistungsbewertung, Ordnungsmaßnahmen, Mitwirkung.","Was regelt das Schulgesetz?","SchulG NRW"],
- ["R","BASS","Bereinigte Amtliche Sammlung der Schulvorschriften. Sie bündelt Schulgesetz, Verordnungen und Erlasse, also das Nachschlagewerk für Rechtsfragen.","Was ist die BASS?","ergänzt"],
- ["R","APO-S I","Ausbildungs- und Prüfungsordnung für die Sekundarstufe I: Klassenarbeiten, Versetzung, Förderung, Abschlüsse.","Was regelt die APO-S I?","ergänzt"],
- ["R","APO-GOSt","Ausbildungs- und Prüfungsordnung für die gymnasiale Oberstufe: Kurswahl, Klausuren, Zulassung und Abiturprüfung.","Was regelt die APO-GOSt?","ergänzt"],
- ["R","ADO","Allgemeine Dienstordnung für Lehrkräfte und Schulleitungen. Sie beschreibt Aufgaben, Rechte und Pflichten im Dienst, etwa Unterricht, Aufsicht und Konferenzen.","Was steht in der ADO?","ergänzt"],
- ["R","Fachkonferenz","Alle Lehrkräfte eines Fachs, Eltern und Lernende beratend. Sie entscheidet über fachliche Arbeit, Grundsätze der Leistungsbewertung und Vorschläge für Lernmittel.","Was entscheidet die Fachkonferenz?","§ 70 SchulG NRW"],
- ["R","Lehrerkonferenz","Alle Lehrkräfte und das pädagogische Personal der Schule. Sie berät alle wichtigen Angelegenheiten und kann der Schulkonferenz Anträge vorlegen.","Welche Aufgabe hat die Lehrerkonferenz?","§ 68 SchulG NRW"],
- ["R","Schulkonferenz","Oberstes Mitwirkungsgremium. Lehrkräfte, Eltern und Lernende entscheiden zum Beispiel über Schulprogramm und Schulordnung.","Was entscheidet die Schulkonferenz?","§§ 65, 66 SchulG NRW"],
- ["R","Schulpflegschaft","Vertretung der Eltern auf Schulebene, gebildet aus den Vorsitzenden der Klassen- und Jahrgangsstufenpflegschaften.","Was ist die Schulpflegschaft?","§ 72 SchulG NRW"]],
-[["ber","APO-GOSt","In der APO-GOSt steht, dass …. Das mussten wir neulich in einem Fall anwenden, in dem eine Schülerin …","Wie haben Sie die Schülerin in diesem Fall beraten?"],
- ["ent","Lehrerkonferenz und Schulkonferenz","Auf unserer letzten Lehrerkonferenz wurde beschlossen, dass …. Der Vorschlag ging an die Schulkonferenz, damit … ins Schulprogramm aufgenommen werden kann.","Wie war das denn auf der letzten Lehrerkonferenz? Wie kam es zu diesem Beschluss?",[1,2,3,5]],
+[["R","Schulgesetz (SchulG)","Das Schulgesetz ist die Grundlage für alles, was an Schulen in NRW passiert. Darin steht zum Beispiel, welchen Auftrag Schule hat, wie bewertet wird und welche Ordnungsmaßnahmen es gibt. Ich brauche es immer dann, wenn ich eine Entscheidung rechtlich absichern will.","Was regelt das Schulgesetz?","SchulG NRW"],
+ ["R","BASS","Die BASS ist die Sammlung aller Schulvorschriften in NRW, also Schulgesetz, Verordnungen und Erlasse an einem Ort. Wenn ich zum Beispiel wissen will, was bei Klassenfahrten gilt, schaue ich dort nach.","Was ist die BASS?","ergänzt"],
+ ["R","APO-S I","Die APO-S I ist die Ausbildungs- und Prüfungsordnung für die Sekundarstufe I. Sie regelt zum Beispiel Klassenarbeiten, Versetzung und Abschlüsse. Im Alltag brauche ich sie, wenn Eltern fragen, ob ihr Kind versetzt wird.","Was regelt die APO-S I?","ergänzt"],
+ ["R","APO-GOSt","Die APO-GOSt ist die Ausbildungs- und Prüfungsordnung für die gymnasiale Oberstufe. Darin geht es um Kurswahl, Klausuren und die Zulassung zum Abitur. Ich brauche sie, wenn ich Lernende in der Oberstufe berate.","Was regelt die APO-GOSt?","ergänzt"],
+ ["R","ADO","Die ADO ist die Allgemeine Dienstordnung. Sie beschreibt, welche Rechte und Pflichten ich als Lehrkraft habe, und auch, was die Schulleitung darf. Im Alltag betrifft mich das zum Beispiel bei Aufsichten und Konferenzen.","Was steht in der ADO?","ergänzt"],
+ ["R","Fachkonferenz","In der Fachkonferenz sitzen alle Lehrkräfte eines Fachs, dazu Eltern und Lernende mit beratender Stimme. Wir legen dort fest, wie wir im Fach arbeiten und bewerten. Das wirkt sich direkt auf meinen Unterricht aus.","Was entscheidet die Fachkonferenz?","§ 70 SchulG NRW"],
+ ["R","Lehrerkonferenz","In der Lehrerkonferenz kommt das ganze Kollegium zusammen und berät alles Wichtige, zum Beispiel Fortbildungen oder Grundsätze für Vertretungen. Sie kann Anträge an die Schulkonferenz stellen.","Welche Aufgabe hat die Lehrerkonferenz?","§ 68 SchulG NRW"],
+ ["R","Schulkonferenz","Die Schulkonferenz ist das oberste Mitwirkungsgremium. Lehrkräfte, Eltern und Lernende entscheiden dort gemeinsam, zum Beispiel über das Schulprogramm oder die Schulordnung. Große Veränderungen müssen also durch dieses Gremium.","Was entscheidet die Schulkonferenz?","§§ 65, 66 SchulG NRW"],
+ ["R","Schulpflegschaft","In der Schulpflegschaft sitzen die Elternvertretungen der Klassen und Jahrgangsstufen. Sie bringen die Sicht der Eltern ein und können Anträge an die Schulkonferenz stellen. Ich erlebe die Elternvertretung vor allem in der Klassenpflegschaft.","Was ist die Schulpflegschaft?","§ 72 SchulG NRW"]],
+[["ber","APO-GOSt","In der APO-GOSt steht, dass … Das mussten wir neulich in einem Fall anwenden, in dem eine Schülerin …","Wie haben Sie die Schülerin in diesem Fall beraten?"],
+ ["ent","Lehrerkonferenz und Schulkonferenz","Auf unserer letzten Lehrerkonferenz wurde beschlossen, dass … Der Vorschlag ging an die Schulkonferenz, damit … ins Schulprogramm aufgenommen werden kann.","Wie war das denn auf der letzten Lehrerkonferenz? Wie kam es zu diesem Beschluss?",[1,2,3,5]],
  ["abs","Fachkonferenz","In der Fachkonferenz … haben wir gerade die Bewertung von … neu festgelegt. Für meine Klasse heißt das …","Halten sich denn alle in der Fachschaft an diese Absprache?"],
  ["ein","Schulgesetz","Nachgeschlagen habe ich im Schulgesetz zuletzt, als es in … um ein Handy ging, das ich einsammeln wollte.","Welche Maßnahmen dürfen Sie in so einem Fall ergreifen?"],
- ["elt","Schulpflegschaft","Aus der Schulpflegschaft kam bei uns der Wunsch, dass …. In meiner Klasse habe ich das mit den Eltern besprochen.","Wie erleben Sie die Zusammenarbeit mit Eltern?"]], "schule", true);
+ ["elt","Schulpflegschaft","Aus der Schulpflegschaft kam bei uns der Wunsch, dass … In meiner Klasse habe ich das mit den Eltern besprochen.","Wie erleben Sie die Zusammenarbeit mit Eltern?"]], "schule", true);
 
 T("fun", "S", "Funktionen von Schule",
 ["*Fördern und auslesen zugleich: Kann Schule das überhaupt?"],
-[["T","Funktionen nach Fend","Qualifikation, Selektion und Allokation, Integration und Legitimation, Enkulturation.","Welche Funktionen hat Schule für die Gesellschaft?","Seminarpapier System Schule"],
- ["T","Fördern und Auslesen","Ich soll jeden unterstützen und zugleich Berechtigungen verteilen. Diese Spannung lässt sich gestalten, nicht auflösen.","Wie leben Sie mit diesem Widerspruch?","Seminarpapier System Schule"],
- ["R","Staatliche Aufsicht und Kulturhoheit","Das Schulwesen steht unter Aufsicht des Staates (Art. 7 GG). Zuständig sind die Länder.","Warum hat jedes Bundesland ein eigenes Schulgesetz?","Seminarpapier System Schule"],
- ["T","Werte ohne Indoktrination","Schule vermittelt demokratische Normen und muss zugleich Kontroversen offenlassen.","Wie neutral müssen Sie sein?","Seminarpapier System Schule"],
- ["K","Ungleiche Chancen","Noten folgen dem Leistungsprinzip, doch die Startbedingungen sind verschieden. Umso wichtiger ist individuelle Förderung.","Ist unser Schulsystem gerecht?","322, ergänzt"]],
+[["T","Funktionen nach Fend","Nach Fend hat Schule mehrere Aufgaben für die Gesellschaft: Sie vermittelt Wissen und Können, sie verteilt mit Noten und Abschlüssen Chancen, sie macht mit unserer Demokratie vertraut, und sie führt in unsere Kultur ein.","Welche Funktionen hat Schule für die Gesellschaft?","Seminarpapier System Schule"],
+ ["T","Fördern und Auslesen","Ich soll jeden fördern und gleichzeitig mit Noten auswählen. Diesen Widerspruch kann ich nicht auflösen. Ich kann aber dafür sorgen, dass jeder eine faire Chance bekommt, bevor bewertet wird.","Wie leben Sie mit diesem Widerspruch?","Seminarpapier System Schule"],
+ ["R","Staatliche Aufsicht und Kulturhoheit","Der Staat hat nach Artikel 7 Grundgesetz die Aufsicht über die Schulen. Zuständig sind aber die Bundesländer, das nennt man Kulturhoheit. Deshalb gilt für mich das Schulgesetz von NRW und nicht ein deutsches Schulgesetz.","Warum hat jedes Bundesland ein eigenes Schulgesetz?","Seminarpapier System Schule"],
+ ["T","Werte ohne Indoktrination","Ich bin nicht wertneutral, denn ich stehe für die Demokratie und das Grundgesetz ein. Bei politischen Streitfragen zeige ich aber verschiedene Positionen und dränge niemandem meine Meinung auf.","Wie neutral müssen Sie sein?","Seminarpapier System Schule"],
+ ["K","Ungleiche Chancen","Noten sollen nur die Leistung messen, aber nicht alle starten von derselben Stelle. Wer zu Hause Hilfe hat, hat es leichter. Deshalb ist Förderung für mich auch eine Frage der Gerechtigkeit.","Ist unser Schulsystem gerecht?","322, ergänzt"]],
 [["norm","Auslesen im Alltag","Vor den Zeugnissen in … saß ich lange an einer Note, von der die Versetzung abhing. Entschieden habe ich nach …","Welche Maßstäbe legen Sie bei Noten an?"],
  ["het","Fördern im Alltag","In … habe ich Lernende mit sehr verschiedenen Voraussetzungen. Damit nicht nur die Starken profitieren, …","Wie begegnen Sie dieser Heterogenität im Unterricht?"],
  ["fach","Werte vermitteln","In der Reihe zu … wollte ein Schüler wissen, was ich selbst denke. Ich habe geantwortet, dass …","Welchen Erziehungsauftrag hat Ihr Fach?"]]);
@@ -859,6 +877,15 @@ function szene(stufe) {                     // 0 ruhig, 1 unruhig, 2 Nachfrage
   ${[...Array(n)].map((_, i) => { const x = 600 + (i - (n - 1) / 2) * 210; return `<path d="M${x - 40} 268l8-12h64l8 12z" fill="#fbf7ec"/>`; }).join("")}`;
 }
 
+/* ---------- Zurück: jeder Spielschritt lässt sich rückgängig machen ---------- */
+let schritte = [];
+const merkeSchritt = () => { schritte.push(JSON.stringify([L, sp.k])); if (schritte.length > 60) schritte.shift(); };
+function zurueck() {
+  if (!schritte.length) return start();
+  [L, sp.k] = JSON.parse(schritte.pop()); speichern(); malen({ oben: true });
+}
+const ZURUECK = `<button class="zurueck" data-t="zurueck">← Zurück</button>`;
+
 /* ---------- Rahmen ---------- */
 let stufe = -1;
 function zeige(html, opt = {}) {
@@ -880,9 +907,10 @@ const liste = (tun, ohne = []) => `<div class="felder">${Object.keys(FELDER).map
   `<button class="thema" data-t="${tun}" data-w="${t.id}">${esc(t.titel)}<small>${stand(t.id)}</small></button>`).join("")}</div>`).join("")}</div>`;
 function start() {
   const w = wackel().length;
-  zeige(`<h1 data-fokus>Kolloquium-Training <span class="version-nr">v1.0</span></h1>
+  zeige(`<h1 data-fokus>Kolloquium-Training <span class="version-nr">v2.0</span></h1>
   <p><b>Antwortphase:</b> Die Kommission gibt einen Impuls. Überleg, was in die Antwort gehört, und prüf dich mit den Karten. Was du nicht wusstest, kommt öfter wieder.</p>
-  <p><b>Weiterführen-Phase:</b> Erzähl von dort aus etwas aus deinem Schulalltag. Das nimmt viel Zeit von der Uhr, und die Kommission fragt genau dort weiter.</p>
+  <p><b>Weiterführen-Phase:</b> Erzähl von dort aus etwas aus deinem Schulalltag. Die Kommission fragt dann genau dort weiter.</p>
+  <p><b>Die Uhr ist nur gespielt:</b> Mit jeder Antwort und jeder Erzählung füllst du ein paar der 60 Minuten Kolloquium. Wie lange du wirklich spielst, wird nicht gemessen.</p>
   <div class="zeile">${L ? `<button class="haupt" data-t="weiter">Weiterspielen (noch ${L.rest} Min. auf der Uhr)</button><button data-t="neu">Neues Kolloquium</button>` : `<button class="haupt" data-t="neu">Kolloquium starten</button>`}
   <button data-t="wieder" ${w ? "" : "disabled"}>Nicht gewusste Karten wiederholen (${w})</button><button data-t="optionen">Meine Schule</button></div>
   <p class="leise" style="margin-top:14px">Du kannst jederzeit aufhören, dein Stand bleibt auf diesem Gerät gespeichert.</p>
@@ -892,6 +920,7 @@ function start() {
 
 /* ---------- Durchlauf ---------- */
 function neu(id) {
+  schritte = [];
   L = { rest: RAHMEN.minuten, pfad: [], karten: 0, wusste: 0, offen: [] };
   frisch(id);
 }
@@ -926,30 +955,42 @@ function karte(i, o) {
 }
 function mAntwort(o) {
   const r = L.r, t = thema(r.id), p = L.pfad.at(-1), n = r.folge.length, fertig = Object.values(r.wie).filter(x => x !== "da").length, alle = fertig === n, k = gekonnt();
-  zeige(`${pfad(true)}<div class="blase" data-fokus><small>${p.selbst ? "Die Kommission knüpft an deine Erzählung an:" : "Neuer Impuls der Kommission: "}${p.selbst ? "" : esc(FELDER[t.feld])}${r.text[0] === "*" ? " (ergänzter Impuls)" : ""}</small>${esc(r.text.replace(/^\*/, ""))}</div>
+  zeige(`${ZURUECK}${pfad(true)}<div class="blase" data-fokus><small>${p.selbst ? "Die Kommission knüpft an deine Erzählung an:" : "Neuer Impuls der Kommission: "}${p.selbst ? "" : esc(FELDER[t.feld])}${r.text[0] === "*" ? " (ergänzter Impuls)" : ""}</small>${esc(r.text.replace(/^\*/, ""))}</div>
   ${phasen(1)}
+  ${L.pfad.length === 1 ? `<p class="hinweis"><b>Zur Uhr oben:</b> Sie ist nur gespielt. Sie zeigt, wie viel von den 60 Minuten Kolloquium noch übrig wäre. Jede gewusste Karte und jede Erzählung füllt davon ein paar Minuten. Deine echte Zeit wird nicht gemessen.</p>` : ""}
   <p aria-live="polite">${alle ? (k ? `<b>${k} von ${n} gewusst.</b> Die Frage ist beantwortet. Jetzt führst du das Gespräch weiter.` : "<b>Dazu konntest du noch nichts sagen.</b> Die Kommission wechselt das Thema.")
     : fertig ? `Noch ${n - fertig} von ${n} Karten.` : `<b>${t.offen ? "Kannst du alle Begriffe erklären?" : "Was gehört alles in deine Antwort?"}</b> Überleg erst in Ruhe. Dann deck alle Karten auf und sag ehrlich, was du wusstest.`}</p>
   <div class="karten">${r.folge.map(i => karte(i, o)).join("")}</div>
   ${alle ? `<button class="haupt" data-t="fertig">${k ? "Zur Weiterführen-Phase" : "Nächster Impuls"}</button>` : ""}`, o);
 }
+/* Wegekarte: unten stehst du, nach oben zweigen die möglichen Richtungen ab */
+const ORTE = { 1: [[50, 34]], 2: [[27, 34], [73, 34]], 3: [[17, 40], [50, 24], [83, 40]], 4: [[16, 24], [37, 56], [63, 56], [84, 24]], 5: [[16, 24], [34, 57], [50, 18], [66, 57], [84, 24]] };
+function wegekarte(o) {
+  const r = L.r, t = thema(r.id), orte = ORTE[r.steine.length];
+  const linie = ([x, y], i) => { const aussen = y < 50 && Math.abs(x - 50) > 20, sx = x < 50 ? -1 : 1;
+    const d = aussen ? `M50 88C${50 + sx * 34} 88 ${50 + sx * 48} 62 ${x} ${y}` : `M50 88C50 74 ${x} 76 ${x} ${y}`;
+    return `<path d="${d}" class="${r.wahl === r.steine[i] ? "an" : ""}"/>`; };
+  const weiter = ([x, y], i) => thema(t.wege[r.steine[i]][0]).wege.slice(0, 3).map((_, k, a) => `<path class="fern" d="M${x} ${y}L${x + (k - (a.length - 1) / 2) * 7} ${y - 17}"/>`).join("");
+  return `<div class="wege"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${orte.map(weiter).join("")}${orte.map(linie).join("")}</svg>
+  ${r.steine.map((n, i) => { const s = r.sauf[n]; return `<button class="ort ${s ? "offen" : ""} ${r.wahl === n ? "an" : ""}" style="left:${orte[i][0]}%;top:${orte[i][1]}%" data-t="sauf" data-w="${n}" aria-pressed="${r.wahl === n}" aria-label="${s ? esc(t.wege[n][1]) : `Weg ${i + 1} ansehen`}"><i>${s ? "„" : ""}</i>${s ? `<span>${esc(t.wege[n][1])}</span>` : ""}</button>`; }).join("")}
+  <div class="hier"><small>Du bist hier</small>${esc(t.titel)}</div></div>`;
+}
 function mWeiter(o) {
-  const r = L.r, t = thema(r.id);
-  zeige(`${pfad(true)}${phasen(2)}<h2 data-fokus>Wie erzählst du von hier aus weiter?</h2>
-  ${r.steine.length ? `<p>Erzähl etwas aus deinem Schulalltag, das zu „${esc(t.titel)}“ passt, aber nicht gefragt war. Die Kommission fragt dann genau dort weiter.</p>
-  <p class="leise">Erstes Tippen: Stichwort. Zweites Tippen: Erzählanfang, falls dir nichts einfällt.</p>
-  <div class="karten steine">${r.steine.map(i => { const [, wort, satz] = t.wege[i], s = r.sauf[i];
-    return !s ? `<button class="zu st" data-t="sauf" data-w="${i}" aria-label="Gesprächsstein aufdecken"></button>`
-    : `<article class="auf st ${o.frisch === "s" + i ? "" : "alt"}"><h3>${esc(wort)}</h3>${s > 1 ? `<p>„${esc(satz)}“</p>` : ""}
-      <div class="zeile">${s > 1 ? "" : `<button data-t="sauf" data-w="${i}">Erzählanfang zeigen</button>`}<button class="haupt" data-t="stein" data-w="${i}">Das erzähle ich</button></div></article>`; }).join("")}</div>`
-  : "<p>Alle Anschlüsse von hier hattest du in diesem Kolloquium schon.</p>"}
+  const r = L.r, t = thema(r.id), n = r.wahl, s = r.sauf[n], w = s && t.wege[n];
+  zeige(`${ZURUECK}${phasen(2)}<h2 data-fokus>Wie führst du das Gespräch weiter?</h2>
+  ${r.steine.length ? `<p>Von hier aus gibt es ${r.steine.length > 1 ? "verschiedene Wege. Du kannst dich für einen davon entscheiden" : "noch einen Weg"}. Schau dir die Steine vorher in Ruhe an: Einmal tippen zeigt ein Stichwort, noch einmal tippen einen Erzählanfang.</p>
+  <p>Sobald du auf „Das erzähle ich“ klickst, geht es in diese Richtung weiter, und die Kommission fragt dort nach.</p>
+  ${wegekarte(o)}
+  ${w ? `<article class="auf st alt" id="weg"><h3>${esc(w[1])}</h3>${s > 1 ? `<p>„${esc(w[2])}“</p>` : ""}
+    <div class="zeile">${s > 1 ? "" : `<button data-t="sauf" data-w="${n}">Erzählanfang zeigen</button>`}<button class="haupt" data-t="stein" data-w="${n}">Das erzähle ich</button></div></article>` : ""}`
+  : "<p>Alle Wege von hier bist du in diesem Kolloquium schon gegangen.</p>"}
   <button data-t="ohne">${r.steine.length ? "Mir fällt nichts ein, neuer Impuls" : "Nächster Impuls"}</button>`, o);
 }
 function ende() {
   const e = L, um = e.rest <= 0, felder = new Set(e.pfad.map(p => thema(p.id).feld)).size, selbst = e.pfad.filter(p => p.selbst).length;
   sp.laeufe++; sp.lauf = null; sichern();
   const offen = e.offen.filter(([t, i]) => (sp.k[kid(t, i)] || {}).b === 0);
-  zeige(`<h1 data-fokus>${um ? "Die Zeit ist um, geschafft" : "Kolloquium beendet"}</h1>
+  zeige(`${ZURUECK}<h1 data-fokus>${um ? "Die Zeit ist um, geschafft" : "Kolloquium beendet"}</h1>
   <p>${selbst ? `Du hast das Gespräch ${selbst === 1 ? "einmal" : selbst + "-mal"} selbst weitergeführt.` : "Diesmal hat die Kommission alle Themen gesetzt."}</p>
   <div class="zahlen"><div><b>${e.wusste} von ${e.karten}</b>Karten gewusst</div><div><b>${selbst}</b>${selbst === 1 ? "Thema" : "Themen"} selbst angeboten</div><div><b>${e.pfad.length - selbst}</b>Impulse der Kommission</div><div><b>${felder} von 5</b>Handlungsfeldern</div></div>
   <h2>Dein Weg</h2>${pfad()}<p class="leise">Runde Steine hast du gesetzt, eckige kamen von der Kommission.</p>
@@ -963,16 +1004,16 @@ let W = null;
 function mWieder(oben) {
   if (!W.length) return zeige(`<h1 data-fokus>Stapel ist leer</h1><p>Alle Karten aus diesem Stapel hast du durch.</p><button class="haupt" data-t="start">Zur Startseite</button>`, { oben: true });
   const [t, i] = W[0], c = thema(t).karten[i];
-  zeige(`<div class="blase" data-fokus><small>${esc(FELDER[thema(t).feld])}: ${esc(thema(t).titel)}</small>${esc(c[3])}</div>
+  zeige(`<button class="zurueck" data-t="start">← Zurück</button><div class="blase" data-fokus><small>${esc(FELDER[thema(t).feld])}: ${esc(thema(t).titel)}</small>${esc(c[3])}</div>
   <div class="wieder">${W.auf ? `<article class="auf"><div class="art">${ART[c[0]][0]}</div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><div class="q">${esc(quelle(c[4]))}</div>
   <div class="zeile"><button class="haupt" data-t="wja">Wusste ich</button><button data-t="wnein">Noch nicht</button></div></article>`
   : `<p><b>Was antwortest du?</b> Überleg kurz, dann deck auf.</p><button class="haupt" data-t="wauf">Antwort aufdecken</button>`}
-  <p class="leise" style="margin-top:16px">Noch ${W.length} ${W.length === 1 ? "Karte" : "Karten"} im Stapel. <button class="schlicht" data-t="start">Aufhören</button></p></div>`, { oben, fokus: "[data-t=wja]" });
+  <p class="leise" style="margin-top:16px">Noch ${W.length} ${W.length === 1 ? "Karte" : "Karten"} im Stapel.</p></div>`, { oben, fokus: "[data-t=wja]" });
 }
 
 /* ---------- Optionen ---------- */
 function optionen() {
-  zeige(`<h1 data-fokus>Meine Schule</h1><p>Schreib hier kurz auf, was du über deine Schule sagen kannst. Es taucht im Spiel als Karte „Deine Schule“ auf, wenn es zum Impuls passt. Alles ist freiwillig und bleibt auf diesem Gerät. Bitte keine Namen von Schülerinnen und Schülern.</p>
+  zeige(`<button class="zurueck" data-t="start">← Zurück</button><h1 data-fokus>Meine Schule</h1><p>Schreib hier kurz auf, was du über deine Schule sagen kannst. Es taucht im Spiel als Karte „Deine Schule“ auf, wenn es zum Impuls passt. Alles ist freiwillig und bleibt auf diesem Gerät. Bitte keine Namen von Schülerinnen und Schülern.</p>
   ${Object.entries(SCHULE).map(([k, [t, f]]) => `<div class="feld"><label for="o_${k}">${t}</label><span class="leise" id="h_${k}">${f}</span><textarea id="o_${k}" data-s="${k}" maxlength="400" aria-describedby="h_${k}">${esc(sp.schule[k] || "")}</textarea></div>`).join("")}
   <div class="zeile"><button class="haupt" data-t="start">Fertig</button><button class="schlicht" data-t="leeren">Lernstand zurücksetzen</button></div>`, { oben: true });
 }
@@ -986,14 +1027,15 @@ function werte(i, ja) {
   speichern(); malen({ fokus: ".zu,[data-t=fertig]" });
 }
 const TUN = {
-  start, optionen, weiter: () => malen({ oben: true }), neu: () => neu(), neuMit: w => neu(w),
+  start, optionen, zurueck, weiter: () => malen({ oben: true }), neu: () => neu(), neuMit: w => neu(w),
   auf: (w, i) => { L.r.wie[i] = "da"; speichern(); malen({ frisch: i, fokus: `[data-t=ja][data-w="${i}"]` }); },
   ja: (w, i) => werte(i, true), nein: (w, i) => werte(i, false),
   fertig: () => { const war = L.pfad.map(p => p.id), t = thema(L.r.id);
     if (L.rest <= 0) return ende();
     if (!gekonnt()) return frisch();
     L.r.phase = "weiter"; L.r.steine = mische([...t.wege.keys()].filter(i => !war.includes(t.wege[i][0]))); speichern(); malen({ oben: true }); },
-  sauf: (w, i) => { const s = L.r.sauf[i] = (L.r.sauf[i] || 0) + 1; speichern(); malen({ frisch: s === 1 ? "s" + i : "", fokus: `[data-t=${s === 1 ? "sauf" : "stein"}][data-w="${i}"]` }); },
+  sauf: (w, i) => { const r = L.r; if (r.wahl === i || !r.sauf[i]) r.sauf[i] = Math.min(2, (r.sauf[i] || 0) + 1); r.wahl = i; speichern();
+    malen({ fokus: `.ort[data-w="${i}"]` }); $("weg").scrollIntoView({ block: "nearest" }); },
   stein: (w, i) => { const [z, , , frage, k] = thema(L.r.id).wege[i]; minuten(MIN.stein); if (L.rest <= 0) return ende(); raum(z, frage, k || [...thema(z).karten.keys()], true); },
   ohne: () => frisch(),
   wieder: () => { W = mische(wackel()); mWieder(true); }, wauf: () => { W.auf = true; mWieder(false); },
@@ -1001,9 +1043,10 @@ const TUN = {
   wnein: () => { const k = W.shift(); W.auf = false; W.push(k); mWieder(true); },
   leeren: (w, i, b) => { if (!b.dataset.sicher) { b.dataset.sicher = 1; b.textContent = "Wirklich alle gewussten und offenen Karten löschen?"; return; } sp.k = {}; sp.lauf = L = null; sichern(); start(); }
 };
-app.addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b && !b.disabled) TUN[b.dataset.t](b.dataset.w, Number(b.dataset.w), b); });
+const SCHRITT = ["auf", "ja", "nein", "fertig", "sauf", "stein", "ohne"];
+app.addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b || b.disabled) return; if (L && SCHRITT.includes(b.dataset.t)) merkeSchritt(); TUN[b.dataset.t](b.dataset.w, Number(b.dataset.w), b); });
 $("pause").onclick = start;
-$("ende").onclick = ende;
+$("ende").onclick = () => { merkeSchritt(); ende(); };
 start();
 }
 </script>
