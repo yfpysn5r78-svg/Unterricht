@@ -16,7 +16,7 @@ import version_einbauen
 VERSION = version_einbauen.alle(ROOT)
 BASE = "https://yfpysn5r78-svg.github.io/Unterricht/"
 HETZNER = "https://mued-edu.de/"   # eigener Server (Hetzner); QR-Codes zeigen immer hierhin
-FAECHER = [("gesellschaftslehre", "Gesellschaftslehre"), ("geschichte", "Geschichte"), ("wirtschaft", "Wirtschaft"), ("sozialwissenschaft", "Sozialwissenschaft"), ("testumgebung", "Testumgebung"), ("4-friends", "4 Friends")]
+FAECHER = [("gesellschaftslehre", "Gesellschaftslehre"), ("geschichte", "Geschichte"), ("wirtschaft", "Wirtschaft"), ("sozialwissenschaft", "Sozialwissenschaft"), ("referendariat", "Referendariat"), ("testumgebung", "Testumgebung"), ("4-friends", "4 Friends")]
 IMMER_ZEIGEN = {"gesellschaftslehre", "geschichte", "wirtschaft", "sozialwissenschaft", "4-friends"}  # auch ohne Seiten in der Übersicht anzeigen
 
 
