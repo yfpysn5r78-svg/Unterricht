@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.1">
+<meta name="version" content="3.0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kolloquium-Training · v2.1</title>
+<title>Kolloquium-Training · v3.0</title>
 <style>
 :root{color-scheme:light;--wand:#12504e;--wand2:#0c3b3a;--holz2:#96592c;--papier:#fbf7ec;--ink:#1d2423;--leise:#56615f;--akzent2:#b5341a;--stein:#d9d4c5;--linie:#cfc8b4}
 *{box-sizing:border-box;min-width:0}
@@ -77,7 +77,10 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
 .feld textarea{width:100%;min-height:76px;padding:10px 12px;border:2px solid #8b938f;border-radius:8px;background:#fff;resize:vertical}
 .wieder{max-width:720px}
 .zurueck{display:block;min-height:44px;margin:-6px 0 12px;padding:6px 14px;border-color:#8b938f;font-size:15.5px}
-.hinweis{background:#fff;border:2px dashed var(--wand);border-radius:8px;padding:10px 14px;font-size:15.5px}
+#regeln{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:3px solid var(--ink);border-radius:14px;background:var(--papier);color:var(--ink)}
+#regeln::backdrop{background:#0c3b3ab8}
+#regeln>div{padding:20px 22px 22px}
+#regeln h3{margin:14px 0 2px}#regeln p{margin:0}#regeln button{position:sticky;bottom:14px;width:100%;margin-top:18px}
 .wege{position:relative;height:470px;max-width:820px;margin:6px 0 14px;border:2px solid #8a8676;border-radius:12px;background:#efe6cf;overflow:hidden}
 .wege svg{position:absolute;inset:0;width:100%;height:100%}
 .wege path{fill:none;stroke:#7d735b;stroke-width:4;stroke-dasharray:3 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -311,6 +314,16 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
 </header>
 <svg id="szene" viewBox="310 40 580 280" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
 <main><div class="innen" id="app"></div></main>
+<dialog id="regeln" aria-labelledby="regelnT"><div>
+  <h2 id="regelnT">So funktioniert das Spiel</h2>
+  <h3>1. Antwortphase</h3>
+  <p>Die Kommission gibt einen Impuls. Überleg, was in deine Antwort gehört, und deck dann alle Karten auf. Was du eher nicht wusstest, kommt öfter wieder.</p>
+  <h3>2. Weiterführen-Phase</h3>
+  <p>Jetzt lenkst du das Gespräch auf einen von mehreren Wegen. Einmal tippen zeigt ein Stichwort, noch einmal tippen einen Erzählanfang. Schau dir ruhig alle an. Mit „Das erzähle ich“ geht es in diese Richtung weiter.</p>
+  <h3>Die Uhr ist nur gespielt</h3>
+  <p>Mit jeder Antwort und Erzählung füllst du ein paar der 60 Minuten Kolloquium. Deine echte Zeit wird nicht gemessen.</p>
+  <button class="haupt" data-zu autofocus>Alles klar</button>
+</div></dialog>
 <script>
 /* =====================================================================
    INHALTE – nur dieser Block wird geändert, wenn neues Material dazukommt
@@ -907,12 +920,10 @@ const liste = (tun, ohne = []) => `<div class="felder">${Object.keys(FELDER).map
   `<button class="thema" data-t="${tun}" data-w="${t.id}">${esc(t.titel)}<small>${stand(t.id)}</small></button>`).join("")}</div>`).join("")}</div>`;
 function start() {
   const w = wackel().length;
-  zeige(`<h1 data-fokus>Kolloquium-Training <span class="version-nr">v2.1</span></h1>
-  <p><b>Antwortphase:</b> Die Kommission gibt einen Impuls. Überleg, was in die Antwort gehört, und prüf dich mit den Karten. Was du nicht wusstest, kommt öfter wieder.</p>
-  <p><b>Weiterführen-Phase:</b> Erzähl von dort aus etwas aus deinem Schulalltag. Die Kommission fragt dann genau dort weiter.</p>
-  <p><b>Die Uhr ist nur gespielt:</b> Mit jeder Antwort und jeder Erzählung füllst du ein paar der 60 Minuten Kolloquium. Wie lange du wirklich spielst, wird nicht gemessen.</p>
+  zeige(`<h1 data-fokus>Kolloquium-Training <span class="version-nr">v3.0</span></h1>
+  <p>Trainiere Impulse, Antworten und Gesprächsführung für dein Kolloquium.</p>
   <div class="zeile">${L ? `<button class="haupt" data-t="weiter">Weiterspielen (noch ${L.rest} Min. auf der Uhr)</button><button data-t="neu">Neues Kolloquium</button>` : `<button class="haupt" data-t="neu">Kolloquium starten</button>`}
-  <button data-t="wieder" ${w ? "" : "disabled"}>Nicht gewusste Karten wiederholen (${w})</button><button data-t="optionen">Meine Schule</button></div>
+  <button data-t="wieder" ${w ? "" : "disabled"}>Nicht gewusste Karten wiederholen (${w})</button><button data-t="optionen">Meine Schule</button><button data-t="regeln">Spielregeln</button></div>
   <p class="leise" style="margin-top:14px">Du kannst jederzeit aufhören, dein Stand bleibt auf diesem Gerät gespeichert.</p>
   <section class="block"><h2>Mit einem Thema einsteigen</h2>${liste("neuMit")}</section>
   <details class="block"><summary>Quellen und Stand</summary><p>„Leitfaden“ meint Bovet/Huwendiek (Hrsg.): Leitfaden Schulpraxis, die Seitenzahlen beziehen sich darauf. Dazu kommen Seminarpapiere zu Erziehen, Beraten und System Schule. Rechtsangaben: NRW, geprüft am 22.12.2026. Was mit „ergänzt“ markiert ist, steht nicht in den Materialien. Die Karten sind Stichworte zum Üben, keine Musterlösungen.</p></details>`, { oben: true });
@@ -957,9 +968,8 @@ function mAntwort(o) {
   const r = L.r, t = thema(r.id), p = L.pfad.at(-1), n = r.folge.length, fertig = Object.values(r.wie).filter(x => x !== "da").length, alle = fertig === n, k = gekonnt();
   zeige(`${ZURUECK}${pfad(true)}<div class="blase" data-fokus><small>${p.selbst ? "Die Kommission knüpft an deine Erzählung an:" : "Neuer Impuls der Kommission: "}${p.selbst ? "" : esc(FELDER[t.feld])}${r.text[0] === "*" ? " (ergänzter Impuls)" : ""}</small>${esc(r.text.replace(/^\*/, ""))}</div>
   ${phasen(1)}
-  ${L.pfad.length === 1 ? `<p class="hinweis"><b>Zur Uhr oben:</b> Sie ist nur gespielt. Sie zeigt, wie viel von den 60 Minuten Kolloquium noch übrig wäre. Jede gewusste Karte und jede Erzählung füllt davon ein paar Minuten. Deine echte Zeit wird nicht gemessen.</p>` : ""}
   <p aria-live="polite">${alle ? (k ? `<b>${k} von ${n} gewusst.</b> Die Frage ist beantwortet. Jetzt führst du das Gespräch weiter.` : "<b>Dazu konntest du noch nichts sagen.</b> Die Kommission wechselt das Thema.")
-    : fertig ? `Noch ${n - fertig} von ${n} Karten.` : `<b>${t.offen ? "Kannst du alle Begriffe erklären?" : "Was gehört alles in deine Antwort?"}</b> Überleg erst in Ruhe. Dann deck alle Karten auf und sag ehrlich, was du wusstest.`}</p>
+    : fertig ? `Noch ${n - fertig} von ${n} Karten.` : `<b>${t.offen ? "Kannst du alle Begriffe erklären?" : "Was gehört alles in deine Antwort?"}</b> Überleg erst, dann deck auf.`}</p>
   <div class="karten">${r.folge.map(i => karte(i, o)).join("")}</div>
   ${alle ? `<button class="haupt" data-t="fertig">${k ? "Zur Weiterführen-Phase" : "Nächster Impuls"}</button>` : ""}`, o);
 }
@@ -978,8 +988,7 @@ function wegekarte(o) {
 function mWeiter(o) {
   const r = L.r, t = thema(r.id), n = r.wahl, s = r.sauf[n], w = s && t.wege[n];
   zeige(`${ZURUECK}${phasen(2)}<h2 data-fokus>Wie führst du das Gespräch weiter?</h2>
-  ${r.steine.length ? `<p>Von hier aus gibt es ${r.steine.length > 1 ? "verschiedene Wege. Du kannst dich für einen davon entscheiden" : "noch einen Weg"}. Schau dir die Steine vorher in Ruhe an: Einmal tippen zeigt ein Stichwort, noch einmal tippen einen Erzählanfang.</p>
-  <p>Sobald du auf „Das erzähle ich“ klickst, geht es in diese Richtung weiter, und die Kommission fragt dort nach.</p>
+  ${r.steine.length ? `<p>Sieh dir die Wege an und entscheide dich für einen.</p>
   ${wegekarte(o)}
   ${w ? `<article class="auf st alt" id="weg"><h3>${esc(w[1])}</h3>${s > 1 ? `<p>„${esc(w[2])}“</p>` : ""}
     <div class="zeile">${s > 1 ? "" : `<button data-t="sauf" data-w="${n}">Erzählanfang zeigen</button>`}<button class="haupt" data-t="stein" data-w="${n}">Das erzähle ich</button></div></article>` : ""}`
@@ -1027,7 +1036,7 @@ function werte(i, ja) {
   speichern(); malen({ fokus: ".zu,[data-t=fertig]" });
 }
 const TUN = {
-  start, optionen, zurueck, weiter: () => malen({ oben: true }), neu: () => neu(), neuMit: w => neu(w),
+  start, optionen, zurueck, regeln: () => regeln.showModal(), weiter: () => malen({ oben: true }), neu: () => neu(), neuMit: w => neu(w),
   auf: (w, i) => { L.r.wie[i] = "da"; speichern(); malen({ frisch: i, fokus: `[data-t=ja][data-w="${i}"]` }); },
   ja: (w, i) => werte(i, true), nein: (w, i) => werte(i, false),
   fertig: () => { const war = L.pfad.map(p => p.id), t = thema(L.r.id);
@@ -1045,9 +1054,12 @@ const TUN = {
 };
 const SCHRITT = ["auf", "ja", "nein", "fertig", "sauf", "stein", "ohne"];
 app.addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b || b.disabled) return; if (L && SCHRITT.includes(b.dataset.t)) merkeSchritt(); TUN[b.dataset.t](b.dataset.w, Number(b.dataset.w), b); });
+const regeln = $("regeln");
+regeln.addEventListener("click", e => { if (e.target === regeln || e.target.closest("[data-zu]")) regeln.close(); });
 $("pause").onclick = start;
 $("ende").onclick = () => { merkeSchritt(); ende(); };
 start();
+regeln.showModal();                                                 // bei jedem Öffnen der Seite
 }
 </script>
 </body>
