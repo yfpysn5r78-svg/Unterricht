@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.0">
+<meta name="version" content="2.1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kolloquium-Training · v2.0</title>
+<title>Kolloquium-Training · v2.1</title>
 <style>
 :root{color-scheme:light;--wand:#12504e;--wand2:#0c3b3a;--holz2:#96592c;--papier:#fbf7ec;--ink:#1d2423;--leise:#56615f;--akzent2:#b5341a;--stein:#d9d4c5;--linie:#cfc8b4}
 *{box-sizing:border-box;min-width:0}
@@ -78,7 +78,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
 .wieder{max-width:720px}
 .zurueck{display:block;min-height:44px;margin:-6px 0 12px;padding:6px 14px;border-color:#8b938f;font-size:15.5px}
 .hinweis{background:#fff;border:2px dashed var(--wand);border-radius:8px;padding:10px 14px;font-size:15.5px}
-.wege{position:relative;height:430px;max-width:820px;margin:6px 0 14px;border:2px solid #8a8676;border-radius:12px;background:#efe6cf;overflow:hidden}
+.wege{position:relative;height:470px;max-width:820px;margin:6px 0 14px;border:2px solid #8a8676;border-radius:12px;background:#efe6cf;overflow:hidden}
 .wege svg{position:absolute;inset:0;width:100%;height:100%}
 .wege path{fill:none;stroke:#7d735b;stroke-width:4;stroke-dasharray:3 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .wege path.an{stroke:var(--akzent2);stroke-width:6;stroke-dasharray:none}
@@ -88,7 +88,7 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
 .ort:hover i{transform:translateY(-3px)}
 .ort.offen i{background:var(--wand);border-color:var(--wand2);box-shadow:0 5px 0 var(--wand2);color:#fff;padding-bottom:22px}
 .ort.an i{background:var(--akzent2);border-color:#7f2210;box-shadow:0 5px 0 #7f2210}
-.ort span{position:absolute;top:75px;left:50%;transform:translateX(-50%);width:max-content;max-width:112px;background:var(--papier);border:1px solid #8a8676;border-radius:6px;padding:2px 6px;font-size:14px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.ort span{position:absolute;top:75px;left:50%;transform:translateX(-50%);width:max-content;max-width:102px;background:var(--papier);border:1px solid #8a8676;border-radius:6px;padding:2px 6px;font-size:14px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
 .ort.an span{border:2px solid var(--akzent2)}
 .hier{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:80%;text-align:center;background:var(--wand2);color:#fff;border-radius:10px;padding:6px 16px;font-weight:700;line-height:1.2}
 .hier small{display:block;font-size:14px;font-weight:500;color:#cfe0dd}
@@ -803,7 +803,7 @@ T("grem", "S", "Gremien und Rechtsquellen",
  ["R","Schulkonferenz","Die Schulkonferenz ist das oberste Mitwirkungsgremium. Lehrkräfte, Eltern und Lernende entscheiden dort gemeinsam, zum Beispiel über das Schulprogramm oder die Schulordnung. Große Veränderungen müssen also durch dieses Gremium.","Was entscheidet die Schulkonferenz?","§§ 65, 66 SchulG NRW"],
  ["R","Schulpflegschaft","In der Schulpflegschaft sitzen die Elternvertretungen der Klassen und Jahrgangsstufen. Sie bringen die Sicht der Eltern ein und können Anträge an die Schulkonferenz stellen. Ich erlebe die Elternvertretung vor allem in der Klassenpflegschaft.","Was ist die Schulpflegschaft?","§ 72 SchulG NRW"]],
 [["ber","APO-GOSt","In der APO-GOSt steht, dass … Das mussten wir neulich in einem Fall anwenden, in dem eine Schülerin …","Wie haben Sie die Schülerin in diesem Fall beraten?"],
- ["ent","Lehrerkonferenz und Schulkonferenz","Auf unserer letzten Lehrerkonferenz wurde beschlossen, dass … Der Vorschlag ging an die Schulkonferenz, damit … ins Schulprogramm aufgenommen werden kann.","Wie war das denn auf der letzten Lehrerkonferenz? Wie kam es zu diesem Beschluss?",[1,2,3,5]],
+ ["ent","Lehrer- und Schulkonferenz","Auf unserer letzten Lehrerkonferenz wurde beschlossen, dass … Der Vorschlag ging an die Schulkonferenz, damit … ins Schulprogramm aufgenommen werden kann.","Wie war das denn auf der letzten Lehrerkonferenz? Wie kam es zu diesem Beschluss?",[1,2,3,5]],
  ["abs","Fachkonferenz","In der Fachkonferenz … haben wir gerade die Bewertung von … neu festgelegt. Für meine Klasse heißt das …","Halten sich denn alle in der Fachschaft an diese Absprache?"],
  ["ein","Schulgesetz","Nachgeschlagen habe ich im Schulgesetz zuletzt, als es in … um ein Handy ging, das ich einsammeln wollte.","Welche Maßnahmen dürfen Sie in so einem Fall ergreifen?"],
  ["elt","Schulpflegschaft","Aus der Schulpflegschaft kam bei uns der Wunsch, dass … In meiner Klasse habe ich das mit den Eltern besprochen.","Wie erleben Sie die Zusammenarbeit mit Eltern?"]], "schule", true);
@@ -907,7 +907,7 @@ const liste = (tun, ohne = []) => `<div class="felder">${Object.keys(FELDER).map
   `<button class="thema" data-t="${tun}" data-w="${t.id}">${esc(t.titel)}<small>${stand(t.id)}</small></button>`).join("")}</div>`).join("")}</div>`;
 function start() {
   const w = wackel().length;
-  zeige(`<h1 data-fokus>Kolloquium-Training <span class="version-nr">v2.0</span></h1>
+  zeige(`<h1 data-fokus>Kolloquium-Training <span class="version-nr">v2.1</span></h1>
   <p><b>Antwortphase:</b> Die Kommission gibt einen Impuls. Überleg, was in die Antwort gehört, und prüf dich mit den Karten. Was du nicht wusstest, kommt öfter wieder.</p>
   <p><b>Weiterführen-Phase:</b> Erzähl von dort aus etwas aus deinem Schulalltag. Die Kommission fragt dann genau dort weiter.</p>
   <p><b>Die Uhr ist nur gespielt:</b> Mit jeder Antwort und jeder Erzählung füllst du ein paar der 60 Minuten Kolloquium. Wie lange du wirklich spielst, wird nicht gemessen.</p>
@@ -964,7 +964,7 @@ function mAntwort(o) {
   ${alle ? `<button class="haupt" data-t="fertig">${k ? "Zur Weiterführen-Phase" : "Nächster Impuls"}</button>` : ""}`, o);
 }
 /* Wegekarte: unten stehst du, nach oben zweigen die möglichen Richtungen ab */
-const ORTE = { 1: [[50, 34]], 2: [[27, 34], [73, 34]], 3: [[17, 40], [50, 24], [83, 40]], 4: [[16, 24], [37, 56], [63, 56], [84, 24]], 5: [[16, 24], [34, 57], [50, 18], [66, 57], [84, 24]] };
+const ORTE = { 1: [[50, 34]], 2: [[27, 34], [73, 34]], 3: [[18, 42], [50, 24], [82, 42]], 4: [[18, 22], [30, 58], [70, 58], [82, 22]], 5: [[18, 25], [31, 59], [50, 14], [69, 59], [82, 25]] };
 function wegekarte(o) {
   const r = L.r, t = thema(r.id), orte = ORTE[r.steine.length];
   const linie = ([x, y], i) => { const aussen = y < 50 && Math.abs(x - 50) > 20, sx = x < 50 ? -1 : 1;
